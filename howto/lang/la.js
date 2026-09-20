@@ -156,6 +156,46 @@
             mysterySet: 1,
             pressed: true,
           },
+          {
+            "title": "Coronula Pacis",
+            "body": "Elige Coronulam Pacis in indice Mysteriorum. Sunt 22 grana: Symbolum fidei et septem ternarum precum series.",
+            "view": "mysteries",
+            "bead": 0,
+            "mysterySet": 6,
+            "pressed": false
+          },
+          {
+            "title": "Symbolum Apostolorum",
+            "body": "Redi ad precationis velum et preme globulum. Ad primum granum rubrum recita Symbolum fidei.",
+            "view": "rosary",
+            "bead": 1,
+            "mysterySet": 6,
+            "pressed": true
+          },
+          {
+            "title": "Coetus I–VII",
+            "body": "In unaquaque serie recita Pater noster, Ave Maria et Gloria Patri. Series 1–3 sunt pro victoria Mariae; series 4–6 pro clade Satanae.",
+            "view": "rosary",
+            "bead": 2,
+            "mysterySet": 6,
+            "pressed": true
+          },
+          {
+            "title": "Gloria Patri",
+            "body": "Series septima est pro triumpho Immaculati Cordis Mariae. Ad granum 22 recita Gloria Patri, deinde «Regina Pacis, ora pro nobis».",
+            "view": "rosary",
+            "bead": 22,
+            "mysterySet": 6,
+            "pressed": true
+          },
+          {
+            "title": "Coronula Pacis completa",
+            "body": "Preme iterum ad finem. Grana restituuntur; Coronula Pacis separatim numeratur et in historia colore albo ostenditur.",
+            "view": "rosary",
+            "bead": 0,
+            "mysterySet": 6,
+            "pressed": true
+          },
         ],
       },
       nav: {
@@ -184,12 +224,12 @@
           mysteries: {
             short: "Mysteria",
             title: "Ordinem Mysteriorum eligere",
-            body: "Hic ordo mysteriorum eligitur, ut gaudiosa, luminosa, dolorosa vel gloriosa. Hinc deorsum trahendo statistica aperiuntur.",
+            body: "Hic ordo mysteriorum eligitur, ut gaudiosa, luminosa, dolorosa vel gloriosa. Hinc deorsum trahendo statistica aperiuntur. Praesto est etiam Coronula Pacis cum 22 granis.",
           },
           rosary: {
             short: "Rosarium",
             title: "Pagina rosarii",
-            body: "Haec est pagina centralis orationis. Hinc ad Mysteria sinistra, ad Intentiones dextra, ad Optiones deorsum, et ad Fundum sursum pervenis.",
+            body: "Haec est pagina centralis orationis. Hinc ad Mysteria sinistra, ad Intentiones dextra, ad Optiones deorsum, et ad Fundum sursum pervenis. Praesto est etiam Coronula Pacis cum 22 granis.",
           },
           intentions: {
             short: "Intentio",
@@ -199,7 +239,7 @@
           statsHistory: {
             short: "Historia",
             title: "Historia",
-            body: "Hic titulus historiam orationum tuarum pro tempore electo ostendit. Tabulam continet orationum completarum per gregem mysteriorum.",
+            body: "Hic titulus historiam orationum tuarum pro tempore electo ostendit. Tabulam continet orationum completarum per gregem mysteriorum. Color albus Coronulam Pacis indicat, a Corona Divinae Misericordiae distinctam.",
           },
           intentionsList: {
             short: "Intentiones",
@@ -219,7 +259,7 @@
           statsSets: {
             short: "Ordines",
             title: "Statistica: ordines Mysteriorum",
-            body: "Schema ostendit quotiens quisque ordo mysteriorum oratus sit, ut distributio cito legatur.",
+            body: "Schema ostendit quotiens quisque ordo mysteriorum oratus sit, ut distributio cito legatur. Color albus Coronulam Pacis indicat, a Corona Divinae Misericordiae distinctam.",
           },
           statsParts: {
             short: "Partes",

@@ -986,6 +986,7 @@
       </aside>
     </main>
 
+    <script src="../mystery-title.js"></script>
     <script src="../smartrosary-language-fixtures.js"></script>
     <script src="../lang/pl.js"></script>
     <script src="../lang/en.js"></script>
@@ -1005,6 +1006,7 @@
     <script src="../asset-data.js"></script>
     <script src="../dom-to-svg.js"></script>
     <script src="../smartrosary-mockup.js"></script>
+    <script src="peace-preview.js"></script>
     <script src="howto-i18n.js"></script>
     <script src="lang/de.js"></script>
     <script src="lang/en.js"></script>
@@ -1034,7 +1036,7 @@
         const progressWrap = document.getElementById("howto-progress");
         const prev = document.getElementById("howto-prev");
         const next = document.getElementById("howto-next");
-        const progress = Array.from(document.querySelectorAll(".howto-progress span"));
+        let progress = [];
         const viewControl = document.getElementById("view-control");
         const mockupLanguageControl = document.getElementById("language-control");
         const browserTimeControl = document.getElementById("browser-time-control");
@@ -1074,6 +1076,9 @@
         let currentRosaryMysteryScrollKey = "";
 
         function applyCopy() {
+          progress = steps.map(() => document.createElement("span"));
+          progressWrap.replaceChildren(...progress);
+          progressWrap.style.gridTemplateColumns = `repeat(${steps.length}, 1fr)`;
           document.documentElement.lang = language;
           document.title = tutorial.documentTitle;
           panel.setAttribute("aria-label", common.navigationLabel);
@@ -1200,9 +1205,12 @@
         }
 
         function syncRosaryMysteryTitle() {
-          const selectedIndex = Math.min(Number(mysteriesSelectionControl?.value) || 0, 5);
+          const selectedIndex = Math.min(Number(mysteriesSelectionControl?.value) || 0, 6);
 
-          if (rosaryMysteryTitle) rosaryMysteryTitle.textContent = getDeviceMysteryTitle(selectedIndex);
+          window.SmartRosaryMysteryTitle.render(
+            rosaryMysteryTitle, selectedIndex, getDeviceMysteryTitle(selectedIndex),
+            getLanguageEntryValue("lang", "l001"), getLanguageEntryValue("lang", "l068"),
+          );
         }
 
         function getMysteryIndexForActiveBead(activeBead) {
@@ -1219,8 +1227,13 @@
 
           const mysteryIndex = getMysteryIndexForActiveBead(Number(beadControl.value) || 0);
           const mysteriesIndex = Math.min(Number(mysteriesSelectionControl.value) || 0, 5);
-          const scrollKey = `m${mysteryIndex}${mysteriesIndex}`;
-          const scrollText = getMysteryEntryValue(scrollKey);
+          const peace = Number(mysteriesSelectionControl.value) === 6;
+          const activeBead = Number(beadControl.value) || 0;
+          const scrollKey = peace ? `peace-${activeBead}` : `m${mysteryIndex}${mysteriesIndex}`;
+          const mysteryText = Object.fromEntries(["m06", "m16", "m26", "m36", "m56"].map(key => [key, getMysteryEntryValue(key)]));
+          const scrollText = peace
+            ? window.SmartRosaryPeacePreview.prayerText(mysteryText, activeBead)
+            : getMysteryEntryValue(scrollKey);
 
           if (scrollKey === currentRosaryMysteryScrollKey && rosaryMysteryScrollText.textContent === scrollText) {
             return;
@@ -1355,7 +1368,7 @@
           dispatch(backgroundOpacityControl, "input");
           screenBg.style.backgroundImage = 'url("../bg/pmkdus.png")';
           screenBg.style.opacity = "0.3";
-          ensureBeads();
+          ensureBeads(step.mysterySet === 6);
           mysteriesSelectionControl.value = String(step.mysterySet ?? 1);
           dispatch(mysteriesSelectionControl, "change");
           forceMysteriesSelection(step.mysterySet ?? 1);
@@ -1437,8 +1450,15 @@
           selectLanguage(languageSelect.value);
         });
 
-        function ensureBeads() {
-          if (!beads || beads.children.length > 0) return;
+        function ensureBeads(peace = false) {
+          if (!beads) return;
+          beadControl.max = peace ? "22" : "59";
+          if (peace) {
+            window.SmartRosaryPeacePreview.renderBeads(beads);
+            return;
+          }
+          if (beads.children.length === 59) return;
+          beads.replaceChildren();
           const totalBeads = 59;
           const loopStart = 4;
           const beadsPerDecade = 10;

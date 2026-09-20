@@ -5,7 +5,7 @@ window.registerNvsEditorFixture({
   "state": {
     "format": "smartrosary-language-v1",
     "language": "es",
-    "version": "1.37",
+    "version": "1.47",
     "partitionSize": 20480,
     "nvsVersion": 2,
     "namespaceOrder": [
@@ -420,9 +420,79 @@ window.registerNvsEditorFixture({
         "encoding": "utf-8"
       },
       {
+        "namespace": "lang",
+        "key": "l059",
+        "value": "Voz",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l060",
+        "value": "Activar voz",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l061",
+        "value": "Autoreproducción",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l062",
+        "value": "Avanzar cuentas\ntras audio",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l063",
+        "value": "Oración\nalternada",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l064",
+        "value": "Tono de campana\n(feedback)",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l065",
+        "value": "Activar",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l066",
+        "value": "P",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l067",
+        "value": "Prom. paz",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l068",
+        "value": "Paz",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
         "namespace": "mysteries",
         "key": "mS",
-        "value": "-\nGozosos (lun. | sáb.)\nLuminosos (jue.)\nDolorosos (mar. | vie.)\nGloriosos (mié. | dom.)\nCoronilla\nIntención",
+        "value": "-\nGozosos (lun. | sáb.)\nLuminosos (jue.)\nDolorosos (mar. | vie.)\nGloriosos (mié. | dom.)\nCoronilla\nCoronilla de la Paz\nIntención",
         "storageType": "blob",
         "encoding": "utf-8"
       },
@@ -458,6 +528,55 @@ window.registerNvsEditorFixture({
         "namespace": "mysteries",
         "key": "mT5",
         "value": "Coronilla",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "mysteries",
+        "key": "mT6",
+        "value": "Coronilla de la Paz",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "mysteries",
+        "key": "m06",
+        "value": "Credo",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "mysteries",
+        "key": "m16",
+        "value": "Padre nuestro",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "mysteries",
+        "key": "m26",
+        "value": "Ave María",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "mysteries",
+        "key": "m36",
+        "value": "Gloria",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "mysteries",
+        "key": "m46",
+        "value": "Grupo",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "mysteries",
+        "key": "m56",
+        "value": "por la victoria de María\npor la derrota de Satanás\npor el triunfo del Inmaculado Corazón de María\nReina de la Paz, ruega por nosotros.",
         "storageType": "blob",
         "encoding": "utf-8"
       },

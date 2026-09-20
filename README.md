@@ -34,6 +34,33 @@ GitHub Pages deployment is configured in `.github/workflows/deploy.yml`. Pushing
 - Refresh `intentions/*.js` from `smartrosary-intentions` when canonical intention previews change.
 - Keep layout checks in mind after copy updates, especially for longer translations in compact tutorial panels.
 
+## Chaplet of Peace views
+
+The public landing page's Instructions link opens these tutorials. In Navigation,
+use the prayer selector to preview Chaplet of Peace in the Mysteries and Rosary
+views. Its 22-bead layout, average and total durations, and white set/history
+segments are separate from Divine Mercy. The parts I–V chart remains for ordinary
+rosary mysteries. The Praying walkthrough includes five Peace steps after the
+original rosary example, covering selection, Creed, seven groups, final invocation,
+and completion, in all tutorial languages.
+
+`howto/peace-preview.js` shares the Peace geometry and prayer text between the two
+guides. Device labels come from `lang/*.js`; explanations belong in `howto/lang/*.js`.
+`data/stats.js` and `data/history.js` are copied from the mockups: they include three
+illustrative seven-minute Peace completions, one with an intention, on the final
+sample day. The navigation history starts in the last recorded week's Sunday-based
+bucket so these examples stay visible independently of the current date.
+
+## Mystery title badges
+
+`mystery-title.js` and `styles.css` render the firmware's rounded title badges:
+blue for Joyful, yellow for Luminous, red for Sorrowful, green for Glorious,
+brown for Divine Mercy, and white with black text for Peace. Other titles use
+white text. The colored fill and border use 70% opacity. Standalone generic
+mystery labels are omitted; Peace uses the localized short `l068` label.
+Empty titles hide the badge. Keep the helper and styling synchronized between
+the mockups and how-to repositories.
+
 ## Validation
 
 Check each tutorial page in a browser after content, layout, or fixture changes. There is no automated test command documented for this repository.

@@ -156,6 +156,46 @@
             mysterySet: 1,
             pressed: true,
           },
+          {
+            "title": "Terço da Paz",
+            "body": "Selecione o Terço da Paz na lista de Mistérios. Tem 22 contas: o Credo e sete grupos de três orações.",
+            "view": "mysteries",
+            "bead": 0,
+            "mysterySet": 6,
+            "pressed": false
+          },
+          {
+            "title": "Credo",
+            "body": "Volte ao ecrã de oração e prima o botão. Reze o Credo na primeira conta vermelha.",
+            "view": "rosary",
+            "bead": 1,
+            "mysterySet": 6,
+            "pressed": true
+          },
+          {
+            "title": "Grupo I–VII",
+            "body": "Em cada grupo, reze o Pai-Nosso, a Ave-Maria e o Glória. Os grupos 1–3 são pela vitória de Maria; os grupos 4–6, pela derrota de Satanás.",
+            "view": "rosary",
+            "bead": 2,
+            "mysterySet": 6,
+            "pressed": true
+          },
+          {
+            "title": "Glória ao Pai",
+            "body": "O grupo 7 é pelo triunfo do Imaculado Coração de Maria. Na conta 22, reze o Glória e depois «Rainha da Paz, rogai por nós».",
+            "view": "rosary",
+            "bead": 22,
+            "mysterySet": 6,
+            "pressed": true
+          },
+          {
+            "title": "Terço da Paz concluído",
+            "body": "Prima mais uma vez para terminar. As contas são reiniciadas; o Terço da Paz é registado separadamente nas estatísticas e aparece a branco no histórico.",
+            "view": "rosary",
+            "bead": 0,
+            "mysterySet": 6,
+            "pressed": true
+          },
         ],
       },
       nav: {
@@ -184,12 +224,12 @@
           mysteries: {
             short: "Mistérios",
             title: "Selecionar um grupo de Mistérios",
-            body: "Escolha aqui o grupo de mistérios, como gozosos, luminosos, dolorosos ou gloriosos. A partir deste ponto, deslizar para baixo abre as estatísticas.",
+            body: "Escolha aqui o grupo de mistérios, como gozosos, luminosos, dolorosos ou gloriosos. A partir deste ponto, deslizar para baixo abre as estatísticas. Também está disponível o Terço da Paz, com 22 contas.",
           },
           rosary: {
             short: "Rosário",
             title: "Ecrã do rosário",
-            body: "Este é o ecrã central de oração. A partir daqui chega aos Mistérios à esquerda, às Intenções à direita, às Definições em baixo e ao fundo em cima.",
+            body: "Este é o ecrã central de oração. A partir daqui chega aos Mistérios à esquerda, às Intenções à direita, às Definições em baixo e ao fundo em cima. Também está disponível o Terço da Paz, com 22 contas.",
           },
           intentions: {
             short: "Intenção",
@@ -199,7 +239,7 @@
           statsHistory: {
             short: "Histórico",
             title: "Histórico",
-            body: "Este quadro exibe o histórico de orações para o período selecionado. A vista semanal começa no domingo e o intervalo de datas mostra o último dia incluído da semana.",
+            body: "Este quadro exibe o histórico de orações para o período selecionado. A vista semanal começa no domingo e o intervalo de datas mostra o último dia incluído da semana. O branco identifica o Terço da Paz, separado da Coroa da Divina Misericórdia.",
           },
           intentionsList: {
             short: "Intenções",
@@ -219,7 +259,7 @@
           statsSets: {
             short: "Grupos",
             title: "Estatísticas: grupos de Mistérios",
-            body: "O gráfico mostra quantas vezes cada grupo de mistérios foi rezado, facilitando a leitura da distribuição.",
+            body: "O gráfico mostra quantas vezes cada grupo de mistérios foi rezado, facilitando a leitura da distribuição. O branco identifica o Terço da Paz, separado da Coroa da Divina Misericórdia.",
           },
           statsParts: {
             short: "Partes",

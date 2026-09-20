@@ -156,6 +156,46 @@
             mysterySet: 1,
             pressed: true,
           },
+          {
+            "title": "Coroncina della Pace",
+            "body": "Seleziona la Coroncina della Pace nell’elenco dei Misteri. Ha 22 grani: il Credo e sette gruppi di tre preghiere.",
+            "view": "mysteries",
+            "bead": 0,
+            "mysterySet": 6,
+            "pressed": false
+          },
+          {
+            "title": "Credo",
+            "body": "Torna alla schermata di preghiera e premi il pulsante. Recita il Credo sul primo grano rosso.",
+            "view": "rosary",
+            "bead": 1,
+            "mysterySet": 6,
+            "pressed": true
+          },
+          {
+            "title": "Gruppo I–VII",
+            "body": "In ogni gruppo recita Padre nostro, Ave Maria e Gloria al Padre. I gruppi 1–3 sono per la vittoria di Maria; i gruppi 4–6 per la sconfitta di Satana.",
+            "view": "rosary",
+            "bead": 2,
+            "mysterySet": 6,
+            "pressed": true
+          },
+          {
+            "title": "Gloria al Padre",
+            "body": "Il gruppo 7 è per il trionfo del Cuore Immacolato di Maria. Al grano 22 recita il Gloria al Padre, poi «Regina della Pace, prega per noi».",
+            "view": "rosary",
+            "bead": 22,
+            "mysterySet": 6,
+            "pressed": true
+          },
+          {
+            "title": "Coroncina della Pace completata",
+            "body": "Premi ancora una volta per terminare. I grani si azzerano; la Coroncina della Pace viene registrata separatamente nelle statistiche e appare in bianco nella cronologia.",
+            "view": "rosary",
+            "bead": 0,
+            "mysterySet": 6,
+            "pressed": true
+          },
         ],
       },
       nav: {
@@ -184,12 +224,12 @@
           mysteries: {
             short: "Misteri",
             title: "Seleziona una serie di Misteri",
-            body: "Scegli qui la serie di misteri, per esempio gaudiosi, luminosi, dolorosi o gloriosi. Da qui, scorrendo verso il basso si apre il ramo delle statistiche.",
+            body: "Scegli qui la serie di misteri, per esempio gaudiosi, luminosi, dolorosi o gloriosi. Da qui, scorrendo verso il basso si apre il ramo delle statistiche. È disponibile anche la Coroncina della Pace, con 22 grani.",
           },
           rosary: {
             short: "Rosario",
             title: "Schermata Rosario",
-            body: "Questa è la schermata centrale di preghiera. Da qui raggiungi Misteri a sinistra, Intenzioni a destra, Impostazioni sotto e l'azione sfondo sopra.",
+            body: "Questa è la schermata centrale di preghiera. Da qui raggiungi Misteri a sinistra, Intenzioni a destra, Impostazioni sotto e l'azione sfondo sopra. È disponibile anche la Coroncina della Pace, con 22 grani.",
           },
           intentions: {
             short: "Intenzione",
@@ -199,7 +239,7 @@
           statsHistory: {
             short: "Cronologia",
             title: "Cronologia",
-            body: "Questo riquadro mostra la cronologia della preghiera per il periodo selezionato. La settimana inizia la domenica e l'intervallo date mostra l'ultimo giorno incluso.",
+            body: "Questo riquadro mostra la cronologia della preghiera per il periodo selezionato. La settimana inizia la domenica e l'intervallo date mostra l'ultimo giorno incluso. Il bianco indica la Coroncina della Pace, separata dalla Coroncina della Divina Misericordia.",
           },
           intentionsList: {
             short: "Intenzioni",
@@ -219,7 +259,7 @@
           statsSets: {
             short: "Gruppi",
             title: "Statistiche: serie di Misteri",
-            body: "Il grafico mostra quante volte è stata pregata ogni serie di misteri, rendendo facile leggere la distribuzione della tua pratica di preghiera.",
+            body: "Il grafico mostra quante volte è stata pregata ogni serie di misteri, rendendo facile leggere la distribuzione della tua pratica di preghiera. Il bianco indica la Coroncina della Pace, separata dalla Coroncina della Divina Misericordia.",
           },
           statsParts: {
             short: "Parti",

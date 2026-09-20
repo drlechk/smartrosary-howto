@@ -156,6 +156,46 @@
             mysterySet: 1,
             pressed: true,
           },
+          {
+            "title": "Friedenskorone",
+            "body": "Wähle die Friedenskorone in der Liste der Geheimnisse. Sie hat 22 Perlen: das Glaubensbekenntnis und sieben Gruppen mit je drei Gebeten.",
+            "view": "mysteries",
+            "bead": 0,
+            "mysterySet": 6,
+            "pressed": false
+          },
+          {
+            "title": "Glaubensbekenntnis",
+            "body": "Kehre zum Gebetsbildschirm zurück und drücke die Taste. Bete an der ersten roten Perle das Glaubensbekenntnis.",
+            "view": "rosary",
+            "bead": 1,
+            "mysterySet": 6,
+            "pressed": true
+          },
+          {
+            "title": "Gruppe I–VII",
+            "body": "Bete in jeder Gruppe Vaterunser, Gegrüßet seist du, Maria und Ehre sei dem Vater. Die Gruppen 1–3 sind für den Sieg Mariens, die Gruppen 4–6 für die Niederlage Satans.",
+            "view": "rosary",
+            "bead": 2,
+            "mysterySet": 6,
+            "pressed": true
+          },
+          {
+            "title": "Ehre sei dem Vater",
+            "body": "Gruppe 7 ist für den Triumph des Unbefleckten Herzens Mariens. Bete an Perle 22 Ehre sei dem Vater und danach „Königin des Friedens, bitte für uns.“",
+            "view": "rosary",
+            "bead": 22,
+            "mysterySet": 6,
+            "pressed": true
+          },
+          {
+            "title": "Friedenskorone abgeschlossen",
+            "body": "Drücke noch einmal zum Abschluss. Die Perlen werden zurückgesetzt; die Friedenskorone wird in der Statistik separat und im Verlauf weiß angezeigt.",
+            "view": "rosary",
+            "bead": 0,
+            "mysterySet": 6,
+            "pressed": true
+          },
         ],
       },
       nav: {
@@ -184,12 +224,12 @@
           mysteries: {
             short: "Geheimnisse",
             title: "Geheimnisgruppe wählen",
-            body: "Hier wählst du die Gruppe der Geheimnisse, zum Beispiel freudenreich, lichtreich, schmerzhaft oder glorreich. Von diesem Punkt führt der Weg nach unten zu den Statistiken.",
+            body: "Hier wählst du die Gruppe der Geheimnisse, zum Beispiel freudenreich, lichtreich, schmerzhaft oder glorreich. Von diesem Punkt führt der Weg nach unten zu den Statistiken. Auch die Friedenskorone mit 22 Perlen ist verfügbar.",
           },
           rosary: {
             short: "Rosenkranz",
             title: "Rosenkranz-Bildschirm",
-            body: "Dies ist der zentrale Gebetsbildschirm. Von hier erreichst du links die Geheimnisauswahl, rechts die Gebetsanliegen, nach unten die Einstellungen und nach oben das Hintergrundbild.",
+            body: "Dies ist der zentrale Gebetsbildschirm. Von hier erreichst du links die Geheimnisauswahl, rechts die Gebetsanliegen, nach unten die Einstellungen und nach oben das Hintergrundbild. Auch die Friedenskorone mit 22 Perlen ist verfügbar.",
           },
           intentions: {
             short: "Anliegen",
@@ -199,7 +239,7 @@
           statsHistory: {
             short: "Verlauf",
             title: "Verlauf",
-            body: "Diese Kachel zeigt deinen Gebetsverlauf für den ausgewählten Zeitraum. Die Wochenansicht beginnt am Sonntag und der Datumsbereich zeigt den eingeschlossenen letzten Tag der Woche.",
+            body: "Diese Kachel zeigt deinen Gebetsverlauf für den ausgewählten Zeitraum. Die Wochenansicht beginnt am Sonntag und der Datumsbereich zeigt den eingeschlossenen letzten Tag der Woche. Weiß kennzeichnet die Friedenskorone, getrennt vom Barmherzigkeitsrosenkranz.",
           },
           intentionsList: {
             short: "Anliegen",
@@ -219,7 +259,7 @@
           statsSets: {
             short: "Gruppen",
             title: "Statistiken: Geheimnisgruppen",
-            body: "Das Diagramm zeigt, welche Geheimnisgruppen wie oft gebetet wurden. So erkennst du schnell die Verteilung deiner Gebetspraxis.",
+            body: "Das Diagramm zeigt, welche Geheimnisgruppen wie oft gebetet wurden. So erkennst du schnell die Verteilung deiner Gebetspraxis. Weiß kennzeichnet die Friedenskorone, getrennt vom Barmherzigkeitsrosenkranz.",
           },
           statsParts: {
             short: "Teile",

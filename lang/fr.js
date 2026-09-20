@@ -5,7 +5,7 @@ window.registerNvsEditorFixture({
   "state": {
     "format": "smartrosary-language-v1",
     "language": "fr",
-    "version": "1.37",
+    "version": "1.47",
     "partitionSize": 20480,
     "nvsVersion": 2,
     "namespaceOrder": [
@@ -420,9 +420,79 @@ window.registerNvsEditorFixture({
         "encoding": "utf-8"
       },
       {
+        "namespace": "lang",
+        "key": "l059",
+        "value": "Voix",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l060",
+        "value": "Activer la voix",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l061",
+        "value": "Lecture auto",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l062",
+        "value": "Avancer grains\naprès audio",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l063",
+        "value": "Prière\nalternée",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l064",
+        "value": "Son de cloche\n(retour)",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l065",
+        "value": "Activer",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l066",
+        "value": "P",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l067",
+        "value": "Moy. paix",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l068",
+        "value": "Paix",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
         "namespace": "mysteries",
         "key": "mS",
-        "value": "-\nJoyeux (lun. | sam.)\nLumineux (jeu.)\nDouloureux (mar. | ven.)\nGlorieux (mer. | dim.)\nChapelet\nIntention",
+        "value": "-\nJoyeux (lun. | sam.)\nLumineux (jeu.)\nDouloureux (mar. | ven.)\nGlorieux (mer. | dim.)\nChapelet\nChapelet de la Paix\nIntention",
         "storageType": "blob",
         "encoding": "utf-8"
       },
@@ -458,6 +528,55 @@ window.registerNvsEditorFixture({
         "namespace": "mysteries",
         "key": "mT5",
         "value": "Chapelet",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "mysteries",
+        "key": "mT6",
+        "value": "Chapelet de la Paix",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "mysteries",
+        "key": "m06",
+        "value": "Credo",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "mysteries",
+        "key": "m16",
+        "value": "Notre Père",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "mysteries",
+        "key": "m26",
+        "value": "Je vous salue Marie",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "mysteries",
+        "key": "m36",
+        "value": "Gloire au Père",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "mysteries",
+        "key": "m46",
+        "value": "Groupe",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "mysteries",
+        "key": "m56",
+        "value": "pour la victoire de Marie\npour la défaite de Satan\npour le triomphe du Cœur Immaculé de Marie\nReine de la paix, priez pour nous.",
         "storageType": "blob",
         "encoding": "utf-8"
       },

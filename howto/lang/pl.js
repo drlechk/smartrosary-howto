@@ -156,6 +156,46 @@
             mysterySet: 1,
             pressed: true,
           },
+          {
+            "title": "Koronka Pokoju",
+            "body": "Wybierz Koronkę Pokoju na liście Tajemnice. Ma 22 paciorki: Wierzę w Boga oraz siedem grup po trzy modlitwy.",
+            "view": "mysteries",
+            "bead": 0,
+            "mysterySet": 6,
+            "pressed": false
+          },
+          {
+            "title": "Wierzę w Boga",
+            "body": "Wróć do ekranu modlitwy i naciśnij przycisk. Na pierwszym czerwonym paciorku odmów Wierzę w Boga.",
+            "view": "rosary",
+            "bead": 1,
+            "mysterySet": 6,
+            "pressed": true
+          },
+          {
+            "title": "Grupa I–VII",
+            "body": "W każdej grupie odmów Ojcze nasz, Zdrowaś Maryjo i Chwała Ojcu. Grupy 1–3 są za zwycięstwo Maryi, a grupy 4–6 za pokonanie szatana.",
+            "view": "rosary",
+            "bead": 2,
+            "mysterySet": 6,
+            "pressed": true
+          },
+          {
+            "title": "Chwała Ojcu",
+            "body": "Grupa 7 jest za triumf Niepokalanego Serca Maryi. Na paciorku 22 odmów Chwała Ojcu, a następnie „Królowo Pokoju, módl się za nami”.",
+            "view": "rosary",
+            "bead": 22,
+            "mysterySet": 6,
+            "pressed": true
+          },
+          {
+            "title": "Koronka Pokoju zakończona",
+            "body": "Naciśnij jeszcze raz, aby zakończyć. Paciorki się resetują; Koronka Pokoju jest zapisywana osobno w statystykach i oznaczana bielą w historii.",
+            "view": "rosary",
+            "bead": 0,
+            "mysterySet": 6,
+            "pressed": true
+          },
         ],
       },
       nav: {
@@ -184,12 +224,12 @@
           mysteries: {
             short: "Tajemnice",
             title: "Wybór grupy Tajemnic",
-            body: "Tutaj wybierasz grupę tajemnic, na przykład radosne, światła, bolesne lub chwalebne. Z tego miejsca gest w dół prowadzi do statystyk.",
+            body: "Tutaj wybierasz grupę tajemnic, na przykład radosne, światła, bolesne lub chwalebne. Z tego miejsca gest w dół prowadzi do statystyk. Dostępna jest również Koronka Pokoju z 22 paciorkami.",
           },
           rosary: {
             short: "Różaniec",
             title: "Ekran różańca",
-            body: "To główny ekran modlitwy. Stąd przejdziesz w lewo do tajemnic, w prawo do intencji, w dół do ustawień i w górę do zmiany tapety.",
+            body: "To główny ekran modlitwy. Stąd przejdziesz w lewo do tajemnic, w prawo do intencji, w dół do ustawień i w górę do zmiany tapety. Dostępna jest również Koronka Pokoju z 22 paciorkami.",
           },
           intentions: {
             short: "Intencja",
@@ -199,7 +239,7 @@
           statsHistory: {
             short: "Historia",
             title: "Historia",
-            body: "Ten kafelek wyświetla historię modlitw w wybranym okresie. Widok tygodnia zaczyna się w niedzielę, a zakres dat pokazuje włącznie ostatni dzień tygodnia.",
+            body: "Ten kafelek wyświetla historię modlitw w wybranym okresie. Widok tygodnia zaczyna się w niedzielę, a zakres dat pokazuje włącznie ostatni dzień tygodnia. Biały kolor oznacza Koronkę Pokoju, osobno od Koronki do Miłosierdzia Bożego.",
           },
           intentionsList: {
             short: "Intencje",
@@ -219,7 +259,7 @@
           statsSets: {
             short: "Grupy",
             title: "Statystyki: grupy Tajemnic",
-            body: "Wykres pokazuje, jak często modlono się poszczególnymi grupami tajemnic, aby szybko zobaczyć rozkład praktyki modlitewnej.",
+            body: "Wykres pokazuje, jak często modlono się poszczególnymi grupami tajemnic, aby szybko zobaczyć rozkład praktyki modlitewnej. Biały kolor oznacza Koronkę Pokoju, osobno od Koronki do Miłosierdzia Bożego.",
           },
           statsParts: {
             short: "Części",

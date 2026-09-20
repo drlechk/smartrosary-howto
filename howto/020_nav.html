@@ -359,7 +359,8 @@
         position: relative;
         width: min(100%, var(--nav-card-width));
         min-width: 0;
-        height: var(--nav-card-height);
+        min-height: var(--nav-card-height);
+        height: auto;
         box-sizing: border-box;
         display: flex;
         flex-direction: column;
@@ -570,6 +571,9 @@
         color: #172220;
       }
 
+      .nav-prayer-control { display: grid; gap: 6px; width: min(320px, 100%); font-size: 14px; }
+      .nav-prayer-control select { width: 100%; min-width: 0; padding: 8px; border: 1px solid #b9c4c1; border-radius: 8px; background: #fff; color: #172220; font: inherit; }
+
       .nav-panel h2 {
         margin: 0;
         font-size: clamp(30px, 5vw, 52px);
@@ -669,7 +673,7 @@
           --nav-map-scale: 0.92;
           --nav-map-wrap-width: 133px;
           --nav-map-wrap-height: 166px;
-          padding: clamp(50px, 6svh, 68px) 14px 10px;
+          padding: clamp(80px, 10svh, 100px) 14px 10px;
           gap: clamp(8px, 1.5svh, 14px);
         }
 
@@ -743,7 +747,10 @@
           left: calc(50% + 10px);
         }
 
-        .nav-panel h2 {
+        .nav-prayer-control { display: grid; gap: 6px; width: min(320px, 100%); font-size: 14px; }
+      .nav-prayer-control select { width: 100%; min-width: 0; padding: 8px; border: 1px solid #b9c4c1; border-radius: 8px; background: #fff; color: #172220; font: inherit; }
+
+      .nav-panel h2 {
           font-size: clamp(21px, 7.2vw, 29px);
         }
 
@@ -770,7 +777,10 @@
           line-height: 1.22;
         }
 
-        .nav-panel h2 {
+        .nav-prayer-control { display: grid; gap: 6px; width: min(320px, 100%); font-size: 14px; }
+      .nav-prayer-control select { width: 100%; min-width: 0; padding: 8px; border: 1px solid #b9c4c1; border-radius: 8px; background: #fff; color: #172220; font: inherit; }
+
+      .nav-panel h2 {
           font-size: clamp(19px, 6.5vw, 25px);
         }
 
@@ -883,6 +893,7 @@
                   <div class="stats__pair"><span id="nav-stats-avg-decade"></span><strong>5m 42s</strong></div>
                   <div class="stats__pair"><span id="nav-stats-avg-rosary"></span><strong>31m 10s</strong></div>
                   <div class="stats__pair"><span id="nav-stats-avg-chaplet"></span><strong>18m 25s</strong></div>
+                  <div class="stats__pair"><span id="nav-stats-avg-peace"></span><strong>0s</strong></div>
                 </div>
               </div>
 
@@ -894,6 +905,7 @@
                   <div class="stats__pair"><span id="nav-stats-total-decades"></span><strong>82h 10m</strong></div>
                   <div class="stats__pair"><span id="nav-stats-total-beads"></span><strong>7h 42m</strong></div>
                   <div class="stats__pair"><span id="nav-stats-total-chaplet"></span><strong>4h 05m</strong></div>
+                  <div class="stats__pair"><span id="nav-stats-total-peace"></span><strong>0s</strong></div>
                 </div>
               </div>
 
@@ -942,6 +954,8 @@
                   </svg>
                 </div>
                 <div class="time rosary-view" id="nav-time"></div>
+                <div class="rosary-mystery-title rosary-view" id="nav-prayer-title"></div>
+                <div class="rosary-mystery-scroll rosary-view"><span class="rosary-mystery-scroll__text--static" id="nav-prayer-text"></span></div>
                 <div class="cross rosary-view" aria-hidden="true">
                   <span class="cross__h"></span>
                   <span class="cross__v"></span>
@@ -1130,9 +1144,14 @@
       <aside class="nav-panel" id="nav-panel" aria-label="">
         <h2 id="nav-panel-title"></h2>
         <p id="nav-panel-body"></p>
+        <label class="nav-prayer-control">
+          <span id="nav-prayer-label"></span>
+          <select id="nav-prayer-control"></select>
+        </label>
       </aside>
     </main>
 
+    <script src="../mystery-title.js"></script>
     <script src="../smartrosary-language-fixtures.js"></script>
     <script src="../lang/pl.js"></script>
     <script src="../lang/en.js"></script>
@@ -1142,6 +1161,7 @@
     <script src="../lang/it.js"></script>
     <script src="../lang/la.js"></script>
     <script src="../lang/pt.js"></script>
+    <script src="peace-preview.js"></script>
     <script src="howto-i18n.js"></script>
     <script src="lang/de.js"></script>
     <script src="lang/en.js"></script>
@@ -1240,6 +1260,8 @@
             return [fixture.code, namespaces];
           }),
         );
+        let selectedPrayer = 1;
+        const prayerControl = document.getElementById("nav-prayer-control");
         const getLanguageData = () => languageFixtures[language] ?? languageFixtures.en ?? languageFixtures.pl;
         const getLangText = (key, fallback = "") => getLanguageData()?.lang?.[key] ?? fallback;
         const getMysteriesEntries = () => {
@@ -1255,9 +1277,10 @@
           mockStats.stats.sets.luminous || 0,
           mockStats.stats.sets.sorrowful || 0,
           mockStats.stats.sets.glorious || 0,
-          (mockStats.stats.totals.chaplets || 0) * 5
+          (mockStats.stats.totals.chaplets || 0) * 5,
+          (mockStats.stats.totals.peaceRosaries || 0) * 5
         ];
-        const statsSetColors = ["#808080", "#3399ff", "#ffcc00", "#cc0000", "#00cc00", "#8b4513"];
+        const statsSetColors = ["#808080", "#3399ff", "#ffcc00", "#cc0000", "#00cc00", "#8b4513", "#ffffff"];
         const statsPartValues = [
           mockStats.setsParts.none || [0,0,0,0,0],
           mockStats.setsParts.joyful || [0,0,0,0,0],
@@ -1275,6 +1298,11 @@
 
         function buildBeads() {
           const beads = document.getElementById("nav-beads");
+          beads.replaceChildren();
+          if (selectedPrayer === 6) {
+            window.SmartRosaryPeacePreview.renderBeads(beads, 1);
+            return;
+          }
           const totalBeads = 59;
           const loopStart = 4;
           const beadsPerDecade = 10;
@@ -1398,8 +1426,8 @@
         }
 
         function getStatsSetLabels() {
-          return ["l038", "l039", "l040", "l041", "l042", "l043"].map((key, index) =>
-            getLangText(key, ["-", "J", "L", "S", "G", "C"][index]),
+          return ["l038", "l039", "l040", "l041", "l042", "l043", "l066"].map((key, index) =>
+            getLangText(key, ["-", "J", "L", "S", "G", "C", "P"][index]),
           );
         }
 
@@ -1489,7 +1517,12 @@
           document.getElementById("nav-stats-total-chaplet").textContent = withColon(getLangText("l032", "Chaplet"));
           document.getElementById("nav-stats-total-chaplet").nextElementSibling.textContent = formatTotal(Number(dur.totalChapletMs));
 
-          const setRows = [[0, 1, 2], [3, 4], [5]];
+          document.getElementById("nav-stats-avg-peace").textContent = withColon(getLangText("l067", "Avg Peace"));
+          document.getElementById("nav-stats-avg-peace").nextElementSibling.textContent = formatDuration(dur.avgPeaceRosaryMs);
+          document.getElementById("nav-stats-total-peace").textContent = withColon(getLangText("l068", "Peace"));
+          document.getElementById("nav-stats-total-peace").nextElementSibling.textContent = formatTotal(Number(dur.totalPeaceRosaryMs));
+
+          const setRows = [[0, 1, 2], [3, 4], [5, 6]];
 
           // Render pie chart for Sets
           const donut = document.querySelector(".stats__donut");
@@ -1529,7 +1562,7 @@
           let dayData = Array.from({ length: 7 }, () => ({ total: 0, segments: [] }));
           let startTs = 0;
           let endTs = 0;
-          let historyLegendValues = [0, 0, 0, 0, 0, 0];
+          let historyLegendValues = [0, 0, 0, 0, 0, 0, 0];
           if (window.MOCKUP_HISTORY_B64) {
             const binaryString = atob(window.MOCKUP_HISTORY_B64);
             const bytes = new Uint8Array(binaryString.length);
@@ -1541,7 +1574,7 @@
             const recordCount = Math.floor(bytes.buffer.byteLength / recordSize);
 
             // Keep the tutorial deterministic while allowing left/right week navigation.
-            const maxTs = 1782907200;
+            const maxTs = mockStats.stats.lastPrayer || 1782907200;
 
             const anchorDate = new Date(maxTs * 1000);
             const daysSinceSunday = anchorDate.getDay();
@@ -1574,8 +1607,8 @@
               const idx = Math.floor((ts - startTs) / 86400);
               if (idx >= 0 && idx < 7) {
                 let segmentSet = 0, segmentPart = 0, weight = 1;
-                if (dec === 0) { segmentSet = 5; segmentPart = 0; weight = 5; }
-                else if (dec > 0 && dec <= 5) { segmentSet = pk; segmentPart = dec - 1; weight = 1; }
+                if (dec === 0) { segmentSet = pk === 6 ? 6 : 5; segmentPart = 0; weight = 5; }
+                else if (dec > 0 && dec <= 5) { segmentSet = pk <= 4 ? pk : 0; segmentPart = dec - 1; weight = 1; }
                 else continue;
 
                 dayData[idx].total += weight;
@@ -1597,7 +1630,7 @@
 
                 const sortedSegments = [...day.segments].sort((a, b) => {
                   const getRank = (s) => {
-                    const segIndex = (s.set === 5) ? 25 : (s.set * 5 + s.part);
+                    const segIndex = (s.set >= 5) ? 25 + s.set - 5 : (s.set * 5 + s.part);
                     if (!s.intention) return segIndex === 25 ? 0 : 100 - segIndex;
                     return segIndex === 25 ? 200 : 300 - segIndex;
                   };
@@ -1610,8 +1643,8 @@
                   segment.className = "stats__history-segment";
                   if (seg.intention) segment.classList.add("stats__history-segment--intention");
                   segment.style.setProperty("--h", `${(seg.count / day.total) * 100}%`);
-                  if (seg.set === 5) {
-                    segment.style.setProperty("--c", statsSetColors[5]);
+                  if (seg.set >= 5) {
+                    segment.style.setProperty("--c", statsSetColors[seg.set]);
                   } else {
                     segment.style.setProperty("--c", statsPartColors[seg.set][seg.part]);
                   }
@@ -1673,7 +1706,7 @@
 
         function renderMysteriesRoller() {
           const entries = getMysteriesEntries();
-          const visibleIndexes = [0, 1, 2];
+          const visibleIndexes = [(selectedPrayer - 1 + entries.length) % entries.length, selectedPrayer, (selectedPrayer + 1) % entries.length];
           const rows = Array.from(document.querySelectorAll(".mysteries__menu .mysteries__row"));
 
           rows.forEach((row, rowIndex) => {
@@ -1683,6 +1716,25 @@
             row.classList.toggle("mysteries__row--selected", rowIndex === 1);
             row.classList.toggle("mysteries__row--empty", text === "-");
           });
+        }
+
+        function renderPrayerPreview() {
+          const mysteries = getLanguageData()?.mysteries ?? {};
+          document.getElementById("nav-prayer-label").textContent = getLangText("l001", "Mysteries");
+          prayerControl.replaceChildren(...getMysteriesEntries().slice(0, 7).map((text, index) => {
+            const option = document.createElement("option");
+            option.value = String(index);
+            option.textContent = text;
+            return option;
+          }));
+          prayerControl.value = String(selectedPrayer);
+          window.SmartRosaryMysteryTitle.render(
+            document.getElementById("nav-prayer-title"), selectedPrayer,
+            mysteries[`mT${selectedPrayer}`], getLangText("l001"), getLangText("l068"),
+          );
+          document.getElementById("nav-prayer-text").textContent = selectedPrayer === 6 ? mysteries.m06 : "";
+          renderMysteriesRoller();
+          buildBeads();
         }
 
         function getSettingsPageBody(page) {
@@ -1899,7 +1951,7 @@
           document.getElementById("nav-settings6-never").textContent = getLangText("l022", "Never");
           document.getElementById("nav-settings7-more").textContent = `v1.28 · ${language} v1.0`;
           document.getElementById("nav-settings7-qr").setAttribute("aria-label", tutorial.deviceInfo.qrLabel);
-          renderMysteriesRoller();
+          renderPrayerPreview();
           renderStatsPanels();
         }
 
@@ -2110,6 +2162,10 @@
             window.location.href = url.href;
           });
         }
+        prayerControl.addEventListener("change", () => {
+          selectedPrayer = Number(prayerControl.value);
+          renderPrayerPreview();
+        });
         languageSelect.addEventListener("change", () => selectLanguage(languageSelect.value));
         deviceUp.addEventListener("click", () => navigateBySwipe("up"));
         deviceDown.addEventListener("click", () => navigateBySwipe("down"));

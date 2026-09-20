@@ -8,7 +8,8 @@ window.MOCKUP_STATS_DATA = {
       "glorias": 1423,
       "decades": 1423,
       "rosaries": 251,
-      "chaplets": 201
+      "chaplets": 201,
+      "peaceRosaries": 3
     },
     "streakDays": 0,
     "lastPrayer": 1784059649,
@@ -35,7 +36,10 @@ window.MOCKUP_STATS_DATA = {
       "beadIntervals": 14698,
       "decadeCount": 1423,
       "rosaryCount": 251,
-      "chapletCount": 201
+      "chapletCount": 201,
+      "avgPeaceRosaryMs": 420000,
+      "totalPeaceRosaryMs": "1260000",
+      "peaceRosaryCount": 3
     }
   },
   "settings": {
@@ -115,4 +119,5 @@ window.MOCKUP_STATS_DATA = {
       58
     ]
   }
-};
+}
+;

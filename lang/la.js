@@ -5,7 +5,7 @@ window.registerNvsEditorFixture({
   "state": {
     "format": "smartrosary-language-v1",
     "language": "la",
-    "version": "1.37",
+    "version": "1.47",
     "partitionSize": 20480,
     "nvsVersion": 2,
     "namespaceOrder": [
@@ -420,9 +420,79 @@ window.registerNvsEditorFixture({
         "encoding": "utf-8"
       },
       {
+        "namespace": "lang",
+        "key": "l059",
+        "value": "Vox",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l060",
+        "value": "Activa vocem",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l061",
+        "value": "Auto-recitatio",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l062",
+        "value": "Paternostra\npost sonum movere",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l063",
+        "value": "Oratio\nalternata",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l064",
+        "value": "Tintinnabulum\n(signum)",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l065",
+        "value": "Activa",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l066",
+        "value": "P",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l067",
+        "value": "Med. pax",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l068",
+        "value": "Pax",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
         "namespace": "mysteries",
         "key": "mS",
-        "value": "-\ngaudiosa (lun.|sab.)\nluminosa (iov.)\ndolorosa (mar.|ven.)\ngloriosa (mer.|dom.)\nCoronula\nIntentio",
+        "value": "-\ngaudiosa (lun.|sab.)\nluminosa (iov.)\ndolorosa (mar.|ven.)\ngloriosa (mer.|dom.)\nCoronula\nCoronula Pacis\nIntentio",
         "storageType": "blob",
         "encoding": "utf-8"
       },
@@ -458,6 +528,55 @@ window.registerNvsEditorFixture({
         "namespace": "mysteries",
         "key": "mT5",
         "value": "Coronula",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "mysteries",
+        "key": "mT6",
+        "value": "Coronula Pacis",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "mysteries",
+        "key": "m06",
+        "value": "Symbolum Apostolorum",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "mysteries",
+        "key": "m16",
+        "value": "Pater Noster",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "mysteries",
+        "key": "m26",
+        "value": "Ave Maria",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "mysteries",
+        "key": "m36",
+        "value": "Gloria Patri",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "mysteries",
+        "key": "m46",
+        "value": "Coetus",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "mysteries",
+        "key": "m56",
+        "value": "pro victoria Mariae\nad Satanam devincendum\npro triumpho Immaculati Cordis Mariae\nRegina pacis, ora pro nobis.",
         "storageType": "blob",
         "encoding": "utf-8"
       },

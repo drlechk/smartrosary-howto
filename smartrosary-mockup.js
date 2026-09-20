@@ -1083,7 +1083,11 @@
       function renderRosaryMysteryTitle() {
         const selectedIndex = Math.min(Number(mysteriesSelectionControl.value) || 0, 5);
 
-        rosaryMysteryTitle.textContent = getLanguageData()?.mysteries?.[`mT${selectedIndex}`] ?? "";
+        window.SmartRosaryMysteryTitle.render(
+          rosaryMysteryTitle, selectedIndex,
+          getLanguageData()?.mysteries?.[`mT${selectedIndex}`],
+          getLangText("l001"), getLangText("l068"),
+        );
       }
 
 function renderRosaryMysteryScrollText() {

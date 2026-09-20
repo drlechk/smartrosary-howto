@@ -156,6 +156,46 @@
             mysterySet: 1,
             pressed: true,
           },
+          {
+            "title": "Chapelet de la Paix",
+            "body": "Choisissez le Chapelet de la Paix dans la liste des Mystères. Il comporte 22 grains : le Credo et sept groupes de trois prières.",
+            "view": "mysteries",
+            "bead": 0,
+            "mysterySet": 6,
+            "pressed": false
+          },
+          {
+            "title": "Credo",
+            "body": "Revenez à l’écran de prière et appuyez sur le bouton. Récitez le Credo sur le premier grain rouge.",
+            "view": "rosary",
+            "bead": 1,
+            "mysterySet": 6,
+            "pressed": true
+          },
+          {
+            "title": "Groupe I–VII",
+            "body": "Dans chaque groupe, récitez le Notre Père, le Je vous salue Marie et le Gloire au Père. Les groupes 1–3 sont pour la victoire de Marie ; les groupes 4–6, pour la défaite de Satan.",
+            "view": "rosary",
+            "bead": 2,
+            "mysterySet": 6,
+            "pressed": true
+          },
+          {
+            "title": "Gloire au Père",
+            "body": "Le groupe 7 est pour le triomphe du Cœur Immaculé de Marie. Au grain 22, récitez le Gloire au Père, puis « Reine de la Paix, priez pour nous ».",
+            "view": "rosary",
+            "bead": 22,
+            "mysterySet": 6,
+            "pressed": true
+          },
+          {
+            "title": "Chapelet de la Paix terminé",
+            "body": "Appuyez encore une fois pour terminer. Les grains sont réinitialisés ; le Chapelet de la Paix est compté séparément dans les statistiques et apparaît en blanc dans l’historique.",
+            "view": "rosary",
+            "bead": 0,
+            "mysterySet": 6,
+            "pressed": true
+          },
         ],
       },
       nav: {
@@ -184,12 +224,12 @@
           mysteries: {
             short: "Mystères",
             title: "Choisir un groupe de Mystères",
-            body: "Choisissez ici le groupe de mystères, par exemple joyeux, lumineux, douloureux ou glorieux. Depuis ce point, le balayage vers le bas ouvre les statistiques.",
+            body: "Choisissez ici le groupe de mystères, par exemple joyeux, lumineux, douloureux ou glorieux. Depuis ce point, le balayage vers le bas ouvre les statistiques. Le Chapelet de la Paix, avec 22 grains, est également disponible.",
           },
           rosary: {
             short: "Rosaire",
             title: "Écran du rosaire",
-            body: "C’est l’écran central de prière. Il mène aux Mystères à gauche, aux Intentions à droite, aux Réglages en bas et au fond d’écran en haut.",
+            body: "C’est l’écran central de prière. Il mène aux Mystères à gauche, aux Intentions à droite, aux Réglages en bas et au fond d’écran en haut. Le Chapelet de la Paix, avec 22 grains, est également disponible.",
           },
           intentions: {
             short: "Intention",
@@ -199,7 +239,7 @@
           statsHistory: {
             short: "Historique",
             title: "Historique",
-            body: "Cette tuile affiche ton historique de prières pour la période sélectionnée. La vue semaine commence le dimanche et la plage de dates affiche le dernier jour inclus de la semaine.",
+            body: "Cette tuile affiche ton historique de prières pour la période sélectionnée. La vue semaine commence le dimanche et la plage de dates affiche le dernier jour inclus de la semaine. Le blanc indique le Chapelet de la Paix, séparément du Chapelet de la Divine Miséricorde.",
           },
           intentionsList: {
             short: "Intentions",
@@ -219,7 +259,7 @@
           statsSets: {
             short: "Groupes",
             title: "Statistiques : groupes de Mystères",
-            body: "Le graphique indique combien de fois chaque groupe de mystères a été prié, afin de lire rapidement la répartition.",
+            body: "Le graphique indique combien de fois chaque groupe de mystères a été prié, afin de lire rapidement la répartition. Le blanc indique le Chapelet de la Paix, séparément du Chapelet de la Divine Miséricorde.",
           },
           statsParts: {
             short: "Parties",

@@ -156,6 +156,46 @@
             mysterySet: 1,
             pressed: true,
           },
+          {
+            "title": "Coronilla de la Paz",
+            "body": "Selecciona la Coronilla de la Paz en la lista de Misterios. Tiene 22 cuentas: el Credo y siete grupos de tres oraciones.",
+            "view": "mysteries",
+            "bead": 0,
+            "mysterySet": 6,
+            "pressed": false
+          },
+          {
+            "title": "Credo",
+            "body": "Vuelve a la pantalla de oración y pulsa el botón. Reza el Credo en la primera cuenta roja.",
+            "view": "rosary",
+            "bead": 1,
+            "mysterySet": 6,
+            "pressed": true
+          },
+          {
+            "title": "Grupo I–VII",
+            "body": "En cada grupo, reza el Padrenuestro, el Avemaría y el Gloria. Los grupos 1–3 son por la victoria de María; los grupos 4–6, por la derrota de Satanás.",
+            "view": "rosary",
+            "bead": 2,
+            "mysterySet": 6,
+            "pressed": true
+          },
+          {
+            "title": "Gloria",
+            "body": "El grupo 7 es por el triunfo del Inmaculado Corazón de María. En la cuenta 22, reza el Gloria y después «Reina de la Paz, ruega por nosotros».",
+            "view": "rosary",
+            "bead": 22,
+            "mysterySet": 6,
+            "pressed": true
+          },
+          {
+            "title": "Coronilla de la Paz completada",
+            "body": "Pulsa una vez más para terminar. Las cuentas se reinician; la Coronilla de la Paz se registra por separado en las estadísticas y aparece en blanco en el historial.",
+            "view": "rosary",
+            "bead": 0,
+            "mysterySet": 6,
+            "pressed": true
+          },
         ],
       },
       nav: {
@@ -184,12 +224,12 @@
           mysteries: {
             short: "Misterios",
             title: "Seleccionar un grupo de Misterios",
-            body: "Aquí eliges el grupo de misterios, por ejemplo gozosos, luminosos, dolorosos o gloriosos. Desde este punto, deslizar hacia abajo abre las estadísticas.",
+            body: "Aquí eliges el grupo de misterios, por ejemplo gozosos, luminosos, dolorosos o gloriosos. Desde este punto, deslizar hacia abajo abre las estadísticas. También está disponible la Coronilla de la Paz, con 22 cuentas.",
           },
           rosary: {
             short: "Rosario",
             title: "Pantalla del rosario",
-            body: "Esta es la pantalla central de oración. Desde aquí accedes a Misterios a la izquierda, Intenciones a la derecha, Ajustes abajo y al fondo arriba.",
+            body: "Esta es la pantalla central de oración. Desde aquí accedes a Misterios a la izquierda, Intenciones a la derecha, Ajustes abajo y al fondo arriba. También está disponible la Coronilla de la Paz, con 22 cuentas.",
           },
           intentions: {
             short: "Intención",
@@ -199,7 +239,7 @@
           statsHistory: {
             short: "Historial",
             title: "Historial",
-            body: "Este mosaico muestra tu historial de oraciones para el período seleccionado. La vista semanal empieza el domingo y el rango de fechas muestra el último día incluido de la semana.",
+            body: "Este mosaico muestra tu historial de oraciones para el período seleccionado. La vista semanal empieza el domingo y el rango de fechas muestra el último día incluido de la semana. El blanco identifica la Coronilla de la Paz, separada de la Coronilla de la Divina Misericordia.",
           },
           intentionsList: {
             short: "Intenciones",
@@ -219,7 +259,7 @@
           statsSets: {
             short: "Grupos",
             title: "Estadísticas: grupos de Misterios",
-            body: "El gráfico muestra cuántas veces se ha rezado cada grupo de misterios, para ver rápidamente la distribución de la práctica.",
+            body: "El gráfico muestra cuántas veces se ha rezado cada grupo de misterios, para ver rápidamente la distribución de la práctica. El blanco identifica la Coronilla de la Paz, separada de la Coronilla de la Divina Misericordia.",
           },
           statsParts: {
             short: "Partes",

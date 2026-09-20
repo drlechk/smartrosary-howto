@@ -961,6 +961,7 @@
       </aside>
     </main>
 
+    <script src="../mystery-title.js"></script>
     <script src="../smartrosary-language-fixtures.js"></script>
     <script src="../lang/pl.js"></script>
     <script src="../lang/en.js"></script>
@@ -1095,7 +1096,10 @@
         function syncRosaryMysteryTitle() {
           const selectedIndex = Math.min(Number(mysteriesSelectionControl?.value) || 0, 5);
 
-          if (rosaryMysteryTitle) rosaryMysteryTitle.textContent = getDeviceMysteryTitle(selectedIndex);
+          window.SmartRosaryMysteryTitle.render(
+            rosaryMysteryTitle, selectedIndex, getDeviceMysteryTitle(selectedIndex),
+            getDeviceLangEntry("lang", "l001"), getDeviceLangEntry("lang", "l068"),
+          );
         }
 
         function prepareMockup(backgroundOpacity = 30) {

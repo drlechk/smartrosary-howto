@@ -156,6 +156,46 @@
             mysterySet: 1,
             pressed: true,
           },
+          {
+            "title": "Chaplet of Peace",
+            "body": "Select Chaplet of Peace in the Mysteries list. It uses 22 beads: the Creed and seven groups of three prayers.",
+            "view": "mysteries",
+            "bead": 0,
+            "mysterySet": 6,
+            "pressed": false
+          },
+          {
+            "title": "Creed",
+            "body": "Return to the prayer screen and press the button. Pray the Creed on the first red bead.",
+            "view": "rosary",
+            "bead": 1,
+            "mysterySet": 6,
+            "pressed": true
+          },
+          {
+            "title": "Group I–VII",
+            "body": "In each group, pray Our Father, Hail Mary, and Glory Be. Groups 1–3 are for the victory of Mary; groups 4–6 are for the defeat of Satan.",
+            "view": "rosary",
+            "bead": 2,
+            "mysterySet": 6,
+            "pressed": true
+          },
+          {
+            "title": "Glory Be",
+            "body": "Group 7 is for the triumph of the Immaculate Heart of Mary. On bead 22, pray Glory Be, then “Queen of Peace, pray for us.”",
+            "view": "rosary",
+            "bead": 22,
+            "mysterySet": 6,
+            "pressed": true
+          },
+          {
+            "title": "Chaplet of Peace complete",
+            "body": "Press once more to finish. The beads reset; Chaplet of Peace is recorded separately in statistics and shown in white in history.",
+            "view": "rosary",
+            "bead": 0,
+            "mysterySet": 6,
+            "pressed": true
+          },
         ],
       },
       nav: {
@@ -184,12 +224,12 @@
           mysteries: {
             short: "Mysteries",
             title: "Select a Mystery group",
-            body: "Choose the mystery group here, such as Joyful, Luminous, Sorrowful, or Glorious. From this point, swiping down opens the statistics branch.",
+            body: "Choose the mystery group here, such as Joyful, Luminous, Sorrowful, or Glorious. From this point, swiping down opens the statistics branch. Chaplet of Peace is also available, with 22 beads.",
           },
           rosary: {
             short: "Rosary",
             title: "Rosary screen",
-            body: "This is the central prayer screen. From here you can reach Mysteries on the left, Intentions on the right, Settings below, and the wallpaper action above.",
+            body: "This is the central prayer screen. From here you can reach Mysteries on the left, Intentions on the right, Settings below, and the wallpaper action above. Chaplet of Peace is also available, with 22 beads.",
           },
           intentions: {
             short: "Intention",
@@ -199,7 +239,7 @@
           statsHistory: {
             short: "History",
             title: "History",
-            body: "This tile displays your prayer history for the selected time period. Week history starts on Sunday and the date range shows the inclusive last day of the week.",
+            body: "This tile displays your prayer history for the selected time period. Week history starts on Sunday and the date range shows the inclusive last day of the week. White marks Chaplet of Peace, separately from Divine Mercy chaplets.",
           },
           intentionsList: {
             short: "Intentions",
@@ -219,7 +259,7 @@
           statsSets: {
             short: "Groups",
             title: "Statistics: Mystery groups",
-            body: "The chart shows how often each mystery group has been prayed, making the distribution of your prayer practice easy to scan.",
+            body: "The chart shows how often each mystery group has been prayed, making the distribution of your prayer practice easy to scan. White marks Chaplet of Peace, separately from Divine Mercy chaplets.",
           },
           statsParts: {
             short: "Parts",
