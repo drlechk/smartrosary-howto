@@ -1855,3 +1855,38 @@ position: absolute;
   --datetime-sep-y: calc(var(--screen-size) * 146 / 240);
   --datetime-sep-x: calc(var(--screen-size) * 17 / 240);
 }
+
+/* Shared deployment information for the how-to pages. */
+.deploy-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 8px;
+  width: calc(100% - 32px);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 12px max(18px, env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(23, 34, 32, 0.1);
+  color: #65716d;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.deploy-footer__label {
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.deploy-footer__time {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 620px) {
+  .deploy-footer {
+    padding-top: 12px;
+    gap: 2px 6px;
+  }
+}

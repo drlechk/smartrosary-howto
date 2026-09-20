@@ -26,7 +26,12 @@ Then open `http://localhost:8000/howto/010_onoff.html`.
 
 ## Deployment
 
-GitHub Pages deployment is configured in `.github/workflows/deploy.yml`. Pushing to `main` deploys the static repository content and injects a deploy timestamp into HTML files during the workflow.
+GitHub Pages deployment is configured in `.github/workflows/deploy.yml`. Pushing to `main` deploys the static repository content and injects an ISO deployment
+timestamp into each page's `smartrosary-deployed-at` metadata. The shared
+`howto/deploy-footer.js` renders that value once as a localized label and semantic
+`time` element, styled by `styles.css`. Local previews without this metadata use
+the file modification time. The footer stays in document flow so it does not
+cover tutorial controls on small screens.
 
 ## Fixture refresh notes
 

@@ -1260,7 +1260,7 @@
             return [fixture.code, namespaces];
           }),
         );
-        let selectedPrayer = 1;
+        let selectedPrayer = 0;
         const prayerControl = document.getElementById("nav-prayer-control");
         const getLanguageData = () => languageFixtures[language] ?? languageFixtures.en ?? languageFixtures.pl;
         const getLangText = (key, fallback = "") => getLanguageData()?.lang?.[key] ?? fallback;

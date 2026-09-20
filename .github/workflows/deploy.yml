@@ -25,10 +25,16 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Inject deploy datetime
+        shell: python
         run: |
-          DEPLOY_TIME=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
-          FOOTER_HTML="<div style=\"position: fixed; bottom: 5px; right: 5px; font-size: 10px; color: rgba(100,100,100,0.5); z-index: 9999; pointer-events: none;\">Deployed: $DEPLOY_TIME</div>"
-          find . -name "*.html" -type f -exec sed -i "s|</body>|$FOOTER_HTML</body>|g" {} +
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          timestamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+          metadata = f'<meta name="smartrosary-deployed-at" content="{timestamp}">'
+          for path in [Path("index.html"), *Path("howto").glob("*.html")]:
+              html = path.read_text(encoding="utf-8")
+              path.write_text(html.replace("</head>", f"{metadata}\n  </head>"), encoding="utf-8")
 
       - name: Setup Pages
         uses: actions/configure-pages@v4

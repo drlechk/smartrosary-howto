@@ -4,16 +4,23 @@
     en: "Last deploy",
     es: "Último despliegue",
     fr: "Dernier déploiement",
+    it: "Ultima pubblicazione",
     la: "Ultima publicatio",
     pl: "Ostatnie wdrożenie",
     pt: "Último deploy",
   };
-  const rawModified = document.lastModified;
-  const modified = new Date(rawModified);
+  const deployedAt = document.querySelector('meta[name="smartrosary-deployed-at"]')?.content;
+  const modified = new Date(deployedAt || document.lastModified);
   if (Number.isNaN(modified.getTime())) return;
 
   const footer = document.createElement("footer");
   footer.className = "deploy-footer";
+  const labelElement = document.createElement("span");
+  labelElement.className = "deploy-footer__label";
+  const timeElement = document.createElement("time");
+  timeElement.className = "deploy-footer__time";
+  timeElement.dateTime = modified.toISOString();
+  footer.append(labelElement, timeElement);
 
   function getLanguage() {
     const selected = document.getElementById("howto-language-control")?.value;
@@ -41,7 +48,8 @@
     const language = getLanguage();
     const label = labels[language] || labels.en;
     footer.title = `${label}: ${modified.toISOString()}`;
-    footer.textContent = `${label}: ${formatDate(language)}`;
+    labelElement.textContent = `${label}:`;
+    timeElement.textContent = formatDate(language);
   }
 
   render();
