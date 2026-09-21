@@ -41,11 +41,11 @@ cover tutorial controls on small screens.
 
 ## Chaplet of Peace views
 
-The public landing page's Instructions link opens these tutorials. In Navigation,
-use the prayer selector to preview Chaplet of Peace in the Mysteries and Rosary
-views. Its 22-bead layout, average and total durations, and white set/history
-segments are separate from Divine Mercy. The parts I–V chart remains for ordinary
-rosary mysteries. The Praying walkthrough includes five Peace steps after the
+The public landing page's Instructions link opens these tutorials. Navigation
+keeps the prayer selection at "-" (no mystery) and has no prayer selector.
+Peace average and total durations and white set/history segments remain separate
+from Divine Mercy. The parts I–V chart remains for ordinary rosary mysteries.
+The Praying walkthrough includes the 22-bead Peace layout in five steps after the
 original rosary example, covering selection, Creed, seven groups, final invocation,
 and completion, in all tutorial languages.
 

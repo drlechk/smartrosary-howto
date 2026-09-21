@@ -571,9 +571,6 @@
         color: #172220;
       }
 
-      .nav-prayer-control { display: grid; gap: 6px; width: min(320px, 100%); font-size: 14px; }
-      .nav-prayer-control select { width: 100%; min-width: 0; padding: 8px; border: 1px solid #b9c4c1; border-radius: 8px; background: #fff; color: #172220; font: inherit; }
-
       .nav-panel h2 {
         margin: 0;
         font-size: clamp(30px, 5vw, 52px);
@@ -747,9 +744,6 @@
           left: calc(50% + 10px);
         }
 
-        .nav-prayer-control { display: grid; gap: 6px; width: min(320px, 100%); font-size: 14px; }
-      .nav-prayer-control select { width: 100%; min-width: 0; padding: 8px; border: 1px solid #b9c4c1; border-radius: 8px; background: #fff; color: #172220; font: inherit; }
-
       .nav-panel h2 {
           font-size: clamp(21px, 7.2vw, 29px);
         }
@@ -776,9 +770,6 @@
           font-size: 11px;
           line-height: 1.22;
         }
-
-        .nav-prayer-control { display: grid; gap: 6px; width: min(320px, 100%); font-size: 14px; }
-      .nav-prayer-control select { width: 100%; min-width: 0; padding: 8px; border: 1px solid #b9c4c1; border-radius: 8px; background: #fff; color: #172220; font: inherit; }
 
       .nav-panel h2 {
           font-size: clamp(19px, 6.5vw, 25px);
@@ -1144,10 +1135,6 @@
       <aside class="nav-panel" id="nav-panel" aria-label="">
         <h2 id="nav-panel-title"></h2>
         <p id="nav-panel-body"></p>
-        <label class="nav-prayer-control">
-          <span id="nav-prayer-label"></span>
-          <select id="nav-prayer-control"></select>
-        </label>
       </aside>
     </main>
 
@@ -1260,8 +1247,7 @@
             return [fixture.code, namespaces];
           }),
         );
-        let selectedPrayer = 0;
-        const prayerControl = document.getElementById("nav-prayer-control");
+        const selectedPrayer = 0; // Keep the navigation preview on "-" (no mystery).
         const getLanguageData = () => languageFixtures[language] ?? languageFixtures.en ?? languageFixtures.pl;
         const getLangText = (key, fallback = "") => getLanguageData()?.lang?.[key] ?? fallback;
         const getMysteriesEntries = () => {
@@ -1720,14 +1706,6 @@
 
         function renderPrayerPreview() {
           const mysteries = getLanguageData()?.mysteries ?? {};
-          document.getElementById("nav-prayer-label").textContent = getLangText("l001", "Mysteries");
-          prayerControl.replaceChildren(...getMysteriesEntries().slice(0, 7).map((text, index) => {
-            const option = document.createElement("option");
-            option.value = String(index);
-            option.textContent = text;
-            return option;
-          }));
-          prayerControl.value = String(selectedPrayer);
           window.SmartRosaryMysteryTitle.render(
             document.getElementById("nav-prayer-title"), selectedPrayer,
             mysteries[`mT${selectedPrayer}`], getLangText("l001"), getLangText("l068"),
@@ -2162,10 +2140,6 @@
             window.location.href = url.href;
           });
         }
-        prayerControl.addEventListener("change", () => {
-          selectedPrayer = Number(prayerControl.value);
-          renderPrayerPreview();
-        });
         languageSelect.addEventListener("change", () => selectLanguage(languageSelect.value));
         deviceUp.addEventListener("click", () => navigateBySwipe("up"));
         deviceDown.addEventListener("click", () => navigateBySwipe("down"));
