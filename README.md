@@ -2,6 +2,10 @@
 
 Interactive, multilingual instructional pages for SmartRosary device usage. The pages reuse the SmartRosary mockup assets to explain power, charging, navigation, and praying workflows.
 
+[Open website](https://drlechk.github.io/smartrosary-howto/)
+
+The Smart Rosary logo opens the [dashboard](https://drlechk.github.io/smartrosary-dashboard/).
+
 ## What is in this repository
 
 - `index.html` - redirect to the first how-to page.
