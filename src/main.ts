@@ -111,7 +111,7 @@ if(document.querySelector('.howto-stage,.nav-stage')){
     }
     if(model.shape!=='round'){
       if(key==='settings5')return {body:t('orientation')};
-      if(key==='plug')return {body:t('plug')};
+      if(key==='plug')return {body:t('socket')+' '+t('plug')};
     }
     return undefined;
   }});

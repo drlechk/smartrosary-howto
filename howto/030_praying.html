@@ -1363,7 +1363,7 @@
           backgroundOpacityControl.value = "30";
           dispatch(backgroundControl, "change");
           dispatch(backgroundOpacityControl, "input");
-          screenBg.style.backgroundImage = 'url("../bg/pmkdus.png")';
+          screenBg.style.backgroundImage = `url("../bg/${document.documentElement.dataset.wallpaperFolder}pmkdus.png")`;
           screenBg.style.opacity = "0.3";
           ensureBeads(step.mysterySet === 6);
           mysteriesSelectionControl.value = String(step.mysterySet ?? 1);

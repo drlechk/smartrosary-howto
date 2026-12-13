@@ -848,7 +848,7 @@
             <div class="device__bezel">
               <div class="screen">
               <div class="screen__art" aria-hidden="true">
-                <div class="screen__bg" style="background-image: url('../bg/pmkdus.png'); opacity: 0.6"></div>
+                <div class="screen__bg" style="opacity: 0.6"></div>
                 <div class="screen__shade"></div>
               </div>
 
@@ -1234,6 +1234,10 @@
         const screen = device.querySelector(".screen");
         const panels = Array.from(document.querySelectorAll(".screen-panel"));
         const screenBg = document.querySelector(".screen__bg");
+        function setWallpaper() {
+          screenBg.style.backgroundImage = `url("../bg/${document.documentElement.dataset.wallpaperFolder}${wallpapers[wallpaperIndex]}.png")`;
+        }
+        setWallpaper();
         const gestureIntro = document.getElementById("gesture-intro");
         const gestureIntroText = document.getElementById("gesture-intro-text");
         const stepTitle = document.getElementById("nav-step-title");
@@ -2092,7 +2096,7 @@
           if (wallpaperTimer) window.clearTimeout(wallpaperTimer);
           wallpaperTimer = window.setTimeout(() => {
             wallpaperIndex = (wallpaperIndex + 1) % wallpapers.length;
-            screenBg.style.backgroundImage = `url("../bg/${wallpapers[wallpaperIndex]}.png")`;
+            setWallpaper();
             screenBg.style.opacity = "0.3";
             wallpaperTimer = null;
           }, changeDelay);

@@ -36,42 +36,62 @@
   var path = svg?.querySelector("path");
   var card = document.querySelector(".howto-card");
   var device = document.querySelector(".device");
-  var screen = device?.querySelector(".screen");
+  var cable = document.querySelector(".usbc-cable");
   var target = null;
   function draw() {
     const matrix = svg?.getScreenCTM()?.inverse();
-    if (!matrix || !path || !card || !device || !screen || !target) return;
+    if (!matrix || !path || !card || !device || !target) return;
     const box = card.getBoundingClientRect();
     const body = device.getBoundingClientRect();
     const end = target.getBoundingClientRect();
-    const battery = target.matches(".battery");
-    const knob = device.querySelector(".device__knob")?.getBoundingClientRect();
-    const x = end.left + end.width / 2;
-    const y = battery ? end.top + end.height / 2 : end.top;
-    const approach = battery && knob ? knob.right + 26 : x;
-    device.classList.toggle("sr-show-battery", battery);
+    const kind = target.matches(".battery") ? "battery" : target.matches(".device__knob-hit") ? "key" : "plug";
     const point = (a, b) => new DOMPoint(a, b).matrixTransform(matrix);
-    const tip = point(x, y);
-    const corner = point(approach, y);
-    const finish = battery ? `H${point(end.right + 5, y).x}` : "";
+    path.setAttribute("d", calloutPath(box, body, end, document.documentElement.dataset.shape, kind, point));
+  }
+  function calloutPath(box, body, end, shape, kind, point) {
+    const x = end.left + end.width / 2;
+    const y = end.top + end.height / 2;
+    const tip = point(end.right + 4, y);
+    let d;
     if (box.bottom <= body.top) {
-      const start = point(Math.max(box.left + 16, Math.min(box.right - 16, approach)), box.bottom);
-      const bend = point(approach, (box.bottom + Math.min(y, body.top)) / 2);
-      path.setAttribute("d", `M${start.x} ${start.y} V${bend.y} H${corner.x} V${tip.y}${finish}`);
+      const blocked = kind === "battery" && shape === "landscape";
+      if (!blocked && x >= box.left + 14 && x <= box.right - 14) {
+        const start = point(x, box.bottom);
+        d = `M${start.x} ${start.y} V${point(x, end.top - 4).y}`;
+      } else {
+        const lane = blocked ? body.left + body.width * 0.64 : x;
+        const start = point(Math.max(box.left + 14, Math.min(box.right - 14, lane)), box.bottom);
+        const side = point(lane < x || x > box.right - 14 ? end.left - 4 : end.right + 4, y);
+        d = `M${start.x} ${start.y} V${side.y} H${side.x}`;
+      }
+    } else if (kind === "key" && shape === "landscape") {
+      const start = point(box.left, box.top + 18);
+      const below = point(x, end.bottom + 4);
+      d = `M${start.x} ${start.y} H${below.x} V${below.y}`;
+    } else if (y >= box.top + 6 && y <= box.bottom - 6) {
+      d = `M${point(box.left, y).x} ${tip.y} H${tip.x}`;
     } else {
-      const start = point(box.left, box.top + Math.min(40, box.height / 2));
-      const bend = point((body.right + box.left) / 2, Math.min(knob?.top ?? body.top, y) - 32);
-      path.setAttribute("d", `M${start.x} ${start.y} H${bend.x} V${bend.y} H${corner.x} V${tip.y}${finish}`);
+      const start = point(box.left + 18, y < box.top + 6 ? box.top : box.bottom);
+      d = `M${start.x} ${start.y} V${tip.y} H${tip.x}`;
     }
+    return d;
   }
   if (svg && card && device) {
     const observer = new ResizeObserver(draw);
     for (const element of [svg, card, device]) observer.observe(element);
     document.addEventListener("sr-callout", (event) => {
       target = event.detail;
+      device.classList.toggle("sr-show-battery", target.matches(".battery"));
       draw();
     });
-    document.querySelector(".usbc-cable")?.addEventListener("transitionend", draw);
+    const followCable = () => {
+      draw();
+      if (cable?.getAnimations().some((animation) => animation.playState === "running")) {
+        requestAnimationFrame(followCable);
+      }
+    };
+    cable?.addEventListener("transitionstart", followCable);
+    cable?.addEventListener("transitionend", draw);
   }
 
   // src/theme.ts
@@ -527,6 +547,16 @@
       "Premi il pulsante per accendere. Tienilo premuto per quattro secondi per spegnere. Una pressione pi\xF9 breve pu\xF2 azzerare la preghiera.",
       "Preme globulum ad instrumentum accendendum. Ut exstinguas, quattuor secundis preme. Pressio paulo brevior orationem ad initium reducere potest."
     ],
+    socket: [
+      "The USB-C port is between the two buttons.",
+      "Der USB-C-Anschluss liegt zwischen den beiden Tasten.",
+      "Gniazdo USB-C znajduje si\u0119 mi\u0119dzy dwoma przyciskami.",
+      "Le port USB-C se trouve entre les deux boutons.",
+      "El puerto USB-C est\xE1 entre los dos botones.",
+      "A porta USB-C fica entre os dois bot\xF5es.",
+      "La porta USB-C si trova tra i due pulsanti.",
+      "Portus USB-C inter duos globulos est."
+    ],
     plug: [
       "Connect a USB-C cable and watch the battery symbol. Disconnecting the cable can switch the device off. Press the side key to start again.",
       "Stecke das USB-C-Kabel ein und beobachte das Akkusymbol. Beim Abziehen kann sich das Ger\xE4t ausschalten. Dr\xFCcke die Seitentaste, um es wieder zu starten.",
@@ -919,7 +949,7 @@
       "title": "Installation guide",
       "prepare": "Back up your history and settings before reinstalling. On a computer open the installer in Chrome or Edge, select USB and connect the board with a USB data cable. Close other serial tools.",
       "select": "Check the model printed on the board. Under Hardware select",
-      "rect": "For the rectangular Waveshare ESP32-S3 Touch AMOLED 1.8, check for V2. Choose portrait for an upright display or landscape for a wide one. Changing orientation requires the other firmware.",
+      "rect": "For the rectangular Waveshare ESP32-S3 Touch AMOLED 1.8, check for V2. Order the version with a case (1.8-EN) and a battery. Choose portrait for an upright display or landscape for a wide one. Changing orientation requires the other firmware.",
       "round": "Use the C3 option for the round ESP32-C3 only. For the round 1.75\u2033 AMOLED select ESP32-S3 Touch AMOLED 1.75.",
       "language": "Choose the language shown on the device. Expand Intentions to select a package or individual entries, or leave it empty. Check the selection before writing.",
       "voice": "For speech choose Chatterbox or OmniVoice, then check the audio language and voice. Preview the recording if unsure. Wait for the audio package to load.",
@@ -932,7 +962,7 @@
       "title": "Installationsanleitung",
       "prepare": "Sichere vor einer Neuinstallation Verlauf und Einstellungen. \xD6ffne den Installer am Computer in Chrome oder Edge. W\xE4hle USB, verbinde das Ger\xE4t mit einem USB-Datenkabel und schlie\xDFe andere Programme, die den Anschluss verwenden.",
       "select": "Pr\xFCfe die Modellbezeichnung auf der Platine. W\xE4hle unter Hardware",
-      "rect": "Pr\xFCfe beim rechteckigen Waveshare ESP32-S3 Touch AMOLED 1.8 die Kennzeichnung V2. W\xE4hle \u201Eportrait\u201C f\xFCr Hochformat oder \u201Elandscape\u201C f\xFCr Querformat. F\xFCr einen Wechsel brauchst du die jeweils andere Firmware.",
+      "rect": "Pr\xFCfe beim rechteckigen Waveshare ESP32-S3 Touch AMOLED 1.8 die Kennzeichnung V2. Bestelle die Variante mit Geh\xE4use (1.8-EN) und Akku. W\xE4hle \u201Eportrait\u201C f\xFCr Hochformat oder \u201Elandscape\u201C f\xFCr Querformat. F\xFCr einen Wechsel brauchst du die jeweils andere Firmware.",
       "round": "W\xE4hle die C3-Option nur f\xFCr den runden ESP32-C3. F\xFCr das runde 1,75-Zoll-Modell w\xE4hle ESP32-S3 Touch AMOLED 1.75.",
       "language": "W\xE4hle die Sprache f\xFCr das Ger\xE4t. \xD6ffne \u201EIntentionen\u201C und markiere bei Bedarf ein Paket oder einzelne Eintr\xE4ge. Du kannst die Auswahl leer lassen. Pr\xFCfe sie vor dem Schreiben.",
       "voice": "W\xE4hle f\xFCr die Sprachausgabe das Audioset Chatterbox oder OmniVoice. Pr\xFCfe danach Audiosprache und Stimme. Nutze bei Bedarf die H\xF6rprobe und warte, bis das Audiopaket geladen ist.",
@@ -945,7 +975,7 @@
       "title": "Instrukcja instalacji",
       "prepare": "Przed ponown\u0105 instalacj\u0105 zapisz kopi\u0119 historii i ustawie\u0144. Na komputerze otw\xF3rz instalator w Chrome lub Edge. Wybierz USB, pod\u0142\u0105cz urz\u0105dzenie kablem USB do transmisji danych i zamknij inne programy korzystaj\u0105ce z portu.",
       "select": "Sprawd\u017A model na p\u0142ytce. W polu sprz\u0119tu wybierz",
-      "rect": "Na prostok\u0105tnym Waveshare ESP32-S3 Touch AMOLED 1.8 sprawd\u017A oznaczenie V2. Wybierz \u201Eportrait\u201D dla uk\u0142adu pionowego lub \u201Elandscape\u201D dla poziomego. Zmiana uk\u0142adu wymaga innej wersji oprogramowania.",
+      "rect": "Na prostok\u0105tnym Waveshare ESP32-S3 Touch AMOLED 1.8 sprawd\u017A oznaczenie V2. Zam\xF3w wersj\u0119 z obudow\u0105 (1.8-EN) i akumulatorem. Wybierz \u201Eportrait\u201D dla uk\u0142adu pionowego lub \u201Elandscape\u201D dla poziomego. Zmiana uk\u0142adu wymaga innej wersji oprogramowania.",
       "round": "Opcja C3 jest tylko dla okr\u0105g\u0142ego ESP32-C3. Dla okr\u0105g\u0142ego ekranu 1,75\u2033 wybierz ESP32-S3 Touch AMOLED 1.75.",
       "language": "Wybierz j\u0119zyk urz\u0105dzenia. Rozwi\u0144 intencje i zaznacz pakiet lub pojedyncze wpisy. Mo\u017Cesz te\u017C pozostawi\u0107 pole puste. Sprawd\u017A wyb\xF3r przed zapisem.",
       "voice": "Aby w\u0142\u0105czy\u0107 g\u0142os, wybierz zestaw Chatterbox lub OmniVoice, a nast\u0119pnie j\u0119zyk nagra\u0144 i g\u0142os. Mo\u017Cesz ods\u0142ucha\u0107 pr\xF3bk\u0119. Zaczekaj na za\u0142adowanie pakietu.",
@@ -958,7 +988,7 @@
       "title": "Guide d\u2019installation",
       "prepare": "Sauvegardez l\u2019historique et les r\xE9glages avant toute r\xE9installation. Sur ordinateur, ouvrez l\u2019installateur dans Chrome ou Edge, choisissez USB et branchez un c\xE2ble USB de donn\xE9es. Fermez les logiciels qui utilisent ce port.",
       "select": "V\xE9rifiez la r\xE9f\xE9rence sur la carte. Dans la liste du mat\xE9riel, choisissez",
-      "rect": "Sur le Waveshare ESP32-S3 Touch AMOLED 1.8 rectangulaire, v\xE9rifiez la mention V2. Choisissez \xAB portrait \xBB \xE0 la verticale ou \xAB landscape \xBB \xE0 l\u2019horizontale. Changer de format n\xE9cessite l\u2019autre micrologiciel.",
+      "rect": "Sur le Waveshare ESP32-S3 Touch AMOLED 1.8 rectangulaire, v\xE9rifiez la mention V2. Commandez la version avec bo\xEEtier (1.8-EN) et batterie. Choisissez \xAB portrait \xBB \xE0 la verticale ou \xAB landscape \xBB \xE0 l\u2019horizontale. Changer de format n\xE9cessite l\u2019autre micrologiciel.",
       "round": "R\xE9servez l\u2019option C3 au mod\xE8le rond ESP32-C3. Pour l\u2019\xE9cran rond de 1,75\u2033, choisissez ESP32-S3 Touch AMOLED 1.75.",
       "language": "Choisissez la langue de l\u2019appareil. Ouvrez les intentions et s\xE9lectionnez un lot ou des entr\xE9es au choix. Vous pouvez aussi ne rien choisir. V\xE9rifiez avant d\u2019\xE9crire.",
       "voice": "Pour la voix, choisissez Chatterbox ou OmniVoice, puis v\xE9rifiez la langue audio et la voix. \xC9coutez un extrait au besoin et attendez le chargement du lot.",
@@ -971,7 +1001,7 @@
       "title": "Gu\xEDa de instalaci\xF3n",
       "prepare": "Guarda una copia del historial y los ajustes antes de reinstalar. Abre el instalador en Chrome o Edge en el ordenador, elige USB y conecta un cable USB de datos. Cierra otros programas que usen el puerto.",
       "select": "Comprueba el modelo de la placa. En la lista de hardware elige",
-      "rect": "En el Waveshare ESP32-S3 Touch AMOLED 1.8 rectangular comprueba la marca V2. Elige \xABportrait\xBB en vertical o \xABlandscape\xBB en horizontal. Para cambiar de formato se necesita el otro firmware.",
+      "rect": "En el Waveshare ESP32-S3 Touch AMOLED 1.8 rectangular comprueba la marca V2. Pide la versi\xF3n con carcasa (1.8-EN) y bater\xEDa. Elige \xABportrait\xBB en vertical o \xABlandscape\xBB en horizontal. Para cambiar de formato se necesita el otro firmware.",
       "round": "Usa C3 solo para el ESP32-C3 redondo. Para el modelo redondo de 1,75\u2033 elige ESP32-S3 Touch AMOLED 1.75.",
       "language": "Elige el idioma del dispositivo. Abre las intenciones y selecciona un paquete o entradas individuales, o d\xE9jalo vac\xEDo. Revisa la selecci\xF3n antes de grabar.",
       "voice": "Para la voz, elige Chatterbox u OmniVoice y comprueba el idioma del audio y la voz. Puedes escuchar una muestra. Espera a que se cargue el paquete.",
@@ -984,7 +1014,7 @@
       "title": "Guia de instala\xE7\xE3o",
       "prepare": "Guarde uma c\xF3pia do hist\xF3rico e das defini\xE7\xF5es antes de reinstalar. No computador abra o instalador no Chrome ou Edge, escolha USB e ligue um cabo USB de dados. Feche os programas que utilizam a porta.",
       "select": "Confirme o modelo na placa. Na lista de hardware escolha",
-      "rect": "No Waveshare ESP32-S3 Touch AMOLED 1.8 retangular confirme a indica\xE7\xE3o V2. Escolha \xABportrait\xBB na vertical ou \xABlandscape\xBB na horizontal. Para mudar de formato precisa do outro firmware.",
+      "rect": "No Waveshare ESP32-S3 Touch AMOLED 1.8 retangular confirme a indica\xE7\xE3o V2. Encomende a vers\xE3o com caixa (1.8-EN) e bateria. Escolha \xABportrait\xBB na vertical ou \xABlandscape\xBB na horizontal. Para mudar de formato precisa do outro firmware.",
       "round": "Use C3 apenas para o ESP32-C3 redondo. Para o modelo redondo de 1,75\u2033 escolha ESP32-S3 Touch AMOLED 1.75.",
       "language": "Escolha o idioma do dispositivo. Abra as inten\xE7\xF5es e selecione um pacote ou entradas individuais, ou deixe a sele\xE7\xE3o vazia. Confirme antes de gravar.",
       "voice": "Para a voz, escolha Chatterbox ou OmniVoice e confirme o idioma do \xE1udio e a voz. Pode ouvir uma amostra. Aguarde o carregamento do pacote.",
@@ -997,7 +1027,7 @@
       "title": "Guida all\u2019installazione",
       "prepare": "Prima di reinstallare salva cronologia e impostazioni. Sul computer apri il programma in Chrome o Edge, scegli USB e collega un cavo USB dati. Chiudi gli altri programmi che usano la porta.",
       "select": "Controlla il modello sulla scheda. Nell\u2019elenco dell\u2019hardware scegli",
-      "rect": "Sul Waveshare ESP32-S3 Touch AMOLED 1.8 rettangolare verifica la sigla V2. Scegli \xABportrait\xBB in verticale o \xABlandscape\xBB in orizzontale. Per cambiare orientamento serve l\u2019altro firmware.",
+      "rect": "Sul Waveshare ESP32-S3 Touch AMOLED 1.8 rettangolare verifica la sigla V2. Ordina la versione con custodia (1.8-EN) e batteria. Scegli \xABportrait\xBB in verticale o \xABlandscape\xBB in orizzontale. Per cambiare orientamento serve l\u2019altro firmware.",
       "round": "Usa C3 solo per il modello rotondo ESP32-C3. Per il modello rotondo da 1,75\u2033 scegli ESP32-S3 Touch AMOLED 1.75.",
       "language": "Scegli la lingua del dispositivo. Apri le intenzioni e scegli un pacchetto o singole voci, oppure lascia vuota la selezione. Verifica prima di scrivere.",
       "voice": "Per la voce scegli Chatterbox o OmniVoice, poi verifica lingua audio e voce. Puoi ascoltare un esempio. Attendi il caricamento del pacchetto.",
@@ -1010,7 +1040,7 @@
       "title": "Ratio instituendi",
       "prepare": "Ante restitutionem historiam et optiones serva. In computatro aperi Chrome vel Edge, elige USB et instrumento funem USB ad data transferenda iunge. Claude alia programmata quae eodem portu utuntur.",
       "select": "Examina exemplar in tabula. In indice instrumentorum elige",
-      "rect": "In instrumento rectangulo Waveshare ESP32-S3 Touch AMOLED 1.8 quaere notam V2. Elige \xABportrait\xBB ad situm erectum vel \xABlandscape\xBB ad transversum. Ad situm mutandum alia programmatis versio requiritur.",
+      "rect": "In instrumento rectangulo Waveshare ESP32-S3 Touch AMOLED 1.8 quaere notam V2. Exemplar cum theca (1.8-EN) et accumulatore eme. Elige \xABportrait\xBB ad situm erectum vel \xABlandscape\xBB ad transversum. Ad situm mutandum alia programmatis versio requiritur.",
       "round": "Elige C3 solum pro ESP32-C3 rotundo. Pro instrumento rotundo 1.75\u2033 elige ESP32-S3 Touch AMOLED 1.75.",
       "language": "Elige linguam instrumenti. Aperi intentiones et elige fasciculum aut singulas intentiones. Potes etiam nihil eligere. Ante scripturam examina.",
       "voice": "Ad vocem audiendam elige Chatterbox vel OmniVoice, deinde linguam et vocem. Audi exemplum et exspecta dum fasciculus paratus est.",
@@ -1062,6 +1092,16 @@
     const model = currentModel();
     const root = document.documentElement;
     root.dataset.shape = model.shape;
+    root.dataset.wallpaperFolder = model.shape === "round" ? "" : model.shape + "/";
+    if (model.shape !== "round") {
+      const device2 = document.querySelector(".device");
+      for (const name of ["sr-aux-key", "sr-usb-port"]) {
+        const part = document.createElement("span");
+        part.className = name;
+        part.setAttribute("aria-hidden", "true");
+        device2?.append(part);
+      }
+    }
     root.dataset.audio = String(model.audio);
     const views = document.querySelector(".stage #view-control");
     const picker = document.querySelector(views ? "#language-control" : "#howto-language-control");
@@ -1104,7 +1144,7 @@
       }
     }
     if (!model.audio || !views && !document.querySelector(".nav-stage")) return;
-    const screen2 = document.querySelector(".screen");
+    const screen = document.querySelector(".screen");
     for (const key of ["audio", "auto"]) {
       views?.add(new Option("", key), views.querySelector('option[value="intentions"]'));
       const panel = document.createElement("div");
@@ -1123,7 +1163,7 @@
       if (slider) slider.oninput = () => {
         panel.querySelector("output").value = slider.value + "%";
       };
-      screen2.append(panel);
+      screen.append(panel);
     }
   }
   function soundLabels(text) {
@@ -1191,7 +1231,7 @@
       "intro",
       { image: "settings7", title: model.name + " \xB7 " + model.size, body: t("modelTip") + " " + model.id },
       { image: "onoff2", title: t("power"), body: model.audio ? t("s3power") : copy.onoff.steps[0].body + " " + copy.onoff.steps[3].body },
-      { image: "charging1", title: t("charge"), body: t("plug") }
+      { image: "charging1", title: t("charge"), body: model.shape === "round" ? t("plug") : t("socket") + " " + t("plug") }
     );
     const usbLabel = model.shape === "round" ? model.audio ? "ESP32-S3 Touch AMOLED 1.75" : "SmartRosary ESP32-C3" : "Waveshare 1.8 V2 \xB7 " + model.shape;
     const install = installation(lang, model.id, usbLabel);
@@ -1316,7 +1356,9 @@
     zoom.addEventListener("click", (e) => {
       if (e.target === zoom) zoom.close();
     });
-    zoom.append(close, photo, caption);
+    const enlarged = el("span");
+    enlarged.append(photo);
+    zoom.append(close, enlarged, caption);
     root.append(hero, controls, layout2, empty, zoom);
     let model = currentModel();
     choice.value = model.id;
@@ -1367,8 +1409,12 @@
           pic.src = screenshot(row, lang, model.shape);
           pic.alt = row.title;
           pic.className = web ? "web-shot" : "display-shot " + model.shape;
-          button.append(pic);
+          const frame = el("span");
+          frame.className = web ? "" : "manual-frame " + model.shape;
+          frame.append(pic);
+          button.append(frame);
           button.onclick = () => {
+            enlarged.className = frame.className;
             photo.className = pic.className;
             photo.src = pic.src;
             photo.alt = pic.alt;
@@ -1520,7 +1566,7 @@
       }
       if (model.shape !== "round") {
         if (key === "settings5") return { body: t("orientation") };
-        if (key === "plug") return { body: t("plug") };
+        if (key === "plug") return { body: t("socket") + " " + t("plug") };
       }
       return void 0;
     } });

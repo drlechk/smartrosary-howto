@@ -100,6 +100,7 @@ test('all supported models have translated steps and screenshots', async () => {
       const setup=chapters.find(c=>c.id==='installation').items[0];
       assert.ok(setup.link.includes('device='+model.id+'#installation'));
       assert.equal(setup.body.includes('OmniVoice'),model.audio);
+      assert.equal(setup.body.includes('1.8-EN'),model.shape!=='round');
       assert.ok(chapters.find(c=>c.id==='clock').items[1].body.includes('4/8'));
       assert.equal(new Set(chapters.map(c=>c.id)).size,chapters.length);
       for(const {items} of chapters) {
@@ -131,4 +132,38 @@ test('profile selection respects links, saved choice and restricted browser stor
   context.location.search='';
   assert.equal(profiles.currentModel().shape,'portrait');
   profiles.remember('esp32-c3-01');
+});
+
+test('rectangular previews keep the native resolution of each wallpaper', () => {
+  for (const [shape, width, height] of [['portrait',368,448], ['landscape',448,368]]) {
+    for (const name of ['pmkdus','czestochowa','fatima','guadalupe','jezus']) {
+      const file = 'dist/bg/'+shape+'/'+name+'.png';
+      const png = readFileSync(file);
+      assert.equal(png.toString('ascii', 12, 16), 'IHDR', file);
+      assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [width,height], file);
+    }
+  }
+});
+
+test('callouts use a straight line or a single elbow around the USB cable', async () => {
+  const { buildSync } = await import('esbuild');
+  const src = buildSync({entryPoints:['src/connectors.ts'],bundle:true,format:'iife',globalName:'connectors',write:false}).outputFiles[0].text;
+  const {calloutPath} = new Script(src+';connectors').runInNewContext({document:{querySelector:()=>null}});
+  const desktop = {left:840,right:1200,top:290,bottom:510};
+  const phone = {left:20,right:370,top:170,bottom:350};
+  const device = {left:80,top:400,width:220};
+  const battery = {left:180,top:420,right:200,width:20,height:10};
+  const project = (x,y)=>({x,y});
+  const route = (box,shape,end=battery)=>calloutPath(box,device,end,shape,'battery',project);
+  assert.equal(route(desktop,'portrait'),'M840 425 H204');
+  assert.equal(route(phone,'portrait'),'M190 350 V416');
+  assert.match(route(phone,'landscape'),/^M[\d.]+ 350 V425 H204$/);
+  for(const shape of ['round','portrait','landscape']){
+    for(const box of [desktop,phone]){
+      for(const top of [260,295,425,512]){
+        const d=route(box,shape,{...battery,top});
+        assert.match(d,/^M[\d.]+ [\d.]+( [VH][\d.]+){1,2}$/);
+      }
+    }
+  }
 });

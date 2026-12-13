@@ -18,6 +18,16 @@ export function preview(labels:(lang:string)=>Record<'device'|'round'|'portrait'
   const model=currentModel();
   const root=document.documentElement;
   root.dataset.shape=model.shape;
+  root.dataset.wallpaperFolder=model.shape==='round'?'':model.shape+'/';
+  if(model.shape!=='round'){
+    const device=document.querySelector('.device');
+    for(const name of ['sr-aux-key','sr-usb-port']){
+      const part=document.createElement('span');
+      part.className=name;
+      part.setAttribute('aria-hidden','true');
+      device?.append(part);
+    }
+  }
   root.dataset.audio=String(model.audio);
   const views=document.querySelector<HTMLSelectElement>('.stage #view-control');
   const picker=document.querySelector<HTMLSelectElement>(views?'#language-control':'#howto-language-control')!;

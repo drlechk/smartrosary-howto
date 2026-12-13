@@ -43,7 +43,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
   function add(id:Message,...items:Item[]) { guide.push({id,items}); }
   add('intro',{image:'settings7',title:model.name+' · '+model.size,body:t('modelTip')+' '+model.id},
     {image:'onoff2',title:t('power'),body:model.audio?t('s3power'):copy.onoff.steps[0]!.body+' '+copy.onoff.steps[3]!.body},
-    {image:'charging1',title:t('charge'),body:t('plug')});
+    {image:'charging1',title:t('charge'),body:model.shape==='round'?t('plug'):t('socket')+' '+t('plug')});
   const usbLabel=model.shape==='round'
     ? (model.audio?'ESP32-S3 Touch AMOLED 1.75':'SmartRosary ESP32-C3')
     : 'Waveshare 1.8 V2 · '+model.shape;
@@ -133,7 +133,9 @@ export function manual(root:HTMLElement) {
   zoom.setAttribute('aria-label',t('enlarge'));
   close.onclick=()=>zoom.close();
   zoom.addEventListener('click',e=>{if(e.target===zoom)zoom.close();});
-  zoom.append(close,photo,caption);
+  const enlarged=el('span');
+  enlarged.append(photo);
+  zoom.append(close,enlarged,caption);
   root.append(hero,controls,layout,empty,zoom);
 
   let model:Model=currentModel();
@@ -185,8 +187,12 @@ export function manual(root:HTMLElement) {
         pic.src=screenshot(row,lang,model.shape);
         pic.alt=row.title;
         pic.className=web?'web-shot':'display-shot '+model.shape;
-        button.append(pic);
+        const frame=el('span');
+        frame.className=web?'':'manual-frame '+model.shape;
+        frame.append(pic);
+        button.append(frame);
         button.onclick=()=>{
+          enlarged.className=frame.className;
           photo.className=pic.className;
           photo.src=pic.src;
           photo.alt=pic.alt;

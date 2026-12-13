@@ -45,6 +45,7 @@
       const screenPanelByName = Object.fromEntries(screenPanels.map((panel) => [panel.dataset.screen, panel]));
       const navButtons = Array.from(document.querySelectorAll(".nav-button"));
       const advanceRosaryButton = document.querySelector(".nav-center-button");
+      const wallpaperPath = name => "./bg/" + (document.documentElement.dataset.wallpaperFolder || "") + name + ".png";
       const screenBg = document.querySelector(".screen__bg");
       const timeDisplay = document.getElementById("time-display");
       const rosaryMysteryTitle = document.getElementById("rosary-mystery-title");
@@ -1446,7 +1447,7 @@ function renderRosaryMysteryScrollText() {
         settings4SliderFill.style.width = `${opacity}%`;
         settings4SliderKnob.style.left = `${opacity}%`;
         screenBg.style.opacity = String(normalizedOpacity);
-        screenBg.style.backgroundImage = imageName ? `url("./bg/${imageName}.png")` : "none";
+        screenBg.style.backgroundImage = imageName ? `url("${wallpaperPath(imageName)}")` : "none";
       }
 
       function setDisplayBrightness(percent) {
@@ -1688,7 +1689,7 @@ function renderRosaryMysteryScrollText() {
       async function createDeviceSvg(viewName) {
         const rect = device.getBoundingClientRect();
         const knobHeadroom = rect.width * 0.06;
-        const width = Math.ceil(rect.width);
+        const width = Math.ceil(rect.width + (document.documentElement.dataset.shape === "portrait" ? rect.height * 0.06 : 0));
         const height = Math.ceil(rect.height + knobHeadroom);
 
         return window.domToSvg.toSvg(device, {
@@ -1703,7 +1704,7 @@ function renderRosaryMysteryScrollText() {
             }
 
             if ((viewName === "rosary" || viewName === "settings4") && backgroundControl.value) {
-              const backgroundUrl = await assetToDataUrl(`./bg/${backgroundControl.value}.png`);
+              const backgroundUrl = await assetToDataUrl(wallpaperPath(backgroundControl.value));
               const clonedBackground = clone.querySelector(".screen__bg");
               if (clonedBackground) {
                 clonedBackground.style.backgroundImage = `url("${backgroundUrl}")`;

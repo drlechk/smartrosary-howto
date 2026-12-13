@@ -17,3 +17,7 @@ Manrope is served locally under the [SIL Open Font License](design/Manrope-LICEN
 | --- | --- | --- |
 | [esbuild](https://www.npmjs.com/package/esbuild) | 0.25.12 | MIT |
 | [typescript](https://www.npmjs.com/package/typescript) | 5.9.3 | Apache-2.0 |
+
+## Rectangular wallpapers
+
+The five presets under `bg/portrait` and `bg/landscape` come from [SmartRosary Wallpaper](https://github.com/drlechk/smartrosary-wallpaper) by drlechk. The original 368 × 448 and 448 × 368 PNGs retain the source project's attribution and non-commercial license.

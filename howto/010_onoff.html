@@ -1113,7 +1113,7 @@
           backgroundOpacityControl.value = String(backgroundOpacity);
           dispatch(backgroundControl, "change");
           dispatch(backgroundOpacityControl, "input");
-          screenBg.style.backgroundImage = 'url("../bg/pmkdus.png")';
+          screenBg.style.backgroundImage = `url("../bg/${document.documentElement.dataset.wallpaperFolder}pmkdus.png")`;
           screenBg.style.opacity = String(backgroundOpacity / 100);
           syncMysteriesTileTitle();
           syncRosaryMysteryTitle();

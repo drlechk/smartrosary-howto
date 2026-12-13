@@ -721,7 +721,7 @@
       <svg class="howto-connector" aria-hidden="true">
         <path />
       </svg>
-      <div class="howto-device-wrap">
+      <div class="howto-device-wrap sr-charge">
       <button id="controls-toggle" class="controls-toggle" type="button" aria-controls="controls-panel" aria-expanded="true">Hide controls</button>
       <form id="controls-panel" class="controls" aria-label="Display controls">
         <label>
@@ -1338,7 +1338,7 @@
         function setChargingWallpaper(opacity = 30) {
           backgroundControl.value = "pmkdus";
           backgroundOpacityControl.value = String(opacity);
-          screenBg.style.backgroundImage = 'url("../bg/pmkdus.png")';
+          screenBg.style.backgroundImage = `url("../bg/${document.documentElement.dataset.wallpaperFolder}pmkdus.png")`;
           screenBg.style.opacity = String(opacity / 100);
         }
 

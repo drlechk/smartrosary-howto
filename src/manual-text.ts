@@ -384,6 +384,16 @@ const messages = {
     "Premi il pulsante per accendere. Tienilo premuto per quattro secondi per spegnere. Una pressione più breve può azzerare la preghiera.",
     "Preme globulum ad instrumentum accendendum. Ut exstinguas, quattuor secundis preme. Pressio paulo brevior orationem ad initium reducere potest.",
   ],
+  socket: [
+    "The USB-C port is between the two buttons.",
+    "Der USB-C-Anschluss liegt zwischen den beiden Tasten.",
+    "Gniazdo USB-C znajduje się między dwoma przyciskami.",
+    "Le port USB-C se trouve entre les deux boutons.",
+    "El puerto USB-C está entre los dos botones.",
+    "A porta USB-C fica entre os dois botões.",
+    "La porta USB-C si trova tra i due pulsanti.",
+    "Portus USB-C inter duos globulos est.",
+  ],
   plug: [
     "Connect a USB-C cable and watch the battery symbol. Disconnecting the cable can switch the device off. Press the side key to start again.",
     "Stecke das USB-C-Kabel ein und beobachte das Akkusymbol. Beim Abziehen kann sich das Gerät ausschalten. Drücke die Seitentaste, um es wieder zu starten.",
