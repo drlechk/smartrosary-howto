@@ -1938,8 +1938,10 @@
           document.getElementById("nav-settings-title").textContent = getLangText("l005", "Settings");
           document.getElementById("nav-settings-option-selected").textContent = getLangText("l006", "Start the rosary\nwith the selected Mystery");
           document.getElementById("nav-settings-option-last").textContent = getLangText("l007", "Start the rosary\nwith the last state");
-          document.getElementById("nav-settings2-title").textContent = getLangText("l005", "Settings");
-          document.getElementById("nav-settings2-option-haptic").textContent = getLangText("l009", "Haptic feedback\n(vibration)");
+          if (!navigationMap.audio) {
+            document.getElementById("nav-settings2-title").textContent = getLangText("l005", "Settings");
+            document.getElementById("nav-settings2-option-haptic").textContent = getLangText("l009", "Haptic feedback\n(vibration)");
+          }
           window.soundLabels(getLangText);
           document.getElementById("nav-settings3-title").textContent = getLangText("l005", "Settings");
           document.getElementById("nav-settings3-option-brightness").textContent = getLangText("l010", "Screen brightness");
@@ -2066,7 +2068,7 @@
             device.classList.toggle(`device--${name}`, name === view);
           });
           device.classList.toggle("device--stats", view.startsWith("stats-"));
-          device.classList.toggle("device--settings", view.startsWith("settings") || view === "datetime");
+          device.classList.toggle("device--settings", view.startsWith("settings") || view === "datetime" || view === "audio" || view === "auto");
 
           if (view === "rosary" && revealWallpaper) {
             if (animate) {
@@ -2162,6 +2164,7 @@
         deviceLeft.addEventListener("click", () => navigateBySwipe("left"));
         deviceRight.addEventListener("click", () => navigateBySwipe("right"));
         screen.addEventListener("pointerdown", (event) => {
+          if (event.target.closest(".sr-sound input, .sr-sound label")) return;
           if (event.pointerType === "mouse" && event.button !== 0) return;
           pointerStart = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
           screen.setPointerCapture?.(event.pointerId);

@@ -105,7 +105,7 @@ Credit **SmartRosary and its contributors**. Noncommercial forks and changes are
 
 Select the board and display orientation above the tutorial or in the simulator controls. A `?device=` link takes priority over a locally saved choice. The default preview is the Waveshare ESP32-S3 Touch AMOLED 1.8 V2 in portrait mode. Its firmware targets end in `-1-8-portrait` (368 × 448) or `-1-8-landscape` (448 × 368). Changing the preview does not rotate or reflash a device.
 
-On audio-capable S3 profiles, move from the individual mystery selector down to Voice and then Autoplay (swipe up twice). The controls simulate volume, speech and response mode. Listen to the samples on the [audio page](https://drlechk.github.io/smartrosary-audio/) and use the installer to transfer a compatible package. The C3 has no speech controls.
+On audio-capable S3 profiles, move from the individual mystery selector down to Voice and then Autoplay (swipe up twice). The voice tile starts at 90%. Autoplay and alternating prayer have independent switches. The second tile under the rosary controls the bell with a separate volume starting at 100%. The C3 keeps its vibration switch there. The preview simulates the controls without playing audio. When refreshing the manual, capture `audio.webp`, `auto.webp` and `bell.webp` from these three tiles for each language and S3 shape. Check them against `lv_settings.cpp` and `lv_screens.cpp`. Listen to the samples on the [audio page](https://drlechk.github.io/smartrosary-audio/) and use the installer to transfer a compatible package. The C3 has no speech controls.
 
 ## Initial setup and clock
 

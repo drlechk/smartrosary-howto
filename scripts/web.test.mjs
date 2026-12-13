@@ -93,10 +93,20 @@ test('all supported models have translated steps and screenshots', async () => {
   runInNewContext(bundle.outputFiles[0].text,ctx);
   for (const lang of ['en','pl','de','fr','pt','it','es','la']) {
     runInNewContext(readFileSync('howto/lang/'+lang+'.js','utf8'),ctx);
+    const fixture={window:{registerNvsEditorFixture: f=>{fixture.copy=f.state.entries;}}};
+    runInNewContext(readFileSync('lang/'+lang+'.js','utf8'),fixture);
+    const deviceLabel=key=>fixture.copy.find(entry=>entry.key===key).value;
     assert.equal(ctx.manual.models.length,4);
     for(const model of ctx.manual.models){
       const chapters = ctx.manual.chapters(model,lang);
       assert.equal(chapters.some(c=>c.id==='voice'),model.audio);
+      const feedback=chapters.find(c=>c.id==='settings').items[1];
+      assert.equal(feedback.image,model.audio?'bell':'settings2');
+      if(model.audio){
+        const [speech,playback]=chapters.find(c=>c.id==='voice').items;
+        assert.equal(speech.title,deviceLabel('l059'));
+        assert.equal(playback.title,deviceLabel('l061'));
+      }
       const setup=chapters.find(c=>c.id==='installation').items[0];
       assert.ok(setup.link.includes('device='+model.id+'#installation'));
       assert.equal(setup.body.includes('OmniVoice'),model.audio);
@@ -108,7 +118,7 @@ test('all supported models have translated steps and screenshots', async () => {
         for(const row of items) {
           assert.ok(row.title && row.body,lang+' '+row.image);
           const path = 'dist/howto/'+ctx.manual.screenshot(row,lang,model.shape);
-          if(['rosary','audio','intentions-editor'].includes(row.image)){
+          if(['rosary','audio','auto','bell','intentions-editor'].includes(row.image)){
             assert.equal(path.includes('/'+model.shape+'/'),model.shape!=='round');
           }
           assert.ok(path.startsWith('dist/howto/screens/'+lang+'/'),path);
@@ -155,6 +165,12 @@ test('callouts use a straight line or a single elbow around the USB cable', asyn
   const battery = {left:180,top:420,right:200,width:20,height:10};
   const project = (x,y)=>({x,y});
   const route = (box,shape,end=battery)=>calloutPath(box,device,end,shape,'battery',project);
+  const leftCard={left:20,right:340,top:340,bottom:540};
+  const rightDevice={left:420,top:400,width:240};
+  const plug={left:700,top:520,right:760,width:60,height:40};
+  const indicator={left:520,top:425,right:540,width:20,height:10};
+  assert.equal(calloutPath(leftCard,rightDevice,plug,'portrait','plug',project),'M340 362 H730 V516');
+  assert.equal(calloutPath(leftCard,rightDevice,indicator,'portrait','battery',project),'M340 430 H516');
   assert.equal(route(desktop,'portrait'),'M840 425 H204');
   assert.equal(route(phone,'portrait'),'M190 350 V416');
   assert.match(route(phone,'landscape'),/^M[\d.]+ 350 V425 H204$/);

@@ -39,6 +39,16 @@ export function calloutPath(
       const side = point(lane < x || x > box.right-14 ? end.left-4 : end.right+4,y);
       d = `M${start.x} ${start.y} V${side.y} H${side.x}`;
     }
+  } else if (box.right <= body.left) {
+    // Desktop portrait charging: approach the plug from above the case.
+    if (kind === 'plug') {
+      const start = point(box.right,box.top+22);
+      const above = point(x,end.top-4);
+      d = `M${start.x} ${start.y} H${above.x} V${above.y}`;
+    } else {
+      const start = point(box.right,y);
+      d = `M${start.x} ${start.y} H${point(end.left-4,y).x}`;
+    }
   } else if (kind === 'key' && shape === 'landscape') {
     // Approach the lower edge so the line misses the other key and USB socket.
     const start = point(box.left,box.top+18);

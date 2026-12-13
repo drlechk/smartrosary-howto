@@ -504,6 +504,13 @@ const messages = {
     "Attiva il campanello e regola il volume. La voce attiva disattiva il campanello.",
     "Sonum confirmationis activa et magnitudinem soni tempera. Dum vox activa est, campana tacet.",
   ],
+  speech: [
+    "Voice", "Stimme", "Głos", "Voix", "Voz", "Voz", "Voce", "Vox",
+  ],
+  auto: [
+    "Auto play", "Autowiedergabe", "Autodtwarzanie", "Lecture auto",
+    "Autoreproducción", "Reprodução auto", "Riproduzione automatica", "Auto-recitatio",
+  ],
   voiceHelp: [
     "From the part selector swipe up to the voice screen. Enable speech and set the volume. Install a matching audio set if no voice is available.",
     "Wische von der Auswahl des einzelnen Geheimnisses nach oben. Schalte die Stimme ein und stelle die Lautstärke ein. Fehlt die Stimme, installiere ein passendes Audiopaket.",
@@ -513,16 +520,6 @@ const messages = {
     "Deslize para cima a partir do número do mistério. Ative a voz e ajuste o volume. Se faltar a voz, instale o pacote de áudio.",
     "Dal numero del mistero scorri verso l’alto. Attiva la voce e regola il volume. Se manca, installa un pacchetto audio.",
     "A pagina numeri mysterii sursum trahe. Vocem activa et sonum tempera. Si vox deest, fasciculum sonorum aptum institue.",
-  ],
-  auto: [
-    "Autoplay and responses",
-    "Autowiedergabe und Wechselgebet",
-    "Odtwarzanie i odpowiedzi",
-    "Lecture automatique et réponses",
-    "Reproducción automática y respuestas",
-    "Reprodução automática e respostas",
-    "Riproduzione automatica e risposte",
-    "Reproductio automatica et oratio alterna",
   ],
   autoHelp: [
     "Swipe up again. Autoplay advances after the recording. Response mode leaves space for your part. With autoplay off, press the key to continue.",

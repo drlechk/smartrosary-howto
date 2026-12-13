@@ -64,6 +64,15 @@
         const side = point(lane < x || x > box.right - 14 ? end.left - 4 : end.right + 4, y);
         d = `M${start.x} ${start.y} V${side.y} H${side.x}`;
       }
+    } else if (box.right <= body.left) {
+      if (kind === "plug") {
+        const start = point(box.right, box.top + 22);
+        const above = point(x, end.top - 4);
+        d = `M${start.x} ${start.y} H${above.x} V${above.y}`;
+      } else {
+        const start = point(box.right, y);
+        d = `M${start.x} ${start.y} H${point(end.left - 4, y).x}`;
+      }
     } else if (kind === "key" && shape === "landscape") {
       const start = point(box.left, box.top + 18);
       const below = point(x, end.bottom + 4);
@@ -667,6 +676,26 @@
       "Attiva il campanello e regola il volume. La voce attiva disattiva il campanello.",
       "Sonum confirmationis activa et magnitudinem soni tempera. Dum vox activa est, campana tacet."
     ],
+    speech: [
+      "Voice",
+      "Stimme",
+      "G\u0142os",
+      "Voix",
+      "Voz",
+      "Voz",
+      "Voce",
+      "Vox"
+    ],
+    auto: [
+      "Auto play",
+      "Autowiedergabe",
+      "Autodtwarzanie",
+      "Lecture auto",
+      "Autoreproducci\xF3n",
+      "Reprodu\xE7\xE3o auto",
+      "Riproduzione automatica",
+      "Auto-recitatio"
+    ],
     voiceHelp: [
       "From the part selector swipe up to the voice screen. Enable speech and set the volume. Install a matching audio set if no voice is available.",
       "Wische von der Auswahl des einzelnen Geheimnisses nach oben. Schalte die Stimme ein und stelle die Lautst\xE4rke ein. Fehlt die Stimme, installiere ein passendes Audiopaket.",
@@ -676,16 +705,6 @@
       "Deslize para cima a partir do n\xFAmero do mist\xE9rio. Ative a voz e ajuste o volume. Se faltar a voz, instale o pacote de \xE1udio.",
       "Dal numero del mistero scorri verso l\u2019alto. Attiva la voce e regola il volume. Se manca, installa un pacchetto audio.",
       "A pagina numeri mysterii sursum trahe. Vocem activa et sonum tempera. Si vox deest, fasciculum sonorum aptum institue."
-    ],
-    auto: [
-      "Autoplay and responses",
-      "Autowiedergabe und Wechselgebet",
-      "Odtwarzanie i odpowiedzi",
-      "Lecture automatique et r\xE9ponses",
-      "Reproducci\xF3n autom\xE1tica y respuestas",
-      "Reprodu\xE7\xE3o autom\xE1tica e respostas",
-      "Riproduzione automatica e risposte",
-      "Reproductio automatica et oratio alterna"
     ],
     autoHelp: [
       "Swipe up again. Autoplay advances after the recording. Response mode leaves space for your part. With autoplay off, press the key to continue.",
@@ -1148,37 +1167,60 @@
     for (const key of ["audio", "auto"]) {
       views?.add(new Option("", key), views.querySelector('option[value="intentions"]'));
       const panel = document.createElement("div");
-      panel.className = "screen-panel sr-sound";
+      panel.className = "screen-panel";
       panel.dataset.screen = key;
       panel.setAttribute("aria-hidden", "true");
-      panel.innerHTML = key === "audio" ? `<strong data-label="l059"></strong>
-       <label><span data-label="l060"></span><input type="checkbox" role="switch" checked></label>
-       <label><input type="range" min="0" max="100" value="60"><output>60%</output></label>` : `<strong data-label="l061"></strong>
-       <label><span data-label="l062"></span><input type="checkbox" role="switch"></label>
-       <label><span data-label="l063"></span><input type="checkbox" role="switch"></label>`;
-      panel.querySelectorAll("label").forEach((el2) => {
-        for (const type of ["pointerdown", "touchstart", "mousedown", "click"]) el2.addEventListener(type, (e) => e.stopPropagation());
-      });
-      const slider = panel.querySelector("[type=range]");
-      if (slider) slider.oninput = () => {
-        panel.querySelector("output").value = slider.value + "%";
-      };
       screen.append(panel);
+      buildAudioPanel(panel, key);
     }
+    const feedback = screen.querySelector('[data-screen="settings2"]');
+    if (feedback) buildAudioPanel(feedback, "settings2");
+  }
+  var audioTiles = {
+    audio: { title: "l059", label: "l060", volume: 90 },
+    auto: { title: "l061", label: "l062", response: "l063" },
+    settings2: { title: "l005", label: "l064", volume: 100 }
+  };
+  function buildAudioPanel(panel, key) {
+    const tile = audioTiles[key];
+    panel.classList.add("sr-sound");
+    const toggle = (label, checked = false) => `<label><span data-label="${label}"></span><input type="checkbox" role="switch"${checked ? " checked" : ""}></label>`;
+    panel.innerHTML = `<strong data-label="${tile.title}"></strong>` + toggle(tile.label, "volume" in tile) + ("response" in tile ? toggle(tile.response) : `<input type="range" min="0" max="100" value="${tile.volume}"><output>${tile.volume}%</output>`);
+    const title = panel.querySelector("strong");
+    const fitTitle = () => {
+      if (!title.offsetWidth) return;
+      const available = panel.clientWidth * (document.documentElement.dataset.shape === "round" ? 0.66 : 0.93);
+      title.style.scale = String(Math.min(1, available / title.offsetWidth));
+    };
+    const observer = new ResizeObserver(fitTitle);
+    observer.observe(panel);
+    observer.observe(title);
+    const slider = panel.querySelector("input[type=range]");
+    if (!slider) return;
+    const enabled = panel.querySelector("[role=switch]");
+    const output = panel.querySelector("output");
+    const updateVolume = () => {
+      output.value = slider.value + "%";
+      slider.setAttribute("aria-valuetext", output.value);
+      slider.style.setProperty("--volume", output.value);
+    };
+    slider.addEventListener("input", updateVolume);
+    updateVolume();
+    if (key === "audio") enabled.addEventListener("change", () => {
+      slider.disabled = !enabled.checked;
+    });
   }
   function soundLabels(text) {
     if (document.documentElement.dataset.audio !== "true") return;
     for (const el2 of document.querySelectorAll(".sr-sound [data-label]")) {
       el2.textContent = text(el2.dataset.label);
     }
-    for (const [key, id] of [["audio", "l059"], ["auto", "l061"]]) {
+    for (const [key, tile] of Object.entries(audioTiles)) {
       const option = document.querySelector('#view-control option[value="' + key + '"]');
-      if (option) option.textContent = text(id);
+      if (option) option.textContent = text(tile.title);
+      const slider = document.querySelector(`.sr-sound[data-screen="${key}"] input[type=range]`);
+      slider?.setAttribute("aria-label", text(key === "settings2" ? tile.label : tile.title).replace(/\s+/g, " ") + " (%)");
     }
-    const slider = document.querySelector(".sr-sound [type=range]");
-    slider?.setAttribute("aria-label", text("l059") + " (%)");
-    const bell = document.querySelector('[id$="settings2-option-haptic"]');
-    if (bell) bell.textContent = text("l064");
   }
   function layout(beads, portrait) {
     const n = beads.childElementCount;
@@ -1282,7 +1324,7 @@
     );
     if (model.audio) add(
       "voice",
-      { image: "audio", title: t("voice"), body: t("voiceHelp") },
+      { image: "audio", title: t("speech"), body: t("voiceHelp") },
       { image: "auto", title: t("auto"), body: t("autoHelp") },
       page("listen", "listen", "listenHelp")
     );
@@ -1557,7 +1599,7 @@
         return { body: t("clockSet"), help: t("warning"), href: url.href };
       }
       if (model.audio) {
-        if (key === "audio") return { title: t("voice"), body: t("voiceHelp") };
+        if (key === "audio") return { title: t("speech"), body: t("voiceHelp") };
         if (key === "auto") return { title: t("auto"), body: t("autoHelp") };
         if (key === "settings2") return { title: t("bell"), body: t("bellHelp") };
         if (key === "off") return { title: t("power"), body: t("s3power") };

@@ -69,7 +69,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
   add('settings',point('settings1'),model.audio ? {image:'bell',title:t('bell'),body:t('bellHelp')} : point('settings2'),
     point('settings6'),point('datetime',t('time')),point('settings3'),point('settings4'),
     point('settings5',model.shape==='round'?undefined:t('orientation')),point('settings7'));
-  if(model.audio) add('voice',{image:'audio',title:t('voice'),body:t('voiceHelp')},
+  if(model.audio) add('voice',{image:'audio',title:t('speech'),body:t('voiceHelp')},
     {image:'auto',title:t('auto'),body:t('autoHelp')},page('listen','listen','listenHelp'));
   add('web',{image:'consent',title:t('connect'),body:t('connectHelp')},page('settingsTitle','settings','config'),
     page('rcTitle','remote','remoteHelp'),page('wpTitle','screen','wall'));

@@ -72,26 +72,61 @@ export function preview(labels:(lang:string)=>Record<'device'|'round'|'portrait'
   }
   if(!model.audio || (!views && !document.querySelector('.nav-stage')))return;
   const screen=document.querySelector('.screen')!;
-  for(const key of ['audio','auto']){
+  for(const key of ['audio','auto'] as const){
     views?.add(new Option('',key),views.querySelector<HTMLOptionElement>('option[value="intentions"]'));
     const panel=document.createElement('div');
-    panel.className='screen-panel sr-sound';
+    panel.className='screen-panel';
     panel.dataset.screen=key;
     panel.setAttribute('aria-hidden','true');
-    panel.innerHTML=key==='audio'?
-      `<strong data-label="l059"></strong>
-       <label><span data-label="l060"></span><input type="checkbox" role="switch" checked></label>
-       <label><input type="range" min="0" max="100" value="60"><output>60%</output></label>`:
-      `<strong data-label="l061"></strong>
-       <label><span data-label="l062"></span><input type="checkbox" role="switch"></label>
-       <label><span data-label="l063"></span><input type="checkbox" role="switch"></label>`;
-    panel.querySelectorAll('label').forEach(el=>{
-      for(const type of ['pointerdown','touchstart','mousedown','click'])el.addEventListener(type,e=>e.stopPropagation());
-    });
-    const slider=panel.querySelector<HTMLInputElement>('[type=range]');
-    if(slider)slider.oninput=()=>{panel.querySelector('output')!.value=slider.value+'%'};
     screen.append(panel);
+    buildAudioPanel(panel,key);
   }
+  // S3 uses the same slot as the C3 vibration switch, with its own volume.
+  const feedback=screen.querySelector<HTMLElement>('[data-screen="settings2"]');
+  if(feedback)buildAudioPanel(feedback,'settings2');
+}
+
+// lv_settings.cpp uses two lv_audio_setting tiles and one lv_auto_play_setting.
+export const audioTiles = {
+  audio: { title:'l059', label:'l060', volume:90 },
+  auto: { title:'l061', label:'l062', response:'l063' },
+  settings2: { title:'l005', label:'l064', volume:100 },
+} as const;
+
+function buildAudioPanel(panel:HTMLElement,key:keyof typeof audioTiles) {
+  const tile=audioTiles[key];
+  panel.classList.add('sr-sound');
+  const toggle=(label:string,checked=false)=>
+    `<label><span data-label="${label}"></span><input type="checkbox" role="switch"${checked?' checked':''}></label>`;
+  panel.innerHTML=`<strong data-label="${tile.title}"></strong>`+
+    toggle(tile.label,'volume' in tile)+
+    ('response' in tile ? toggle(tile.response) :
+      `<input type="range" min="0" max="100" value="${tile.volume}"><output>${tile.volume}%</output>`);
+
+  // Fit long translations within the narrower chord near the top of a round screen.
+  const title=panel.querySelector('strong')!;
+  const fitTitle=()=>{
+    if(!title.offsetWidth)return;
+    const available=panel.clientWidth*(document.documentElement.dataset.shape==='round' ? .66 : .93);
+    title.style.scale=String(Math.min(1,available/title.offsetWidth));
+  };
+  const observer=new ResizeObserver(fitTitle);
+  observer.observe(panel);
+  observer.observe(title);
+
+  const slider=panel.querySelector<HTMLInputElement>('input[type=range]');
+  if(!slider)return;
+  const enabled=panel.querySelector<HTMLInputElement>('[role=switch]')!;
+  const output=panel.querySelector('output')!;
+  const updateVolume=()=>{
+    output.value=slider.value+'%';
+    slider.setAttribute('aria-valuetext',output.value);
+    slider.style.setProperty('--volume',output.value);
+  };
+  slider.addEventListener('input',updateVolume);
+  updateVolume();
+  // Only the speech switch's LVGL callback calls setEnabled on the slider.
+  if(key==='audio')enabled.addEventListener('change',()=>{slider.disabled=!enabled.checked;});
 }
 
 export function soundLabels(text:(key:string)=>string) {
@@ -99,14 +134,12 @@ export function soundLabels(text:(key:string)=>string) {
   for(const el of document.querySelectorAll<HTMLElement>('.sr-sound [data-label]')){
     el.textContent=text(el.dataset.label!);
   }
-  for(const [key,id] of [['audio','l059'],['auto','l061']] as const){
+  for(const [key,tile] of Object.entries(audioTiles)){
     const option=document.querySelector<HTMLOptionElement>('#view-control option[value="'+key+'"]');
-    if(option)option.textContent=text(id);
+    if(option)option.textContent=text(tile.title);
+    const slider=document.querySelector(`.sr-sound[data-screen="${key}"] input[type=range]`);
+    slider?.setAttribute('aria-label',text(key==='settings2'?tile.label:tile.title).replace(/\s+/g,' ')+' (%)');
   }
-  const slider=document.querySelector('.sr-sound [type=range]');
-  slider?.setAttribute('aria-label',text('l059')+' (%)');
-  const bell=document.querySelector('[id$="settings2-option-haptic"]');
-  if(bell)bell.textContent=text('l064');
 }
 
 // Same 240-unit anchors as the firmware. Walk the perimeter from bottom centre.

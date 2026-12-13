@@ -330,20 +330,55 @@ html[data-shape=landscape] .device .sr-usb-port {translate:0 100%}
 html[data-shape=portrait] .device .device__knob--pressed {translate:-30% 0}
 html[data-shape=landscape] .device .device__knob--pressed {translate:0 30%}
 html[data-shape]:not([data-shape=round]) .device__knob-hit::before {content:"";position:absolute;inset:-10px}
+/* Match LVGL's 240-unit grid. Both axes scale with the shorter edge. */
 html[data-site] .device .sr-sound {
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap:calc(var(--screen-size)*.052); font:500 calc(var(--screen-size)*.060)/1.15 system-ui;
-  color:#fff; text-align:center; background:#000;
+  --u:calc(var(--screen-size) / 240);
+  background:#000; color:white; text-align:center;
+  font:500 calc(16 * var(--u))/1.12 Montserrat,Arial,sans-serif;
 }
-.sr-sound strong {color:#ffd343; font-size:1.16em}
-.sr-sound label {width:73%; display:flex; align-items:center; gap:6%; justify-content:space-between}
-.sr-sound input {accent-color:#36aae8; cursor:pointer; padding:0; margin:0}
-.sr-sound input[type=range] {width:68%; min-width:0; touch-action:none}
+.sr-sound :is(strong,label,input[type=range],output) {
+  position:absolute; left:50%; translate:-50% 0; margin:0;
+}
+.sr-sound strong {
+  top:calc(30 * var(--u)); color:#2196f3; font-size:1.25em; font-weight:500;
+  white-space:nowrap; line-height:1.1;
+}
+.sr-sound label {
+  top:calc(58 * var(--u)); width:100%; white-space:pre-line;
+  display:flex; flex-direction:column; align-items:center; pointer-events:none;
+}
+.sr-sound[data-screen=auto] label {top:calc(60 * var(--u))}
+.sr-sound[data-screen=auto] label + label {top:calc(150 * var(--u))}
+.sr-sound label span {height:calc(47 * var(--u)); pointer-events:auto}
+.sr-sound[data-screen=auto] label span {height:calc(45 * var(--u))}
+.sr-sound input {
+  cursor:pointer; padding:0; border:0; appearance:none; margin:0; pointer-events:auto;
+}
 .sr-sound input[role=switch] {
-  flex:none; appearance:none; border:none; font-size:inherit; width:2.1em; height:1.1em;
-  border-radius:1em; background:radial-gradient(circle at 26% center,white 33%,transparent 36%),#555;
+  width:calc(60 * var(--u)); height:calc(35 * var(--u)); border-radius:999px;
+  background:radial-gradient(circle at 29% center,#fff 0 calc(14 * var(--u)),transparent calc(15 * var(--u))),#555;
 }
-.sr-sound input:checked {background:radial-gradient(circle at 74% center,white 33%,transparent 36%),#087bd9}
+.sr-sound input:checked {
+  background:radial-gradient(circle at 71% center,#fff 0 calc(14 * var(--u)),transparent calc(15 * var(--u))),#2196f3;
+}
+.sr-sound input[type=range] {
+  top:calc(146 * var(--u)); width:calc(140 * var(--u)); height:calc(34 * var(--u));
+  background:transparent; color:#2196f3; touch-action:none;
+  --track:linear-gradient(to right,currentColor var(--volume),#484848 var(--volume));
+}
+.sr-sound input::-webkit-slider-runnable-track {height:calc(10 * var(--u)); border-radius:999px; background:var(--track)}
+.sr-sound input::-moz-range-track {height:calc(10 * var(--u)); border-radius:999px; background:var(--track)}
+.sr-sound input::-webkit-slider-thumb {
+  appearance:none; width:calc(22 * var(--u)); height:calc(22 * var(--u));
+  border-radius:50%; background:currentColor; margin-top:calc(-6 * var(--u));
+}
+.sr-sound input::-moz-range-thumb {
+  width:calc(22 * var(--u)); height:calc(22 * var(--u));
+  border:0; border-radius:50%; background:currentColor;
+}
+.sr-sound output {top:calc(182 * var(--u)); font-size:1.25em}
+.sr-sound input:disabled {color:#888; cursor:default}
+.sr-sound input:disabled + output {opacity:.5}
 html[data-shape]:not([data-shape=round]) .device :is(.screen__art,.screen__bg,.screen__shade),
 html[data-shape]:not([data-shape=round]) .device .screen::after {border-radius:0}
 html[data-shape]:not([data-shape=round]) .screen__bg {background-size:cover}
@@ -365,6 +400,17 @@ html[data-shape]:not([data-shape=round]) .sr-charge {
   width:fit-content; justify-self:center; justify-content:center; transform:none;
 }
 html[data-shape]:not([data-shape=round]) .sr-charge > .device {grid-column:1;z-index:1}
+/* Leave the right edge clear for the cable and both buttons. */
+@media (width > 920px) {
+  html[data-site][data-shape=portrait] body .howto-stage:has(.sr-charge) {
+    grid-template-columns:minmax(280px,360px) minmax(0,calc(var(--device-size)*1.46));
+    grid-template-areas:"step device" "controls device";
+    grid-template-rows:auto 1fr; padding-top:clamp(36px,8vh,96px);
+  }
+  html[data-shape=portrait] .sr-charge {
+    padding-top:60px; align-self:start;
+  }
+}
 html[data-shape=portrait] .sr-charge .usbc-cable {
   grid-column:2; justify-self:start; transform:scaleX(-1); left:calc(-1 * var(--charge-unplug-offset));
 }

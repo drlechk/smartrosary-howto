@@ -102,7 +102,7 @@ if(document.querySelector('.howto-stage,.nav-stage')){
       return {body:t('clockSet'), help:t('warning'), href:url.href};
     }
     if(model.audio){
-      if(key==='audio')return {title:t('voice'),body:t('voiceHelp')};
+      if(key==='audio')return {title:t('speech'),body:t('voiceHelp')};
       if(key==='auto')return {title:t('auto'),body:t('autoHelp')};
       if(key==='settings2')return {title:t('bell'),body:t('bellHelp')};
       if(key==='off')return {title:t('power'),body:t('s3power')};
