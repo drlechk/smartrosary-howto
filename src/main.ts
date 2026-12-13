@@ -1,3 +1,5 @@
+import './language-links';
+import './connectors';
 import { enableTheme } from './theme';
 import { language, words } from './manual-text';
 import { manual } from './manual';

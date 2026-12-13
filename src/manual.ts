@@ -185,7 +185,9 @@ export function manual(root:HTMLElement) {
         description.append(el('h3',row.title),el('p',row.body));
         if(row.link){
           const a=el('a',t('open')+' ↗');
-          a.href=row.link;
+          const destination=new URL(row.link);
+          destination.searchParams.set(row.image==='listen'?'ui':'lang',lang);
+          a.href=destination.href;
           a.setAttribute('aria-label',t('open')+' · '+row.title);
           description.append(a);
         }

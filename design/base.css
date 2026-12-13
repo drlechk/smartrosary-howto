@@ -281,3 +281,11 @@ html[data-site] body header.sr-mast a.sr-home {justify-self:start}
 html[data-site] body header.sr-mast .howto-language {margin:0}
 html[data-site] body header.sr-mast {column-gap:10px}
 @media(max-width:740px){html[data-site] body header.sr-mast {column-gap:5px}}
+
+html[data-site] .nav-map__lines line {stroke:var(--sr-muted); stroke-width:2; stroke-opacity:.85}
+html[data-site] .howto-connector path {stroke:var(--sr-blue); stroke-linejoin:round; stroke-linecap:round}
+
+html[data-site] .sr-show-battery .battery {
+  outline:2px solid #8bceff; outline-offset:3px; border-radius:3px;
+  filter:drop-shadow(0 1px 3px #00132f);
+}

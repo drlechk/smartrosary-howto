@@ -120,7 +120,7 @@
         overflow: visible;
       }
 
-      .howto-connector line {
+      .howto-connector path {
         fill: none;
         stroke: #2196f3;
         stroke-width: 2;
@@ -526,7 +526,7 @@
     </header>
     <main class="howto-stage" data-step="0">
       <svg class="howto-connector" aria-hidden="true">
-        <line />
+        <path />
       </svg>
       <div class="howto-device-wrap">
       <button id="controls-toggle" class="controls-toggle" type="button" aria-controls="controls-panel" aria-expanded="true">Hide controls</button>
@@ -1001,7 +1001,7 @@
         const device = document.querySelector(".device");
         const knob = document.querySelector(".device__knob");
         const knobHit = document.querySelector(".device__knob-hit");
-        const connectorLine = document.querySelector(".howto-connector line");
+        const connectorLine = document.querySelector(".howto-connector path");
         const screenBg = document.querySelector(".screen__bg");
         const title = document.getElementById("howto-step-title");
         const body = document.getElementById("howto-step-body");
@@ -1220,32 +1220,7 @@
         window.setInterval(updateClock, 1000);
 
         function updateConnector() {
-          const card = document.querySelector(".howto-card");
-          if (!card || !connectorLine) return;
-
-          const stageRect = stage.getBoundingClientRect();
-          const cardRect = card.getBoundingClientRect();
-          const knobRect = knobHit.getBoundingClientRect();
-          const isMobile = window.innerWidth <= 920;
-
-          const endX = knobRect.left + knobRect.width / 2 - stageRect.left;
-          const endY = knobRect.top + knobRect.height / 2 - stageRect.top;
-
-          if (isMobile) {
-            const startX = endX;
-            const startY = cardRect.bottom - stageRect.top;
-            connectorLine.setAttribute("x1", String(startX));
-            connectorLine.setAttribute("y1", String(startY));
-            connectorLine.setAttribute("x2", String(endX));
-            connectorLine.setAttribute("y2", String(endY));
-          } else {
-            const startX = cardRect.left - stageRect.left;
-            const startY = cardRect.top + 24 - stageRect.top;
-            connectorLine.setAttribute("x1", String(startX));
-            connectorLine.setAttribute("y1", String(startY));
-            connectorLine.setAttribute("x2", String(endX));
-            connectorLine.setAttribute("y2", String(endY));
-          }
+          document.dispatchEvent(new CustomEvent("sr-callout", { detail: knobHit }));
         }
 
         window.addEventListener("load", () => {

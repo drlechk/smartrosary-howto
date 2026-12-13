@@ -1,6 +1,76 @@
 // Generated from src/main.ts. Run npm run compile after editing.
 "use strict";
 (() => {
+  // src/language-links.ts
+  function localizeLinks() {
+    const root = document.documentElement;
+    const lang = root.lang.split("-")[0];
+    if (!lang || !/^(de|en|pl|es|fr|pt|it|la)$/.test(lang)) return;
+    for (const anchor of document.querySelectorAll("a[href]:not([download])")) {
+      if (anchor.getAttribute("href")?.startsWith("#")) continue;
+      const url = new URL(anchor.href, location.href);
+      const published = url.hostname === "drlechk.github.io" && /^\/smartrosary(?:-(?:dashboard|web-installer|howto|history-editor|intentions(?:-editor)?|audio))?\//.test(url.pathname);
+      const local = root.dataset.site === "landing-page" && url.origin === location.origin;
+      if (!(published || local) || !/(?:\/|\.html)$/.test(url.pathname)) continue;
+      url.searchParams.set(url.pathname.includes("/smartrosary-audio/") ? "ui" : "lang", lang);
+      if (anchor.href !== url.href) anchor.href = url.href;
+    }
+    const current = new URL(location.href);
+    const parameter = root.dataset.site === "audio" ? "ui" : "lang";
+    if (current.searchParams.has(parameter) && current.searchParams.get(parameter) !== lang) {
+      current.searchParams.set(parameter, lang);
+      try {
+        history.replaceState(history.state, "", current);
+      } catch {
+      }
+    }
+  }
+  window.addEventListener("DOMContentLoaded", () => setTimeout(() => {
+    new MutationObserver(localizeLinks).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    localizeLinks();
+  }, 0));
+  window.addEventListener("pageshow", localizeLinks);
+
+  // src/connectors.ts
+  var svg = document.querySelector(".howto-connector");
+  var path = svg?.querySelector("path");
+  var card = document.querySelector(".howto-card");
+  var device = document.querySelector(".device");
+  var screen = device?.querySelector(".screen");
+  var target = null;
+  function draw() {
+    const matrix = svg?.getScreenCTM()?.inverse();
+    if (!matrix || !path || !card || !device || !screen || !target) return;
+    const box = card.getBoundingClientRect();
+    const body = device.getBoundingClientRect();
+    const end = target.getBoundingClientRect();
+    const battery = target.matches(".battery");
+    const knob = device.querySelector(".device__knob")?.getBoundingClientRect();
+    const x = end.left + end.width / 2;
+    const y = battery ? (knob?.top ?? body.top) - 5 : end.top;
+    device.classList.toggle("sr-show-battery", battery);
+    const point = (a, b) => new DOMPoint(a, b).matrixTransform(matrix);
+    const tip = point(x, y);
+    if (box.bottom <= body.top) {
+      const start = point(Math.max(box.left + 16, Math.min(box.right - 16, x)), box.bottom);
+      const bend = point(x, (box.bottom + Math.min(y, body.top)) / 2);
+      path.setAttribute("d", `M${start.x} ${start.y} V${bend.y} H${tip.x} V${tip.y}`);
+    } else {
+      const start = point(box.left, box.top + Math.min(40, box.height / 2));
+      const bend = point((body.right + box.left) / 2, Math.min(body.top, y) - 16);
+      path.setAttribute("d", `M${start.x} ${start.y} H${bend.x} V${bend.y} H${tip.x} V${tip.y}`);
+    }
+  }
+  if (svg && card && device) {
+    const observer = new ResizeObserver(draw);
+    for (const element of [svg, card, device]) observer.observe(element);
+    document.addEventListener("sr-callout", (event) => {
+      target = event.detail;
+      draw();
+    });
+    document.querySelector(".usbc-cable")?.addEventListener("transitionend", draw);
+  }
+
   // src/theme.ts
   var modes = {
     en: ["Light mode", "Dark mode"],
@@ -988,7 +1058,9 @@
           description.append(el("h3", row.title), el("p", row.body));
           if (row.link) {
             const a = el("a", t("open") + " \u2197");
-            a.href = row.link;
+            const destination = new URL(row.link);
+            destination.searchParams.set(row.image === "listen" ? "ui" : "lang", lang);
+            a.href = destination.href;
             a.setAttribute("aria-label", t("open") + " \xB7 " + row.title);
             description.append(a);
           }
@@ -1035,8 +1107,8 @@
     const urlFor = (file) => {
       const url = new URL(file, location.href);
       url.searchParams.set("lang", picker.value);
-      const device = new URLSearchParams(location.search).get("device");
-      if (device) url.searchParams.set("device", device);
+      const device2 = new URLSearchParams(location.search).get("device");
+      if (device2) url.searchParams.set("device", device2);
       return url.href;
     };
     function render() {
@@ -1088,10 +1160,10 @@
       const direction = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" }[e.key];
       if (!direction) return;
       const id = mobile ? "nav-device-" + direction : direction === "left" ? "howto-prev" : direction === "right" ? "howto-next" : "";
-      const target = document.getElementById(id);
-      if (target && !target.hasAttribute("disabled") && !target.hidden) {
+      const target2 = document.getElementById(id);
+      if (target2 && !target2.hasAttribute("disabled") && !target2.hidden) {
         e.preventDefault();
-        target.click();
+        target2.click();
       }
     });
   }
