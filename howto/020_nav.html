@@ -814,17 +814,19 @@
   <body>
     <header class="howto-header">
       <a class="howto-home-link" href="https://drlechk.github.io/smartrosary-dashboard/" aria-label="Smart Rosary Dashboard">
-        <img src="../smartrosary-logo.svg" alt="SmartRosary" />
+        <img src="../smartrosary-logo.svg" alt="" /><span>Smart Rosary</span>
       </a>
-      <select id="howto-selector" class="howto-selector-control" style="height: 40px; padding: 0 12px; border: 1px solid rgba(23, 34, 32, 0.2); border-radius: 8px; background: #fff; color: #172220; font: inherit; font-size: 14px; cursor: pointer; margin-right: auto; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);">
-        <option value="010_onoff.html"></option>
-        <option value="011_charging.html"></option>
-        <option value="020_nav.html"></option>
-        <option value="030_praying.html"></option>
-      </select>
+      <nav id="tutorials"></nav>
+      <select id="howto-selector"></select>
+      <a id="manual-link" href="guide.html">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+        </svg>
+        <span></span>
+      </a>
       <label class="howto-language" for="howto-language-control">
         <span id="howto-language-label" style="display: none;"></span>
-        <select id="howto-language-control" style="width: 72px;">
+        <select id="howto-language-control">
           <option value="pl">PL</option>
           <option value="de">DE</option>
           <option value="en">EN</option>
@@ -995,7 +997,7 @@
               </div>
 
               <div class="screen-panel settings3-view settings" data-screen="settings3" aria-hidden="true">
-                <div class="settings__num" id="nav-settings3-num">4/8</div>
+                <div class="settings__num" id="nav-settings3-num">5/8</div>
                 <h1 class="settings__title" id="nav-settings3-title"></h1>
                 <div class="settings__option settings__option--single">
                   <div class="settings__label" id="nav-settings3-option-brightness"></div>
@@ -1009,7 +1011,7 @@
               </div>
 
               <div class="screen-panel datetime-view settings" data-screen="datetime" aria-hidden="true">
-                <div class="settings__num" id="nav-datetime-num">5/8</div>
+                <div class="settings__num" id="nav-datetime-num">4/8</div>
                 <h1 class="settings__title datetime__title" id="nav-datetime-title"></h1>
                 <div class="settings__subtitle datetime__subtitle" id="nav-datetime-subtitle"></div>
 
@@ -1117,6 +1119,7 @@
       </div>
 
       <article class="nav-card" aria-live="polite">
+        <select id="screen-picker"></select>
         <h1 id="nav-step-title"></h1>
         <div class="nav-description">
           <p id="nav-step-body"></p>
@@ -1180,8 +1183,8 @@
           settings1: { x: 0, y: 1 },
           settings2: { x: 0, y: 2 },
           settings6: { x: 0, y: 3 },
-          settings3: { x: 0, y: 4 },
-          datetime: { x: 0, y: 5 },
+          datetime: { x: 0, y: 4 },
+          settings3: { x: 0, y: 5 },
           settings4: { x: 0, y: 6 },
           settings5: { x: 0, y: 7 },
           settings7: { x: 0, y: 8 },
@@ -1199,10 +1202,10 @@
           "intentions-list": { left: "intentions" },
           settings1: { up: "rosary", down: "settings2" },
           settings2: { up: "settings1", down: "settings6" },
-          settings6: { up: "settings2", down: "settings3" },
-          settings3: { up: "settings6", down: "datetime" },
-          datetime: { up: "settings3", down: "settings4" },
-          settings4: { up: "datetime", down: "settings5" },
+          settings6: { up: "settings2", down: "datetime" },
+          datetime: { up: "settings6", down: "settings3" },
+          settings3: { up: "datetime", down: "settings4" },
+          settings4: { up: "settings3", down: "settings5" },
           settings5: { up: "settings4", down: "settings7" },
           settings7: { up: "settings5" },
         };
@@ -1723,8 +1726,8 @@
             1: `${getLangText("l006", "Start with selected Mystery")} / ${getLangText("l007", "Start with last state")}`,
             2: getLangText("l009", "Haptic feedback (vibration)"),
             3: getLangText("l021", "Auto shutdown after inactivity"),
-            4: getLangText("l010", "Screen brightness"),
-            5: getLangText("l055", "Date/time"),
+            4: getLangText("l055", "Date/time"),
+            5: getLangText("l010", "Screen brightness"),
             6: getLangText("l011", "Wallpaper brightness"),
             7: getLangText("l012", "Screen orientation"),
             8: tutorial.deviceInfo.body,
@@ -1792,8 +1795,8 @@
             settings1: 1,
             settings2: 2,
             settings6: 3,
-            settings3: 4,
-            datetime: 5,
+            datetime: 4,
+            settings3: 5,
             settings4: 6,
             settings5: 7,
             settings7: 8,
@@ -1829,8 +1832,8 @@
             { key: "settings1", column: 4, row: 3 },
             { key: "settings2", column: 4, row: 4 },
             { key: "settings6", column: 4, row: 5 },
-            { key: "settings3", column: 4, row: 6 },
-            { key: "datetime", column: 4, row: 7 },
+            { key: "datetime", column: 4, row: 6 },
+            { key: "settings3", column: 4, row: 7 },
             { key: "settings4", column: 4, row: 8 },
             { key: "settings5", column: 4, row: 9 },
             { key: "settings7", column: 4, row: 10 },
@@ -1893,13 +1896,6 @@
           panel.setAttribute("aria-label", common.navigationLabel);
           panelTitle.textContent = tutorial.panelTitle;
           panelBody.textContent = tutorial.panelBody;
-          const dict = window.SmartRosaryHowtoI18n.dictionaries[language] || window.SmartRosaryHowtoI18n.dictionaries["en"];
-          if (dict && dict.tutorials && typeof howtoSelector !== 'undefined' && howtoSelector) {
-            howtoSelector.options[0].textContent = (dict.tutorials.onoff && dict.tutorials.onoff.panelTitle) || "Power on and off";
-            howtoSelector.options[1].textContent = (dict.tutorials.charging && dict.tutorials.charging.panelTitle) || "Charging";
-            howtoSelector.options[2].textContent = (dict.tutorials.nav && dict.tutorials.nav.panelTitle) || "Navigation";
-            howtoSelector.options[3].textContent = (dict.tutorials.praying && dict.tutorials.praying.panelTitle) || "Praying";
-          }
           navMap.setAttribute("aria-label", tutorial.miniNavLabel);
           device.setAttribute("aria-label", tutorial.panelTitle);
           gestureIntroText.textContent = gestureIntro.dataset.mode === "horizontal"
@@ -2040,7 +2036,7 @@
           if (view === "stats-history") showHistoryGestureHint();
           positionPanels(view);
 
-          [...horizontalViews, ...statsViews, "settings1", "settings2", "settings6", "settings3", "datetime", "settings4", "settings5", "settings7"].forEach((name) => {
+          [...horizontalViews, ...statsViews, "settings1", "settings2", "settings6", "datetime", "settings3", "settings4", "settings5", "settings7"].forEach((name) => {
             device.classList.toggle(`device--${name}`, name === view);
           });
           device.classList.toggle("device--stats", view.startsWith("stats-"));
@@ -2134,15 +2130,6 @@
           updateDirectionalArrows();
         }
 
-        const howtoSelector = document.getElementById("howto-selector");
-        if (howtoSelector) {
-          howtoSelector.value = "020_nav.html";
-          howtoSelector.addEventListener("change", () => {
-            const url = new URL(howtoSelector.value, window.location.href);
-            url.searchParams.set("lang", language);
-            window.location.href = url.href;
-          });
-        }
         languageSelect.addEventListener("change", () => selectLanguage(languageSelect.value));
         deviceUp.addEventListener("click", () => navigateBySwipe("up"));
         deviceDown.addEventListener("click", () => navigateBySwipe("down"));
@@ -2161,7 +2148,10 @@
           pointerStart = null;
           if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 32) return;
 
-          if (Math.abs(deltaX) > Math.abs(deltaY)) navigateBySwipe(deltaX < 0 ? "right" : "left");
+          if (Math.abs(deltaX) > Math.abs(deltaY)) {
+            const older = currentView === "stats-history" ? deltaX < 0 : deltaX > 0;
+            navigateBySwipe(older ? "left" : "right");
+          }
           else navigateBySwipe(deltaY < 0 ? "down" : "up");
         });
         screen.addEventListener("pointercancel", () => {

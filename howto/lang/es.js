@@ -78,7 +78,7 @@
       praying: {
         documentTitle: "Smart Rosary Howto: Oración",
         panelTitle: "Oración",
-        panelBody: "Empieza en la pantalla del Rosario, desliza a la izquierda para elegir un misterio, vuelve deslizando y pulsa el botón cuenta a cuenta.",
+        panelBody: "Empieza en la pantalla del Rosario, desliza a la derecha para elegir un misterio, vuelve deslizando y pulsa el botón cuenta a cuenta.",
         steps: [
           {
             title: "Empezar en la pantalla del Rosario",
@@ -88,8 +88,8 @@
             mysterySet: 0,
           },
           {
-            title: "Deslizar a la izquierda a Misterios",
-            body: "Desliza a la izquierda desde la pantalla del Rosario para abrir el rodillo de Misterios. La selección actual es -.",
+            title: "Deslizar a la derecha a Misterios",
+            body: "Desliza a la derecha desde la pantalla del Rosario para abrir el rodillo de Misterios. La selección actual es -.",
             view: "mysteries",
             bead: 0,
             mysterySet: 0,
@@ -214,7 +214,7 @@
           wallpaper: {
             short: "Fondo",
             title: "Cambiar el fondo de pantalla",
-            body: "Desliza hacia arriba desde la pantalla del rosario. SmartRosary permanece en la pantalla de oración y muestra el siguiente fondo guardado.",
+            body: "Desliza hacia abajo desde la pantalla del rosario. SmartRosary permanece en la pantalla de oración y muestra el siguiente fondo guardado.",
           },
           mystery: {
             short: "Misterio",
@@ -283,12 +283,12 @@
           },
           settings3: {
             short: "Ajustes 4",
-            title: "Ajustes 4/8: brillo de pantalla",
+            title: "Ajustes 5/8: brillo de pantalla",
             body: "Ajusta el brillo de la pantalla. Bájalo para más autonomía o súbelo en entornos luminosos.",
           },
           datetime: {
             short: "Ajustes 5",
-            title: "Ajustes 5/8: fecha y hora",
+            title: "Ajustes 4/8: fecha y hora",
             body: "Muestra la fecha y hora actuales. Los selectores usan el reloj sincronizado con el navegador en la maqueta.",
           },
           settings4: {
@@ -310,12 +310,12 @@
         wallpaper: {
           short: "Fondo",
           title: "Cambiar el fondo de pantalla",
-          body: "Desliza hacia arriba en la pantalla del rosario para mostrar el siguiente fondo.",
+          body: "Desliza hacia abajo en la pantalla del rosario para mostrar el siguiente fondo.",
         },
         settings: {
           short: "Ajustes",
           title: "Abrir Ajustes",
-          body: "Desliza hacia abajo en la pantalla del rosario para abrir Ajustes.",
+          body: "Desliza hacia arriba en la pantalla del rosario para abrir Ajustes.",
           screenBody: "Selecciona un ajuste",
         },
         deviceInfo: {

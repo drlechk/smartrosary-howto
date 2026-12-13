@@ -78,7 +78,7 @@
       praying: {
         documentTitle: "Smart Rosary Howto: pregare",
         panelTitle: "Pregare",
-        panelBody: "Parti dalla schermata Rosario, scorri a sinistra per scegliere un mistero, torna indietro e premi il pulsante del dispositivo per avanzare grano dopo grano.",
+        panelBody: "Parti dalla schermata Rosario, scorri a destra per scegliere un mistero, torna indietro e premi il pulsante del dispositivo per avanzare grano dopo grano.",
         steps: [
           {
             title: "Parti dalla schermata Rosario",
@@ -88,8 +88,8 @@
             mysterySet: 0,
           },
           {
-            title: "Scorri a sinistra verso Misteri",
-            body: "Scorri a sinistra dalla schermata Rosario per aprire il selettore dei Misteri. La selezione corrente è -.",
+            title: "Scorri a destra verso Misteri",
+            body: "Scorri a destra dalla schermata Rosario per aprire il selettore dei Misteri. La selezione corrente è -.",
             view: "mysteries",
             bead: 0,
             mysterySet: 0,
@@ -214,7 +214,7 @@
           wallpaper: {
             short: "Sfondo",
             title: "Cambia sfondo",
-            body: "Scorri verso l'alto dalla schermata Rosario. SmartRosary resta sulla schermata di preghiera e sfuma verso la prossima immagine salvata.",
+            body: "Scorri verso il basso dalla schermata Rosario. SmartRosary resta sulla schermata di preghiera e sfuma verso la prossima immagine salvata.",
           },
           mystery: {
             short: "Mistero",
@@ -283,12 +283,12 @@
           },
           settings3: {
             short: "Impost. 4",
-            title: "Impostazioni 4/8: luminosità schermo",
+            title: "Impostazioni 5/8: luminosità schermo",
             body: "Regola la luminosità del display. Abbassala per una maggiore autonomia o aumentala in ambienti più luminosi.",
           },
           datetime: {
             short: "Impost. 5",
-            title: "Impostazioni 5/8: data e ora",
+            title: "Impostazioni 4/8: data e ora",
             body: "Visualizza data e ora correnti. I rulli mostrano l'orologio sincronizzato dal browser usato dal mockup.",
           },
           settings4: {
@@ -310,12 +310,12 @@
         wallpaper: {
           short: "Sfondo",
           title: "Cambia sfondo",
-          body: "Scorri verso l'alto sulla schermata Rosario per mostrare lo sfondo successivo.",
+          body: "Scorri verso il basso sulla schermata Rosario per mostrare lo sfondo successivo.",
         },
         settings: {
           short: "Impostazioni",
           title: "Apri Impostazioni",
-          body: "Scorri verso il basso sulla schermata Rosario per aprire Impostazioni.",
+          body: "Scorri verso l'alto sulla schermata Rosario per aprire Impostazioni.",
           screenBody: "Seleziona un'impostazione",
         },
         deviceInfo: {

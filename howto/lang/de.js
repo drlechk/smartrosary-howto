@@ -78,7 +78,7 @@
       praying: {
         documentTitle: "Smart Rosary Howto: Beten",
         panelTitle: "Beten",
-        panelBody: "Starte auf dem Rosenkranz-Bildschirm, wische nach links zur Geheimnisauswahl, wische zurück und drücke dann den Geräteknopf Perle für Perle.",
+        panelBody: "Starte auf dem Rosenkranz-Bildschirm, wische nach rechts zur Geheimnisauswahl, wische zurück und drücke dann den Geräteknopf Perle für Perle.",
         steps: [
           {
             title: "Auf dem Rosenkranz-Bildschirm starten",
@@ -88,8 +88,8 @@
             mysterySet: 0,
           },
           {
-            title: "Nach links zu Geheimnisse wischen",
-            body: "Wische vom Rosenkranz-Bildschirm nach links, um die Geheimnisse-Rolle zu öffnen. Die aktuelle Auswahl ist -.",
+            title: "Nach rechts zu den Geheimnissen wischen",
+            body: "Wische vom Rosenkranz-Bildschirm nach rechts, um die Geheimnisse-Rolle zu öffnen. Die aktuelle Auswahl ist -.",
             view: "mysteries",
             bead: 0,
             mysterySet: 0,
@@ -157,8 +157,8 @@
             pressed: true,
           },
           {
-            "title": "Friedenskorone",
-            "body": "Wähle die Friedenskorone in der Liste der Geheimnisse. Sie hat 22 Perlen: das Glaubensbekenntnis und sieben Gruppen mit je drei Gebeten.",
+            "title": "Friedenskrone",
+            "body": "Wähle die Friedenskrone in der Liste der Geheimnisse. Sie hat 22 Perlen: das Glaubensbekenntnis und sieben Gruppen mit je drei Gebeten.",
             "view": "mysteries",
             "bead": 0,
             "mysterySet": 6,
@@ -189,8 +189,8 @@
             "pressed": true
           },
           {
-            "title": "Friedenskorone abgeschlossen",
-            "body": "Drücke noch einmal zum Abschluss. Die Perlen werden zurückgesetzt; die Friedenskorone wird in der Statistik separat und im Verlauf weiß angezeigt.",
+            "title": "Friedenskrone abgeschlossen",
+            "body": "Drücke noch einmal zum Abschluss. Die Perlen werden zurückgesetzt; die Friedenskrone wird in der Statistik separat und im Verlauf weiß angezeigt.",
             "view": "rosary",
             "bead": 0,
             "mysterySet": 6,
@@ -214,7 +214,7 @@
           wallpaper: {
             short: "Hintergrund",
             title: "Hintergrundbild wechseln",
-            body: "Wische auf dem Rosenkranz-Bildschirm nach oben. SmartRosary bleibt im Gebetsbildschirm und blendet das nächste gespeicherte Hintergrundbild ein.",
+            body: "Wische auf dem Rosenkranz-Bildschirm nach unten. SmartRosary bleibt im Gebetsbildschirm und blendet das nächste gespeicherte Hintergrundbild ein.",
           },
           mystery: {
             short: "Geheimnis",
@@ -224,12 +224,12 @@
           mysteries: {
             short: "Geheimnisse",
             title: "Geheimnisgruppe wählen",
-            body: "Hier wählst du die Gruppe der Geheimnisse, zum Beispiel freudenreich, lichtreich, schmerzhaft oder glorreich. Von diesem Punkt führt der Weg nach unten zu den Statistiken. Auch die Friedenskorone mit 22 Perlen ist verfügbar.",
+            body: "Hier wählst du die Gruppe der Geheimnisse, zum Beispiel freudenreich, lichtreich, schmerzhaft oder glorreich. Von diesem Punkt führt der Weg nach unten zu den Statistiken. Auch die Friedenskrone mit 22 Perlen ist verfügbar.",
           },
           rosary: {
             short: "Rosenkranz",
             title: "Rosenkranz-Bildschirm",
-            body: "Dies ist der zentrale Gebetsbildschirm. Von hier erreichst du links die Geheimnisauswahl, rechts die Gebetsanliegen, nach unten die Einstellungen und nach oben das Hintergrundbild. Auch die Friedenskorone mit 22 Perlen ist verfügbar.",
+            body: "Dies ist der zentrale Gebetsbildschirm. Von hier erreichst du links die Geheimnisauswahl, rechts die Gebetsanliegen, nach unten die Einstellungen und nach oben das Hintergrundbild. Auch die Friedenskrone mit 22 Perlen ist verfügbar.",
           },
           intentions: {
             short: "Anliegen",
@@ -239,7 +239,7 @@
           statsHistory: {
             short: "Verlauf",
             title: "Verlauf",
-            body: "Diese Kachel zeigt deinen Gebetsverlauf für den ausgewählten Zeitraum. Die Wochenansicht beginnt am Sonntag und der Datumsbereich zeigt den eingeschlossenen letzten Tag der Woche. Weiß kennzeichnet die Friedenskorone, getrennt vom Barmherzigkeitsrosenkranz.",
+            body: "Diese Kachel zeigt deinen Gebetsverlauf für den ausgewählten Zeitraum. Die Wochenansicht beginnt am Sonntag und der Datumsbereich zeigt den eingeschlossenen letzten Tag der Woche. Weiß kennzeichnet die Friedenskrone, getrennt vom Barmherzigkeitsrosenkranz.",
           },
           intentionsList: {
             short: "Anliegen",
@@ -259,7 +259,7 @@
           statsSets: {
             short: "Gruppen",
             title: "Statistiken: Geheimnisgruppen",
-            body: "Das Diagramm zeigt, welche Geheimnisgruppen wie oft gebetet wurden. So erkennst du schnell die Verteilung deiner Gebetspraxis. Weiß kennzeichnet die Friedenskorone, getrennt vom Barmherzigkeitsrosenkranz.",
+            body: "Das Diagramm zeigt, welche Geheimnisgruppen wie oft gebetet wurden. So erkennst du schnell die Verteilung deiner Gebetspraxis. Weiß kennzeichnet die Friedenskrone, getrennt vom Barmherzigkeitsrosenkranz.",
           },
           statsParts: {
             short: "Teile",
@@ -283,12 +283,12 @@
           },
           settings3: {
             short: "Einst. 4",
-            title: "Einstellungen 4/8: Bildschirmhelligkeit",
+            title: "Einstellungen 5/8: Bildschirmhelligkeit",
             body: "Dieser Punkt steuert die Helligkeit des Displays. Reduziere sie für längere Laufzeit oder erhöhe sie für hellere Umgebung.",
           },
           datetime: {
             short: "Einst. 5",
-            title: "Einstellungen 5/8: Datum und Uhrzeit",
+            title: "Einstellungen 4/8: Datum und Uhrzeit",
             body: "Zeigt das aktuelle Datum und die aktuelle Uhrzeit. Die Rollen verwenden die mit dem Browser synchronisierte Uhr der Vorschau.",
           },
           settings4: {
@@ -310,12 +310,12 @@
         wallpaper: {
           short: "Hintergrund",
           title: "Hintergrundbild wechseln",
-          body: "Auf dem Rosenkranz-Bildschirm nach oben wischen, um das nächste Hintergrundbild anzuzeigen.",
+          body: "Auf dem Rosenkranz-Bildschirm nach unten wischen, um das nächste Hintergrundbild anzuzeigen.",
         },
         settings: {
           short: "Einstellungen",
           title: "Einstellungen öffnen",
-          body: "Auf dem Rosenkranz-Bildschirm nach unten wischen, um die Einstellungen zu öffnen.",
+          body: "Auf dem Rosenkranz-Bildschirm nach oben wischen, um die Einstellungen zu öffnen.",
           screenBody: "Einstellungen auswählen",
         },
         deviceInfo: {

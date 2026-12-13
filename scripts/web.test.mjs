@@ -7,11 +7,13 @@ import { Script } from 'node:vm';
 test('release includes the theme, license, local dependencies and all entry points', () => {
   new Script(readFileSync('dist/design/site.js','utf8'));
   for (const name of ['LICENSE','README-LICENSES.md','design/base.css']) assert.ok(existsSync('dist/'+name),name);
-  for (const name of ["howto/010_onoff.html", "howto/011_charging.html", "howto/020_nav.html", "howto/030_praying.html"]) {
+  for (const name of ["howto/010_onoff.html", "howto/011_charging.html", "howto/020_nav.html", "howto/030_praying.html", "howto/guide.html"]) {
     const file = join('dist',name);
     const html = readFileSync(file,'utf8');
     assert.match(html,/design\/site\.js/);
     assert.match(html,/id="sr-mode"/);
+    assert.match(html,/id="manual-link"/);
+    assert.match(html,/id="tutorials"/);
     for(const [,url] of html.matchAll(/<(?:script|img|link)\b[^>]*?\s(?:src|href)="([^"]+)"/g)) {
       if (/^(?:https?:|data:|\/\/|#|\$)/.test(url)) continue;
       const path = normalize(join(dirname(file),url.split('?')[0]));
@@ -81,4 +83,28 @@ test('saved choice wins over system settings and translated labels track the nex
   root.lang = 'unknown';
   render();
   assert.equal(button.title, 'Dark mode');
+});
+
+test('all supported models have translated steps and screenshots', async () => {
+  const bundle = await build({entryPoints:['src/manual.ts'],bundle:true,write:false,format:'iife',globalName:'manual'});
+  const ctx = {window:{}};
+  runInNewContext(readFileSync('howto/howto-i18n.js','utf8'),ctx);
+  runInNewContext(bundle.outputFiles[0].text,ctx);
+  for (const lang of ['en','pl','de','fr','pt','it','es']) {
+    runInNewContext(readFileSync('howto/lang/'+lang+'.js','utf8'),ctx);
+    assert.equal(ctx.manual.models.length,4);
+    for(const model of ctx.manual.models){
+      const chapters = ctx.manual.chapters(model,lang);
+      assert.equal(chapters.some(c=>c.id==='voice'),model.audio);
+      assert.equal(new Set(chapters.map(c=>c.id)).size,chapters.length);
+      for(const {items} of chapters) {
+        assert.ok(items.length);
+        for(const row of items) {
+          assert.ok(row.title && row.body,lang+' '+row.image);
+          const path = 'dist/howto/'+ctx.manual.screenshot(row,lang);
+          assert.equal(readFileSync(path).toString('ascii',8,12),'WEBP',path);
+        }
+      }
+    }
+  }
 });

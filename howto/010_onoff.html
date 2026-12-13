@@ -501,17 +501,19 @@
   <body>
     <header class="howto-header">
       <a class="howto-home-link" href="https://drlechk.github.io/smartrosary-dashboard/" aria-label="Smart Rosary Dashboard">
-        <img src="../smartrosary-logo.svg" alt="SmartRosary" />
+        <img src="../smartrosary-logo.svg" alt="" /><span>Smart Rosary</span>
       </a>
-      <select id="howto-selector" class="howto-selector-control" style="height: 40px; padding: 0 12px; border: 1px solid rgba(23, 34, 32, 0.2); border-radius: 8px; background: #fff; color: #172220; font: inherit; font-size: 14px; cursor: pointer; margin-right: auto; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);">
-        <option value="010_onoff.html"></option>
-        <option value="011_charging.html"></option>
-        <option value="020_nav.html"></option>
-        <option value="030_praying.html"></option>
-      </select>
+      <nav id="tutorials"></nav>
+      <select id="howto-selector"></select>
+      <a id="manual-link" href="guide.html">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+        </svg>
+        <span></span>
+      </a>
       <label class="howto-language" for="howto-language-control">
         <span id="howto-language-label" style="display: none;"></span>
-        <select id="howto-language-control" style="width: 72px;">
+        <select id="howto-language-control">
           <option value="pl">PL</option>
           <option value="de">DE</option>
           <option value="en">EN</option>
@@ -1033,13 +1035,6 @@
           progressWrap.setAttribute("aria-label", common.progressLabel);
           panelTitle.textContent = tutorial.panelTitle;
           panelBody.textContent = tutorial.panelBody;
-          const dict = window.SmartRosaryHowtoI18n.dictionaries[language] || window.SmartRosaryHowtoI18n.dictionaries["en"];
-          if (dict && dict.tutorials && typeof howtoSelector !== 'undefined' && howtoSelector) {
-            howtoSelector.options[0].textContent = (dict.tutorials.onoff && dict.tutorials.onoff.panelTitle) || "Power on and off";
-            howtoSelector.options[1].textContent = (dict.tutorials.charging && dict.tutorials.charging.panelTitle) || "Charging";
-            howtoSelector.options[2].textContent = (dict.tutorials.nav && dict.tutorials.nav.panelTitle) || "Navigation";
-            howtoSelector.options[3].textContent = (dict.tutorials.praying && dict.tutorials.praying.panelTitle) || "Praying";
-          }
           if (languageLabel) languageLabel.textContent = common.language;
           languageSelect.value = language;
           syncDeviceLanguage();
@@ -1168,15 +1163,6 @@
         });
 
 
-        const howtoSelector = document.getElementById("howto-selector");
-        if (howtoSelector) {
-          howtoSelector.value = "010_onoff.html";
-          howtoSelector.addEventListener("change", () => {
-            const url = new URL(howtoSelector.value, window.location.href);
-            url.searchParams.set("lang", language);
-            window.location.href = url.href;
-          });
-        }
         languageSelect.addEventListener("change", () => {
           selectLanguage(languageSelect.value);
         });
@@ -1255,7 +1241,7 @@
             connectorLine.setAttribute("y2", String(endY));
           } else {
             const startX = cardRect.left - stageRect.left;
-            const startY = endY;
+            const startY = cardRect.top + 24 - stageRect.top;
             connectorLine.setAttribute("x1", String(startX));
             connectorLine.setAttribute("y1", String(startY));
             connectorLine.setAttribute("x2", String(endX));

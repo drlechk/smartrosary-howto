@@ -78,7 +78,7 @@
       praying: {
         documentTitle: "Smart Rosary Howto: Rezar",
         panelTitle: "Rezar",
-        panelBody: "Comece no ecrã do Rosário, deslize para a esquerda para escolher um mistério, volte com um deslize e prima o botão conta a conta.",
+        panelBody: "Comece no ecrã do Rosário, deslize para a direita para escolher um mistério, volte com um deslize e prima o botão conta a conta.",
         steps: [
           {
             title: "Começar no ecrã do Rosário",
@@ -88,8 +88,8 @@
             mysterySet: 0,
           },
           {
-            title: "Deslizar para a esquerda até Mistérios",
-            body: "Deslize para a esquerda a partir do ecrã do Rosário para abrir o rolo de Mistérios. A seleção atual é -.",
+            title: "Deslizar para a direita até Mistérios",
+            body: "Deslize para a direita a partir do ecrã do Rosário para abrir o rolo de Mistérios. A seleção atual é -.",
             view: "mysteries",
             bead: 0,
             mysterySet: 0,
@@ -214,7 +214,7 @@
           wallpaper: {
             short: "Fundo",
             title: "Alterar o papel de parede",
-            body: "Deslize para cima a partir do ecrã do rosário. O SmartRosary permanece no ecrã de oração e mostra a imagem de fundo seguinte.",
+            body: "Deslize para baixo a partir do ecrã do rosário. O SmartRosary permanece no ecrã de oração e mostra a imagem de fundo seguinte.",
           },
           mystery: {
             short: "Mistério",
@@ -283,12 +283,12 @@
           },
           settings3: {
             short: "Def. 4",
-            title: "Definições 4/8: brilho do ecrã",
+            title: "Definições 5/8: brilho do ecrã",
             body: "Ajuste o brilho do ecrã. Reduza-o para maior autonomia ou aumente-o em ambientes luminosos.",
           },
           datetime: {
             short: "Def. 5",
-            title: "Definições 5/8: data e hora",
+            title: "Definições 4/8: data e hora",
             body: "Mostra a data e a hora atuais. Os seletores usam o relógio sincronizado com o navegador na maquete.",
           },
           settings4: {
@@ -310,12 +310,12 @@
         wallpaper: {
           short: "Fundo",
           title: "Alterar o papel de parede",
-          body: "Deslize para cima no ecrã do rosário para mostrar o papel de parede seguinte.",
+          body: "Deslize para baixo no ecrã do rosário para mostrar o papel de parede seguinte.",
         },
         settings: {
           short: "Definições",
           title: "Abrir Definições",
-          body: "Deslize para baixo no ecrã do rosário para abrir as Definições.",
+          body: "Deslize para cima no ecrã do rosário para abrir as Definições.",
           screenBody: "Selecione uma definição",
         },
         deviceInfo: {

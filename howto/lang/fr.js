@@ -78,7 +78,7 @@
       praying: {
         documentTitle: "Smart Rosary Howto: Prier",
         panelTitle: "Prier",
-        panelBody: "Commencez sur l'écran du Rosaire, balayez à gauche pour choisir un mystère, revenez par balayage, puis appuyez grain par grain.",
+        panelBody: "Commencez sur l'écran du Rosaire, balayez à droite pour choisir un mystère, revenez par balayage, puis appuyez grain par grain.",
         steps: [
           {
             title: "Commencer sur l'écran du Rosaire",
@@ -88,8 +88,8 @@
             mysterySet: 0,
           },
           {
-            title: "Balayer à gauche vers Mystères",
-            body: "Balayez à gauche depuis l'écran du Rosaire pour ouvrir le rouleau des Mystères. La sélection actuelle est -.",
+            title: "Balayer à droite vers Mystères",
+            body: "Balayez à droite depuis l'écran du Rosaire pour ouvrir le rouleau des Mystères. La sélection actuelle est -.",
             view: "mysteries",
             bead: 0,
             mysterySet: 0,
@@ -214,7 +214,7 @@
           wallpaper: {
             short: "Fond",
             title: "Changer le fond d’écran",
-            body: "Balayez vers le haut depuis l’écran du rosaire. SmartRosary reste sur l’écran de prière et affiche l’image de fond suivante.",
+            body: "Balayez vers le bas depuis l’écran du rosaire. SmartRosary reste sur l’écran de prière et affiche l’image de fond suivante.",
           },
           mystery: {
             short: "Mystère",
@@ -283,12 +283,12 @@
           },
           settings3: {
             short: "Régl. 4",
-            title: "Réglages 4/8 : luminosité de l’écran",
+            title: "Réglages 5/8 : luminosité de l’écran",
             body: "Réglez la luminosité de l’écran. Baissez-la pour plus d’autonomie ou augmentez-la dans un environnement lumineux.",
           },
           datetime: {
             short: "Régl. 5",
-            title: "Réglages 5/8 : date et heure",
+            title: "Réglages 4/8 : date et heure",
             body: "Affiche la date et l’heure actuelles. Les rouleaux utilisent l’horloge synchronisée avec le navigateur dans la maquette.",
           },
           settings4: {
@@ -310,12 +310,12 @@
         wallpaper: {
           short: "Fond",
           title: "Changer le fond d’écran",
-          body: "Balayez vers le haut sur l’écran du rosaire pour afficher le fond suivant.",
+          body: "Balayez vers le bas sur l’écran du rosaire pour afficher le fond suivant.",
         },
         settings: {
           short: "Réglages",
           title: "Ouvrir les Réglages",
-          body: "Balayez vers le bas sur l’écran du rosaire pour ouvrir les Réglages.",
+          body: "Balayez vers le haut sur l’écran du rosaire pour ouvrir les Réglages.",
           screenBody: "Sélectionnez un réglage",
         },
         deviceInfo: {

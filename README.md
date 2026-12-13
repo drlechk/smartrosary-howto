@@ -6,6 +6,14 @@ Interactive, multilingual instructional pages for SmartRosary device usage. The 
 
 The Smart Rosary logo opens the [dashboard](https://drlechk.github.io/smartrosary-dashboard/).
 
+## Device manual
+
+The book in the tutorial header opens the [device manual](https://drlechk.github.io/smartrosary-howto/howto/guide.html?lang=en). Choose the C3, round S3, or portrait or landscape 1.8-inch S3. Share a chapter with the language, hardware ID and fragment in its URL. The four interactive tutorials remain available, including keyboard navigation and a direct screen picker.
+
+- Edit navigation and the searchable manual in TypeScript under `src/`. All seven tutorial languages use the same chapter structure and translated device-specific instructions.
+- Device images in `howto/screens/` are illustrative captures of local previews based on firmware revision a828bf3, including simulated sound, consent and prayer states. Different display outlines illustrate orientation. They are not native hardware captures. Refresh previews and check button behavior against firmware when updating.
+- Browser screenshots use example data. Italian web screenshots and unsupported Intentions Editor languages use English. Review images for private information before committing new captures.
+
 ## What is in this repository
 
 - `index.html` - redirect to the first how-to page.
@@ -30,7 +38,7 @@ Then open `http://localhost:8000/howto/010_onoff.html`.
 
 ## Deployment
 
-GitHub Pages deployment is configured in `.github/workflows/deploy.yml`. Pushing to `main` deploys the static repository content and injects an ISO deployment
+GitHub Pages deployment is configured in `.github/workflows/deploy.yml`. Pushing to `main` builds and tests the site with npm, publishes only the generated dist directory and includes an ISO deployment
 timestamp into each page's `smartrosary-deployed-at` metadata. The shared
 `howto/deploy-footer.js` renders that value once as a localized label and semantic
 `time` element, styled by `styles.css`. Local previews without this metadata use

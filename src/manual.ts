@@ -1,0 +1,216 @@
+import { language, words, type Language, type Message } from './manual-text';
+
+type Step = { title:string; body:string };
+type Copy = {
+  onoff:{steps:Step[]}; charging:{steps:Step[]}; praying:{steps:Step[]};
+  nav:{points: Record<string,Step>; historyHint:string};
+};
+declare global {
+  interface Window { SmartRosaryHowtoI18n: { dictionaries:Record<string,{tutorials:Copy}> } }
+}
+
+export const models = [
+  {id:'esp32-c3-01', name:'ESP32-C3 · 1.28″', shape:'round', size:'240 × 240', audio:false},
+  {id:'esp32-s3-touch-amoled-1-75', name:'ESP32-S3 AMOLED · 1.75″', shape:'round', size:'466 × 466', audio:true},
+  {id:'esp32-s3-touch-amoled-1-8-portrait', name:'ESP32-S3 AMOLED · 1.8″', shape:'portrait', size:'368 × 448', audio:true},
+  {id:'esp32-s3-touch-amoled-1-8-landscape', name:'ESP32-S3 AMOLED · 1.8″', shape:'landscape', size:'448 × 368', audio:true}
+] as const;
+type Model = typeof models[number];
+type Item = Step & { image:string; link?:string };
+type Chapter = { id:Message; items:Item[] };
+const dashboard = 'https://drlechk.github.io/smartrosary-dashboard/';
+
+export function chapters(model:Model, lang:Language):Chapter[] {
+  const t = words(lang);
+  const copy = window.SmartRosaryHowtoI18n.dictionaries[lang]!.tutorials;
+  const point = (image:string, body?:string):Item => {
+    const source = copy.nav.points[image]!;
+    return {image,title:source.title,body:body ?? source.body};
+  };
+  const page = (image:string,title:Message,body:Message):Item => ({
+    image, title:t(title), body:t(body),
+    link:image==='backupOptions' ? dashboard+'#overviewTitle' :
+      image==='entryOptions' ? 'https://drlechk.github.io/smartrosary-history-editor/' :
+      image.endsWith('Title') ? dashboard+'#'+image :
+      'https://drlechk.github.io/smartrosary-'+(image==='listen'?'audio':image)+'/'
+  });
+  const prayer = (start:number,end:number) => copy.praying.steps.slice(start,end)
+    .map((step,i)=>{
+      const index=start+i;
+      const body=model.audio && index===6 ? t('nextBead') :
+        model.audio && index===9 ? t('finishPrayer') : step.body;
+      return {image:'praying'+index,title:step.title,body};
+    });
+  const guide:Chapter[] = [];
+  function add(id:Message,...items:Item[]) { guide.push({id,items}); }
+  add('intro',{image:'settings7',title:model.name+' · '+model.size,body:t('modelTip')+' '+model.id},
+    {image:'onoff2',title:t('power'),body:model.audio?t('s3power'):copy.onoff.steps[0]!.body+' '+copy.onoff.steps[3]!.body},
+    {image:'charging1',title:t('charge'),body:t('plug')});
+  add('nav',point('rosary',t('directions')),point('mysteries',t('wheel')),point('mystery'),
+    {image:'wallpaper',title:copy.nav.points.wallpaper!.title,body:t('wall')});
+  add('rosary',{image:'praying0',title:t('rosary'),body:t('turn')},...prayer(2,10));
+  add('mercy',{image:'mercy',title:t('mercy'),body:t('mercySteps')});
+  add('peace',...prayer(10,15));
+  add('intent',point('intentions'),point('intentionsList'),page('intentions-editor','intent','plan'),
+    page('intentionsTitle','intent','transfer'));
+  add('stats',point('statsHistory',t('chart')+' '+copy.nav.historyHint),
+    ...['statsDurations','statsTotals','statsSets','statsParts'].map(key=>point(key)),
+    page('avgTitle','stats','averages'));
+  add('settings',point('settings1'),model.audio ? {image:'bell',title:t('bell'),body:t('bellHelp')} : point('settings2'),
+    point('settings6'),point('datetime',t('time')),point('settings3'),point('settings4'),
+    point('settings5',model.shape==='round'?undefined:t('orientation')),point('settings7'));
+  if(model.audio) add('voice',{image:'audio',title:t('voice'),body:t('voiceHelp')},
+    {image:'auto',title:t('auto'),body:t('autoHelp')},page('listen','listen','listenHelp'));
+  add('web',{image:'consent',title:t('connect'),body:t('connectHelp')},page('settingsTitle','settings','config'),
+    page('rcTitle','remote','remoteHelp'),page('wpTitle','screen','wall'));
+  add('maintenance',page('overviewTitle','backup','backupHelp'),page('backupOptions','components','componentsHelp'),
+    page('historyTitle','stats','review'),
+    page('history-editor','editor','editHelp'),
+    page('entryOptions','entry','entryHelp'),page('web-installer','installer','installHelp'));
+  add('trouble',{image:'settings7',title:t('trouble'),body:t('fix')});
+  return guide;
+}
+
+export function screenshot(row:Item,lang:Language) {
+  const fallback = lang==='it'||(row.image==='intentions-editor'&&!['en','de','pl'].includes(lang));
+  const folder = row.link && fallback ? 'en' : lang;
+  return 'screens/'+folder+'/'+row.image+'.webp';
+}
+
+function el<K extends keyof HTMLElementTagNameMap>(tag:K,text?:string) {
+  const node=document.createElement(tag);
+  if(text) node.textContent=text;
+  return node;
+}
+
+export function manual(root:HTMLElement) {
+  const params=new URLSearchParams(location.search);
+  const selector=document.querySelector<HTMLSelectElement>('#howto-language-control')!;
+  const lang=language(params.get('lang') || navigator.language.split('-')[0] || 'en');
+  const t=words(lang);
+  document.documentElement.lang=lang;
+  selector.value=lang;
+  selector.addEventListener('change',()=>{
+    const url=new URL(location.href);
+    url.searchParams.set('lang',selector.value);
+    location.assign(url);
+  });
+  document.title=t('manual')+' · Smart Rosary';
+  const hero=el('section');
+  hero.className='manual-hero';
+  hero.append(el('h1',t('manual')),el('p',t('note')));
+  const controls=el('div');
+  controls.className='manual-tools';
+  const choice=el('select');
+  choice.id='model';
+  for(const model of models)choice.add(new Option(model.name+' · '+t(model.shape),model.id));
+  const search=el('input');
+  search.type='search';
+  search.placeholder=t('search');
+  const jump=el('select');
+  function field(key:Message,input:HTMLElement){
+    const label=el('label',t(key));
+    label.append(input);
+    return label;
+  }
+  controls.append(field('device',choice),field('search',search),field('section',jump));
+  const layout=el('div'),menu=el('nav'),content=el('div'),empty=el('p',t('nothing'));
+  menu.setAttribute('aria-label',t('section'));
+  empty.setAttribute('role','status');
+  layout.className='manual-layout';
+  layout.append(menu,content);
+  const zoom=el('dialog'),close=el('button',t('close')),photo=el('img'),caption=el('h2');
+  zoom.setAttribute('aria-label',t('enlarge'));
+  close.onclick=()=>zoom.close();
+  zoom.addEventListener('click',e=>{if(e.target===zoom)zoom.close();});
+  zoom.append(close,photo,caption);
+  root.append(hero,controls,layout,empty,zoom);
+
+  let model:Model=models.find(m=>m.id===params.get('device')) ?? models[0];
+  choice.value=model.id;
+  const urlFor=(chapter:string)=>{
+    const url=new URL(location.href);
+    url.searchParams.set('lang',lang);
+    url.searchParams.set('device',model.id);
+    url.hash=chapter;
+    return url;
+  };
+  function updateUrl(chapter:string) {
+    if(location.protocol!=='file:') history.replaceState(null,'',urlFor(chapter));
+  }
+  updateUrl(location.hash);
+  const fold=(value:string)=>value.toLocaleLowerCase(lang).normalize('NFD').replace(/\p{Mark}/gu,'');
+  function mark() {
+    const id=location.hash.slice(1) || 'intro';
+    for(const a of menu.querySelectorAll('a')){
+      if(a.hash==='#'+id)a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
+    }
+    jump.value=id;
+  }
+  function display(){
+    const filter=fold(search.value.trim());
+    menu.replaceChildren();
+    content.replaceChildren();
+    jump.replaceChildren();
+    for(const chapter of chapters(model,lang)){
+      const title=t(chapter.id);
+      const items=chapter.items.filter(item=>fold([title,item.title,item.body].join(' ')).includes(filter));
+      if(!items.length)continue;
+      const link=el('a',title);
+      link.href=urlFor(chapter.id).href;
+      menu.append(link);
+      jump.add(new Option(title,chapter.id));
+      const section=el('section');
+      section.id=chapter.id;
+      section.append(el('h2',title));
+      for(const row of items){
+        const article=el('article');
+        const button=el('button');
+        button.type='button';
+        button.setAttribute('aria-label',t('enlarge')+' · '+row.title);
+        const pic=el('img');
+        const web=Boolean(row.link);
+        pic.loading='lazy';
+        pic.src=screenshot(row,lang);
+        pic.alt=row.title;
+        pic.className=web?'web-shot':'display-shot '+model.shape;
+        button.append(pic);
+        button.onclick=()=>{
+          photo.className=pic.className;
+          photo.src=pic.src;
+          photo.alt=pic.alt;
+          caption.textContent=row.title;
+          zoom.showModal();
+        };
+        const description=el('div');
+        description.append(el('h3',row.title),el('p',row.body));
+        if(row.link){
+          const a=el('a',t('open')+' ↗');
+          a.href=row.link;
+          a.setAttribute('aria-label',t('open')+' · '+row.title);
+          description.append(a);
+        }
+        article.append(button,description);
+        section.append(article);
+      }
+      content.append(section);
+    }
+    empty.hidden=content.childElementCount>0;
+    if(!menu.querySelector('[href$="#'+CSS.escape(location.hash.slice(1)||'intro')+'"]')){
+      updateUrl(content.firstElementChild?.id || '');
+    }
+    mark();
+  }
+  choice.onchange=()=>{
+    model=models.find(m=>m.id===choice.value)!;
+    updateUrl(location.hash);
+    choice.dispatchEvent(new Event('modelchange',{bubbles:true}));
+    display();
+  };
+  search.addEventListener('input',display);
+  jump.addEventListener('change',()=>{location.hash=jump.value;});
+  addEventListener('hashchange',mark);
+  display();
+  if(location.hash) requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+}

@@ -78,7 +78,7 @@
       praying: {
         documentTitle: "Smart Rosary Howto: Modlitwa",
         panelTitle: "Modlitwa",
-        panelBody: "Zacznij na ekranie Różańca, przesuń w lewo, aby wybrać tajemnicę, wróć przesunięciem i naciskaj przycisk perła po perle.",
+        panelBody: "Zacznij na ekranie Różańca, przesuń w prawo, aby wybrać tajemnicę, wróć przesunięciem i naciskaj przycisk perła po perle.",
         steps: [
           {
             title: "Zacznij na ekranie Różańca",
@@ -88,8 +88,8 @@
             mysterySet: 0,
           },
           {
-            title: "Przesuń w lewo do Tajemnic",
-            body: "Przesuń w lewo z ekranu Różańca, aby otworzyć rolkę Tajemnic. Aktualny wybór to -.",
+            title: "Przesuń w prawo do Tajemnic",
+            body: "Przesuń w prawo z ekranu Różańca, aby otworzyć rolkę Tajemnic. Aktualny wybór to -.",
             view: "mysteries",
             bead: 0,
             mysterySet: 0,
@@ -214,7 +214,7 @@
           wallpaper: {
             short: "Tapeta",
             title: "Zmiana tapety",
-            body: "Przesuń w górę z ekranu różańca. SmartRosary pozostaje na ekranie modlitwy i pokazuje następne zapisane tło.",
+            body: "Przesuń w dół z ekranu różańca. SmartRosary pozostaje na ekranie modlitwy i pokazuje następne zapisane tło.",
           },
           mystery: {
             short: "Tajemnica",
@@ -283,12 +283,12 @@
           },
           settings3: {
             short: "Ustaw. 4",
-            title: "Ustawienia 4/8: jasność ekranu",
+            title: "Ustawienia 5/8: jasność ekranu",
             body: "Dostosuj jasność wyświetlacza. Zmniejsz ją dla dłuższej pracy lub zwiększ w jasnym otoczeniu.",
           },
           datetime: {
             short: "Ustaw. 5",
-            title: "Ustawienia 5/8: data i czas",
+            title: "Ustawienia 4/8: data i czas",
             body: "Sprawdź bieżącą datę i godzinę. Rolki pokazują zegar zsynchronizowany z przeglądarką w makiecie.",
           },
           settings4: {
@@ -310,12 +310,12 @@
         wallpaper: {
           short: "Tapeta",
           title: "Zmiana tapety",
-          body: "Przesuń palcem w górę na ekranie różańca, aby wyświetlić następną tapetę.",
+          body: "Przesuń palcem w dół na ekranie różańca, aby wyświetlić następną tapetę.",
         },
         settings: {
           short: "Ustawienia",
           title: "Otwieranie Ustawień",
-          body: "Przesuń palcem w dół na ekranie różańca, aby otworzyć Ustawienia.",
+          body: "Przesuń palcem w górę na ekranie różańca, aby otworzyć Ustawienia.",
           screenBody: "Wybierz ustawienie",
         },
         deviceInfo: {

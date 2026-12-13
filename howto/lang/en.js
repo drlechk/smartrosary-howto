@@ -78,7 +78,7 @@
       praying: {
         documentTitle: "Smart Rosary Howto: Praying",
         panelTitle: "Praying",
-        panelBody: "Start from the Rosary screen, swipe left to choose a mystery, swipe back, then press the device button to advance bead by bead.",
+        panelBody: "Start from the Rosary screen, swipe right to choose a mystery, swipe back, then press the device button to advance bead by bead.",
         steps: [
           {
             title: "Start on the Rosary screen",
@@ -88,8 +88,8 @@
             mysterySet: 0,
           },
           {
-            title: "Swipe left to Mysteries",
-            body: "Swipe left from the Rosary screen to open the Mysteries roller. The current selection is -.",
+            title: "Swipe right to Mysteries",
+            body: "Swipe right from the Rosary screen to open the Mysteries roller. The current selection is -.",
             view: "mysteries",
             bead: 0,
             mysterySet: 0,
@@ -214,7 +214,7 @@
           wallpaper: {
             short: "Wallpaper",
             title: "Change wallpaper",
-            body: "Swipe up from the Rosary screen. SmartRosary stays on the prayer screen and fades in the next saved background image.",
+            body: "Swipe down from the Rosary screen. SmartRosary stays on the prayer screen and fades in the next saved background image.",
           },
           mystery: {
             short: "Mystery",
@@ -283,12 +283,12 @@
           },
           settings3: {
             short: "Settings 4",
-            title: "Settings 4/8: screen brightness",
+            title: "Settings 5/8: screen brightness",
             body: "Adjust the display brightness. Lower it for longer runtime or raise it for brighter surroundings.",
           },
           datetime: {
             short: "Settings 5",
-            title: "Settings 5/8: date and time",
+            title: "Settings 4/8: date and time",
             body: "View the current date and time. The rollers show the browser-synced clock used by the mockup.",
           },
           settings4: {
@@ -310,12 +310,12 @@
         wallpaper: {
           short: "Wallpaper",
           title: "Change wallpaper",
-          body: "Swipe up on the Rosary screen to show the next wallpaper.",
+          body: "Swipe down on the Rosary screen to show the next wallpaper.",
         },
         settings: {
           short: "Settings",
           title: "Open Settings",
-          body: "Swipe down on the Rosary screen to open Settings.",
+          body: "Swipe up on the Rosary screen to open Settings.",
           screenBody: "Select a setting",
         },
         deviceInfo: {

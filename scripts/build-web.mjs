@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile, cp, mkdtemp, rename, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const pages = ["howto/010_onoff.html", "howto/011_charging.html", "howto/020_nav.html", "howto/030_praying.html"];
+const pages = ["howto/010_onoff.html", "howto/011_charging.html", "howto/020_nav.html", "howto/030_praying.html", "howto/guide.html"];
 const temp = await mkdtemp('.web-build-');
 const out = join(temp,'site');
 try {
