@@ -438,14 +438,14 @@
       "Rotundum"
     ],
     modelTip: [
-      "Check the hardware ID in the dashboard before choosing firmware. Match the size and orientation shown below.",
-      "Pr\xFCfe die Hardware-ID im Dashboard, bevor du Firmware ausw\xE4hlst. Vergleiche Gr\xF6\xDFe und Ausrichtung mit der Angabe unten.",
-      "Przed wyborem oprogramowania sprawd\u017A identyfikator sprz\u0119tu w panelu. Por\xF3wnaj rozmiar i orientacj\u0119 poni\u017Cej.",
-      "V\xE9rifiez l\u2019identifiant mat\xE9riel dans le tableau de bord avant de choisir le micrologiciel. Comparez les dimensions et l\u2019orientation ci-dessous.",
-      "Comprueba el identificador de hardware en el panel antes de elegir el firmware. Compara el tama\xF1o y la orientaci\xF3n indicados abajo.",
-      "Verifique o identificador do equipamento no painel antes de escolher o firmware. Compare o tamanho e a orienta\xE7\xE3o abaixo.",
-      "Prima di scegliere il firmware, controlla l\u2019ID hardware nel pannello. Confronta dimensioni e orientamento indicati sotto.",
-      "Antequam programma eligas, indicem exemplaris in tabula inspice. Compara magnitudinem et situm cum his indiciis."
+      "Use the model list above to select your device and screen orientation. The instructions and navigation adapt to your selection. Check the hardware ID in the dashboard before choosing firmware. Match the size and orientation shown below.",
+      "W\xE4hle oben dein Ger\xE4t und die Displayausrichtung aus. Anleitung und Navigation passen sich deiner Auswahl an. Pr\xFCfe die Hardware-ID im Dashboard, bevor du Firmware ausw\xE4hlst. Vergleiche Gr\xF6\xDFe und Ausrichtung mit der Angabe unten.",
+      "Wybierz u g\xF3ry model i orientacj\u0119 ekranu. Instrukcja i nawigacja dostosuj\u0105 si\u0119 do wyboru. Przed wyborem oprogramowania sprawd\u017A identyfikator sprz\u0119tu w panelu. Por\xF3wnaj rozmiar i orientacj\u0119 poni\u017Cej.",
+      "Choisissez en haut votre appareil et l\u2019orientation de l\u2019\xE9cran. Le guide et la navigation s\u2019adaptent \xE0 votre choix. V\xE9rifiez l\u2019identifiant mat\xE9riel dans le tableau de bord avant de choisir le micrologiciel. Comparez les dimensions et l\u2019orientation ci-dessous.",
+      "Elige arriba tu dispositivo y la orientaci\xF3n de la pantalla. La gu\xEDa y la navegaci\xF3n se adaptan a tu elecci\xF3n. Comprueba el identificador de hardware en el panel antes de elegir el firmware. Compara el tama\xF1o y la orientaci\xF3n indicados abajo.",
+      "Escolha acima o dispositivo e a orienta\xE7\xE3o do ecr\xE3. O guia e a navega\xE7\xE3o adaptam-se \xE0 sua escolha. Verifique o identificador do equipamento no painel antes de escolher o firmware. Compare o tamanho e a orienta\xE7\xE3o abaixo.",
+      "Scegli in alto il dispositivo e l\u2019orientamento dello schermo. La guida e la navigazione si adattano alla scelta. Prima di scegliere il firmware, controlla l\u2019ID hardware nel pannello. Confronta dimensioni e orientamento indicati sotto.",
+      "Elige supra genus instrumenti et situm ostensorii. Praecepta et navigatio ad electionem tuam accommodantur. Antequam programma eligas, indicem exemplaris in tabula inspice. Compara magnitudinem et situm cum his indiciis."
     ],
     turn: [
       "A short press advances the prayer. A long press resets its progress. Use the idle timer to turn the device off automatically.",
@@ -853,13 +853,133 @@
     return languages.find((lang) => lang === value) ?? "en";
   }
 
-  // src/manual.ts
+  // src/profiles.ts
   var models = [
     { id: "esp32-c3-01", name: "ESP32-C3 \xB7 1.28\u2033", shape: "round", size: "240 \xD7 240", audio: false },
     { id: "esp32-s3-touch-amoled-1-75", name: "ESP32-S3 AMOLED \xB7 1.75\u2033", shape: "round", size: "466 \xD7 466", audio: true },
-    { id: "esp32-s3-touch-amoled-1-8-portrait", name: "ESP32-S3 AMOLED \xB7 1.8\u2033", shape: "portrait", size: "368 \xD7 448", audio: true },
-    { id: "esp32-s3-touch-amoled-1-8-landscape", name: "ESP32-S3 AMOLED \xB7 1.8\u2033", shape: "landscape", size: "448 \xD7 368", audio: true }
+    { id: "esp32-s3-touch-amoled-1-8-portrait", name: "Waveshare ESP32-S3 Touch AMOLED \xB7 1.8\u2033 V2", shape: "portrait", size: "368 \xD7 448", audio: true },
+    { id: "esp32-s3-touch-amoled-1-8-landscape", name: "Waveshare ESP32-S3 Touch AMOLED \xB7 1.8\u2033 V2", shape: "landscape", size: "448 \xD7 368", audio: true }
   ];
+  function currentModel() {
+    let id = new URLSearchParams(location.search).get("device");
+    try {
+      id ??= localStorage.getItem("sr-model");
+    } catch {
+    }
+    return models.find((m) => m.id === id) ?? models[2];
+  }
+  function remember(id) {
+    try {
+      localStorage.setItem("sr-model", id);
+    } catch {
+    }
+  }
+  function preview(labels) {
+    const model = currentModel();
+    const root = document.documentElement;
+    root.dataset.shape = model.shape;
+    root.dataset.audio = String(model.audio);
+    const views = document.querySelector(".stage #view-control");
+    const picker = document.querySelector(views ? "#language-control" : "#howto-language-control");
+    const label = document.createElement("label");
+    label.className = "sr-model";
+    const caption = document.createElement("span");
+    const select = document.createElement("select");
+    select.id = "model";
+    label.append(caption, select);
+    if (views) {
+      views.closest("label").before(label);
+      const lang = new URLSearchParams(location.search).get("lang");
+      if (lang && Array.from(picker.options).some((o) => o.value === lang && !o.disabled)) picker.value = lang;
+    } else document.querySelector("main").before(label);
+    function translate() {
+      const t = labels(picker.value);
+      caption.textContent = t.device;
+      select.replaceChildren(...models.map((m) => new Option(m.name.replace("ESP32-S3 Touch ", "") + " \xB7 " + t[m.shape], m.id, false, m === model)));
+    }
+    select.onchange = () => {
+      remember(select.value);
+      const url = new URL(location.href);
+      url.searchParams.set("device", select.value);
+      url.searchParams.set("lang", picker.value);
+      location.assign(url.href);
+    };
+    picker.addEventListener("change", translate);
+    addEventListener("load", translate);
+    if (!views) new MutationObserver(translate).observe(root, { attributes: true, attributeFilter: ["lang"] });
+    translate();
+    if (model.shape !== "round") {
+      const rotations = model.shape === "portrait" ? ["0\xB0", "180\xB0", "Auto"] : ["90\xB0", "270\xB0", "Auto"];
+      document.querySelectorAll(".settings__orientation-roller span").forEach((row, i) => {
+        row.textContent = rotations[i] ?? "";
+      });
+      for (const beads of document.querySelectorAll(".beads")) {
+        const draw2 = () => layout(beads, model.shape === "portrait");
+        new MutationObserver(draw2).observe(beads, { childList: true });
+        draw2();
+      }
+    }
+    if (!model.audio || !views && !document.querySelector(".nav-stage")) return;
+    const screen2 = document.querySelector(".screen");
+    for (const key of ["audio", "auto"]) {
+      views?.add(new Option("", key), views.querySelector('option[value="intentions"]'));
+      const panel = document.createElement("div");
+      panel.className = "screen-panel sr-sound";
+      panel.dataset.screen = key;
+      panel.setAttribute("aria-hidden", "true");
+      panel.innerHTML = key === "audio" ? `<strong data-label="l059"></strong>
+       <label><span data-label="l060"></span><input type="checkbox" role="switch" checked></label>
+       <label><input type="range" min="0" max="100" value="60"><output>60%</output></label>` : `<strong data-label="l061"></strong>
+       <label><span data-label="l062"></span><input type="checkbox" role="switch"></label>
+       <label><span data-label="l063"></span><input type="checkbox" role="switch"></label>`;
+      panel.querySelectorAll("label").forEach((el2) => {
+        for (const type of ["pointerdown", "touchstart", "mousedown", "click"]) el2.addEventListener(type, (e) => e.stopPropagation());
+      });
+      const slider = panel.querySelector("[type=range]");
+      if (slider) slider.oninput = () => {
+        panel.querySelector("output").value = slider.value + "%";
+      };
+      screen2.append(panel);
+    }
+  }
+  function soundLabels(text) {
+    if (document.documentElement.dataset.audio !== "true") return;
+    for (const el2 of document.querySelectorAll(".sr-sound [data-label]")) {
+      el2.textContent = text(el2.dataset.label);
+    }
+    for (const [key, id] of [["audio", "l059"], ["auto", "l061"]]) {
+      const option = document.querySelector('#view-control option[value="' + key + '"]');
+      if (option) option.textContent = text(id);
+    }
+    const slider = document.querySelector(".sr-sound [type=range]");
+    slider?.setAttribute("aria-label", text("l059") + " (%)");
+    const bell = document.querySelector('[id$="settings2-option-haptic"]');
+    if (bell) bell.textContent = text("l064");
+  }
+  function layout(beads, portrait) {
+    const n = beads.childElementCount;
+    if (n !== 59 && n !== 22) return;
+    const w = portrait ? 368 : 448, h = portrait ? 448 : 368;
+    const scale = (x) => Math.floor(x * 368 / 240);
+    const m = scale(14), r = scale(36), a = m + r, b = w - a, c = h - a;
+    const path2 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    const arc = " A" + r + " " + r + " 0 0 1 ";
+    path2.setAttribute("d", "M" + w / 2 + " " + (h - m) + " H" + a + arc + m + " " + c + " V" + a + arc + a + " " + m + " H" + b + arc + (w - m) + " " + a + " V" + c + arc + b + " " + (h - m) + " Z");
+    const total = path2.getTotalLength(), start = h / 2 + scale(62);
+    Array.from(beads.children).forEach((el2, i) => {
+      const j = i - 1;
+      const point = n === 22 ? i === 0 ? { x: w / 2, y: (h - m + h / 2 + scale(54)) / 2 } : path2.getPointAtLength(total * ((Math.floor(j / 3) + 0.5) / 7 + (j % 3 - 1) * 13 / 360)) : i < 4 ? { x: w / 2, y: start + i * (h - m - (portrait ? scale(18) : 0) - start) / (portrait ? 3 : 4) } : path2.getPointAtLength(total * (i - 4) / 55);
+      const d = scale(i === 0 || n === 59 && (i - 4) % 11 === 0 ? 10 : 8);
+      Object.assign(el2.style, {
+        left: 100 * (point.x - d / 2) / w + "%",
+        top: 100 * (point.y - d / 2) / h + "%",
+        width: 100 * d / w + "%",
+        height: 100 * d / h + "%"
+      });
+    });
+  }
+
+  // src/manual.ts
   var dashboard = "https://drlechk.github.io/smartrosary-dashboard/";
   function chapters(model, lang) {
     const t = words(lang);
@@ -948,8 +1068,10 @@
     add("trouble", { image: "settings7", title: t("trouble"), body: t("fix") });
     return guide;
   }
-  function screenshot(row, lang) {
-    return "screens/" + lang + "/" + row.image + ".webp";
+  function screenshot(row, lang, shape = "round") {
+    const hardwareDependent = !row.link || row.image.endsWith("Title");
+    const folder = shape !== "round" && hardwareDependent ? shape + "/" : "";
+    return "screens/" + lang + "/" + folder + row.image + ".webp";
   }
   function el(tag, text) {
     const node = document.createElement(tag);
@@ -976,7 +1098,7 @@
     controls.className = "manual-tools";
     const choice = el("select");
     choice.id = "model";
-    for (const model2 of models) choice.add(new Option(model2.name + " \xB7 " + t(model2.shape), model2.id));
+    for (const model2 of models) choice.add(new Option(model2.name.replace("ESP32-S3 Touch ", "") + " \xB7 " + t(model2.shape), model2.id));
     const search = el("input");
     search.type = "search";
     search.placeholder = t("search");
@@ -987,11 +1109,11 @@
       return label;
     }
     controls.append(field("device", choice), field("search", search), field("section", jump));
-    const layout = el("div"), menu = el("nav"), content = el("div"), empty = el("p", t("nothing"));
+    const layout2 = el("div"), menu = el("nav"), content = el("div"), empty = el("p", t("nothing"));
     menu.setAttribute("aria-label", t("section"));
     empty.setAttribute("role", "status");
-    layout.className = "manual-layout";
-    layout.append(menu, content);
+    layout2.className = "manual-layout";
+    layout2.append(menu, content);
     const zoom = el("dialog"), close = el("button", t("close")), photo = el("img"), caption = el("h2");
     zoom.setAttribute("aria-label", t("enlarge"));
     close.onclick = () => zoom.close();
@@ -999,8 +1121,8 @@
       if (e.target === zoom) zoom.close();
     });
     zoom.append(close, photo, caption);
-    root.append(hero, controls, layout, empty, zoom);
-    let model = models.find((m) => m.id === params.get("device")) ?? models[0];
+    root.append(hero, controls, layout2, empty, zoom);
+    let model = currentModel();
     choice.value = model.id;
     const urlFor = (chapter) => {
       const url = new URL(location.href);
@@ -1046,7 +1168,7 @@
           const pic = el("img");
           const web = Boolean(row.link);
           pic.loading = "lazy";
-          pic.src = screenshot(row, lang);
+          pic.src = screenshot(row, lang, model.shape);
           pic.alt = row.title;
           pic.className = web ? "web-shot" : "display-shot " + model.shape;
           button.append(pic);
@@ -1080,6 +1202,7 @@
     }
     choice.onchange = () => {
       model = models.find((m) => m.id === choice.value);
+      remember(model.id);
       updateUrl(location.hash);
       choice.dispatchEvent(new Event("modelchange", { bubbles: true }));
       display();
@@ -1110,7 +1233,7 @@
     const urlFor = (file) => {
       const url = new URL(file, location.href);
       url.searchParams.set("lang", picker.value);
-      const device2 = new URLSearchParams(location.search).get("device");
+      const device2 = document.querySelector("#model")?.value;
       if (device2) url.searchParams.set("device", device2);
       return url.href;
     };
@@ -1176,4 +1299,27 @@
     enableTheme();
     setupNavigation();
   });
+  if (document.querySelector(".howto-stage,.nav-stage")) {
+    preview((lang) => {
+      const t = words(language(lang));
+      return { device: t("device"), round: t("round"), portrait: t("portrait"), landscape: t("landscape") };
+    });
+    const model = currentModel();
+    Object.assign(window, { soundLabels, profileCopy(key, lang) {
+      const t = words(language(lang));
+      if (model.audio) {
+        if (key === "audio") return { title: t("voice"), body: t("voiceHelp") };
+        if (key === "auto") return { title: t("auto"), body: t("autoHelp") };
+        if (key === "settings2") return { title: t("bell"), body: t("bellHelp") };
+        if (key === "off") return { title: t("power"), body: t("s3power") };
+        if (key === "prayer6") return { body: t("nextBead") };
+        if (key === "prayer9") return { body: t("finishPrayer") };
+      }
+      if (model.shape !== "round") {
+        if (key === "settings5") return { body: t("orientation") };
+        if (key === "plug") return { body: t("plug") };
+      }
+      return void 0;
+    } });
+  }
 })();

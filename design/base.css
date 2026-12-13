@@ -288,3 +288,58 @@ html[data-site] .sr-show-battery .battery {
   outline:2px solid #8bceff; outline-offset:3px; border-radius:3px;
   filter:drop-shadow(0 1px 3px #00132f);
 }
+
+/* The display uses the short edge as the firmware's reference length. */
+html[data-shape]:not([data-shape=round]) body .device {
+  --screen-size:calc(var(--device-size)*.74);
+  width:calc(var(--device-size)*.836); height:var(--device-size);
+  padding:calc(var(--device-size)*.048); box-sizing:border-box; margin:auto;
+  border-radius:calc(var(--device-size)*.142); aspect-ratio:auto;
+  background:linear-gradient(120deg,#515961,#171b21 38%,#272b33 92%,#48505b);
+  box-shadow:inset 0 0 0 2px #ffffff30, inset 0 0 0 5px #090e1350,0 16px 35px #0f244334;
+}
+html[data-site][data-shape=landscape] body .device {width:var(--device-size); height:calc(var(--device-size)*.836)}
+html[data-shape]:not([data-shape=round]) body .device :is(.screen,.device__bezel) {
+  padding:0; border-radius:calc(var(--device-size)*.10); aspect-ratio:auto;
+}
+html[data-shape]:not([data-shape=round]) .glass-overlay {display:none}
+html[data-site][data-shape=portrait] body .device :is(.device__knob,.device__knob-hit) {
+  top:25%; left:100%; transform:translate(-50%,-50%) rotate(90deg)
+}
+html[data-shape]:not([data-shape=round]) body .device .device__knob {
+  width:calc(var(--device-size)*.105); height:calc(var(--device-size)*.032);
+  background:linear-gradient(#89919a,#373d46 40%,#202329); box-shadow:none;
+  top:-.6%; left:30%;
+}
+html[data-site][data-shape=landscape] body .device .device__knob-hit {left:30%}
+html[data-site] .device .sr-sound {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:calc(var(--screen-size)*.052); font:500 calc(var(--screen-size)*.060)/1.15 system-ui;
+  color:#fff; text-align:center; background:#000;
+}
+.sr-sound strong {color:#ffd343; font-size:1.16em}
+.sr-sound label {width:73%; display:flex; align-items:center; gap:6%; justify-content:space-between}
+.sr-sound input {accent-color:#36aae8; cursor:pointer; padding:0; margin:0}
+.sr-sound input[type=range] {width:68%; min-width:0; touch-action:none}
+.sr-sound input[role=switch] {
+  flex:none; appearance:none; border:none; font-size:inherit; width:2.1em; height:1.1em;
+  border-radius:1em; background:radial-gradient(circle at 26% center,white 33%,transparent 36%),#555;
+}
+.sr-sound input:checked {background:radial-gradient(circle at 74% center,white 33%,transparent 36%),#087bd9}
+html[data-site][data-shape=portrait] body .device .device__knob {top:25%; left:100%}
+html[data-shape]:not([data-shape=round]) .device :is(.screen__art,.screen__bg,.screen__shade),
+html[data-shape]:not([data-shape=round]) .device .screen::after {border-radius:0}
+html[data-shape]:not([data-shape=round]) .screen__bg {background-size:cover}
+html[data-shape=portrait] .usbc-cable {transform:translateX(calc(var(--device-size)*.082))}
+
+html[data-site] body > .sr-model {
+  margin:20px auto 0; width:min(94%,600px); display:flex; justify-content:center; align-items:center;
+  font:650 14px Manrope,system-ui,sans-serif; gap:12px; color:var(--sr-ink)
+}
+.sr-model select {min-width:0; flex:1; padding:0 10px; height:44px; font:inherit; color:inherit;
+  background:var(--sr-card); border:1px solid var(--sr-line); border-radius:12px}
+html[data-audio=false] .voice-line {display:none}
+@media(max-width:620px){
+  html[data-site] body > .sr-model {width:calc(100% - 32px); flex-direction:column; gap:6px; align-items:stretch}
+  .sr-model select {flex:auto; width:100%; font-size:13px}
+}

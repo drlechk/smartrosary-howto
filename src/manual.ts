@@ -9,12 +9,8 @@ declare global {
   interface Window { SmartRosaryHowtoI18n: { dictionaries:Record<string,{tutorials:Copy}> } }
 }
 
-export const models = [
-  {id:'esp32-c3-01', name:'ESP32-C3 · 1.28″', shape:'round', size:'240 × 240', audio:false},
-  {id:'esp32-s3-touch-amoled-1-75', name:'ESP32-S3 AMOLED · 1.75″', shape:'round', size:'466 × 466', audio:true},
-  {id:'esp32-s3-touch-amoled-1-8-portrait', name:'ESP32-S3 AMOLED · 1.8″', shape:'portrait', size:'368 × 448', audio:true},
-  {id:'esp32-s3-touch-amoled-1-8-landscape', name:'ESP32-S3 AMOLED · 1.8″', shape:'landscape', size:'448 × 368', audio:true}
-] as const;
+import { models, currentModel, remember } from './profiles';
+export { models };
 type Model = typeof models[number];
 type Item = Step & { image:string; link?:string };
 type Chapter = { id:Message; items:Item[] };
@@ -71,8 +67,10 @@ export function chapters(model:Model, lang:Language):Chapter[] {
   return guide;
 }
 
-export function screenshot(row:Item,lang:Language) {
-  return 'screens/'+lang+'/'+row.image+'.webp';
+export function screenshot(row:Item,lang:Language,shape:Model['shape']='round') {
+  const hardwareDependent=!row.link || row.image.endsWith('Title');
+  const folder=shape!=='round' && hardwareDependent ? shape+'/' : '';
+  return 'screens/'+lang+'/'+folder+row.image+'.webp';
 }
 
 function el<K extends keyof HTMLElementTagNameMap>(tag:K,text?:string) {
@@ -101,7 +99,7 @@ export function manual(root:HTMLElement) {
   controls.className='manual-tools';
   const choice=el('select');
   choice.id='model';
-  for(const model of models)choice.add(new Option(model.name+' · '+t(model.shape),model.id));
+  for(const model of models)choice.add(new Option(model.name.replace('ESP32-S3 Touch ','')+' · '+t(model.shape),model.id));
   const search=el('input');
   search.type='search';
   search.placeholder=t('search');
@@ -124,7 +122,7 @@ export function manual(root:HTMLElement) {
   zoom.append(close,photo,caption);
   root.append(hero,controls,layout,empty,zoom);
 
-  let model:Model=models.find(m=>m.id===params.get('device')) ?? models[0];
+  let model:Model=currentModel();
   choice.value=model.id;
   const urlFor=(chapter:string)=>{
     const url=new URL(location.href);
@@ -170,7 +168,7 @@ export function manual(root:HTMLElement) {
         const pic=el('img');
         const web=Boolean(row.link);
         pic.loading='lazy';
-        pic.src=screenshot(row,lang);
+        pic.src=screenshot(row,lang,model.shape);
         pic.alt=row.title;
         pic.className=web?'web-shot':'display-shot '+model.shape;
         button.append(pic);
@@ -204,6 +202,7 @@ export function manual(root:HTMLElement) {
   }
   choice.onchange=()=>{
     model=models.find(m=>m.id===choice.value)!;
+    remember(model.id);
     updateUrl(location.hash);
     choice.dispatchEvent(new Event('modelchange',{bubbles:true}));
     display();

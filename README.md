@@ -100,3 +100,9 @@ Edit the TypeScript in `src/` and run `npm run compile` to refresh the checked-i
 ## License and credits
 
 Credit **SmartRosary and its contributors**. Noncommercial forks and changes are permitted with attribution. See [LICENSE](LICENSE) and [third-party credits and dependencies](README-LICENSES.md).
+
+## Device profiles
+
+Select the board and display orientation above the tutorial or in the simulator controls. A `?device=` link takes priority over a locally saved choice. The default preview is the Waveshare ESP32-S3 Touch AMOLED 1.8 V2 in portrait mode. Its firmware targets end in `-1-8-portrait` (368 × 448) or `-1-8-landscape` (448 × 368). Changing the preview does not rotate or reflash a device.
+
+On audio-capable S3 profiles, move from the individual mystery selector down to Voice and then Autoplay (swipe up twice). The controls simulate volume, speech and response mode. Listen to the samples on the [audio page](https://drlechk.github.io/smartrosary-audio/) and use the installer to transfer a compatible package. The C3 has no speech controls.

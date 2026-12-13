@@ -102,11 +102,29 @@ test('all supported models have translated steps and screenshots', async () => {
         assert.ok(items.length);
         for(const row of items) {
           assert.ok(row.title && row.body,lang+' '+row.image);
-          const path = 'dist/howto/'+ctx.manual.screenshot(row,lang);
+          const path = 'dist/howto/'+ctx.manual.screenshot(row,lang,model.shape);
+          if(row.image==='rosary' || row.image==='audio'){
+            assert.equal(path.includes('/'+model.shape+'/'),model.shape!=='round');
+          }
           assert.ok(path.startsWith('dist/howto/screens/'+lang+'/'),path);
           assert.equal(readFileSync(path).toString('ascii',8,12),'WEBP',path);
         }
       }
     }
   }
+});
+
+test('profile selection respects links, saved choice and restricted browser storage', async () => {
+  const { buildSync } = await import('esbuild');
+  const src = buildSync({entryPoints:['src/profiles.ts'],bundle:true,format:'iife',globalName:'profiles',write:false}).outputFiles[0].text;
+  const context = {URLSearchParams,location:{search:''},localStorage:{getItem(){return 'esp32-c3-01'}}};
+  const profiles = new (await import("node:vm")).Script(src+';profiles').runInNewContext(context);
+  assert.equal(profiles.currentModel().audio,false);
+  context.location.search='?device=esp32-s3-touch-amoled-1-8-landscape';
+  assert.equal(profiles.currentModel().shape,'landscape');
+  assert.equal(profiles.currentModel().audio,true);
+  context.localStorage=null;
+  context.location.search='';
+  assert.equal(profiles.currentModel().shape,'portrait');
+  profiles.remember('esp32-c3-01');
 });

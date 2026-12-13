@@ -809,7 +809,7 @@
       }
     </style>
     <link rel="stylesheet" href="../design/base.css">
-  <script defer src="../design/site.js"></script>
+
 </head>
   <body>
     <header class="howto-header sr-mast">
@@ -1129,6 +1129,7 @@
         <div class="nav-map-wrap">
           <nav class="nav-map" id="nav-map" aria-label="">
             <svg class="nav-map__lines" viewBox="0 0 174 230" preserveAspectRatio="none" aria-hidden="true">
+              <line class="voice-line" x1="14.5" y1="34.5" x2="14.5" y2="80.5"></line>
               <line x1="14.5" y1="34.5" x2="159.5" y2="34.5"></line>
               <line x1="43.5" y1="34.5" x2="43.5" y2="149.5"></line>
               <line x1="101.5" y1="11.5" x2="101.5" y2="218.5"></line>
@@ -1143,6 +1144,7 @@
       </aside>
     </main>
 
+    <script src="../design/site.js"></script>
     <script src="../mystery-title.js"></script>
     <script src="../smartrosary-language-fixtures.js"></script>
     <script src="../lang/pl.js"></script>
@@ -1208,6 +1210,13 @@
           settings5: { up: "settings4", down: "settings7" },
           settings7: { up: "settings5" },
         };
+        if (document.documentElement.dataset.audio === "true") {
+          navigationMap.mystery.down = "audio";
+          navigationMap.audio = { up: "mystery", down: "auto" };
+          navigationMap.auto = { up: "audio" };
+          screenPositions.audio = { x: -2, y: 1 };
+          screenPositions.auto = { x: -2, y: 2 };
+        }
         const wallpapers = ["pmkdus", "czestochowa", "fatima", "guadalupe", "jezus"];
         let { common, tutorial, language } = window.SmartRosaryHowtoI18n.getTutorial("nav");
         let steps = tutorial.steps;
@@ -1755,6 +1764,8 @@
         }
 
         function getCopyForKey(key) {
+          const extra = window.profileCopy(key, language);
+          if (extra) return { ...getPointCopy(key), ...extra };
           const pointCopy = getPointCopy(key);
 
           if (pointCopy) return pointCopy;
@@ -1819,6 +1830,10 @@
           return [
             { key: "wallpaper", column: 4, row: 1, action: true },
             { key: "mystery", column: 1, row: 2 },
+            ...(navigationMap.audio ? [
+              { key: "audio", column: 1, row: 3 },
+              { key: "auto", column: 1, row: 4 }
+            ] : []),
             { key: "mysteries", column: 2, row: 2 },
             { key: "rosary", column: 4, row: 2 },
             { key: "intentions", column: 5, row: 2, optional: true },
@@ -1847,6 +1862,7 @@
             const dot = document.createElement("span");
 
             button.className = "nav-map__item";
+            button.dataset.key = item.key;
             button.type = "button";
             button.style.gridColumn = String(item.column);
             button.style.gridRow = String(item.row);
@@ -1914,6 +1930,7 @@
           document.getElementById("nav-settings-option-last").textContent = getLangText("l007", "Start the rosary\nwith the last state");
           document.getElementById("nav-settings2-title").textContent = getLangText("l005", "Settings");
           document.getElementById("nav-settings2-option-haptic").textContent = getLangText("l009", "Haptic feedback\n(vibration)");
+          window.soundLabels(getLangText);
           document.getElementById("nav-settings3-title").textContent = getLangText("l005", "Settings");
           document.getElementById("nav-settings3-option-brightness").textContent = getLangText("l010", "Screen brightness");
           document.getElementById("nav-datetime-title").textContent = getLangText("l005", "Settings");

@@ -496,7 +496,7 @@
       }
     </style>
     <link rel="stylesheet" href="../design/base.css">
-  <script defer src="../design/site.js"></script>
+
 </head>
   <body>
     <header class="howto-header sr-mast">
@@ -965,6 +965,7 @@
       </aside>
     </main>
 
+    <script src="../design/site.js"></script>
     <script src="../mystery-title.js"></script>
     <script src="../smartrosary-language-fixtures.js"></script>
     <script src="../lang/pl.js"></script>
@@ -1124,7 +1125,9 @@
           currentStep = index;
           stage.dataset.step = String(index);
           title.textContent = step.title;
-          body.textContent = step.body;
+          const details = window.profileCopy(index===3?'off':'', language);
+          if (details?.title) title.textContent = details.title;
+          body.textContent = details?.body ?? step.body;
           kicker.textContent = window.SmartRosaryHowtoI18n.format(common.stepCounter, {
             current: index + 1,
             total: steps.length,

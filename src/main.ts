@@ -19,7 +19,7 @@ function setupNavigation() {
   const urlFor=(file:string)=>{
     const url=new URL(file,location.href);
     url.searchParams.set('lang',picker.value);
-    const device=new URLSearchParams(location.search).get('device');
+    const device=document.querySelector<HTMLSelectElement>('#model')?.value;
     if(device)url.searchParams.set('device',device);
     return url.href;
   };
@@ -83,3 +83,29 @@ addEventListener('DOMContentLoaded',()=>{
   enableTheme();
   setupNavigation();
 });
+
+import { preview, soundLabels, currentModel } from './profiles';
+
+if(document.querySelector('.howto-stage,.nav-stage')){
+  preview(lang=>{
+    const t=words(language(lang));
+    return {device:t('device'),round:t('round'),portrait:t('portrait'),landscape:t('landscape')};
+  });
+  const model=currentModel();
+  Object.assign(window,{soundLabels, profileCopy(key:string,lang:string){
+    const t=words(language(lang));
+    if(model.audio){
+      if(key==='audio')return {title:t('voice'),body:t('voiceHelp')};
+      if(key==='auto')return {title:t('auto'),body:t('autoHelp')};
+      if(key==='settings2')return {title:t('bell'),body:t('bellHelp')};
+      if(key==='off')return {title:t('power'),body:t('s3power')};
+      if(key==='prayer6')return {body:t('nextBead')};
+      if(key==='prayer9')return {body:t('finishPrayer')};
+    }
+    if(model.shape!=='round'){
+      if(key==='settings5')return {body:t('orientation')};
+      if(key==='plug')return {body:t('plug')};
+    }
+    return undefined;
+  }});
+}
