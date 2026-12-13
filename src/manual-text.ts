@@ -3,6 +3,67 @@ export const languages = ['en','de','pl','fr','es','pt','it','la'] as const;
 export type Language = typeof languages[number];
 type Row = readonly [string,string,string,string,string,string,string,string];
 const messages = {
+  installation: [
+    "Installation guide",
+    "Installationsanleitung",
+    "Instrukcja instalacji",
+    "Guide d’installation",
+    "Guía de instalación",
+    "Guia de instalação",
+    "Guida all’installazione",
+    "Ratio instituendi"
+  ],
+  clock: [
+    "Clock and history",
+    "Uhrzeit und Verlauf",
+    "Zegar i historia",
+    "Horloge et historique",
+    "Reloj e historial",
+    "Relógio e histórico",
+    "Orologio e cronologia",
+    "Horologium et historia"
+  ],
+  warning: [
+    "Clock warning at startup",
+    "Uhrzeitwarnung beim Start",
+    "Ostrzeżenie o czasie przy uruchamianiu",
+    "Avertissement au démarrage",
+    "Aviso de hora al arrancar",
+    "Aviso da hora ao iniciar",
+    "Avviso sull’ora all’avvio",
+    "Monitum de tempore initio"
+  ],
+  clockSync: [
+    "Tap OK. When the battery voltage drops too low the internal clock can stop. After charging, check the date and time before the next prayer. Connect the Companion app via Bluetooth and allow access. The app attempts to set the clock from your phone on connection.",
+    "Bestätige die Meldung mit „OK“. Bei zu niedriger Akkuspannung kann die interne Uhr stehen bleiben. Prüfe nach dem Laden Datum und Uhrzeit vor dem nächsten Gebet. Verbinde die Companion-App per Bluetooth und erlaube den Zugriff. Beim Verbinden versucht die App, die Uhr nach deinem Smartphone zu stellen.",
+    "Naciśnij „OK”. Gdy napięcie akumulatora jest zbyt niskie, zegar może się zatrzymać. Po naładowaniu sprawdź datę i godzinę przed kolejną modlitwą. Połącz aplikację Companion przez Bluetooth i zezwól na dostęp. Przy połączeniu aplikacja próbuje ustawić zegar według telefonu.",
+    "Touchez « OK ». Si la tension de la batterie est trop basse, l’horloge peut s’arrêter. Après la recharge, vérifiez la date et l’heure avant de prier. Connectez Companion par Bluetooth et autorisez l’accès. À la connexion, l’application tente de régler l’horloge sur celle du téléphone.",
+    "Pulsa «OK». Si baja demasiado la tensión de la batería, el reloj puede detenerse. Tras cargar, comprueba la fecha y la hora antes de rezar. Conecta Companion por Bluetooth y permite el acceso. Al conectar, la aplicación intenta sincronizar el reloj con el teléfono.",
+    "Prima «OK». Se a tensão da bateria baixar demasiado, o relógio pode parar. Após carregar, confirme a data e a hora antes de rezar. Ligue a aplicação Companion por Bluetooth e autorize o acesso. Ao ligar, a aplicação tenta sincronizar o relógio com o telefone.",
+    "Premi «OK». Se la tensione della batteria è troppo bassa l’orologio può fermarsi. Dopo la ricarica controlla data e ora prima di pregare. Collega Companion tramite Bluetooth e autorizza l’accesso. Alla connessione l’app tenta di sincronizzare l’ora con il telefono.",
+    "Preme «OK». Si vis electrica nimis exigua est, horologium consistere potest. Postquam instrumentum repletum est, ante orationem diem et horam examina. Coniunge applicationem Companion per Bluetooth et permitte accessum. Applicatio horologium cum telephono componere conatur."
+  ],
+  clockSet: [
+    "From the rosary swipe up to Settings, then continue to Date and time (4/8). Set the date and local time with the rollers and check the result. Use this method if app sync is unavailable.",
+    "Wische vom Rosenkranz nach oben zu den Einstellungen und weiter bis „Datum und Uhrzeit“ (4/8). Stelle Datum und Ortszeit mit den Rollen ein und prüfe das Ergebnis. So kannst du die Uhr auch ohne App stellen.",
+    "Na ekranie różańca przesuń palcem w górę do ustawień, a potem do daty i godziny (4/8). Ustaw datę i czas lokalny za pomocą rolek. Sprawdź wynik. Możesz to zrobić bez aplikacji.",
+    "Depuis le chapelet, balayez vers le haut jusqu’aux réglages, puis jusqu’à la date et l’heure (4/8). Réglez la date et l’heure locale avec les rouleaux et vérifiez le résultat. Cette méthode fonctionne sans l’application.",
+    "Desde el rosario, desliza hacia arriba hasta los ajustes y luego hasta la fecha y hora (4/8). Ajusta la fecha y la hora local con los rodillos y compruébalas. Puedes hacerlo sin la aplicación.",
+    "No rosário deslize para cima até às definições e depois até à data e hora (4/8). Ajuste a data e a hora local nos seletores e confirme. Também o pode fazer sem a aplicação.",
+    "Dal rosario scorri verso l’alto fino alle impostazioni, poi fino a data e ora (4/8). Regola data e ora locale con i selettori e verifica il risultato. Puoi farlo anche senza l’app.",
+    "Ab ostensorio Rosarii digitum sursum trahe ad optiones, deinde ad diem et horam (4/8). Rotulis diem et horam loci dispone et examina. Hoc etiam sine applicatione facere potes."
+  ],
+  clockHistory: [
+    "An incorrect clock can leave prayers undated or recorded at the wrong time. Setting it does not repair earlier entries. Save a backup, correct the affected records in the history editor, verify and transfer the corrected history.",
+    "Bei falscher Uhrzeit können Gebete ohne Datum oder mit falschem Zeitstempel gespeichert sein. Das Stellen der Uhr korrigiert frühere Einträge nicht. Sichere den Verlauf, berichtige die betroffenen Einträge im Verlaufseditor, prüfe sie und übertrage den korrigierten Verlauf.",
+    "Przy błędnym czasie modlitwy mogą mieć złą datę lub jej nie mieć. Ustawienie zegara nie zmienia wcześniejszych wpisów. Zapisz kopię, popraw wpisy w edytorze historii, sprawdź je i prześlij poprawioną historię.",
+    "Une horloge incorrecte peut produire des prières sans date ou mal datées. La mise à l’heure ne répare pas les entrées précédentes. Sauvegardez l’historique, corrigez les entrées dans l’éditeur, vérifiez-les et transférez l’historique corrigé.",
+    "Con la hora incorrecta, las oraciones pueden quedar sin fecha o mal fechadas. Ajustar el reloj no corrige registros anteriores. Guarda una copia, corrige las entradas en el editor del historial, revísalas y transfiere el historial corregido.",
+    "Com a hora errada as orações podem ficar sem data ou com uma data incorreta. Acertar o relógio não altera os registos anteriores. Guarde uma cópia, corrija as entradas no editor do histórico, confirme e transfira o histórico corrigido.",
+    "Con l’ora errata le preghiere possono restare senza data o avere una data sbagliata. Regolare l’orologio non corregge i dati precedenti. Salva una copia, correggi le voci nell’editor della cronologia, controlla e trasferisci la cronologia corretta.",
+    "Hora falsa orationes sine die vel die falso servari possunt. Hora emendata priora non corriguntur. Serva exemplum historiae, corrige partes in editore historiae, examina et historiam emendatam transfer."
+  ],
+
   manual: [
     "Device manual",
     "Gerätehandbuch",

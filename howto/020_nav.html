@@ -1895,6 +1895,12 @@
 
           stepTitle.textContent = copy.title;
           stepBody.textContent = copy.body;
+          if (copy.href && copy.help) {
+            const help = document.createElement('a');
+            help.href = copy.href;
+            help.textContent = copy.help + ' ↗';
+            stepBody.append(document.createElement('br'), help);
+          }
           optionalNote.textContent = tutorial.optionalNote;
           optionalNote.hidden = key !== "intentions" && key !== "intentions-list";
           historyHint.textContent = tutorial.historyHint || "Swipe left to go farther into the past, right to return toward now. Change the period between day, week, month, and year.";

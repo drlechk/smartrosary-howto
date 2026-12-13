@@ -343,3 +343,14 @@ html[data-audio=false] .voice-line {display:none}
   html[data-site] body > .sr-model {width:calc(100% - 32px); flex-direction:column; gap:6px; align-items:stretch}
   .sr-model select {flex:auto; width:100%; font-size:13px}
 }
+
+#installation article p {white-space:pre-line}
+#installation article {align-items:start}
+#installation .web-shot {max-height:440px; object-fit:contain}
+
+#nav-step-body a {display:inline-block; margin-top:8px; color:var(--sr-blue); font-weight:700}
+@media(min-width:741px) {
+  #installation article {display:block}
+  #installation article button {float:right; margin:0 0 16px 20px; width:39%}
+  #installation article::after {display:block; clear:both; content:""}
+}

@@ -147,6 +147,66 @@
   // src/manual-text.ts
   var languages = ["en", "de", "pl", "fr", "es", "pt", "it", "la"];
   var messages = {
+    installation: [
+      "Installation guide",
+      "Installationsanleitung",
+      "Instrukcja instalacji",
+      "Guide d\u2019installation",
+      "Gu\xEDa de instalaci\xF3n",
+      "Guia de instala\xE7\xE3o",
+      "Guida all\u2019installazione",
+      "Ratio instituendi"
+    ],
+    clock: [
+      "Clock and history",
+      "Uhrzeit und Verlauf",
+      "Zegar i historia",
+      "Horloge et historique",
+      "Reloj e historial",
+      "Rel\xF3gio e hist\xF3rico",
+      "Orologio e cronologia",
+      "Horologium et historia"
+    ],
+    warning: [
+      "Clock warning at startup",
+      "Uhrzeitwarnung beim Start",
+      "Ostrze\u017Cenie o czasie przy uruchamianiu",
+      "Avertissement au d\xE9marrage",
+      "Aviso de hora al arrancar",
+      "Aviso da hora ao iniciar",
+      "Avviso sull\u2019ora all\u2019avvio",
+      "Monitum de tempore initio"
+    ],
+    clockSync: [
+      "Tap OK. When the battery voltage drops too low the internal clock can stop. After charging, check the date and time before the next prayer. Connect the Companion app via Bluetooth and allow access. The app attempts to set the clock from your phone on connection.",
+      "Best\xE4tige die Meldung mit \u201EOK\u201C. Bei zu niedriger Akkuspannung kann die interne Uhr stehen bleiben. Pr\xFCfe nach dem Laden Datum und Uhrzeit vor dem n\xE4chsten Gebet. Verbinde die Companion-App per Bluetooth und erlaube den Zugriff. Beim Verbinden versucht die App, die Uhr nach deinem Smartphone zu stellen.",
+      "Naci\u015Bnij \u201EOK\u201D. Gdy napi\u0119cie akumulatora jest zbyt niskie, zegar mo\u017Ce si\u0119 zatrzyma\u0107. Po na\u0142adowaniu sprawd\u017A dat\u0119 i godzin\u0119 przed kolejn\u0105 modlitw\u0105. Po\u0142\u0105cz aplikacj\u0119 Companion przez Bluetooth i zezw\xF3l na dost\u0119p. Przy po\u0142\u0105czeniu aplikacja pr\xF3buje ustawi\u0107 zegar wed\u0142ug telefonu.",
+      "Touchez \xAB OK \xBB. Si la tension de la batterie est trop basse, l\u2019horloge peut s\u2019arr\xEAter. Apr\xE8s la recharge, v\xE9rifiez la date et l\u2019heure avant de prier. Connectez Companion par Bluetooth et autorisez l\u2019acc\xE8s. \xC0 la connexion, l\u2019application tente de r\xE9gler l\u2019horloge sur celle du t\xE9l\xE9phone.",
+      "Pulsa \xABOK\xBB. Si baja demasiado la tensi\xF3n de la bater\xEDa, el reloj puede detenerse. Tras cargar, comprueba la fecha y la hora antes de rezar. Conecta Companion por Bluetooth y permite el acceso. Al conectar, la aplicaci\xF3n intenta sincronizar el reloj con el tel\xE9fono.",
+      "Prima \xABOK\xBB. Se a tens\xE3o da bateria baixar demasiado, o rel\xF3gio pode parar. Ap\xF3s carregar, confirme a data e a hora antes de rezar. Ligue a aplica\xE7\xE3o Companion por Bluetooth e autorize o acesso. Ao ligar, a aplica\xE7\xE3o tenta sincronizar o rel\xF3gio com o telefone.",
+      "Premi \xABOK\xBB. Se la tensione della batteria \xE8 troppo bassa l\u2019orologio pu\xF2 fermarsi. Dopo la ricarica controlla data e ora prima di pregare. Collega Companion tramite Bluetooth e autorizza l\u2019accesso. Alla connessione l\u2019app tenta di sincronizzare l\u2019ora con il telefono.",
+      "Preme \xABOK\xBB. Si vis electrica nimis exigua est, horologium consistere potest. Postquam instrumentum repletum est, ante orationem diem et horam examina. Coniunge applicationem Companion per Bluetooth et permitte accessum. Applicatio horologium cum telephono componere conatur."
+    ],
+    clockSet: [
+      "From the rosary swipe up to Settings, then continue to Date and time (4/8). Set the date and local time with the rollers and check the result. Use this method if app sync is unavailable.",
+      "Wische vom Rosenkranz nach oben zu den Einstellungen und weiter bis \u201EDatum und Uhrzeit\u201C (4/8). Stelle Datum und Ortszeit mit den Rollen ein und pr\xFCfe das Ergebnis. So kannst du die Uhr auch ohne App stellen.",
+      "Na ekranie r\xF3\u017Ca\u0144ca przesu\u0144 palcem w g\xF3r\u0119 do ustawie\u0144, a potem do daty i godziny (4/8). Ustaw dat\u0119 i czas lokalny za pomoc\u0105 rolek. Sprawd\u017A wynik. Mo\u017Cesz to zrobi\u0107 bez aplikacji.",
+      "Depuis le chapelet, balayez vers le haut jusqu\u2019aux r\xE9glages, puis jusqu\u2019\xE0 la date et l\u2019heure (4/8). R\xE9glez la date et l\u2019heure locale avec les rouleaux et v\xE9rifiez le r\xE9sultat. Cette m\xE9thode fonctionne sans l\u2019application.",
+      "Desde el rosario, desliza hacia arriba hasta los ajustes y luego hasta la fecha y hora (4/8). Ajusta la fecha y la hora local con los rodillos y compru\xE9balas. Puedes hacerlo sin la aplicaci\xF3n.",
+      "No ros\xE1rio deslize para cima at\xE9 \xE0s defini\xE7\xF5es e depois at\xE9 \xE0 data e hora (4/8). Ajuste a data e a hora local nos seletores e confirme. Tamb\xE9m o pode fazer sem a aplica\xE7\xE3o.",
+      "Dal rosario scorri verso l\u2019alto fino alle impostazioni, poi fino a data e ora (4/8). Regola data e ora locale con i selettori e verifica il risultato. Puoi farlo anche senza l\u2019app.",
+      "Ab ostensorio Rosarii digitum sursum trahe ad optiones, deinde ad diem et horam (4/8). Rotulis diem et horam loci dispone et examina. Hoc etiam sine applicatione facere potes."
+    ],
+    clockHistory: [
+      "An incorrect clock can leave prayers undated or recorded at the wrong time. Setting it does not repair earlier entries. Save a backup, correct the affected records in the history editor, verify and transfer the corrected history.",
+      "Bei falscher Uhrzeit k\xF6nnen Gebete ohne Datum oder mit falschem Zeitstempel gespeichert sein. Das Stellen der Uhr korrigiert fr\xFChere Eintr\xE4ge nicht. Sichere den Verlauf, berichtige die betroffenen Eintr\xE4ge im Verlaufseditor, pr\xFCfe sie und \xFCbertrage den korrigierten Verlauf.",
+      "Przy b\u0142\u0119dnym czasie modlitwy mog\u0105 mie\u0107 z\u0142\u0105 dat\u0119 lub jej nie mie\u0107. Ustawienie zegara nie zmienia wcze\u015Bniejszych wpis\xF3w. Zapisz kopi\u0119, popraw wpisy w edytorze historii, sprawd\u017A je i prze\u015Blij poprawion\u0105 histori\u0119.",
+      "Une horloge incorrecte peut produire des pri\xE8res sans date ou mal dat\xE9es. La mise \xE0 l\u2019heure ne r\xE9pare pas les entr\xE9es pr\xE9c\xE9dentes. Sauvegardez l\u2019historique, corrigez les entr\xE9es dans l\u2019\xE9diteur, v\xE9rifiez-les et transf\xE9rez l\u2019historique corrig\xE9.",
+      "Con la hora incorrecta, las oraciones pueden quedar sin fecha o mal fechadas. Ajustar el reloj no corrige registros anteriores. Guarda una copia, corrige las entradas en el editor del historial, rev\xEDsalas y transfiere el historial corregido.",
+      "Com a hora errada as ora\xE7\xF5es podem ficar sem data ou com uma data incorreta. Acertar o rel\xF3gio n\xE3o altera os registos anteriores. Guarde uma c\xF3pia, corrija as entradas no editor do hist\xF3rico, confirme e transfira o hist\xF3rico corrigido.",
+      "Con l\u2019ora errata le preghiere possono restare senza data o avere una data sbagliata. Regolare l\u2019orologio non corregge i dati precedenti. Salva una copia, correggi le voci nell\u2019editor della cronologia, controlla e trasferisci la cronologia corretta.",
+      "Hora falsa orationes sine die vel die falso servari possunt. Hora emendata priora non corriguntur. Serva exemplum historiae, corrige partes in editore historiae, examina et historiam emendatam transfer."
+    ],
     manual: [
       "Device manual",
       "Ger\xE4tehandbuch",
@@ -853,6 +913,130 @@
     return languages.find((lang) => lang === value) ?? "en";
   }
 
+  // src/installation.ts
+  var instructions = {
+    "en": {
+      "title": "Installation guide",
+      "prepare": "Back up your history and settings before reinstalling. On a computer open the installer in Chrome or Edge, select USB and connect the board with a USB data cable. Close other serial tools.",
+      "select": "Check the model printed on the board. Under Hardware select",
+      "rect": "For the rectangular Waveshare ESP32-S3 Touch AMOLED 1.8, check for V2. Choose portrait for an upright display or landscape for a wide one. Changing orientation requires the other firmware.",
+      "round": "Use the C3 option for the round ESP32-C3 only. For the round 1.75\u2033 AMOLED select ESP32-S3 Touch AMOLED 1.75.",
+      "language": "Choose the language shown on the device. Expand Intentions to select a package or individual entries, or leave it empty. Check the selection before writing.",
+      "voice": "For speech choose Chatterbox or OmniVoice, then check the audio language and voice. Preview the recording if unsure. Wait for the audio package to load.",
+      "silent": "The C3 has no speech output. USB installation skips audio on this model.",
+      "write": "Click Connect & Upload, choose the board\u2019s serial port and connect. Check the model again and confirm Install. Erase User Data deletes stored data. Only select it for an intentional clean install after backup.",
+      "finish": "Keep the cable connected until installation completes. Restart if needed, check the language and connect the app to set the clock. If no port appears, try another data cable or USB port.",
+      "update": "Bluetooth is for an existing installation. Select the desired update, choose the correct Smart Rosary and approve access on its display."
+    },
+    "de": {
+      "title": "Installationsanleitung",
+      "prepare": "Sichere vor einer Neuinstallation Verlauf und Einstellungen. \xD6ffne den Installer am Computer in Chrome oder Edge. W\xE4hle USB, verbinde das Ger\xE4t mit einem USB-Datenkabel und schlie\xDFe andere Programme, die den Anschluss verwenden.",
+      "select": "Pr\xFCfe die Modellbezeichnung auf der Platine. W\xE4hle unter Hardware",
+      "rect": "Pr\xFCfe beim rechteckigen Waveshare ESP32-S3 Touch AMOLED 1.8 die Kennzeichnung V2. W\xE4hle \u201Eportrait\u201C f\xFCr Hochformat oder \u201Elandscape\u201C f\xFCr Querformat. F\xFCr einen Wechsel brauchst du die jeweils andere Firmware.",
+      "round": "W\xE4hle die C3-Option nur f\xFCr den runden ESP32-C3. F\xFCr das runde 1,75-Zoll-Modell w\xE4hle ESP32-S3 Touch AMOLED 1.75.",
+      "language": "W\xE4hle die Sprache f\xFCr das Ger\xE4t. \xD6ffne \u201EIntentionen\u201C und markiere bei Bedarf ein Paket oder einzelne Eintr\xE4ge. Du kannst die Auswahl leer lassen. Pr\xFCfe sie vor dem Schreiben.",
+      "voice": "W\xE4hle f\xFCr die Sprachausgabe das Audioset Chatterbox oder OmniVoice. Pr\xFCfe danach Audiosprache und Stimme. Nutze bei Bedarf die H\xF6rprobe und warte, bis das Audiopaket geladen ist.",
+      "silent": "Der C3 hat keine Sprachausgabe. Die USB-Installation \xFCberspringt bei diesem Modell die Audiodaten.",
+      "write": "Klicke auf \u201EVerbinden & Hochladen\u201C, w\xE4hle den seriellen Anschluss des Ger\xE4ts und verbinde es. Pr\xFCfe das Modell erneut und best\xE4tige \u201EInstall\u201C. \u201EErase User Data\u201C l\xF6scht gespeicherte Daten. W\xE4hle das nur f\xFCr eine bewusst vollst\xE4ndige Neuinstallation nach der Sicherung.",
+      "finish": "Lass das Kabel bis zur Erfolgsmeldung angeschlossen. Starte das Ger\xE4t bei Bedarf neu, pr\xFCfe die Sprache und verbinde die App zum Stellen der Uhr. Fehlt der Anschluss, probiere ein anderes Datenkabel oder einen anderen USB-Port.",
+      "update": "Bluetooth ist f\xFCr bereits installierte Ger\xE4te gedacht. W\xE4hle das gew\xFCnschte Update, dann den passenden Smart Rosary und best\xE4tige den Zugriff auf seinem Display."
+    },
+    "pl": {
+      "title": "Instrukcja instalacji",
+      "prepare": "Przed ponown\u0105 instalacj\u0105 zapisz kopi\u0119 historii i ustawie\u0144. Na komputerze otw\xF3rz instalator w Chrome lub Edge. Wybierz USB, pod\u0142\u0105cz urz\u0105dzenie kablem USB do transmisji danych i zamknij inne programy korzystaj\u0105ce z portu.",
+      "select": "Sprawd\u017A model na p\u0142ytce. W polu sprz\u0119tu wybierz",
+      "rect": "Na prostok\u0105tnym Waveshare ESP32-S3 Touch AMOLED 1.8 sprawd\u017A oznaczenie V2. Wybierz \u201Eportrait\u201D dla uk\u0142adu pionowego lub \u201Elandscape\u201D dla poziomego. Zmiana uk\u0142adu wymaga innej wersji oprogramowania.",
+      "round": "Opcja C3 jest tylko dla okr\u0105g\u0142ego ESP32-C3. Dla okr\u0105g\u0142ego ekranu 1,75\u2033 wybierz ESP32-S3 Touch AMOLED 1.75.",
+      "language": "Wybierz j\u0119zyk urz\u0105dzenia. Rozwi\u0144 intencje i zaznacz pakiet lub pojedyncze wpisy. Mo\u017Cesz te\u017C pozostawi\u0107 pole puste. Sprawd\u017A wyb\xF3r przed zapisem.",
+      "voice": "Aby w\u0142\u0105czy\u0107 g\u0142os, wybierz zestaw Chatterbox lub OmniVoice, a nast\u0119pnie j\u0119zyk nagra\u0144 i g\u0142os. Mo\u017Cesz ods\u0142ucha\u0107 pr\xF3bk\u0119. Zaczekaj na za\u0142adowanie pakietu.",
+      "silent": "C3 nie obs\u0142uguje mowy. Instalator USB pomija nagrania dla tego modelu.",
+      "write": "Kliknij \u201EPo\u0142\u0105cz i wgraj\u201D, wybierz port szeregowy urz\u0105dzenia i po\u0142\u0105cz si\u0119. Sprawd\u017A model i potwierd\u017A \u201EInstall\u201D. \u201EErase User Data\u201D usuwa dane. Zaznacz t\u0119 opcj\u0119 tylko przy celowej czystej instalacji po wykonaniu kopii.",
+      "finish": "Nie od\u0142\u0105czaj kabla do zako\u0144czenia instalacji. W razie potrzeby uruchom urz\u0105dzenie ponownie. Sprawd\u017A j\u0119zyk i po\u0142\u0105cz aplikacj\u0119, aby ustawi\u0107 zegar. Je\u015Bli nie ma portu, wypr\xF3buj inny kabel lub port USB.",
+      "update": "Bluetooth s\u0142u\u017Cy do aktualizacji po instalacji. Wybierz aktualizacj\u0119 i w\u0142a\u015Bciwy Smart Rosary, a nast\u0119pnie zezw\xF3l na dost\u0119p na ekranie urz\u0105dzenia."
+    },
+    "fr": {
+      "title": "Guide d\u2019installation",
+      "prepare": "Sauvegardez l\u2019historique et les r\xE9glages avant toute r\xE9installation. Sur ordinateur, ouvrez l\u2019installateur dans Chrome ou Edge, choisissez USB et branchez un c\xE2ble USB de donn\xE9es. Fermez les logiciels qui utilisent ce port.",
+      "select": "V\xE9rifiez la r\xE9f\xE9rence sur la carte. Dans la liste du mat\xE9riel, choisissez",
+      "rect": "Sur le Waveshare ESP32-S3 Touch AMOLED 1.8 rectangulaire, v\xE9rifiez la mention V2. Choisissez \xAB portrait \xBB \xE0 la verticale ou \xAB landscape \xBB \xE0 l\u2019horizontale. Changer de format n\xE9cessite l\u2019autre micrologiciel.",
+      "round": "R\xE9servez l\u2019option C3 au mod\xE8le rond ESP32-C3. Pour l\u2019\xE9cran rond de 1,75\u2033, choisissez ESP32-S3 Touch AMOLED 1.75.",
+      "language": "Choisissez la langue de l\u2019appareil. Ouvrez les intentions et s\xE9lectionnez un lot ou des entr\xE9es au choix. Vous pouvez aussi ne rien choisir. V\xE9rifiez avant d\u2019\xE9crire.",
+      "voice": "Pour la voix, choisissez Chatterbox ou OmniVoice, puis v\xE9rifiez la langue audio et la voix. \xC9coutez un extrait au besoin et attendez le chargement du lot.",
+      "silent": "Le C3 ne propose pas de synth\xE8se vocale. L\u2019installation USB ignore les donn\xE9es audio de ce mod\xE8le.",
+      "write": "Cliquez sur \xAB Connecter et t\xE9l\xE9verser \xBB, choisissez le port s\xE9rie de la carte et connectez-vous. V\xE9rifiez le mod\xE8le et confirmez \xAB Install \xBB. \xAB Erase User Data \xBB efface les donn\xE9es. R\xE9servez cette option \xE0 une installation \xE0 neuf apr\xE8s sauvegarde.",
+      "finish": "Laissez le c\xE2ble branch\xE9 jusqu\u2019\xE0 la fin. Red\xE9marrez si n\xE9cessaire, v\xE9rifiez la langue et connectez l\u2019application pour r\xE9gler l\u2019heure. Si le port manque, essayez un autre c\xE2ble ou port USB.",
+      "update": "Bluetooth sert aux mises \xE0 jour apr\xE8s installation. Choisissez la mise \xE0 jour et le bon Smart Rosary, puis autorisez l\u2019acc\xE8s sur son \xE9cran."
+    },
+    "es": {
+      "title": "Gu\xEDa de instalaci\xF3n",
+      "prepare": "Guarda una copia del historial y los ajustes antes de reinstalar. Abre el instalador en Chrome o Edge en el ordenador, elige USB y conecta un cable USB de datos. Cierra otros programas que usen el puerto.",
+      "select": "Comprueba el modelo de la placa. En la lista de hardware elige",
+      "rect": "En el Waveshare ESP32-S3 Touch AMOLED 1.8 rectangular comprueba la marca V2. Elige \xABportrait\xBB en vertical o \xABlandscape\xBB en horizontal. Para cambiar de formato se necesita el otro firmware.",
+      "round": "Usa C3 solo para el ESP32-C3 redondo. Para el modelo redondo de 1,75\u2033 elige ESP32-S3 Touch AMOLED 1.75.",
+      "language": "Elige el idioma del dispositivo. Abre las intenciones y selecciona un paquete o entradas individuales, o d\xE9jalo vac\xEDo. Revisa la selecci\xF3n antes de grabar.",
+      "voice": "Para la voz, elige Chatterbox u OmniVoice y comprueba el idioma del audio y la voz. Puedes escuchar una muestra. Espera a que se cargue el paquete.",
+      "silent": "El C3 no tiene salida de voz. La instalaci\xF3n USB omite los datos de audio en este modelo.",
+      "write": "Pulsa \xABConectar y subir\xBB, selecciona el puerto serie y con\xE9ctate. Verifica el modelo y confirma \xABInstall\xBB. \xABErase User Data\xBB borra los datos. \xDAsalo solo para una instalaci\xF3n limpia tras guardar una copia.",
+      "finish": "Mant\xE9n el cable conectado hasta que termine la instalaci\xF3n. Reinicia si hace falta, comprueba el idioma y conecta la aplicaci\xF3n para ajustar la hora. Si no aparece el puerto, prueba otro cable o puerto USB.",
+      "update": "Bluetooth permite actualizar un dispositivo ya instalado. Elige la actualizaci\xF3n y el Smart Rosary correcto y autoriza el acceso en la pantalla."
+    },
+    "pt": {
+      "title": "Guia de instala\xE7\xE3o",
+      "prepare": "Guarde uma c\xF3pia do hist\xF3rico e das defini\xE7\xF5es antes de reinstalar. No computador abra o instalador no Chrome ou Edge, escolha USB e ligue um cabo USB de dados. Feche os programas que utilizam a porta.",
+      "select": "Confirme o modelo na placa. Na lista de hardware escolha",
+      "rect": "No Waveshare ESP32-S3 Touch AMOLED 1.8 retangular confirme a indica\xE7\xE3o V2. Escolha \xABportrait\xBB na vertical ou \xABlandscape\xBB na horizontal. Para mudar de formato precisa do outro firmware.",
+      "round": "Use C3 apenas para o ESP32-C3 redondo. Para o modelo redondo de 1,75\u2033 escolha ESP32-S3 Touch AMOLED 1.75.",
+      "language": "Escolha o idioma do dispositivo. Abra as inten\xE7\xF5es e selecione um pacote ou entradas individuais, ou deixe a sele\xE7\xE3o vazia. Confirme antes de gravar.",
+      "voice": "Para a voz, escolha Chatterbox ou OmniVoice e confirme o idioma do \xE1udio e a voz. Pode ouvir uma amostra. Aguarde o carregamento do pacote.",
+      "silent": "O C3 n\xE3o tem sa\xEDda de voz. A instala\xE7\xE3o USB ignora os dados de \xE1udio neste modelo.",
+      "write": "Prima \xABConectar e enviar\xBB, selecione a porta s\xE9rie e ligue o dispositivo. Confirme o modelo e \xABInstall\xBB. \xABErase User Data\xBB apaga os dados. Use apenas numa instala\xE7\xE3o limpa ap\xF3s uma c\xF3pia de seguran\xE7a.",
+      "finish": "Mantenha o cabo ligado at\xE9 concluir. Reinicie se necess\xE1rio, confirme o idioma e ligue a aplica\xE7\xE3o para acertar o rel\xF3gio. Se n\xE3o aparecer a porta, tente outro cabo ou porta USB.",
+      "update": "O Bluetooth permite atualizar um dispositivo j\xE1 instalado. Selecione a atualiza\xE7\xE3o e o Smart Rosary correto e autorize o acesso no ecr\xE3."
+    },
+    "it": {
+      "title": "Guida all\u2019installazione",
+      "prepare": "Prima di reinstallare salva cronologia e impostazioni. Sul computer apri il programma in Chrome o Edge, scegli USB e collega un cavo USB dati. Chiudi gli altri programmi che usano la porta.",
+      "select": "Controlla il modello sulla scheda. Nell\u2019elenco dell\u2019hardware scegli",
+      "rect": "Sul Waveshare ESP32-S3 Touch AMOLED 1.8 rettangolare verifica la sigla V2. Scegli \xABportrait\xBB in verticale o \xABlandscape\xBB in orizzontale. Per cambiare orientamento serve l\u2019altro firmware.",
+      "round": "Usa C3 solo per il modello rotondo ESP32-C3. Per il modello rotondo da 1,75\u2033 scegli ESP32-S3 Touch AMOLED 1.75.",
+      "language": "Scegli la lingua del dispositivo. Apri le intenzioni e scegli un pacchetto o singole voci, oppure lascia vuota la selezione. Verifica prima di scrivere.",
+      "voice": "Per la voce scegli Chatterbox o OmniVoice, poi verifica lingua audio e voce. Puoi ascoltare un esempio. Attendi il caricamento del pacchetto.",
+      "silent": "Il C3 non ha uscita vocale. L\u2019installazione USB salta i dati audio su questo modello.",
+      "write": "Premi \xABConnetti e carica\xBB, scegli la porta seriale e connettiti. Verifica il modello e conferma \xABInstall\xBB. \xABErase User Data\xBB elimina i dati. Usalo solo per un\u2019installazione pulita dopo il backup.",
+      "finish": "Lascia collegato il cavo fino al termine. Riavvia se necessario, verifica la lingua e collega l\u2019app per regolare l\u2019ora. Se la porta non appare, prova un altro cavo o un\u2019altra porta USB.",
+      "update": "Bluetooth serve per aggiornare un dispositivo gi\xE0 configurato. Scegli l\u2019aggiornamento e lo Smart Rosary corretto, poi autorizza l\u2019accesso sullo schermo."
+    },
+    "la": {
+      "title": "Ratio instituendi",
+      "prepare": "Ante restitutionem historiam et optiones serva. In computatro aperi Chrome vel Edge, elige USB et instrumento funem USB ad data transferenda iunge. Claude alia programmata quae eodem portu utuntur.",
+      "select": "Examina exemplar in tabula. In indice instrumentorum elige",
+      "rect": "In instrumento rectangulo Waveshare ESP32-S3 Touch AMOLED 1.8 quaere notam V2. Elige \xABportrait\xBB ad situm erectum vel \xABlandscape\xBB ad transversum. Ad situm mutandum alia programmatis versio requiritur.",
+      "round": "Elige C3 solum pro ESP32-C3 rotundo. Pro instrumento rotundo 1.75\u2033 elige ESP32-S3 Touch AMOLED 1.75.",
+      "language": "Elige linguam instrumenti. Aperi intentiones et elige fasciculum aut singulas intentiones. Potes etiam nihil eligere. Ante scripturam examina.",
+      "voice": "Ad vocem audiendam elige Chatterbox vel OmniVoice, deinde linguam et vocem. Audi exemplum et exspecta dum fasciculus paratus est.",
+      "silent": "C3 voce caret. In hoc instrumento soni per USB non scribuntur.",
+      "write": "Preme bullam connexionis et transmissionis, elige portum serialem et coniunge. Confirma exemplar et \xABInstall\xBB. \xABErase User Data\xBB data delet. Hoc elige tantum ad institutionem integram post exemplar servatum.",
+      "finish": "Funem ne removeas ante finem. Si opus est, instrumentum rursus accende. Examina linguam et coniunge applicationem ad horologium ordinandum. Si portus deest, alium funem vel portum USB proba.",
+      "update": "Bluetooth ad instrumentum iam instructum renovandum adhibetur. Elige renovationem et instrumentum tuum Smart Rosary. Permitte accessum in ostensorio."
+    }
+  };
+  function installation(language2, id, name) {
+    const t = instructions[language2] ?? instructions.en;
+    const rectangular = id.startsWith("esp32-s3-touch-amoled-1-8-");
+    return {
+      title: t.title,
+      steps: [
+        t.prepare,
+        t.select + " " + name + ". " + (rectangular ? t.rect : t.round),
+        t.language,
+        id === "esp32-c3-01" ? t.silent : t.voice,
+        t.write,
+        t.finish
+      ],
+      update: t.update
+    };
+  }
+
   // src/profiles.ts
   var models = [
     { id: "esp32-c3-01", name: "ESP32-C3 \xB7 1.28\u2033", shape: "round", size: "240 \xD7 240", audio: false },
@@ -1009,6 +1193,19 @@
       { image: "onoff2", title: t("power"), body: model.audio ? t("s3power") : copy.onoff.steps[0].body + " " + copy.onoff.steps[3].body },
       { image: "charging1", title: t("charge"), body: t("plug") }
     );
+    const usbLabel = model.shape === "round" ? model.audio ? "ESP32-S3 Touch AMOLED 1.75" : "SmartRosary ESP32-C3" : "Waveshare 1.8 V2 \xB7 " + model.shape;
+    const install = installation(lang, model.id, usbLabel);
+    const setup = page("web-installer", "installer", "installHelp");
+    setup.link += "?device=" + model.id + "#installation";
+    setup.body = install.steps.map((step, i) => i + 1 + ". " + step).join("\n\n") + "\n\n" + install.update;
+    setup.image = model.audio && model.shape === "round" ? "install175" : "web-installer";
+    add("installation", setup);
+    add(
+      "clock",
+      { image: "warning", title: t("warning"), body: t("clockSync") },
+      point("datetime", t("clockSet")),
+      { ...page("history-editor", "editor", "editHelp"), body: t("clockHistory") }
+    );
     add(
       "nav",
       point("rosary", t("directions")),
@@ -1062,14 +1259,13 @@
       page("backupOptions", "components", "componentsHelp"),
       page("historyTitle", "stats", "review"),
       page("history-editor", "editor", "editHelp"),
-      page("entryOptions", "entry", "entryHelp"),
-      page("web-installer", "installer", "installHelp")
+      page("entryOptions", "entry", "entryHelp")
     );
     add("trouble", { image: "settings7", title: t("trouble"), body: t("fix") });
     return guide;
   }
   function screenshot(row, lang, shape = "round") {
-    const hardwareDependent = !row.link || row.image.endsWith("Title") || row.image === "intentions-editor";
+    const hardwareDependent = !row.link || row.image.endsWith("Title") || row.image === "intentions-editor" || row.image === "web-installer";
     const folder = shape !== "round" && hardwareDependent ? shape + "/" : "";
     return "screens/" + lang + "/" + folder + row.image + ".webp";
   }
@@ -1307,6 +1503,13 @@
     const model = currentModel();
     Object.assign(window, { soundLabels, profileCopy(key, lang) {
       const t = words(language(lang));
+      if (key === "datetime") {
+        const url = new URL("guide.html", location.href);
+        url.searchParams.set("lang", lang);
+        url.searchParams.set("device", model.id);
+        url.hash = "clock";
+        return { body: t("clockSet"), help: t("warning"), href: url.href };
+      }
       if (model.audio) {
         if (key === "audio") return { title: t("voice"), body: t("voiceHelp") };
         if (key === "auto") return { title: t("auto"), body: t("autoHelp") };

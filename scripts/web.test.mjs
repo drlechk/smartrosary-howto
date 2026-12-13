@@ -97,6 +97,10 @@ test('all supported models have translated steps and screenshots', async () => {
     for(const model of ctx.manual.models){
       const chapters = ctx.manual.chapters(model,lang);
       assert.equal(chapters.some(c=>c.id==='voice'),model.audio);
+      const setup=chapters.find(c=>c.id==='installation').items[0];
+      assert.ok(setup.link.includes('device='+model.id+'#installation'));
+      assert.equal(setup.body.includes('OmniVoice'),model.audio);
+      assert.ok(chapters.find(c=>c.id==='clock').items[1].body.includes('4/8'));
       assert.equal(new Set(chapters.map(c=>c.id)).size,chapters.length);
       for(const {items} of chapters) {
         assert.ok(items.length);

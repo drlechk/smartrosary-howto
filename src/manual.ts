@@ -1,5 +1,7 @@
 import { language, words, type Language, type Message } from './manual-text';
 
+import { installation } from './installation';
+
 type Step = { title:string; body:string };
 type Copy = {
   onoff:{steps:Step[]}; charging:{steps:Step[]}; praying:{steps:Step[]};
@@ -42,6 +44,18 @@ export function chapters(model:Model, lang:Language):Chapter[] {
   add('intro',{image:'settings7',title:model.name+' · '+model.size,body:t('modelTip')+' '+model.id},
     {image:'onoff2',title:t('power'),body:model.audio?t('s3power'):copy.onoff.steps[0]!.body+' '+copy.onoff.steps[3]!.body},
     {image:'charging1',title:t('charge'),body:t('plug')});
+  const usbLabel=model.shape==='round'
+    ? (model.audio?'ESP32-S3 Touch AMOLED 1.75':'SmartRosary ESP32-C3')
+    : 'Waveshare 1.8 V2 · '+model.shape;
+  const install=installation(lang,model.id,usbLabel);
+  const setup=page('web-installer','installer','installHelp');
+  setup.link+='?device='+model.id+'#installation';
+  setup.body=install.steps.map((step,i)=>(i+1)+'. '+step).join('\n\n')+'\n\n'+install.update;
+  setup.image=model.audio && model.shape==='round'?'install175':'web-installer';
+  add('installation',setup);
+  add('clock',{image:'warning',title:t('warning'),body:t('clockSync')},
+    point('datetime',t('clockSet')),
+    {...page('history-editor','editor','editHelp'),body:t('clockHistory')});
   add('nav',point('rosary',t('directions')),point('mysteries',t('wheel')),point('mystery'),
     {image:'wallpaper',title:copy.nav.points.wallpaper!.title,body:t('wall')});
   add('rosary',{image:'praying0',title:t('rosary'),body:t('turn')},...prayer(2,10));
@@ -62,13 +76,13 @@ export function chapters(model:Model, lang:Language):Chapter[] {
   add('maintenance',page('overviewTitle','backup','backupHelp'),page('backupOptions','components','componentsHelp'),
     page('historyTitle','stats','review'),
     page('history-editor','editor','editHelp'),
-    page('entryOptions','entry','entryHelp'),page('web-installer','installer','installHelp'));
+    page('entryOptions','entry','entryHelp'));
   add('trouble',{image:'settings7',title:t('trouble'),body:t('fix')});
   return guide;
 }
 
 export function screenshot(row:Item,lang:Language,shape:Model['shape']='round') {
-  const hardwareDependent=!row.link || row.image.endsWith('Title') || row.image==='intentions-editor';
+  const hardwareDependent=!row.link || row.image.endsWith('Title') || row.image==='intentions-editor' || row.image==='web-installer';
   const folder=shape!=='round' && hardwareDependent ? shape+'/' : '';
   return 'screens/'+lang+'/'+folder+row.image+'.webp';
 }

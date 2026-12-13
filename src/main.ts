@@ -94,6 +94,13 @@ if(document.querySelector('.howto-stage,.nav-stage')){
   const model=currentModel();
   Object.assign(window,{soundLabels, profileCopy(key:string,lang:string){
     const t=words(language(lang));
+    if(key==='datetime'){
+      const url=new URL('guide.html',location.href);
+      url.searchParams.set('lang',lang);
+      url.searchParams.set('device',model.id);
+      url.hash='clock';
+      return {body:t('clockSet'), help:t('warning'), href:url.href};
+    }
     if(model.audio){
       if(key==='audio')return {title:t('voice'),body:t('voiceHelp')};
       if(key==='auto')return {title:t('auto'),body:t('autoHelp')};
