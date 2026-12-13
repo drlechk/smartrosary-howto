@@ -68,7 +68,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
 }
 
 export function screenshot(row:Item,lang:Language,shape:Model['shape']='round') {
-  const hardwareDependent=!row.link || row.image.endsWith('Title');
+  const hardwareDependent=!row.link || row.image.endsWith('Title') || row.image==='intentions-editor';
   const folder=shape!=='round' && hardwareDependent ? shape+'/' : '';
   return 'screens/'+lang+'/'+folder+row.image+'.webp';
 }

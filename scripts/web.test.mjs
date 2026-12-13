@@ -103,7 +103,7 @@ test('all supported models have translated steps and screenshots', async () => {
         for(const row of items) {
           assert.ok(row.title && row.body,lang+' '+row.image);
           const path = 'dist/howto/'+ctx.manual.screenshot(row,lang,model.shape);
-          if(row.image==='rosary' || row.image==='audio'){
+          if(['rosary','audio','intentions-editor'].includes(row.image)){
             assert.equal(path.includes('/'+model.shape+'/'),model.shape!=='round');
           }
           assert.ok(path.startsWith('dist/howto/screens/'+lang+'/'),path);

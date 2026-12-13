@@ -1069,7 +1069,7 @@
     return guide;
   }
   function screenshot(row, lang, shape = "round") {
-    const hardwareDependent = !row.link || row.image.endsWith("Title");
+    const hardwareDependent = !row.link || row.image.endsWith("Title") || row.image === "intentions-editor";
     const folder = shape !== "round" && hardwareDependent ? shape + "/" : "";
     return "screens/" + lang + "/" + folder + row.image + ".webp";
   }
