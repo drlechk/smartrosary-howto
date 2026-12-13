@@ -78,7 +78,7 @@
       praying: {
         documentTitle: "Smart Rosary Howto: Oratio",
         panelTitle: "Oratio",
-        panelBody: "In pagina Rosarii incipe, sinistrorsum trahe ut mysterium eligas, retro trahe, deinde globulum grano post granum preme.",
+        panelBody: "In pagina Rosarii incipe, dextrorsum trahe ut mysterium eligas, retro trahe, deinde globulum grano post granum preme.",
         steps: [
           {
             title: "In pagina Rosarii incipe",
@@ -88,8 +88,8 @@
             mysterySet: 0,
           },
           {
-            title: "Sinistrorsum ad Mysteria trahe",
-            body: "Ex pagina Rosarii sinistrorsum trahe ut rotulum Mysteriorum aperias. Electio praesens est -.",
+            title: "Dextrorsum ad Mysteria trahe",
+            body: "Ex pagina Rosarii dextrorsum trahe ut rotulum Mysteriorum aperias. Electio praesens est -.",
             view: "mysteries",
             bead: 0,
             mysterySet: 0,
@@ -214,7 +214,7 @@
           wallpaper: {
             short: "Fundus",
             title: "Imaginem fundi mutare",
-            body: "Ex pagina rosarii sursum trahe. SmartRosary in pagina orationis manet et sequentem imaginem fundi servatam ostendit.",
+            body: "Ex pagina rosarii deorsum trahe. SmartRosary in pagina orationis manet et sequentem imaginem fundi servatam ostendit.",
           },
           mystery: {
             short: "Mysterium",
@@ -224,7 +224,7 @@
           mysteries: {
             short: "Mysteria",
             title: "Ordinem Mysteriorum eligere",
-            body: "Hic ordo mysteriorum eligitur, ut gaudiosa, luminosa, dolorosa vel gloriosa. Hinc deorsum trahendo statistica aperiuntur. Praesto est etiam Coronula Pacis cum 22 granis.",
+            body: "Hic ordo mysteriorum eligitur, ut gaudiosa, luminosa, dolorosa vel gloriosa. Hinc sursum trahendo statistica aperiuntur. Praesto est etiam Coronula Pacis cum 22 granis.",
           },
           rosary: {
             short: "Rosarium",
@@ -283,12 +283,12 @@
           },
           settings3: {
             short: "Opt. 4",
-            title: "Optiones 4/8: claritas screen",
+            title: "Optiones 5/8: claritas ostensorii",
             body: "Claritatem conspicui compone. Minue ad usum diuturniorem vel auge in loco claro.",
           },
           datetime: {
             short: "Opt. 5",
-            title: "Optiones 5/8: dies et tempus",
+            title: "Optiones 4/8: dies et tempus",
             body: "Diem et tempus praesens ostendit. Rotulae horologium cum navigatro in exemplo synchronizatum monstrant.",
           },
           settings4: {
@@ -310,12 +310,12 @@
         wallpaper: {
           short: "Fundus",
           title: "Imaginem fundi mutare",
-          body: "In pagina rosarii sursum trahe ut sequens imago fundi ostendatur.",
+          body: "In pagina rosarii deorsum trahe ut sequens imago fundi ostendatur.",
         },
         settings: {
           short: "Optiones",
           title: "Optiones aperire",
-          body: "In pagina rosarii deorsum trahe ut Optiones aperiantur.",
+          body: "In pagina rosarii sursum trahe ut Optiones aperiantur.",
           screenBody: "Optionem elige",
         },
         deviceInfo: {

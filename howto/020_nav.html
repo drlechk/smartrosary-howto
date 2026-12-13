@@ -812,10 +812,8 @@
   <script defer src="../design/site.js"></script>
 </head>
   <body>
-    <header class="howto-header">
-      <a class="howto-home-link" href="https://drlechk.github.io/smartrosary-dashboard/" aria-label="Smart Rosary Dashboard">
-        <img src="../smartrosary-logo.svg" alt="" /><span>Smart Rosary</span>
-      </a>
+    <header class="howto-header sr-mast">
+      <a class="howto-home-link sr-home" href="https://drlechk.github.io/smartrosary/" aria-label="Smart Rosary"><img src="../smartrosary-logo.svg" alt="" />Smart Rosary</a>
       <nav id="tutorials"></nav>
       <select id="howto-selector"></select>
       <a id="manual-link" href="guide.html">
@@ -824,9 +822,10 @@
         </svg>
         <span></span>
       </a>
+      <button id="sr-mode" type="button" hidden aria-label="Theme"></button>
       <label class="howto-language" for="howto-language-control">
         <span id="howto-language-label" style="display: none;"></span>
-        <select id="howto-language-control">
+        <select class="sr-language" id="howto-language-control">
           <option value="pl">PL</option>
           <option value="de">DE</option>
           <option value="en">EN</option>
@@ -834,9 +833,9 @@
           <option value="fr">FR</option>
           <option value="it">IT</option>
           <option value="pt">PT</option>
+          <option value="la">LA</option>
         </select>
       </label>
-    <button id="sr-mode" type="button" hidden aria-label="Theme"></button>
     </header>
 
     <main class="nav-stage" data-step="0" style="--wallpaper-opacity: 0.3">

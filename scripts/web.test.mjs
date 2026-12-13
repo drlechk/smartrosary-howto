@@ -12,6 +12,7 @@ test('release includes the theme, license, local dependencies and all entry poin
     const html = readFileSync(file,'utf8');
     assert.match(html,/design\/site\.js/);
     assert.match(html,/id="sr-mode"/);
+    assert.ok(html.includes('sr-home" href="https://drlechk.github.io/smartrosary/" aria-label="Smart Rosary"'),name);
     assert.match(html,/id="manual-link"/);
     assert.match(html,/id="tutorials"/);
     for(const [,url] of html.matchAll(/<(?:script|img|link)\b[^>]*?\s(?:src|href)="([^"]+)"/g)) {
@@ -90,7 +91,7 @@ test('all supported models have translated steps and screenshots', async () => {
   const ctx = {window:{}};
   runInNewContext(readFileSync('howto/howto-i18n.js','utf8'),ctx);
   runInNewContext(bundle.outputFiles[0].text,ctx);
-  for (const lang of ['en','pl','de','fr','pt','it','es']) {
+  for (const lang of ['en','pl','de','fr','pt','it','es','la']) {
     runInNewContext(readFileSync('howto/lang/'+lang+'.js','utf8'),ctx);
     assert.equal(ctx.manual.models.length,4);
     for(const model of ctx.manual.models){
@@ -102,6 +103,7 @@ test('all supported models have translated steps and screenshots', async () => {
         for(const row of items) {
           assert.ok(row.title && row.body,lang+' '+row.image);
           const path = 'dist/howto/'+ctx.manual.screenshot(row,lang);
+          assert.ok(path.startsWith('dist/howto/screens/'+lang+'/'),path);
           assert.equal(readFileSync(path).toString('ascii',8,12),'WEBP',path);
         }
       }

@@ -4,15 +4,15 @@ Interactive, multilingual instructional pages for SmartRosary device usage. The 
 
 [Open website](https://drlechk.github.io/smartrosary-howto/)
 
-The Smart Rosary logo opens the [dashboard](https://drlechk.github.io/smartrosary-dashboard/).
+The Smart Rosary logo opens the [product home page](https://drlechk.github.io/smartrosary/).
 
 ## Device manual
 
 The book in the tutorial header opens the [device manual](https://drlechk.github.io/smartrosary-howto/howto/guide.html?lang=en). Choose the C3, round S3, or portrait or landscape 1.8-inch S3. Share a chapter with the language, hardware ID and fragment in its URL. The four interactive tutorials remain available, including keyboard navigation and a direct screen picker.
 
-- Edit navigation and the searchable manual in TypeScript under `src/`. All seven tutorial languages use the same chapter structure and translated device-specific instructions.
+- Edit navigation and the searchable manual in TypeScript under `src/`. All eight tutorial languages (DE, EN, PL, ES, FR, IT, PT and LA) use the same chapter structure and translated device-specific instructions.
 - Device images in `howto/screens/` are illustrative captures of local previews based on firmware revision a828bf3, including simulated sound, consent and prayer states. Different display outlines illustrate orientation. They are not native hardware captures. Refresh previews and check button behavior against firmware when updating.
-- Browser screenshots use example data. Italian web screenshots and unsupported Intentions Editor languages use English. Review images for private information before committing new captures.
+- Browser screenshots use example data. Every language has its own image set. When a web tool does not support a language, a localized caption explains the controls on a capture of the English interface. Review images for private information before committing new captures.
 
 ## What is in this repository
 

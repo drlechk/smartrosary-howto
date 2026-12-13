@@ -1,7 +1,7 @@
 // Shared labels and model-specific instructions, in the order of the language picker.
-export const languages = ['en','de','pl','fr','es','pt','it'] as const;
+export const languages = ['en','de','pl','fr','es','pt','it','la'] as const;
 export type Language = typeof languages[number];
-type Row = readonly [string,string,string,string,string,string,string];
+type Row = readonly [string,string,string,string,string,string,string,string];
 const messages = {
   manual: [
     "Device manual",
@@ -11,6 +11,7 @@ const messages = {
     "Manual del dispositivo",
     "Manual do dispositivo",
     "Manuale del dispositivo",
+    "Enchiridion instrumenti",
   ],
   device: [
     "Your model",
@@ -20,6 +21,7 @@ const messages = {
     "Tu modelo",
     "O seu modelo",
     "Il tuo modello",
+    "Exemplar tuum",
   ],
   learn: [
     "Tutorials",
@@ -29,6 +31,7 @@ const messages = {
     "Tutoriales",
     "Tutoriais",
     "Guide",
+    "Institutiones",
   ],
   section: [
     "Chapter",
@@ -38,6 +41,7 @@ const messages = {
     "Capítulo",
     "Capítulo",
     "Capitolo",
+    "Caput",
   ],
   screen: [
     "Screen",
@@ -47,6 +51,7 @@ const messages = {
     "Pantalla",
     "Ecrã",
     "Schermata",
+    "Pagina",
   ],
   intro: [
     "First steps",
@@ -56,6 +61,7 @@ const messages = {
     "Primeros pasos",
     "Primeiros passos",
     "Primi passi",
+    "Initia",
   ],
   power: [
     "Power",
@@ -65,6 +71,7 @@ const messages = {
     "Encendido",
     "Ligar e desligar",
     "Accensione",
+    "Accendere et exstinguere",
   ],
   charge: [
     "Charging",
@@ -74,6 +81,7 @@ const messages = {
     "Carga",
     "Carregamento",
     "Ricarica",
+    "Accumulatorem onerare",
   ],
   nav: [
     "Navigation",
@@ -83,6 +91,7 @@ const messages = {
     "Navegación",
     "Navegação",
     "Navigazione",
+    "Navigatio",
   ],
   prayer: [
     "Prayer",
@@ -92,6 +101,7 @@ const messages = {
     "Oración",
     "Oração",
     "Preghiera",
+    "Oratio",
   ],
   rosary: [
     "Rosary",
@@ -101,6 +111,7 @@ const messages = {
     "Rosario",
     "Rosário",
     "Rosario",
+    "Rosarium",
   ],
   mercy: [
     "Divine Mercy",
@@ -110,6 +121,7 @@ const messages = {
     "Divina Misericordia",
     "Misericórdia Divina",
     "Divina Misericordia",
+    "Corona Divinae Misericordiae",
   ],
   peace: [
     "Chaplet of Peace",
@@ -119,6 +131,7 @@ const messages = {
     "Coronilla de la paz",
     "Terço da paz",
     "Corona della pace",
+    "Coronula Pacis",
   ],
   intent: [
     "Prayer intentions",
@@ -128,6 +141,7 @@ const messages = {
     "Intenciones de oración",
     "Intenções de oração",
     "Intenzioni di preghiera",
+    "Intentiones orationis",
   ],
   stats: [
     "History and statistics",
@@ -137,6 +151,7 @@ const messages = {
     "Historial y estadísticas",
     "Histórico e estatísticas",
     "Cronologia e statistiche",
+    "Historia et numeri",
   ],
   settings: [
     "Device settings",
@@ -146,6 +161,7 @@ const messages = {
     "Ajustes del dispositivo",
     "Definições do dispositivo",
     "Impostazioni del dispositivo",
+    "Optiones instrumenti",
   ],
   voice: [
     "Voice and sound",
@@ -155,6 +171,7 @@ const messages = {
     "Voz y sonido",
     "Voz e som",
     "Voce e suoni",
+    "Vox et sonus",
   ],
   web: [
     "Connection and web tools",
@@ -164,6 +181,7 @@ const messages = {
     "Conexión y herramientas web",
     "Ligação e ferramentas web",
     "Connessione e strumenti web",
+    "Conexio et instrumenta interretialia",
   ],
   maintenance: [
     "Backup and updates",
@@ -173,6 +191,7 @@ const messages = {
     "Copias y actualizaciones",
     "Cópias e atualizações",
     "Backup e aggiornamenti",
+    "Copia et renovationes",
   ],
   trouble: [
     "Troubleshooting",
@@ -182,6 +201,7 @@ const messages = {
     "Solución de problemas",
     "Resolução de problemas",
     "Risoluzione dei problemi",
+    "Difficultates solvere",
   ],
   search: [
     "Search the manual",
@@ -191,6 +211,7 @@ const messages = {
     "Buscar en el manual",
     "Pesquisar no manual",
     "Cerca nel manuale",
+    "Quaere in enchiridio",
   ],
   nothing: [
     "No matches. Try another word.",
@@ -200,6 +221,7 @@ const messages = {
     "Sin resultados. Prueba otra palabra.",
     "Sem resultados. Tente outra palavra.",
     "Nessun risultato. Prova un’altra parola.",
+    "Nihil inventum est. Aliud vocabulum proba.",
   ],
   note: [
     "Screenshots of simulated displays and web tools. The layout and available functions depend on your firmware.",
@@ -209,6 +231,7 @@ const messages = {
     "Capturas de pantallas simuladas y herramientas web. El diseño y las funciones dependen del firmware.",
     "Capturas de ecrãs simulados e ferramentas web. O aspeto e as funções dependem do firmware.",
     "Schermate simulate e strumenti web. L’aspetto e le funzioni dipendono dal firmware.",
+    "Imagines paginarum simulatarum et instrumentorum interretialium. Forma et munera a versione programmatis pendent.",
   ],
   enlarge: [
     "Enlarge",
@@ -218,6 +241,7 @@ const messages = {
     "Ampliar",
     "Ampliar",
     "Ingrandisci",
+    "Amplifica",
   ],
   close: [
     "Close",
@@ -227,6 +251,7 @@ const messages = {
     "Cerrar",
     "Fechar",
     "Chiudi",
+    "Claude",
   ],
   open: [
     "Open",
@@ -236,6 +261,7 @@ const messages = {
     "Abrir",
     "Abrir",
     "Apri",
+    "Aperi",
   ],
   portrait: [
     "Portrait",
@@ -245,6 +271,7 @@ const messages = {
     "Vertical",
     "Vertical",
     "Verticale",
+    "Ad perpendiculum",
   ],
   landscape: [
     "Landscape",
@@ -254,6 +281,7 @@ const messages = {
     "Horizontal",
     "Horizontal",
     "Orizzontale",
+    "In transversum",
   ],
   round: [
     "Round",
@@ -263,6 +291,7 @@ const messages = {
     "Redondo",
     "Redondo",
     "Rotondo",
+    "Rotundum",
   ],
   modelTip: [
     "Check the hardware ID in the dashboard before choosing firmware. Match the size and orientation shown below.",
@@ -272,6 +301,7 @@ const messages = {
     "Comprueba el identificador de hardware en el panel antes de elegir el firmware. Compara el tamaño y la orientación indicados abajo.",
     "Verifique o identificador do equipamento no painel antes de escolher o firmware. Compare o tamanho e a orientação abaixo.",
     "Prima di scegliere il firmware, controlla l’ID hardware nel pannello. Confronta dimensioni e orientamento indicati sotto.",
+    "Antequam programma eligas, indicem exemplaris in tabula inspice. Compara magnitudinem et situm cum his indiciis.",
   ],
   turn: [
     "A short press advances the prayer. A long press resets its progress. Use the idle timer to turn the device off automatically.",
@@ -281,6 +311,7 @@ const messages = {
     "Una pulsación breve avanza en la oración. Una larga reinicia el progreso. Ajusta el apagado automático por inactividad.",
     "Um toque curto avança na oração. Um toque longo reinicia o progresso. Defina o tempo para desligar por inatividade.",
     "Una pressione breve fa avanzare la preghiera. Una lunga azzera il progresso. Imposta il tempo di spegnimento per inattività.",
+    "Brevi pressione globuli ad proximum granum transis. Diutius premendo orationem ab initio repetis. Instrumentum post tempus constitutum sine usu exstinguitur.",
   ],
   s3power: [
     "Press the power key to start. Hold it for four seconds to power off. A shorter long press may reset the current prayer.",
@@ -290,6 +321,7 @@ const messages = {
     "Pulsa el botón para encender. Mantenlo cuatro segundos para apagar. Si lo sueltas antes puedes reiniciar la oración.",
     "Prima o botão para ligar. Mantenha-o premido durante quatro segundos para desligar. Soltá-lo antes pode reiniciar a oração.",
     "Premi il pulsante per accendere. Tienilo premuto per quattro secondi per spegnere. Una pressione più breve può azzerare la preghiera.",
+    "Preme globulum ad instrumentum accendendum. Ut exstinguas, quattuor secundis preme. Pressio paulo brevior orationem ad initium reducere potest.",
   ],
   plug: [
     "Connect a USB-C cable and watch the battery symbol. Disconnecting the cable can switch the device off. Press the side key to start again.",
@@ -299,6 +331,7 @@ const messages = {
     "Conecta el cable USB-C y observa la batería. Al desconectarlo, el dispositivo puede apagarse. Pulsa el botón lateral para reiniciar.",
     "Ligue o cabo USB-C e observe a bateria. O dispositivo pode desligar-se ao retirar o cabo. Volte a ligá-lo com o botão lateral.",
     "Collega il cavo USB-C e osserva la batteria. Scollegando il cavo il dispositivo può spegnersi. Riaccendilo con il pulsante laterale.",
+    "Filum USB-C insere et signum accumulatoris observa. Si instrumento detracto filo exstincto opus est, globulum lateralem preme ut iterum accendatur.",
   ],
   directions: [
     "Move your finger right to reveal the mysteries on the left. Swipe right again for the part number. From the rosary, swipe left for intentions, up for settings or down to cycle wallpapers.",
@@ -308,6 +341,7 @@ const messages = {
     "Desliza a la derecha para ver los misterios y otra vez para elegir el número. Desde el rosario, desliza a la izquierda para las intenciones, arriba para los ajustes y abajo para cambiar el fondo.",
     "Deslize para a direita para ver os mistérios e novamente para escolher o número. No rosário, deslize para a esquerda para ver intenções, para cima para as definições ou para baixo para mudar o fundo.",
     "Scorri verso destra per i misteri e di nuovo verso destra per il numero. Dal rosario scorri a sinistra per le intenzioni, in alto per le impostazioni o in basso per cambiare lo sfondo.",
+    "Dextrorsum trahe ut mysteria aperias. Iterum dextrorsum trahe ut numerum mysterii eligas. A Rosarii pagina sinistrorsum trahe ad intentiones, sursum ad optiones, deorsum ad sequentem imaginem fundi.",
   ],
   wheel: [
     "Scroll the list to center a choice. Swipe back to the rosary to see the selected title. A dash means no mystery is selected.",
@@ -317,6 +351,7 @@ const messages = {
     "Desplaza la lista para centrar la opción. Vuelve al rosario y comprueba el título. Un guion indica que no se ha seleccionado un misterio.",
     "Desloque a lista para centrar a opção. Volte ao rosário e verifique o título. Um traço significa que não foi escolhido um mistério.",
     "Scorri l’elenco fino a centrare la scelta. Torna al rosario e controlla il titolo. Il trattino indica che non è stato scelto alcun mistero.",
+    "Indicem volve donec quod eligis in medio sit. Ad Rosarium redi et titulum inspice. Lineola significat nullum mysterium electum esse.",
   ],
   mercySteps: [
     "Select Divine Mercy in the list and return to the cross. Advance through the opening prayers and five decades. After the last prayer, press once more to record the chaplet.",
@@ -326,6 +361,7 @@ const messages = {
     "Elige la Divina Misericordia y vuelve a la cruz. Avanza por las oraciones iniciales y las cinco decenas. Pulsa otra vez al finalizar para guardar la coronilla.",
     "Escolha a Divina Misericórdia e volte à cruz. Avance pelas orações iniciais e cinco dezenas. Prima novamente no fim para registar o terço.",
     "Scegli la Divina Misericordia e torna alla croce. Procedi con le preghiere iniziali e cinque decine. Premi ancora alla fine per registrare la corona.",
+    "Elige Coronam Divinae Misericordiae et ad crucem redi. Preces initiales et quinque decades percurre. Post ultimam precem iterum preme ut corona in historia servetur.",
   ],
   plan: [
     "Create an intention, add a start date, mystery and part, then save the schedule. Automatic selection follows the dates. The two intention screens appear only after an intentions package is installed.",
@@ -335,6 +371,7 @@ const messages = {
     "Añade una intención, fecha, misterio y parte. Guarda el plan. La selección automática sigue las fechas. Ambas pantallas requieren un paquete de intenciones.",
     "Adicione intenção, data, mistério e parte. Guarde o plano. A seleção automática segue as datas. Ambos os ecrãs exigem um pacote de intenções.",
     "Aggiungi intenzione, data, mistero e parte. Salva il piano. La selezione automatica segue le date. Le due schermate richiedono un pacchetto di intenzioni.",
+    "Adde intentionem, elige diem initii, mysterium et partem. Serva ordinem. Electio automatica dies sequitur. Duae paginae intentionum apparent cum fasciculus intentionum institutus est.",
   ],
   chart: [
     "Swipe up from the mystery list. Choose day, week, month or year. The history chart requires a running clock. Each decade counts as one fifth. A completed chaplet counts as one.",
@@ -344,6 +381,7 @@ const messages = {
     "Desliza hacia arriba en los misterios. Elige día, semana, mes o año. El reloj debe funcionar. Una decena cuenta como un quinto y una coronilla completa como uno.",
     "Deslize para cima nos mistérios. Escolha dia, semana, mês ou ano. O relógio tem de funcionar. Uma dezena vale um quinto e um terço completo vale um.",
     "Scorri verso l’alto dai misteri. Scegli giorno, settimana, mese o anno. L’orologio deve funzionare. Una decina vale un quinto e una corona completa vale uno.",
+    "In indice mysteriorum sursum trahe. Elige diem, hebdomadam, mensem aut annum. Horologium ad historiam requiritur. Quaelibet decas quintam partem valet, corona perfecta unam.",
   ],
   time: [
     "Set day, month, year and local time using the rollers. Check them before praying. Entries recorded without a clock remain undated until edited.",
@@ -353,6 +391,7 @@ const messages = {
     "Ajusta la fecha y hora local con los selectores y compruébalas antes de rezar. Corrige manualmente las entradas sin fecha.",
     "Acerte a data e hora local com os seletores antes de rezar. Corrija manualmente os registos sem data.",
     "Regola data e ora locale con i selettori prima di pregare. Correggi manualmente le voci senza data.",
+    "Rotulis constitue diem, mensem, annum et horam localem. Ante orationem inspice. Orationes sine tempore valido sine die manent donec corrigantur.",
   ],
   orientation: [
     "Automatic rotation stays within the orientation chosen for this firmware. Switching between portrait and landscape requires the matching firmware.",
@@ -362,6 +401,7 @@ const messages = {
     "El giro automático respeta la orientación del firmware. Para pasar de vertical a horizontal o viceversa, instala la versión correspondiente.",
     "A rotação automática respeita a orientação do firmware. Para mudar entre vertical e horizontal, instale a versão correspondente.",
     "La rotazione automatica rispetta l’orientamento del firmware. Per passare da verticale a orizzontale o viceversa serve la versione corretta.",
+    "Conversio automatica situm huius programmatis servat. Ut situm verticalem in transversum mutes vel contra, programma congruum institue.",
   ],
   wall: [
     "Swipe down from the rosary to cycle saved pictures. In the dashboard open Wallpapers, choose a file or preset, preview it and upload. If storage is full, remove an unused picture first.",
@@ -371,6 +411,7 @@ const messages = {
     "Desliza hacia abajo en el rosario para cambiar el fondo. Elige un archivo o plantilla en el panel, revisa y sube. Si no queda espacio, borra una imagen que no uses.",
     "Deslize para baixo no rosário para trocar o fundo. No painel escolha ficheiro ou modelo, confirme a pré-visualização e envie. Se faltar espaço, apague uma imagem sem uso.",
     "Scorri in basso sul rosario per cambiare sfondo. Nel pannello scegli un file o modello, verifica l’anteprima e caricalo. Se manca spazio elimina un’immagine inutilizzata.",
+    "In pagina Rosarii deorsum trahe ut imagines mutes. In tabula aperi Fundum, elige fasciculum aut exemplum, inspice et mitte. Si memoria plena est, dele prius imaginem supervacuam.",
   ],
   bell: [
     "Bell feedback",
@@ -380,6 +421,7 @@ const messages = {
     "Campana",
     "Som de sino",
     "Campanello",
+    "Sonus campanae",
   ],
   bellHelp: [
     "Use the switch and volume slider for key feedback. Voice playback silences the bell.",
@@ -389,6 +431,7 @@ const messages = {
     "Activa la campana y ajusta el volumen. La voz activa silencia la campana.",
     "Ative o sino e ajuste o volume. A voz ativa silencia o sino.",
     "Attiva il campanello e regola il volume. La voce attiva disattiva il campanello.",
+    "Sonum confirmationis activa et magnitudinem soni tempera. Dum vox activa est, campana tacet.",
   ],
   voiceHelp: [
     "From the part selector swipe up to the voice screen. Enable speech and set the volume. Install a matching audio set if no voice is available.",
@@ -398,6 +441,7 @@ const messages = {
     "Desliza hacia arriba desde el número del misterio. Activa la voz y ajusta el volumen. Si falta la voz, instala un paquete de audio.",
     "Deslize para cima a partir do número do mistério. Ative a voz e ajuste o volume. Se faltar a voz, instale o pacote de áudio.",
     "Dal numero del mistero scorri verso l’alto. Attiva la voce e regola il volume. Se manca, installa un pacchetto audio.",
+    "A pagina numeri mysterii sursum trahe. Vocem activa et sonum tempera. Si vox deest, fasciculum sonorum aptum institue.",
   ],
   auto: [
     "Autoplay and responses",
@@ -407,6 +451,7 @@ const messages = {
     "Reproducción automática y respuestas",
     "Reprodução automática e respostas",
     "Riproduzione automatica e risposte",
+    "Reproductio automatica et oratio alterna",
   ],
   autoHelp: [
     "Swipe up again. Autoplay advances after the recording. Response mode leaves space for your part. With autoplay off, press the key to continue.",
@@ -416,6 +461,7 @@ const messages = {
     "Desliza de nuevo hacia arriba. El modo automático avanza tras el audio. El alternado deja tiempo para responder. En manual pulsa para continuar.",
     "Deslize novamente para cima. O modo automático avança após a gravação. O alternado dá tempo para responder. No manual, prima para continuar.",
     "Scorri ancora verso l’alto. La modalità automatica avanza dopo l’audio. Quella alternata lascia spazio alla risposta. In manuale premi per continuare.",
+    "Iterum sursum trahe. Reproductio automatica post vocem procedit. Oratio alterna spatium responsioni relinquit. Si functio automatica vacat, globulum preme ut pergas.",
   ],
   listen: [
     "Preview a voice",
@@ -425,6 +471,7 @@ const messages = {
     "Escuchar una voz",
     "Ouvir uma voz",
     "Ascolta una voce",
+    "Vocem audi",
   ],
   listenHelp: [
     "Choose the set, language and voice. Search by file, prayer or text. Expand the text and play the clip before selecting the same package in the installer.",
@@ -434,6 +481,7 @@ const messages = {
     "Elige conjunto, idioma y voz. Busca por archivo, oración o texto. Muestra el texto y escucha antes de elegir el mismo paquete en el instalador.",
     "Escolha conjunto, língua e voz. Pesquise por ficheiro, oração ou texto. Veja o texto e ouça antes de escolher o mesmo pacote no instalador.",
     "Scegli raccolta, lingua e voce. Cerca per file, preghiera o testo. Leggi il testo e ascolta prima di scegliere lo stesso pacchetto nel programma di installazione.",
+    "Elige seriem, linguam et vocem. Quaere nomen fasciculi, precem aut verba. Aperi textum et audi vocem. Deinde eundem fasciculum in instrumento institutionis elige.",
   ],
   connect: [
     "Connect over Bluetooth",
@@ -443,15 +491,17 @@ const messages = {
     "Conexión Bluetooth",
     "Ligação Bluetooth",
     "Connessione Bluetooth",
+    "Per Bluetooth coniungere",
   ],
   connectHelp: [
-    "Turn the rosary on. In a Web Bluetooth browser, open Dashboard, press Connect and select the name shown on the information screen. Confirm the request on the rosary. Refresh reads the current data. Disconnect before switching tools.",
-    "Schalte den Rosenkranz ein. Öffne das Dashboard in einem Browser mit Web Bluetooth. Klicke auf „Verbinden“, wähle den Namen der Geräteinfo und bestätige am Rosenkranz. „Aktualisieren“ liest die Daten neu ein. Trenne die Verbindung vor dem Wechsel zu einem anderen Dienst.",
-    "Włącz różaniec. Otwórz panel w przeglądarce z Web Bluetooth. Kliknij Połącz, wybierz nazwę z informacji o urządzeniu i potwierdź na różańcu. Odśwież pobiera dane. Rozłącz przed zmianą narzędzia.",
-    "Allumez le rosaire. Ouvrez le tableau de bord avec Web Bluetooth. Cliquez sur Connecter, choisissez le nom affiché dans les informations et confirmez sur le rosaire. Actualisez les données. Déconnectez avant de changer d’outil.",
-    "Enciende el rosario. Abre el panel con Web Bluetooth, pulsa Conectar, elige el nombre de la pantalla de información y confirma en el rosario. Actualiza los datos y desconecta antes de cambiar de herramienta.",
-    "Ligue o rosário. Abra o painel num navegador com Web Bluetooth, prima Ligar, escolha o nome do ecrã de informação e confirme no rosário. Atualize os dados e desligue antes de mudar de ferramenta.",
-    "Accendi il rosario. Apri il pannello con Web Bluetooth, premi Connetti, scegli il nome indicato nelle informazioni e conferma sul rosario. Aggiorna i dati e disconnetti prima di cambiare strumento.",
+    "Turn the rosary on. In a Web Bluetooth browser, open Dashboard, press Connect and select the name shown on the information screen. Confirm the request on the rosary. Refresh reads the current data. Disconnect before switching tools. Use the same button to disconnect.",
+    "Schalte den Rosenkranz ein. Öffne das Dashboard in einem Browser mit Web Bluetooth. Klicke auf „Verbinden“, wähle den Namen der Geräteinfo und bestätige am Rosenkranz. „Aktualisieren“ liest die Daten neu ein. Trenne die Verbindung vor dem Wechsel zu einem anderen Dienst. Zum Trennen drückst du dieselbe Taste.",
+    "Włącz różaniec. Otwórz panel w przeglądarce z Web Bluetooth. Kliknij Połącz, wybierz nazwę z informacji o urządzeniu i potwierdź na różańcu. Odśwież pobiera dane. Rozłącz przed zmianą narzędzia. Aby się rozłączyć, naciśnij ten sam przycisk.",
+    "Allumez le rosaire. Ouvrez le tableau de bord avec Web Bluetooth. Cliquez sur Connecter, choisissez le nom affiché dans les informations et confirmez sur le rosaire. Actualisez les données. Déconnectez avant de changer d’outil. Utilisez le même bouton pour vous déconnecter.",
+    "Enciende el rosario. Abre el panel con Web Bluetooth, pulsa Conectar, elige el nombre de la pantalla de información y confirma en el rosario. Actualiza los datos y desconecta antes de cambiar de herramienta. Usa el mismo botón para desconectar.",
+    "Ligue o rosário. Abra o painel num navegador com Web Bluetooth, prima Ligar, escolha o nome do ecrã de informação e confirme no rosário. Atualize os dados e desligue antes de mudar de ferramenta. Use o mesmo botão para desligar.",
+    "Accendi il rosario. Apri il pannello con Web Bluetooth, premi Connetti, scegli il nome indicato nelle informazioni e conferma sul rosario. Aggiorna i dati e disconnetti prima di cambiare strumento. Usa lo stesso pulsante per disconnetterti.",
+    "Accende Rosarium. Aperi tabulam in navigatro quod Web Bluetooth sustinet. Elige Coniunge, deinde nomen instrumenti, et in Rosario confirma. Renova ut data iterum legas. Eodem globulo solve conexionem antequam aliud instrumentum adeas.",
   ],
   remote: [
     "Remote control",
@@ -461,6 +511,7 @@ const messages = {
     "Control remoto",
     "Controlo remoto",
     "Telecomando",
+    "Moderamen remotum",
   ],
   remoteHelp: [
     "Open Remote and confirm access if prompted. Use the arrows for the neighboring screen and the center button for the next bead. Touch input depends on firmware support.",
@@ -470,6 +521,7 @@ const messages = {
     "Abre el control remoto y confirma el acceso. Las flechas cambian la pantalla y el centro avanza una cuenta. El tacto depende del firmware.",
     "Abra o controlo remoto e confirme o acesso. As setas mudam o ecrã e o centro avança uma conta. O toque depende do firmware.",
     "Apri il telecomando e conferma l’accesso. Le frecce cambiano schermata e il centro avanza di un grano. Il tocco dipende dal firmware.",
+    "Aperi moderamen remotum et, si rogatus es, permitte. Sagittis ad paginas vicinas transis, medio globulo ad proximum granum. Usus tactus a programmate pendet.",
   ],
   config: [
     "Open Settings to review device options and paired apps. Remove only an app you recognize. Pair it again to restore access.",
@@ -479,6 +531,7 @@ const messages = {
     "Revisa los ajustes y las aplicaciones vinculadas. Elimina solo la vinculación deseada. Vuelve a vincular para recuperar el acceso.",
     "Reveja as definições e aplicações emparelhadas. Remova apenas a ligação desejada. Volte a emparelhar para recuperar o acesso.",
     "Controlla impostazioni e app associate. Rimuovi solo l’associazione desiderata. Associa di nuovo per ripristinare l’accesso.",
+    "Aperi Optiones ut instrumentum et applicationes coniunctas videas. Tantum coniunctionem electam remove. Iterum coniunge ut aditum restituas.",
   ],
   editor: [
     "Edit prayer history",
@@ -488,6 +541,7 @@ const messages = {
     "Editar el historial",
     "Editar histórico",
     "Modifica cronologia",
+    "Historiam corrigere",
   ],
   editHelp: [
     "Open history.bin locally or connect. Save the original first. Sort by column, edit or delete a record, then download the copy. Upload replaces device history at the start of the transfer. Keep the connection open until confirmation.",
@@ -497,6 +551,7 @@ const messages = {
     "Abre history.bin o conecta el dispositivo. Guarda el original. Ordena por columnas, edita o elimina registros y descarga la copia. La carga reemplaza el historial desde el inicio. Espera la confirmación.",
     "Abra history.bin ou ligue o dispositivo. Guarde o original. Ordene por coluna, edite ou apague registos e transfira a cópia. O envio substitui o histórico logo no início. Aguarde confirmação.",
     "Apri history.bin o connetti il dispositivo. Salva l’originale. Ordina per colonna, modifica o elimina voci e scarica la copia. L’invio sostituisce la cronologia fin dall’inizio. Attendi la conferma.",
+    "Aperi history.bin in computatro vel instrumentum coniunge. Exemplar primum serva. Ordina per titulos columnarum, corrige vel dele et copiam depone. Missio historiam instrumenti iam ab initio substituit. Confirmationem exspecta.",
   ],
   backup: [
     "Back up and restore",
@@ -506,6 +561,7 @@ const messages = {
     "Guardar y restaurar",
     "Guardar e restaurar",
     "Salva e ripristina",
+    "Copiam servare et restituere",
   ],
   backupHelp: [
     "In Overview, back up all data before a reset or update. Keep the file. To restore, choose the saved file, review the data and confirm. Refresh to check the result. Reset erases data.",
@@ -515,6 +571,7 @@ const messages = {
     "Guarda todos los datos desde la vista general antes de actualizar o reiniciar de fábrica. Conserva el archivo. Para restaurar, selecciónalo, revisa y confirma. Actualiza para comprobar. El restablecimiento borra datos.",
     "Guarde tudo na visão geral antes de atualizar ou repor. Conserve o ficheiro. Para restaurar, selecione-o, verifique e confirme. Atualize para conferir. A reposição apaga os dados.",
     "Salva tutti i dati dal riepilogo prima di aggiornare o ripristinare. Conserva il file. Per recuperare i dati, selezionalo, verifica e conferma. Aggiorna per controllare. Il reset cancella i dati.",
+    "Ante renovationem aut restitutionem omnium rerum copiam in Conspectu serva. Ad restituendum elige fasciculum, inspice data et confirma. Renova et exitum inspice. Repositio data delet.",
   ],
   installer: [
     "Firmware and content",
@@ -524,6 +581,7 @@ const messages = {
     "Firmware y contenido",
     "Firmware e conteúdos",
     "Firmware e contenuti",
+    "Programmata instituere",
   ],
   installHelp: [
     "Choose USB with a data cable or Bluetooth where available. Confirm the detected model and read the release notes. Choose the firmware or a language, intentions or wallpaper package. Keep power and connection steady until completion. After restart check the version in Device info.",
@@ -533,6 +591,7 @@ const messages = {
     "Elige USB con cable de datos o Bluetooth si está disponible. Comprueba el modelo y las notas. Selecciona firmware, idioma, intenciones o fondos. Mantén alimentación y conexión. Tras reiniciar comprueba la versión.",
     "Escolha USB com cabo de dados ou Bluetooth se disponível. Confirme o modelo e as notas de versão. Selecione firmware, idioma, intenções ou fundos. Mantenha alimentação e ligação. Após reiniciar confirme a versão.",
     "Scegli USB con cavo dati o Bluetooth se disponibile. Controlla modello e note di rilascio. Seleziona firmware, lingua, intenzioni o sfondi. Mantieni alimentazione e connessione. Dopo il riavvio controlla la versione.",
+    "Elige USB cum filo datorum vel, si licet, Bluetooth. Inspice exemplar et notas versionis. Elige programma aut fasciculum linguae, intentionum vel imaginum. Serva electricitatem et conexionem usque ad finem. Post initium novum versionem inspice.",
   ],
   fix: [
     "If no device appears, wake it, close other connections and check browser permissions. If a transfer stops, reconnect and check the version or file before repeating. Never guess a model when detection fails.",
@@ -542,6 +601,7 @@ const messages = {
     "Si no aparece el dispositivo, enciéndelo, cierra otras conexiones y revisa los permisos. Tras un corte, reconecta y comprueba la versión o archivo antes de repetir. No adivines el modelo.",
     "Se não aparecer, ligue o dispositivo, feche outras ligações e verifique as permissões. Após uma interrupção volte a ligar e confira a versão ou ficheiro. Não adivinhe o modelo.",
     "Se il dispositivo non appare, accendilo, chiudi le altre connessioni e verifica i permessi. Dopo un’interruzione riconnetti e controlla la versione o il file. Non indovinare il modello.",
+    "Si nullum instrumentum apparet, accende illud, solve alias conexiones et permissiones navigatri inspice. Post interruptionem iterum coniunge et versionem vel fasciculum inspice antequam repetas. Si exemplar non agnoscitur, noli conicere.",
   ],
   language: [
     "Language",
@@ -550,6 +610,7 @@ const messages = {
     "Langue",
     "Idioma",
     "Idioma",
+    "Lingua",
     "Lingua",
   ],
   averages: [
@@ -560,6 +621,7 @@ const messages = {
     "Compara en el panel la duración media por cuenta, decena y rosario. Actualiza después de rezar.",
     "Compara no painel a duração média por conta, dezena e rosário. Atualiza após a oração.",
     "Confronta nella dashboard la durata media per grano, decina e rosario. Aggiorna dopo la preghiera.",
+    "In tabula compara tempus medium grani, decadis et Rosarii. Renova post orationem.",
   ],
   review: [
     "Open History in the dashboard. Check dates and colours for each mystery before editing the file.",
@@ -569,6 +631,7 @@ const messages = {
     "Abre el historial en el panel. Comprueba las fechas y colores de los misterios antes de editar el archivo.",
     "Abre o histórico no painel. Confirma as datas e as cores dos mistérios antes de editar o ficheiro.",
     "Apri la cronologia nella dashboard. Controlla date e colori dei misteri prima di modificare il file.",
+    "Aperi historiam in tabula. Antequam fasciculum corrigas, dies et colores mysteriorum inspice.",
   ],
   transfer: [
     "Send the plan from the Intentions Editor over Bluetooth. Disconnect, then connect in the dashboard. Open Intentions, review dates and parts and save any changes. With automatic selection the latest start date up to today wins.",
@@ -578,6 +641,7 @@ const messages = {
     "Envía el plan desde el editor de intenciones por Bluetooth. Desconecta y vuelve a conectar en el panel. Revisa las fechas y partes en Intenciones y guarda los cambios. La selección automática toma la última fecha de inicio hasta hoy inclusive.",
     "Envia o plano pelo editor de intenções via Bluetooth. Desliga e volta a ligar no painel. Confirma as datas e as partes nas intenções e guarda as alterações. A seleção automática usa a última data de início até hoje inclusive.",
     "Invia il piano dall’editor delle intenzioni via Bluetooth. Disconnetti e ricollega nella dashboard. Controlla date e parti nelle intenzioni e salva le modifiche. La selezione automatica usa l’ultima data di inizio fino a oggi incluso.",
+    "Mitte ordinem ex editore intentionum per Bluetooth. Solve conexionem et iterum coniunge in tabula. Inspice dies ac partes et serva mutationes. Electio automatica ultimum diem initii usque ad hodiernum diem eligit.",
   ],
   nextBead: [
     "Advance through the ten small beads. When voice playback is active, wait for the recording to end.",
@@ -587,6 +651,7 @@ const messages = {
     "Avanza por las diez cuentas pequeñas. Con la voz activada, espera al final de cada grabación.",
     "Avança pelas dez contas pequenas. Com a voz ativa, espera pelo fim de cada gravação.",
     "Avanza lungo i dieci grani piccoli. Se la voce è attiva, attendi la fine di ogni registrazione.",
+    "Per decem grana parva procede. Si vox activa est, finem cuiusque vocis exspecta.",
   ],
   finishPrayer: [
     "Press once more to finish the rosary. Check the completed prayer in History.",
@@ -596,6 +661,7 @@ const messages = {
     "Pulsa otra vez para terminar el rosario. Comprueba la oración en el historial.",
     "Prime novamente para terminar o rosário. Confirma a oração no histórico.",
     "Premi di nuovo per finire il rosario. Controlla la preghiera nella cronologia.",
+    "Iterum preme ut Rosarium absolvas. Inspice orationem perfectam in historia.",
   ],
   components: [
     "Choose backup contents",
@@ -605,6 +671,7 @@ const messages = {
     "Contenido de la copia",
     "Conteúdo da cópia",
     "Contenuto del backup",
+    "Quae in copia serventur",
   ],
   componentsHelp: [
     "Select statistics and settings, history and any available intention data. Confirm and check the downloaded ZIP. When restoring, select only what you want to replace. Reset clears the selected data permanently.",
@@ -614,6 +681,7 @@ const messages = {
     "Marca estadísticas y ajustes, historial e intenciones disponibles. Confirma y comprueba el ZIP descargado. Restaura solo los datos que quieras sustituir. El reinicio de datos borra la selección de forma permanente.",
     "Seleciona estatísticas e definições, histórico e intenções disponíveis. Confirma e verifica o ZIP transferido. Restaura apenas os dados a substituir. A reposição elimina definitivamente os dados selecionados.",
     "Seleziona statistiche e impostazioni, cronologia e intenzioni disponibili. Conferma e controlla lo ZIP scaricato. Ripristina solo i dati da sostituire. Il reset elimina definitivamente i dati selezionati.",
+    "Elige numeros et optiones, historiam et intentiones praesentes. Confirma et inspice fasciculum ZIP receptum. Restitue tantum quae substituere vis. Repositio res electas omnino delet.",
   ],
   entry: [
     "Correct a record",
@@ -623,6 +691,7 @@ const messages = {
     "Corregir un registro",
     "Corrigir um registo",
     "Correggere una voce",
+    "Orationem scriptam emendare",
   ],
   entryHelp: [
     "Choose Edit. Set the local date and time, prayer, part and intention flag. For an undated entry check the proposed time before saving. Save the changes to a file or transfer them back to the device.",
@@ -632,6 +701,7 @@ const messages = {
     "Selecciona Editar. Ajusta la fecha y hora locales, oración, parte y casilla de intención. Si falta la fecha, revisa la hora propuesta. Guarda los cambios en un archivo o envíalos al dispositivo.",
     "Seleciona Editar. Define a data e hora locais, a oração, a parte e a opção de intenção. Se faltar a data, verifica a hora sugerida. Guarda as alterações num ficheiro ou envia-as para o dispositivo.",
     "Scegli Modifica. Imposta data e ora locali, preghiera, parte e casella dell’intenzione. Se manca la data, verifica l’ora proposta. Salva le modifiche in un file o inviale al dispositivo.",
+    "Elige Emenda. Constitue diem et horam localem, orationem, partem et signum intentionis. Si dies deest, horam propositam inspice. Serva mutationes in fasciculo vel ad instrumentum mitte.",
   ],
 } satisfies Record<string,Row>;
 

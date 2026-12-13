@@ -72,9 +72,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
 }
 
 export function screenshot(row:Item,lang:Language) {
-  const fallback = lang==='it'||(row.image==='intentions-editor'&&!['en','de','pl'].includes(lang));
-  const folder = row.link && fallback ? 'en' : lang;
-  return 'screens/'+folder+'/'+row.image+'.webp';
+  return 'screens/'+lang+'/'+row.image+'.webp';
 }
 
 function el<K extends keyof HTMLElementTagNameMap>(tag:K,text?:string) {
