@@ -174,7 +174,6 @@ html[data-site] body .deploy-footer {color:var(--sr-muted);font:500 13px/1.6 Man
   #howto-selector {display:block; max-width:260px; margin-right:auto}
 }
 @media(max-width:900px){
-  html[data-site] body .howto-stage {grid-template-areas:"step" "device" "controls";grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto; padding:20px 5%; row-gap:18px}
   html[data-site] body :is(.howto-panel,.howto-card) {justify-self:center; max-width:540px}
   .manual-layout {display:block}
   .manual-layout nav {display:none}
@@ -186,7 +185,7 @@ html[data-site] body .deploy-footer {color:var(--sr-muted);font:500 13px/1.6 Man
   html[data-site] body .howto-header a {padding:0; justify-content:center; min-width:38px}
   .howto-header a span {display:none}
   html[data-site] body .howto-header select {padding:0 5px}
-  .manual-hero {padding:22px 0 12px}
+  .manual-hero {padding:24px 0 12px}
   .manual-layout article {grid-template-columns:1fr; padding:16px; gap:16px}
   .manual-layout .web-shot {max-width:380px}
   #manual {font-size:15px}
@@ -201,9 +200,9 @@ html[data-site] body .howto-stage .howto-panel button:disabled {
 @media(max-width:920px){
   html[data-site] body .howto-stage {
     grid-template-areas:"step" "device" "controls";grid-template-columns:minmax(0,1fr);
-    grid-template-rows:auto auto auto; padding:20px 5%; row-gap:18px; align-content:start;
+    grid-template-rows:auto auto auto; padding:24px 5% 20px; row-gap:18px; align-content:start;
   }
-  html[data-site] body .howto-stage .howto-card {padding:16px}
+  html[data-site] body .howto-stage .howto-card {padding:16px; transform:none}
   html[data-site] body .howto-stage .howto-card h1 {font-size:23px}
   html[data-site] body .howto-stage .howto-card p {font-size:14px}
 }
