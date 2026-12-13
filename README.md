@@ -16,7 +16,7 @@ Interactive, multilingual instructional pages for SmartRosary device usage. The 
 
 ## Local development
 
-There is no package install or build step documented. Serve the repository locally:
+Serve the repository locally:
 
 ```sh
 python3 -m http.server 8000
@@ -68,8 +68,21 @@ the mockups and how-to repositories.
 
 ## Validation
 
-Check each tutorial page in a browser after content, layout, or fixture changes. There is no automated test command documented for this repository.
+Check each tutorial page in a browser after content, layout, or fixture changes. Run the automated checks described under Web release.
 
-## License
+## Web release
 
-This repository is licensed under the PolyForm Noncommercial License 1.0.0. See `LICENSE`.
+Use Node.js 22 or newer and npm.
+
+```sh
+npm ci
+npm run build
+npm test
+python3 -m http.server 8080 --directory dist
+```
+
+Edit the TypeScript in `src/` and run `npm run compile` to refresh the checked-in browser entry for direct source hosting. The build checks that it matches and stages only public assets in `dist/`. The workflow runs on main pushes, v-prefixed tags, published releases and manual dispatch. GitHub Pages publishes the generated site.
+
+## License and credits
+
+Credit **SmartRosary and its contributors**. Noncommercial forks and changes are permitted with attribution. See [LICENSE](LICENSE) and [third-party credits and dependencies](README-LICENSES.md).

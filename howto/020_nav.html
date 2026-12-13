@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html data-site="howto" lang="pl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -808,7 +808,9 @@
         }
       }
     </style>
-  </head>
+    <link rel="stylesheet" href="../design/base.css">
+  <script defer src="../design/site.js"></script>
+</head>
   <body>
     <header class="howto-header">
       <a class="howto-home-link" href="https://drlechk.github.io/smartrosary/" aria-label="SmartRosary website">
@@ -832,6 +834,7 @@
           <option value="pt">PT</option>
         </select>
       </label>
+    <button id="sr-mode" type="button" hidden aria-label="Theme"></button>
     </header>
 
     <main class="nav-stage" data-step="0" style="--wallpaper-opacity: 0.3">
