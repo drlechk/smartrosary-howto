@@ -14,7 +14,7 @@ The book in the tutorial header opens the [device manual](https://drlechk.github
 - Device images in `howto/screens/` are illustrative captures of local previews based on firmware revision a828bf3, including simulated sound, consent and prayer states. Different display outlines illustrate orientation. They are not native hardware captures. Refresh previews and check button behavior against firmware when updating.
 - Browser screenshots use example data. Every language has its own image set. When a web tool does not support a language, a localized caption explains the controls on a capture of the English interface. Review images for private information before committing new captures.
 
-In the interactive lessons, `src/connectors.ts` routes horizontal and vertical guides around the case. The charging lesson marks the battery separately so the line stays off the display.
+In the interactive lessons, `src/connectors.ts` routes horizontal and vertical guides. The charging lesson approaches the battery from the side with clearance around the power button.
 
 ## What is in this repository
 

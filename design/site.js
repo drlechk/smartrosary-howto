@@ -47,18 +47,21 @@
     const battery = target.matches(".battery");
     const knob = device.querySelector(".device__knob")?.getBoundingClientRect();
     const x = end.left + end.width / 2;
-    const y = battery ? (knob?.top ?? body.top) - 5 : end.top;
+    const y = battery ? end.top + end.height / 2 : end.top;
+    const approach = battery && knob ? knob.right + 26 : x;
     device.classList.toggle("sr-show-battery", battery);
     const point = (a, b) => new DOMPoint(a, b).matrixTransform(matrix);
     const tip = point(x, y);
+    const corner = point(approach, y);
+    const finish = battery ? `H${point(end.right + 5, y).x}` : "";
     if (box.bottom <= body.top) {
-      const start = point(Math.max(box.left + 16, Math.min(box.right - 16, x)), box.bottom);
-      const bend = point(x, (box.bottom + Math.min(y, body.top)) / 2);
-      path.setAttribute("d", `M${start.x} ${start.y} V${bend.y} H${tip.x} V${tip.y}`);
+      const start = point(Math.max(box.left + 16, Math.min(box.right - 16, approach)), box.bottom);
+      const bend = point(approach, (box.bottom + Math.min(y, body.top)) / 2);
+      path.setAttribute("d", `M${start.x} ${start.y} V${bend.y} H${corner.x} V${tip.y}${finish}`);
     } else {
       const start = point(box.left, box.top + Math.min(40, box.height / 2));
-      const bend = point((body.right + box.left) / 2, Math.min(body.top, y) - 16);
-      path.setAttribute("d", `M${start.x} ${start.y} H${bend.x} V${bend.y} H${tip.x} V${tip.y}`);
+      const bend = point((body.right + box.left) / 2, Math.min(knob?.top ?? body.top, y) - 32);
+      path.setAttribute("d", `M${start.x} ${start.y} H${bend.x} V${bend.y} H${corner.x} V${tip.y}${finish}`);
     }
   }
   if (svg && card && device) {
