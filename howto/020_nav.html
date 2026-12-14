@@ -98,7 +98,7 @@
         display: grid;
         grid-template-columns: minmax(320px, var(--device-size)) minmax(320px, 420px);
         grid-template-areas:
-          "model intro"
+          "device intro"
           "device map";
         grid-template-rows: auto auto;
         align-content: center;
@@ -581,11 +581,10 @@
           padding: clamp(62px, 7svh, 90px) clamp(18px, 5vw, 42px) 28px;
           grid-template-columns: minmax(0, 1fr);
           grid-template-areas:
-            "model"
             "intro"
             "device"
             "map";
-          grid-template-rows: repeat(4, auto);
+          grid-template-rows: repeat(3, auto);
           justify-items: center;
           align-content: center;
           gap: clamp(24px, 4svh, 36px);

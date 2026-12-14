@@ -73,6 +73,12 @@
     }
     const fromLeft = box.right <= body.left;
     const edge = fromLeft ? box.right : box.left;
+    if (kind === "plug" && shape === "round") {
+      const lane = Math.min(body.top - 36, box.top + height / 2);
+      const start2 = point(edge, Math.max(box.top + clearance, lane));
+      const above = point(x, end.top - 4);
+      return `M${start2.x} ${start2.y} H${above.x} V${above.y}`;
+    }
     if (fromLeft && kind === "plug" || kind === "key" && shape !== "portrait") {
       const start2 = point(edge, Math.min(body.top - 32, box.top + Math.min(64, height * 0.38)));
       const above = point(x, end.top - 4);
@@ -1060,8 +1066,7 @@
       if (lang && Array.from(picker.options).some((o) => o.value === lang && !o.disabled)) picker.value = lang;
     } else {
       const stage = document.querySelector("main");
-      if (stage.matches(".nav-stage")) stage.prepend(label);
-      else stage.before(label);
+      stage.before(label);
     }
     function translate() {
       const t = labels(picker.value);
@@ -1450,7 +1455,10 @@
       label.append(input);
       return label;
     }
-    controls.append(field("device", choice), field("search", search), field("section", jump));
+    const modelPicker = field("device", choice);
+    modelPicker.className = "sr-model";
+    root.before(modelPicker);
+    controls.append(field("search", search), field("section", jump));
     const layout2 = el("div"), menu = el("nav"), content = el("div"), empty = el("p", t("nothing"));
     menu.setAttribute("aria-label", t("section"));
     empty.setAttribute("role", "status");

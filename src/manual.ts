@@ -135,7 +135,10 @@ export function manual(root:HTMLElement) {
     label.append(input);
     return label;
   }
-  controls.append(field('device',choice),field('search',search),field('section',jump));
+  const modelPicker = field('device',choice);
+  modelPicker.className = 'sr-model';
+  root.before(modelPicker);
+  controls.append(field('search',search),field('section',jump));
   const layout=el('div'),menu=el('nav'),content=el('div'),empty=el('p',t('nothing'));
   menu.setAttribute('aria-label',t('section'));
   empty.setAttribute('role','status');

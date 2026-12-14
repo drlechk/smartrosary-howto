@@ -51,6 +51,14 @@ export function calloutPath(
   const fromLeft = box.right <= body.left;
   const edge = fromLeft ? box.right : box.left;
   // Route above the housing to the plug or top key, clear of the second key.
+  if (kind === 'plug' && shape === 'round') {
+    // The C3 and round S3 charge from the left. Cross the free space
+    // above the crown, then drop straight down to the moving plug.
+    const lane = Math.min(body.top - 36, box.top + height / 2);
+    const start = point(edge, Math.max(box.top + clearance, lane));
+    const above = point(x,end.top-4);
+    return `M${start.x} ${start.y} H${above.x} V${above.y}`;
+  }
   if ((fromLeft && kind === 'plug') || (kind === 'key' && shape !== 'portrait')) {
     const start = point(edge, Math.min(body.top-32, box.top + Math.min(64,height*.38)));
     const above = point(x,end.top-4);

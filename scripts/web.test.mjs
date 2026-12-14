@@ -193,6 +193,9 @@ test('callouts use a straight line or a single elbow around the USB cable', asyn
   const battery = {left:180,top:420,right:200,width:20,height:10};
   const project = (x,y)=>({x,y});
   const route = (box,shape,end=battery)=>calloutPath(box,device,end,shape,'battery',project);
+  const leftPlug={left:10,right:60,top:480,width:50,height:40};
+  assert.equal(calloutPath(desktop,device,leftPlug,'round','plug',project),'M840 364 H35 V476');
+  assert.equal(calloutPath(phone,device,leftPlug,'round','plug',project),'M88 350 V500 H64');
   const leftCard={left:20,right:340,top:304,bottom:504};
   const rightDevice={left:420,top:400,width:240};
   const plug={left:700,top:520,right:760,width:60,height:40};
