@@ -9,10 +9,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../styles.css" />
     <style>
-      :root {
-        --device-size: min(55vw, 600px);
-      }
-
       body {
         align-items: stretch;
         overflow-x: hidden;
@@ -61,14 +57,13 @@
       }
 
       .howto-stage {
-        --device-size: min(32vw, 450px, calc(100svh - 160px));
         --charge-head-width: clamp(56px, calc(var(--device-size) * 0.195), 88px);
         --charge-head-height: clamp(49px, calc(var(--device-size) * 0.174), 78px);
         --charge-metal-width: clamp(17px, calc(var(--device-size) * 0.06), 27px);
         --charge-metal-height: clamp(32px, calc(var(--device-size) * 0.111), 50px);
         --charge-wire-head-overlap: 0px;
         --charge-metal-overlap: -1px;
-        --charge-wire-width: clamp(104px, calc(var(--device-size) * 0.525), 292px);
+        --charge-wire-width: calc(var(--device-size) * .22);
         --charge-wire-height: clamp(13px, calc(var(--device-size) * 0.048), 23px);
         --charge-unplug-offset: clamp(-46px, calc(var(--device-size) * -0.105), -28px);
         --charge-callout-size: clamp(116px, calc(var(--device-size) * 0.414), 188px);
@@ -77,10 +72,6 @@
         --charge-br-small: clamp(2.9px, calc(var(--device-size) * 0.011), 4.7px);
         --charge-callout-left: clamp(29px, calc(var(--device-size) * 0.11), 44px);
         --howto-card-width: min(310px, calc(100vw - 40px));
-        --case-padding: clamp(12px, calc(var(--device-size) * 0.033), 20px);
-        --bezel-padding: clamp(18px, calc(var(--device-size) * 0.077), 48px);
-        --howto-cross-scale: clamp(0.52, calc(var(--device-size) / 920), 0.68);
-        --screen-size: calc(var(--device-size) - (var(--case-padding) * 2) - (var(--bezel-padding) * 2));
         min-height: 100svh;
         width: 100%;
         max-width: 100vw;
@@ -467,9 +458,6 @@
 
       @media (max-width: 920px) {
         .howto-stage {
-          --device-size: min(52vw, clamp(196px, 35svh, 360px));
-          --case-padding: clamp(7px, calc(var(--device-size) * 0.033), 20px);
-          --bezel-padding: clamp(12px, calc(var(--device-size) * 0.077), 48px);
           --howto-card-width: min(480px, 100%);
           --howto-card-height: 176px;
           padding-top: clamp(60px, 8svh, 90px);
@@ -500,7 +488,7 @@
           justify-self: center;
           width: calc(var(--device-size) + var(--charge-wire-width) + var(--charge-head-width));
           padding-top: calc(var(--device-size) * 0.2);
-          transform: translateX(clamp(-18px, -2.6vw, -8px));
+          transform: none;
           overflow: visible;
         }
 
@@ -525,12 +513,8 @@
 
       @media (max-width: 620px) {
         .howto-stage {
-          --device-size: min(56vw, clamp(144px, 28svh, 255px));
-          --case-padding: clamp(6px, calc(var(--device-size) * 0.033), 20px);
-          --bezel-padding: clamp(11px, calc(var(--device-size) * 0.077), 48px);
           --charge-head-width: clamp(36px, calc(var(--device-size) * 0.195), 60px);
           --charge-head-height: clamp(32px, calc(var(--device-size) * 0.174), 54px);
-          --charge-wire-width: clamp(76px, calc(var(--device-size) * 0.45), 130px);
           --howto-card-width: min(480px, 100%);
           --howto-card-height: clamp(116px, 22svh, 148px);
           padding: clamp(58px, 8svh, 76px) clamp(8px, 2.5vw, 16px) 10px;
@@ -631,10 +615,8 @@
 
       @media (max-width: 340px), (max-height: 700px) and (orientation: portrait) {
         .howto-stage {
-          --device-size: min(50vw, clamp(130px, 24svh, 220px));
           --charge-head-width: clamp(32px, calc(var(--device-size) * 0.18), 48px);
           --charge-head-height: clamp(28px, calc(var(--device-size) * 0.16), 44px);
-          --charge-wire-width: clamp(62px, calc(var(--device-size) * 0.39), 100px);
           --howto-card-height: 112px;
         }
 
@@ -664,7 +646,6 @@
         }
 
         .howto-stage {
-          --device-size: min(35vw, calc(100svh - 84px));
           padding-top: 64px;
           grid-template-columns: minmax(220px, calc(var(--device-size) + var(--charge-wire-width) + var(--charge-head-width) + 24px)) minmax(280px, 1fr);
           grid-template-rows: auto 1fr;

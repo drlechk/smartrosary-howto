@@ -121,6 +121,20 @@ html[data-site] body .howto-header select, #screen-picker, #manual :is(select,in
 }
 #howto-selector {display:none}
 #screen-picker {margin-bottom:16px; flex:none}
+/* One long edge for every tutorial. Allow for the controls around the
+   device and the extended USB plug without resizing between lessons. */
+html[data-site] :is(.howto-stage,.nav-stage) {
+  --device-size:min(44vw, (90vw - 300px)/1.46, 620px, max(280px, min(100svh - 306px, 72svh - 118px)));
+  --case-padding:clamp(6px, var(--device-size)*.033, 20px);
+  --bezel-padding:clamp(11px, var(--device-size)*.077, 48px);
+  --screen-size:calc(var(--device-size) - 2*var(--case-padding) - 2*var(--bezel-padding));
+  --howto-cross-scale:clamp(.52, var(--device-size)/920, .68);
+}
+@media (max-width:920px) {
+  html[data-site] :is(.howto-stage,.nav-stage) {
+    --device-size:min(62vw, clamp(176px, 34svh, 380px));
+  }
+}
 html[data-site] body .howto-stage {
   box-sizing:border-box; min-height:calc(100svh - 120px); padding-block:36px;
   grid-template-areas:"device step" "device controls"; grid-template-rows:auto 1fr; row-gap:20px;
@@ -297,30 +311,24 @@ html[data-site] body .nav-stage {
   row-gap:14px;
 }
 html[data-site] body .nav-panel {gap:8px}
-html[data-shape=landscape] .nav-device-frame {height:calc(var(--device-size)*.836)}
 .nav-card #screen-picker {margin-bottom:12px}
 .nav-card .nav-description {padding:0 0 12px}
 @media (width > 920px) {
   html[data-site] body .nav-stage {
     --nav-card-width:500px;
-    /* Allow for header, instructions and both vertical arrow controls. */
-    --nav-reserved:352px;
-    --device-size:min(46vw, calc(90vw - 460px), 680px, max(280px, 100svh - var(--nav-reserved)));
-    grid-template-columns:calc(var(--device-size) + 96px) minmax(0, var(--nav-card-width));
+    grid-template-columns:calc(var(--device-size) + 2*var(--nav-arrow-space)) minmax(0, var(--nav-card-width));
     padding-inline:clamp(16px,3vw,60px);
     column-gap:clamp(24px,4vw,82px);
     grid-template-rows:auto 1fr;
   }
   .nav-stage .nav-device-wrap {
     align-self:start;
-    padding:calc(var(--nav-device-arrow-size) + var(--nav-device-arrow-gap) + var(--nav-device-knob-overhang)) 46px
-      calc(var(--nav-device-arrow-size) + var(--nav-device-arrow-gap));
+    padding:calc(var(--nav-arrow-space) + var(--nav-device-knob-overhang)) var(--nav-arrow-space) var(--nav-arrow-space);
   }
   .nav-stage .nav-card {align-self:start}
 }
 @media (width > 920px) and (height <= 850px) {
   html[data-site] body .nav-stage {
-    --nav-reserved:303px;
     --nav-map-scale:1;
     --nav-map-wrap-width:203px;
     --nav-map-wrap-height:230px;
@@ -506,9 +514,12 @@ html[data-site][data-shape=landscape] .sr-charge {
 .landscape .sr-plug-axis {right:50%; top:88%; transform:translateY(-50%) rotate(90deg)}
 .sr-charge .sr-plug-axis .usbc-cable {
   position:absolute; left:auto; right:0; top:0;
-  transform:translateX(calc(-1 * var(--travel)));
+  /* Animate a fraction of the stroke, so resizing cannot trigger a plug motion. */
+  width:var(--travel); justify-content:flex-end;
+  transform:translateX(-100%);
   transition:transform 780ms cubic-bezier(.42,.05,.27,1);
 }
+.sr-plug-axis .usbc-cable > * {flex-shrink:0}
 .howto-stage[data-plugged=true] .sr-plug-axis .usbc-cable {transform:translateX(0)}
 .sr-plug-axis .usbc-wire {
   background:
@@ -561,7 +572,6 @@ html[data-site][data-shape=landscape] .sr-charge {
    the card corners. Reserve a clear route above the top keys. */
 @media (width > 920px) {
   html[data-site] body .howto-stage:not(:has(.sr-charge)) {
-    --device-size:min(44vw,620px,max(300px,100svh - 240px));
     grid-template-columns:minmax(320px,var(--device-size)) minmax(280px,420px);
     padding-block:24px;
   }
@@ -584,10 +594,16 @@ html[data-site][data-shape=landscape] .sr-charge {
     min-height:calc(var(--device-size)*.64);
   }
 }
-/* Leave the right edge clear for the cable and both buttons. */
+/* Shorten the free wire when the plug enters from above. */
 @media (width > 920px) {
+  html[data-site] body .howto-stage:has(.sr-charge) {
+    padding:24px clamp(16px,3vw,60px);
+    column-gap:clamp(24px,4vw,82px);
+    grid-template-columns:calc(var(--device-size)*1.46) minmax(0,360px);
+  }
+  html[data-site][data-shape=landscape] .sr-charge {--charge-wire-width:calc(var(--device-size)*.16)}
   html[data-site][data-shape=portrait] body .howto-stage:has(.sr-charge) {
-    grid-template-columns:minmax(280px,360px) minmax(0,calc(var(--device-size)*1.46));
+    grid-template-columns:minmax(0,360px) calc(var(--device-size)*1.46);
     grid-template-areas:"step device" "controls device";
     grid-template-rows:auto 1fr; padding-top:clamp(36px,8vh,96px);
   }
