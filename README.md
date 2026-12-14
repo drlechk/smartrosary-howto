@@ -4,6 +4,8 @@ Interactive, multilingual instructional pages for SmartRosary device usage. The 
 
 [Open website](https://drlechk.github.io/smartrosary-howto/)
 
+The [voice chapter](https://drlechk.github.io/smartrosary-howto/howto/guide.html#voice) explains how to add or change a voice over Bluetooth independently of the menu language. Only models with speech output show these instructions. Keep the installation steps aligned with the web installer.
+
 The Smart Rosary logo opens the [product home page](https://drlechk.github.io/smartrosary/).
 
 ## Device manual

@@ -26,7 +26,7 @@ declare global {
 
 export { models };
 type Model = typeof models[number];
-type Item = Step & { image:string; link?:string };
+type Item = Step & { image:string; link?:string; action?:{href:string; label:string} };
 type Chapter = { id:Message; items:Item[] };
 const dashboard = 'https://drlechk.github.io/smartrosary-dashboard/';
 
@@ -64,6 +64,11 @@ export function chapters(model:Model, lang:Language):Chapter[] {
   setup.link+='?device='+model.id+'#installation';
   setup.body=install.steps.map((step,i)=>(i+1)+'. '+step).join('\n\n')+'\n\n'+install.update;
   setup.image=model.audio && model.shape==='round'?'install175':'web-installer';
+  const voiceAction=install.voice ? {
+    href:setup.link!.replace('#installation','#otaAudioBox'),label:install.voice.action
+  } : undefined;
+  setup.action=voiceAction;
+  if(install.voice) setup.body+='\n\n'+install.voice.update;
   add('installation',setup);
   add('clock',{image:'warning',title:t('warning'),body:t('clockSync')},
     point('datetime',t('clockSet')),
@@ -81,7 +86,10 @@ export function chapters(model:Model, lang:Language):Chapter[] {
   add('settings',point('settings1'),model.audio ? {image:'bell',title:t('bell'),body:t('bellHelp')} : point('settings2'),
     point('settings6'),point('datetime',t('time')),point('settings3'),point('settings4'),
     point('settings5',model.shape==='round'?undefined:t('orientation')),point('settings7'));
-  if(model.audio) add('voice',{image:'audio',title:t('speech'),body:t('voiceHelp')},
+  if(model.audio && install.voice) add('voice',{
+    image:'audio',title:t('speech'),action:voiceAction,
+    body:[t('voiceHelp'),install.voice.example,install.voice.update].join('\n\n')
+  },
     {image:'auto',title:t('auto'),body:t('autoHelp')},page('listen','listen','listenHelp'));
   add('web',{image:'consent',title:t('connect'),body:t('connectHelp')},page('settingsTitle','settings','config'),
     page('rcTitle','remote','remoteHelp'),page('wpTitle','screen','wall'));
@@ -216,13 +224,22 @@ export function manual(root:HTMLElement) {
           zoom.showModal();
         };
         const description=el('div');
-        description.append(el('h3',row.title),el('p',row.body));
+        description.append(el('h3',row.title));
+        for(const paragraph of row.body.split('\n\n')) description.append(el('p',paragraph));
         if(row.link){
           const a=el('a',t('open')+' ↗');
           const destination=new URL(row.link);
           destination.searchParams.set(row.image==='listen'?'ui':'lang',lang);
           a.href=destination.href;
           a.setAttribute('aria-label',t('open')+' · '+row.title);
+          description.append(a);
+        }
+        if(row.action){
+          const a=el('a',row.action.label+' ↗');
+          const destination=new URL(row.action.href);
+          destination.searchParams.set('lang',lang==='la'?'en':lang);
+          a.href=destination.href;
+          if(row.link) description.append(el('br'));
           description.append(a);
         }
         article.append(button,description);

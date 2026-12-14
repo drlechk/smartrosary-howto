@@ -103,7 +103,13 @@ if(document.querySelector('.howto-stage,.nav-stage')){
       return {body:t('clockSet'), help:t('warning'), href:url.href};
     }
     if(model.audio){
-      if(key==='audio')return {title:t('speech'),body:t('voiceHelp')};
+      if(key==='audio'){
+        const url=new URL('guide.html',location.href);
+        url.searchParams.set('lang',lang);
+        url.searchParams.set('device',model.id);
+        url.hash='voice';
+        return {title:t('speech'),body:t('voiceHelp'),help:t('installation'),href:url.href};
+      }
       if(key==='auto')return {title:t('auto'),body:t('autoHelp')};
       if(key==='settings2')return {title:t('bell'),body:t('bellHelp')};
       if(key==='off')return {title:t('power'),body:t('s3power')};

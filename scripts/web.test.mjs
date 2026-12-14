@@ -110,6 +110,14 @@ test('all supported models have translated steps and screenshots', async () => {
       const setup=chapters.find(c=>c.id==='installation').items[0];
       assert.ok(setup.link.includes('device='+model.id+'#installation'));
       assert.equal(setup.body.includes('OmniVoice'),model.audio);
+      assert.equal(!!setup.action,model.audio);
+      if(model.audio){
+        const voice=chapters.find(c=>c.id==='voice').items[0];
+        assert.equal(voice.action.href,setup.action.href);
+        assert.ok(voice.action.href.endsWith('device='+model.id+'#otaAudioBox'));
+        assert.ok(voice.action.label && voice.body.includes('Bluetooth'));
+        if(lang==='de') assert.match(voice.body,/Deutsch.*Latein/);
+      }
       assert.equal(setup.body.includes('1.8-EN'),model.shape!=='round');
       assert.ok(chapters.find(c=>c.id==='clock').items[1].body.includes('4/8'));
       assert.equal(new Set(chapters.map(c=>c.id)).size,chapters.length);
