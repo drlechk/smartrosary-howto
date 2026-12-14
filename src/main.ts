@@ -1,5 +1,6 @@
 import './language-links';
 import './connectors';
+import { stepCards } from './step-cards';
 import { enableTheme } from './theme';
 import { language, words } from './manual-text';
 import { manual } from './manual';
@@ -92,7 +93,7 @@ if(document.querySelector('.howto-stage,.nav-stage')){
     return {device:t('device'),round:t('round'),portrait:t('portrait'),landscape:t('landscape')};
   });
   const model=currentModel();
-  Object.assign(window,{soundLabels, profileCopy(key:string,lang:string){
+  Object.assign(window,{soundLabels, stepCards, profileCopy(key:string,lang:string){
     const t=words(language(lang));
     if(key==='datetime'){
       const url=new URL('guide.html',location.href);

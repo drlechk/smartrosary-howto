@@ -155,6 +155,34 @@ test('rectangular previews keep the native resolution of each wallpaper', () => 
   }
 });
 
+test('step cards reserve every translation but expose only the current instructions',async () => {
+  const bundle=await build({entryPoints:['src/step-cards.ts'],bundle:true,format:'iife',globalName:'cards',write:false});
+  const document={createElement:()=>({
+    children:[], append(...nodes){this.children.push(...nodes)},
+    replaceChildren(...nodes){this.children=nodes},
+    setAttribute(name,value){this[name]=value}, removeAttribute(name){delete this[name]}
+  })};
+  const {stepCards}=runInNewContext(bundle.outputFiles[0].text+';cards',{document});
+  const container=document.createElement('div');
+  const steps=[{title:'Start',body:'Short'},{title:'Continue',body:'Longer description'}];
+  const show=stepCards(container,steps);
+  const original=[...container.children];
+  for(const index of [0,1,1,0]){
+    show(index);
+    assert.equal(container.children.length,2);
+    container.children.forEach((card,i)=>{
+      assert.equal(card,original[i]);
+      assert.equal(card['aria-hidden'],i===index?undefined:'true');
+      assert.equal(card.children[0].id,i===index?'howto-step-title':undefined);
+      assert.equal(card.children[1].id,i===index?'howto-step-body':undefined);
+      assert.equal(card.children[1].textContent,steps[i].body);
+    });
+  }
+  stepCards(container,[{title:'Neuer Schritt',body:'Neue Anleitung'}])(0);
+  assert.equal(container.children.length,1);
+  assert.equal(container.children[0].children[1].textContent,'Neue Anleitung');
+});
+
 test('callouts use a straight line or a single elbow around the USB cable', async () => {
   const { buildSync } = await import('esbuild');
   const src = buildSync({entryPoints:['src/connectors.ts'],bundle:true,format:'iife',globalName:'connectors',write:false}).outputFiles[0].text;

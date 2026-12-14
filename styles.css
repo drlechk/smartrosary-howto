@@ -1814,14 +1814,6 @@ body:has(> .deploy-footer) > main {
   min-height: 0;
 }
 
-@media (min-width: 921px) {
-  body:has(> .deploy-footer) > .nav-stage {
-    /* Leave room for the navigation arrows below the fixed header. */
-    --device-size: min(50vw, 680px, calc(100svh - 280px));
-    --nav-content-lift: 0px;
-  }
-}
-
 /* Shared deployment information for the how-to pages. */
 .deploy-footer {
   flex-shrink: 0;

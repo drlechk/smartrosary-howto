@@ -57,7 +57,11 @@ export function preview(labels:(lang:string)=>Record<'device'|'round'|'portrait'
     views.closest('label')!.before(label);
     const lang=new URLSearchParams(location.search).get('lang');
     if(lang && Array.from(picker.options).some(o=>o.value===lang && !o.disabled))picker.value=lang;
-  } else document.querySelector('main')!.before(label);
+  } else {
+    const stage=document.querySelector('main')!;
+    if(stage.matches('.nav-stage')) stage.prepend(label);
+    else stage.before(label);
+  }
   function translate(){
     const t=labels(picker.value);
     caption.textContent=t.device;

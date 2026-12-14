@@ -945,8 +945,7 @@
       </div>
       <article class="howto-card" aria-live="polite">
         <p class="howto-step-kicker" id="howto-step-kicker"></p>
-        <h1 id="howto-step-title"></h1>
-        <p id="howto-step-body"></p>
+        <div class="step-copy"></div>
       </article>
       <aside class="howto-panel" id="howto-panel" aria-label="">
         <h2 id="howto-panel-title"></h2>
@@ -1004,8 +1003,6 @@
         const knobHit = document.querySelector(".device__knob-hit");
         const connectorLine = document.querySelector(".howto-connector path");
         const screenBg = document.querySelector(".screen__bg");
-        const title = document.getElementById("howto-step-title");
-        const body = document.getElementById("howto-step-body");
         const kicker = document.getElementById("howto-step-kicker");
         const panel = document.getElementById("howto-panel");
         const panelTitle = document.getElementById("howto-panel-title");
@@ -1028,7 +1025,12 @@
         let steps = tutorial.steps;
         let currentStep = 0;
 
+        let showStepCopy;
         function applyCopy() {
+          showStepCopy = window.stepCards(document.querySelector(".step-copy"), steps.map((step, index) => {
+            const details = window.profileCopy(index === 3 ? 'off' : '', language);
+            return { title: details?.title ?? step.title, body: details?.body ?? step.body };
+          }));
           document.documentElement.lang = language;
           document.title = tutorial.documentTitle;
           panel.setAttribute("aria-label", common.navigationLabel);
@@ -1124,10 +1126,7 @@
 
           currentStep = index;
           stage.dataset.step = String(index);
-          title.textContent = step.title;
-          const details = window.profileCopy(index===3?'off':'', language);
-          if (details?.title) title.textContent = details.title;
-          body.textContent = details?.body ?? step.body;
+          showStepCopy(index);
           kicker.textContent = window.SmartRosaryHowtoI18n.format(common.stepCounter, {
             current: index + 1,
             total: steps.length,

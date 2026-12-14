@@ -108,6 +108,35 @@
     cable?.addEventListener("transitionend", draw);
   }
 
+  // src/step-cards.ts
+  function stepCards(container, steps) {
+    const cards = steps.map(({ title, body }) => {
+      const card2 = document.createElement("div");
+      const heading = document.createElement("h1");
+      const text = document.createElement("p");
+      heading.textContent = title;
+      text.textContent = body;
+      card2.append(heading, text);
+      card2.setAttribute("aria-hidden", "true");
+      return { card: card2, heading, text };
+    });
+    container.replaceChildren(...cards.map((item) => item.card));
+    let active;
+    return (index) => {
+      const next = cards[index];
+      if (!next || next === active) return;
+      if (active) {
+        active.card.setAttribute("aria-hidden", "true");
+        active.heading.removeAttribute("id");
+        active.text.removeAttribute("id");
+      }
+      next.heading.id = "howto-step-title";
+      next.text.id = "howto-step-body";
+      next.card.removeAttribute("aria-hidden");
+      active = next;
+    };
+  }
+
   // src/theme.ts
   var modes = {
     en: ["Light mode", "Dark mode"],
@@ -1029,7 +1058,11 @@
       views.closest("label").before(label);
       const lang = new URLSearchParams(location.search).get("lang");
       if (lang && Array.from(picker.options).some((o) => o.value === lang && !o.disabled)) picker.value = lang;
-    } else document.querySelector("main").before(label);
+    } else {
+      const stage = document.querySelector("main");
+      if (stage.matches(".nav-stage")) stage.prepend(label);
+      else stage.before(label);
+    }
     function translate() {
       const t = labels(picker.value);
       caption.textContent = t.device;
@@ -1621,7 +1654,7 @@
       return { device: t("device"), round: t("round"), portrait: t("portrait"), landscape: t("landscape") };
     });
     const model = currentModel();
-    Object.assign(window, { soundLabels, profileCopy(key, lang) {
+    Object.assign(window, { soundLabels, stepCards, profileCopy(key, lang) {
       const t = words(language(lang));
       if (key === "datetime") {
         const url = new URL("guide.html", location.href);
