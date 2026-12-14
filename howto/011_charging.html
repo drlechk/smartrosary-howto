@@ -1143,8 +1143,7 @@
       </div>
       <article class="howto-card" aria-live="polite">
         <p class="howto-step-kicker" id="howto-step-kicker"></p>
-        <h1 id="howto-step-title"></h1>
-        <p id="howto-step-body"></p>
+        <div class="charge-copy"></div>
       </article>
       <aside class="howto-panel" id="howto-panel" aria-label="">
         <h2 id="howto-panel-title"></h2>
@@ -1202,8 +1201,7 @@
         const knob = document.querySelector(".device__knob");
         const knobHit = document.querySelector(".device__knob-hit");
         const screenBg = document.querySelector(".screen__bg");
-        const title = document.getElementById("howto-step-title");
-        const body = document.getElementById("howto-step-body");
+        const stepCopy = document.querySelector(".charge-copy");
         const kicker = document.getElementById("howto-step-kicker");
         const panel = document.getElementById("howto-panel");
         const panelTitle = document.getElementById("howto-panel-title");
@@ -1256,6 +1254,16 @@
         function applyCopy() {
           document.documentElement.lang = language;
           document.title = tutorial.documentTitle;
+          stepCopy.replaceChildren(...steps.map((step, index) => {
+            const details = index === 0 ? window.profileCopy("plug", language) : null;
+            const entry = document.createElement("div");
+            const heading = document.createElement("h1");
+            const text = document.createElement("p");
+            heading.textContent = details?.title ?? step.title;
+            text.textContent = details?.body ?? step.body;
+            entry.append(heading, text);
+            return entry;
+          }));
           panel.setAttribute("aria-label", common.navigationLabel);
           progressWrap.setAttribute("aria-label", common.progressLabel);
           panelTitle.textContent = tutorial.panelTitle;
@@ -1369,10 +1377,17 @@
 
           currentStep = index;
           stage.dataset.step = String(index);
-          title.textContent = step.title;
-          const details = window.profileCopy(index===0?'plug':'', language);
-          if (details?.title) title.textContent = details.title;
-          body.textContent = details?.body ?? step.body;
+          Array.from(stepCopy.children).forEach((entry, i) => {
+            entry.setAttribute("aria-hidden", String(i !== index));
+            const [heading, text] = entry.children;
+            if (i === index) {
+              heading.id = "howto-step-title";
+              text.id = "howto-step-body";
+            } else {
+              heading.removeAttribute("id");
+              text.removeAttribute("id");
+            }
+          });
           kicker.textContent = window.SmartRosaryHowtoI18n.format(common.stepCounter, {
             current: index + 1,
             total: steps.length,

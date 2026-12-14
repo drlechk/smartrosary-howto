@@ -417,16 +417,94 @@ html[data-shape]:not([data-shape=round]) .nav-stage .nav-device--ready .screen-p
 }
 html[data-shape]:not([data-shape=round]) .nav-stage .screen-panel[aria-hidden=true] {visibility:hidden}
 html[data-shape]:not([data-shape=round]) .nav-stage .nav-device--ready .screen-panel--active {transition-delay:0s}
-html[data-shape]:not([data-shape=round]) .sr-charge .usbc-wire::before {content:none}
-html[data-shape]:not([data-shape=round]) .sr-charge .usbc-wire {
-  border-radius:20px 0 0 20px; mask-image:linear-gradient(to right,transparent,#000 38%);
-}
+/* Clip the moving tip at the inner lip of the socket. The grip stops
+   there in either orientation, leaving a narrow rim visible. */
 html[data-shape]:not([data-shape=round]) .sr-charge {
   --charge-wire-width:calc(var(--device-size)*.25);
-  grid-template-columns:calc(var(--device-size)*.836) auto;
+  --charge-wire-height:calc(var(--device-size)*.044);
+  --charge-head-width:calc(var(--device-size)*.185);
+  --charge-head-height:calc(var(--device-size)*.174);
+  --charge-metal-width:calc(var(--device-size)*.078);
+  --charge-metal-height:calc(var(--device-size)*.117);
+  --travel:calc(var(--charge-metal-width) + var(--device-size)*.09);
+  --reach:calc(var(--charge-wire-width) + var(--charge-head-width) + var(--travel));
+  grid-template-columns:calc(var(--device-size)*.836) var(--reach);
   width:fit-content; justify-self:center; justify-content:center; transform:none;
 }
 html[data-shape]:not([data-shape=round]) .sr-charge > .device {grid-column:1;z-index:1}
+html[data-site][data-shape=landscape] .sr-charge {
+  grid-template-columns:var(--device-size); padding-top:calc(var(--reach) + 10px);
+}
+.sr-charge .sr-shell .device__bezel {background:#040606}
+.sr-charge .sr-shell .screen::after {border-radius:inherit}
+.sr-charge .sr-usb-port {z-index:3; pointer-events:none}
+.sr-plug-axis {
+  position:absolute; right:88%; top:50%;
+  width:var(--reach); height:var(--charge-head-height);
+  transform-origin:right center; transform:translateY(-50%) scaleX(-1);
+  clip-path:inset(-100% 0 -100% 0);
+}
+.landscape .sr-plug-axis {right:50%; top:88%; transform:translateY(-50%) rotate(90deg)}
+.sr-charge .sr-plug-axis .usbc-cable {
+  position:absolute; left:auto; right:0; top:0;
+  transform:translateX(calc(-1 * var(--travel)));
+  transition:transform 780ms cubic-bezier(.42,.05,.27,1);
+}
+.howto-stage[data-plugged=true] .sr-plug-axis .usbc-cable {transform:translateX(0)}
+.sr-plug-axis .usbc-wire {
+  background:
+    repeating-linear-gradient(58deg,#ffffff0a 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(-58deg,#0003 0 1px,transparent 1px 3px),
+    linear-gradient(#08090b,#373b42 28%,#191b20 54%,#050608 87%,#25272c);
+  box-shadow:inset 0 1px 1px #ffffff38,inset 0 -1px 1px #0008;
+  mask-image:linear-gradient(to right,transparent,#000 36%);
+}
+.sr-plug-axis .usbc-wire::before {content:none}
+.sr-plug-axis .usbc-wire::after {
+  content:""; position:absolute; right:-1px; top:-23%; height:146%; width:32%;
+  border-radius:30% 0 0 30%;
+  background:repeating-linear-gradient(90deg,transparent 0 18%,#05060899 18% 23%),
+    linear-gradient(#15161a,#42464d 25%,#181a1d 60%,#08090c);
+  box-shadow:inset 0 1px 1px #fff3,0 1px 2px #0004;
+}
+.sr-plug-axis .usbc-head {
+  box-sizing:border-box; border:1px solid #06070a;
+  border-radius:20% 5% 5% 20%;
+  background:linear-gradient(90deg,#ffffff10,transparent 18% 90%,#050608 91%,#25262a 94%,#101114),
+    linear-gradient(#131419,#41454c 15%,#282a30 34%,#18191d 65%,#0b0c10 90%,#23252b);
+  box-shadow:inset 0 1px 1px #ffffff36,inset 1px 0 2px #ffffff12,0 2px 4px #0003;
+}
+.sr-plug-axis .usbc-head::after {
+  left:50%; --charge-callout-size:calc(var(--device-size)*.29);
+  box-shadow:0 0 0 4px #2196f326;
+}
+.sr-plug-axis .usbc-metal {
+  box-sizing:border-box; left:calc(100% - 1px); border:1px solid #616471;
+  border-radius:0 14% 14% 0;
+  background:linear-gradient(90deg,#0006,transparent 32%,#fff2 88%,#0004),
+    linear-gradient(#737987,#f4f6fb 18%,#b4bbc6 35%,#949ba6 73%,#e0e5ec 87%,#626875);
+}
+/* Reserve the tallest translated step on phones so the socket stays put. */
+.charge-copy [aria-hidden=true] {display:none}
+@media (max-width:920px) {
+  .howto-stage:has(.sr-plug-axis) .charge-copy {display:grid}
+  .howto-stage:has(.sr-plug-axis) .charge-copy > div {grid-area:1 / 1; min-width:0}
+  .howto-stage:has(.sr-plug-axis) .charge-copy [aria-hidden=true] {display:block; visibility:hidden}
+}
+@media (prefers-reduced-motion:no-preference) {
+  /* Bring up the battery callout only after the plug makes contact. */
+  .sr-charge .sr-shell.device--charging .screen,
+  .howto-stage[data-plugged=true]:has(.sr-plug-axis) .howto-connector {
+    animation:sr-contact 180ms ease-out 480ms backwards;
+  }
+  .sr-charge .sr-shell.device--charging .battery__fill {animation-delay:480ms}
+}
+@keyframes sr-contact {from {opacity:0} to {opacity:1}}
+@media (prefers-reduced-motion:reduce) {
+  .sr-charge .sr-plug-axis .usbc-cable {transition:none}
+  .howto-stage.cable--callout .sr-plug-axis .usbc-head::after {animation:none;opacity:.8}
+  .sr-charge .sr-shell.device--charging .battery__fill {animation:none}
+}
 /* Align the cards with their targets instead of bending the lines around
    the card corners. Reserve a clear route above the top keys. */
 @media (width > 920px) {
@@ -454,20 +532,6 @@ html[data-shape]:not([data-shape=round]) .sr-charge > .device {grid-column:1;z-i
     padding-top:96px; align-self:start;
   }
 }
-html[data-shape=portrait] .sr-charge .usbc-cable {
-  grid-column:2; justify-self:start; transform:scaleX(-1); left:calc(-1 * var(--charge-unplug-offset));
-}
-html[data-shape=portrait] .howto-stage[data-plugged=true] .sr-charge .usbc-cable {left:0}
-html[data-site][data-shape=landscape] .sr-charge {
-  --edge:calc(var(--charge-wire-width) + var(--charge-head-width) - var(--charge-unplug-offset) + 10px);
-  grid-template-columns:var(--device-size); padding-top:var(--edge);
-}
-html[data-shape=landscape] .sr-charge .usbc-cable {
-  position:absolute; grid-area:auto; left:50%; top:calc(var(--edge) + var(--charge-unplug-offset));
-  transform-origin:right center; transform:translate(-100%,-50%) rotate(90deg);
-  transition:top .6s cubic-bezier(.22,1,.36,1);
-}
-html[data-shape=landscape] .howto-stage[data-plugged=true] .sr-charge .usbc-cable {top:var(--edge)}
 /* Keep the same case details in the guide thumbnails and enlarged shots. */
 .manual-frame {display:inline-block; position:relative; vertical-align:middle; max-width:100%}
 html[data-site] #manual .manual-frame.sr-shell {--device-size:174px}

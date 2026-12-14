@@ -32,7 +32,18 @@ export function preview(labels:(lang:string)=>Record<'device'|'round'|'portrait'
   root.dataset.shape=model.shape;
   root.dataset.wallpaperFolder=model.shape==='round'?'':model.shape+'/';
   const device=document.querySelector<HTMLElement>('.device');
-  if(device && model.shape!=='round') addCase(device,model.shape);
+  if(device && model.shape!=='round'){
+    addCase(device,model.shape);
+    // Attach the plug to the actual socket so it follows the case on resize.
+    const cable=device.parentElement?.querySelector('.usbc-cable');
+    const socket=device.querySelector('.sr-usb-port');
+    if(cable && socket){
+      const axis=document.createElement('span');
+      axis.className='sr-plug-axis';
+      axis.append(cable);
+      socket.append(axis);
+    }
+  }
   root.dataset.audio=String(model.audio);
   const views=document.querySelector<HTMLSelectElement>('.stage #view-control');
   const picker=document.querySelector<HTMLSelectElement>(views?'#language-control':'#howto-language-control')!;

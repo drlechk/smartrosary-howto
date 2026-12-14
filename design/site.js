@@ -1005,7 +1005,17 @@
     root.dataset.shape = model.shape;
     root.dataset.wallpaperFolder = model.shape === "round" ? "" : model.shape + "/";
     const device2 = document.querySelector(".device");
-    if (device2 && model.shape !== "round") addCase(device2, model.shape);
+    if (device2 && model.shape !== "round") {
+      addCase(device2, model.shape);
+      const cable2 = device2.parentElement?.querySelector(".usbc-cable");
+      const socket = device2.querySelector(".sr-usb-port");
+      if (cable2 && socket) {
+        const axis = document.createElement("span");
+        axis.className = "sr-plug-axis";
+        axis.append(cable2);
+        socket.append(axis);
+      }
+    }
     root.dataset.audio = String(model.audio);
     const views = document.querySelector(".stage #view-control");
     const picker = document.querySelector(views ? "#language-control" : "#howto-language-control");
