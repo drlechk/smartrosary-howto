@@ -24,43 +24,49 @@ export function calloutPath(
 ) {
   const x = end.left + end.width / 2;
   const y = end.top + end.height / 2;
-  const tip = point(end.right + 4,y);
-  let d: string;
-  // A straight line is enough whenever the target projects onto the card edge.
-  if (box.bottom <= body.top) {
-    const blocked = kind === 'battery' && shape === 'landscape';
-    if (!blocked && x >= box.left+14 && x <= box.right-14) {
+  const width = box.right - box.left;
+  const height = box.bottom - box.top;
+  const inset = Math.min(48, width * .145);
+  const clearance = Math.min(48, height * .25);
+  const stacked = box.bottom <= body.top && box.left < body.left + body.width && box.right > body.left;
+
+  if (stacked) {
+    // Stay beside the top-mounted cable or crown on narrow layouts.
+    const avoidCable = shape === 'landscape' && kind !== 'key';
+    const avoidCrown = shape === 'round' && kind === 'battery';
+    const lane = avoidCable || avoidCrown ? body.left + body.width * .66 : x;
+    const startX = Math.max(box.left + inset, Math.min(box.right - inset, lane));
+    if (startX === x) {
       const start = point(x,box.bottom);
-      d = `M${start.x} ${start.y} V${point(x,end.top-4).y}`;
-    } else {
-      // Leave space between the USB plug and the second key.
-      const lane = blocked ? body.left + body.width*.64 : x;
-      const start = point(Math.max(box.left+14,Math.min(box.right-14,lane)),box.bottom);
-      const side = point(lane < x || x > box.right-14 ? end.left-4 : end.right+4,y);
-      d = `M${start.x} ${start.y} V${side.y} H${side.x}`;
+      return `M${start.x} ${start.y} V${point(x,end.top-4).y}`;
     }
-  } else if (box.right <= body.left) {
-    // Desktop portrait charging: approach the plug from above the case.
-    if (kind === 'plug') {
-      const start = point(box.right,box.top+22);
-      const above = point(x,end.top-4);
-      d = `M${start.x} ${start.y} H${above.x} V${above.y}`;
-    } else {
-      const start = point(box.right,y);
-      d = `M${start.x} ${start.y} H${point(end.left-4,y).x}`;
-    }
-  } else if (kind === 'key' && shape === 'landscape') {
-    // Approach the lower edge so the line misses the other key and USB socket.
-    const start = point(box.left,box.top+18);
-    const below = point(x,end.bottom+4);
-    d = `M${start.x} ${start.y} H${below.x} V${below.y}`;
-  } else if (y >= box.top+6 && y <= box.bottom-6) {
-    d = `M${point(box.left,y).x} ${tip.y} H${tip.x}`;
-  } else {
-    const start = point(box.left+18,y < box.top+6 ? box.top : box.bottom);
-    d = `M${start.x} ${start.y} V${tip.y} H${tip.x}`;
+    // A bend should have a full horizontal leg, even near a rounded corner.
+    const fromLeft = startX < x;
+    const edge = fromLeft ? end.left-4 : end.right+4;
+    const start = point(fromLeft ? Math.min(startX,edge-24) : Math.max(startX,edge+24),box.bottom);
+    const side = point(edge,y);
+    return `M${start.x} ${start.y} V${side.y} H${side.x}`;
   }
-  return d;
+
+  const fromLeft = box.right <= body.left;
+  const edge = fromLeft ? box.right : box.left;
+  // Route above the housing to the plug or top key, clear of the second key.
+  if ((fromLeft && kind === 'plug') || (kind === 'key' && shape !== 'portrait')) {
+    const start = point(edge, Math.min(body.top-32, box.top + Math.min(64,height*.38)));
+    const above = point(x,end.top-4);
+    return `M${start.x} ${start.y} H${above.x} V${above.y}`;
+  }
+  const tip = point(fromLeft ? end.left-4 : end.right+4,y);
+  if (y >= box.top+clearance && y <= box.bottom-clearance) {
+    return `M${point(edge,y).x} ${tip.y} H${tip.x}`;
+  }
+  if (y < box.top-24 || y > box.bottom+24) {
+    const start = point(edge + (fromLeft ? -1 : 1)*width*.28,y < box.top ? box.top : box.bottom);
+    return `M${start.x} ${start.y} V${tip.y} H${tip.x}`;
+  }
+  const start = point(edge,(box.top+box.bottom)/2);
+  const vertical = point(x,y < (box.top+box.bottom)/2 ? end.top+end.height+4 : end.top-4);
+  return `M${start.x} ${start.y} H${vertical.x} V${vertical.y}`;
 }
 
 if (svg && card && device) {

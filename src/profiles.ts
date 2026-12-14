@@ -14,20 +14,25 @@ export function remember(id:string) {
   try { localStorage.setItem('sr-model',id); } catch { /* keep using URL */ }
 }
 
+export function addCase(frame:HTMLElement,shape:'portrait'|'landscape') {
+  frame.classList.add('sr-shell',shape);
+  const parts=['sr-face','sr-aux-key','sr-usb-port'];
+  if(!frame.querySelector('.device__knob')) parts.push('device__knob');
+  for(const name of parts){
+    const part=document.createElement('span');
+    part.className=name;
+    part.setAttribute('aria-hidden','true');
+    frame.append(part);
+  }
+}
+
 export function preview(labels:(lang:string)=>Record<'device'|'round'|'portrait'|'landscape',string>) {
   const model=currentModel();
   const root=document.documentElement;
   root.dataset.shape=model.shape;
   root.dataset.wallpaperFolder=model.shape==='round'?'':model.shape+'/';
-  if(model.shape!=='round'){
-    const device=document.querySelector('.device');
-    for(const name of ['sr-aux-key','sr-usb-port']){
-      const part=document.createElement('span');
-      part.className=name;
-      part.setAttribute('aria-hidden','true');
-      device?.append(part);
-    }
-  }
+  const device=document.querySelector<HTMLElement>('.device');
+  if(device && model.shape!=='round') addCase(device,model.shape);
   root.dataset.audio=String(model.audio);
   const views=document.querySelector<HTMLSelectElement>('.stage #view-control');
   const picker=document.querySelector<HTMLSelectElement>(views?'#language-control':'#howto-language-control')!;

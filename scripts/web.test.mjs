@@ -165,15 +165,27 @@ test('callouts use a straight line or a single elbow around the USB cable', asyn
   const battery = {left:180,top:420,right:200,width:20,height:10};
   const project = (x,y)=>({x,y});
   const route = (box,shape,end=battery)=>calloutPath(box,device,end,shape,'battery',project);
-  const leftCard={left:20,right:340,top:340,bottom:540};
+  const leftCard={left:20,right:340,top:304,bottom:504};
   const rightDevice={left:420,top:400,width:240};
   const plug={left:700,top:520,right:760,width:60,height:40};
   const indicator={left:520,top:425,right:540,width:20,height:10};
-  assert.equal(calloutPath(leftCard,rightDevice,plug,'portrait','plug',project),'M340 362 H730 V516');
+  assert.equal(calloutPath(leftCard,rightDevice,plug,'portrait','plug',project),'M340 368 H730 V516');
   assert.equal(calloutPath(leftCard,rightDevice,indicator,'portrait','battery',project),'M340 430 H516');
   assert.equal(route(desktop,'portrait'),'M840 425 H204');
   assert.equal(route(phone,'portrait'),'M190 350 V416');
-  assert.match(route(phone,'landscape'),/^M[\d.]+ 350 V425 H204$/);
+  // Do not run along the USB lead or through the crown on a phone.
+  for(const shape of ['landscape','round']){
+    assert.equal(route(phone,shape),'M228 350 V425 H204');
+  }
+  const corner = {...battery,top:292};
+  assert.equal(route(desktop,'portrait',corner),'M840 400 H190 V306');
+  const topKey = {...battery,top:405};
+  assert.equal(calloutPath(desktop,device,topKey,'landscape','key',project),'M840 354 H190 V401');
+  const narrow={left:20,right:320,top:100,bottom:230};
+  const sideKey={left:267,right:277,top:410,width:10,height:22};
+  assert.equal(calloutPath(narrow,device,sideKey,'portrait','key',project),'M272 230 V406');
+  const atEdge={...sideKey,left:289,right:299};
+  assert.equal(calloutPath(narrow,device,atEdge,'portrait','key',project),'M261 230 V421 H285');
   for(const shape of ['round','portrait','landscape']){
     for(const box of [desktop,phone]){
       for(const top of [260,295,425,512]){

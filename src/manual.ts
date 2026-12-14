@@ -1,6 +1,19 @@
 import { language, words, type Language, type Message } from './manual-text';
-
+import { addCase, models, currentModel, remember } from './profiles';
 import { installation } from './installation';
+
+function frameShot(frame:HTMLElement,photo:HTMLImageElement,shape:Model['shape'] | undefined) {
+  frame.replaceChildren(photo);
+  if(shape!=='portrait' && shape!=='landscape') return;
+  const bezel=document.createElement('span');
+  const glass=document.createElement('span');
+  bezel.className='device__bezel';
+  glass.className='glass-overlay';
+  glass.setAttribute('aria-hidden','true');
+  bezel.append(photo,glass);
+  frame.append(bezel);
+  addCase(frame,shape);
+}
 
 type Step = { title:string; body:string };
 type Copy = {
@@ -11,7 +24,6 @@ declare global {
   interface Window { SmartRosaryHowtoI18n: { dictionaries:Record<string,{tutorials:Copy}> } }
 }
 
-import { models, currentModel, remember } from './profiles';
 export { models };
 type Model = typeof models[number];
 type Item = Step & { image:string; link?:string };
@@ -189,10 +201,11 @@ export function manual(root:HTMLElement) {
         pic.className=web?'web-shot':'display-shot '+model.shape;
         const frame=el('span');
         frame.className=web?'':'manual-frame '+model.shape;
-        frame.append(pic);
+        frameShot(frame,pic,web?undefined:model.shape);
         button.append(frame);
         button.onclick=()=>{
           enlarged.className=frame.className;
+          frameShot(enlarged,photo,web?undefined:model.shape);
           photo.className=pic.className;
           photo.src=pic.src;
           photo.alt=pic.alt;

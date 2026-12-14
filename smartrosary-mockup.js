@@ -1697,9 +1697,9 @@ function renderRosaryMysteryScrollText() {
           height,
           paddingTop: knobHeadroom,
           prepareClone: async (clone) => {
-            const overlayUrl = await assetToDataUrl("./assets/overlay.png");
             const clonedOverlay = clone.querySelector(".glass-overlay");
-            if (clonedOverlay) {
+            if (clonedOverlay && document.documentElement.dataset.shape === "round") {
+              const overlayUrl = await assetToDataUrl("./assets/overlay.png");
               clonedOverlay.style.backgroundImage = `url("${overlayUrl}")`;
             }
 
