@@ -109,7 +109,7 @@ html[data-site] body .howto-header {
   gap:12px; padding:10px max(3%,calc((100% - 1180px)/2));
 }
 .howto-header *, #manual * {box-sizing:border-box}
-html[data-site] body .howto-header a {
+html[data-site] body .howto-header :is(a,.quick-start summary) {
   display:flex; align-items:center; gap:8px; padding:0 12px; min-height:42px;
   font-size:14px; font-weight:700; border-radius:12px; text-decoration:none; white-space:nowrap;
 }
@@ -119,12 +119,12 @@ html[data-site] body .howto-header .howto-home-link {
 }
 html[data-site] .howto-home-link img {width:38px; height:38px; border-radius:50%; background:white}
 #tutorials {display:flex; margin:auto}
-html[data-site] body .howto-header a:is([aria-current],:hover) {
+html[data-site] body .howto-header a:is([aria-current],:hover),
+.quick-start:is([open],:hover,:has([aria-current])) summary {
   color:var(--sr-blue); background:var(--sr-soft)
 }
-#manual-link {color:var(--sr-blue)}
+#manual-link svg {display:none}
 #manual-link span {color:inherit}
-#manual-link[aria-current] {box-shadow:inset 0 -2px var(--sr-gold)}
 html[data-site] body .howto-header .howto-language {position:static; width:60px; flex:none; margin:0; padding:0}
 html[data-site] body .howto-header select, #screen-picker, #manual :is(select,input) {
   width:100%; min-width:0; height:44px; padding:0 10px; box-sizing:border-box;
@@ -208,6 +208,7 @@ html[data-site] body .deploy-footer {color:var(--sr-muted);font:500 13px/1.6 Man
   html[data-site] body .howto-header {gap:6px; padding:8px 2%}
   html[data-site] body .howto-header a {padding:0; justify-content:center; min-width:38px}
   .howto-header a:not(.sr-home) span {display:none}
+  #manual-link svg {display:block}
   html[data-site] body .howto-header select {padding:0 5px}
   .manual-hero {padding:24px 0 12px}
   .manual-layout article {grid-template-columns:1fr; padding:16px; gap:16px}
@@ -699,9 +700,7 @@ html[data-starting]::after {
 .quick-start {position:relative}
 #tutorials {gap:4px}
 .quick-start summary {
-  display:flex; align-items:center; min-height:42px; gap:10px; padding:0 14px;
-  font:700 14px Manrope,system-ui,sans-serif; white-space:nowrap; cursor:pointer;
-  border-radius:12px; list-style:none;
+  cursor:pointer; list-style:none;
 }
 .quick-start summary::-webkit-details-marker {display:none}
 .quick-start summary::after {
@@ -709,7 +708,6 @@ html[data-starting]::after {
   transform:translateY(-2px) rotate(45deg);
 }
 .quick-start[open] summary::after {transform:translateY(2px) rotate(225deg)}
-.quick-start:is([open],:hover,:has([aria-current])) summary {background:var(--sr-soft); color:var(--sr-blue)}
 .quick-start > div {
   position:absolute; top:calc(100% + 8px); left:0; min-width:220px; padding:6px;
   border:1px solid var(--sr-line); border-radius:16px; background:var(--sr-card);
