@@ -21,8 +21,8 @@
             pressed: true,
           },
           {
-            title: "Se muestra el fondo de pantalla",
-            body: "El fondo de pantalla seleccionado se muestra durante 2 segundos.",
+            title: "El emblema de María",
+            body: "El emblema de María aparece dos segundos en un círculo dorado sobre fondo azul oscuro. Luego se muestra el fondo de oración elegido. El de fábrica es Fátima.",
             booting: true,
           },
           {
@@ -56,7 +56,7 @@
           },
           {
             title: "El indicador de batería muestra la carga",
-            body: "El dispositivo se inicia automáticamente. Tras el inicio, el indicador de batería se anima para mostrar que SmartRosary se está cargando.",
+            body: "Al conectar el cable, aparece el emblema de María durante dos segundos. Después, el icono animado de la batería indica la carga.",
             booting: true,
             plugged: true,
           },

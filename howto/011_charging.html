@@ -851,8 +851,8 @@
           </select>
         </label>
         <label class="opacity-control">
-          <span>Opacity <output id="background-opacity-output">30%</output></span>
-          <input id="background-opacity-control" type="range" min="0" max="100" step="1" value="30" />
+          <span>Opacity <output id="background-opacity-output">22%</output></span>
+          <input id="background-opacity-control" type="range" min="0" max="100" step="1" value="22" />
         </label>
         <button id="download-svg" class="download-btn" type="button">Download SVG</button>
       </form>
@@ -1228,7 +1228,7 @@
                   ...rosaryChargingStep,
                   title: startupStep?.title ?? rosaryChargingStep.title,
                   body: startupStep?.body ?? rosaryChargingStep.body,
-                  booting: false,
+                  booting: true,
                   on: true,
                   plugged: true,
                   charging: true,
@@ -1333,14 +1333,14 @@
           );
         }
 
-        function setChargingWallpaper(opacity = 30) {
+        function setChargingWallpaper(opacity = 22) {
           backgroundControl.value = "fatima";
           backgroundOpacityControl.value = String(opacity);
           screenBg.style.backgroundImage = `url("../bg/${document.documentElement.dataset.wallpaperFolder}fatima.png")`;
           screenBg.style.opacity = String(opacity / 100);
         }
 
-        function prepareMockup(backgroundOpacity = 30) {
+        function prepareMockup(backgroundOpacity = 22) {
           browserTimeControl.value = "on";
           dispatch(browserTimeControl, "change");
           bleControl.value = "off";
@@ -1382,7 +1382,7 @@
             }
           });
 
-          prepareMockup(step.booting ? 100 : 30);
+          prepareMockup();
           device.classList.toggle("device--off", Boolean(step.off));
           device.classList.toggle("device--booting", Boolean(step.booting));
           device.classList.toggle("device--charging", Boolean(step.charging));
@@ -1398,9 +1398,10 @@
               if (currentStep !== index) return;
 
               device.classList.remove("device--booting");
-              setChargingWallpaper(30);
+              updateConnector();
+              setChargingWallpaper(22);
               dispatch(backgroundOpacityControl, "input");
-              setChargingWallpaper(30);
+              setChargingWallpaper(22);
               bootSequenceTimer = null;
             }, 2000);
           }

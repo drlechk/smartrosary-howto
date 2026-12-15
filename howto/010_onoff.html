@@ -668,8 +668,8 @@
           </select>
         </label>
         <label class="opacity-control">
-          <span>Opacity <output id="background-opacity-output">30%</output></span>
-          <input id="background-opacity-control" type="range" min="0" max="100" step="1" value="30" />
+          <span>Opacity <output id="background-opacity-output">22%</output></span>
+          <input id="background-opacity-control" type="range" min="0" max="100" step="1" value="22" />
         </label>
         <button id="download-svg" class="download-btn" type="button">Download SVG</button>
       </form>
@@ -1111,7 +1111,7 @@
           );
         }
 
-        function prepareMockup(backgroundOpacity = 30) {
+        function prepareMockup(backgroundOpacity = 22) {
           browserTimeControl.value = "on";
           dispatch(browserTimeControl, "change");
           bleControl.value = "off";
@@ -1150,7 +1150,7 @@
             }
           });
 
-          prepareMockup(step.booting ? 100 : 30);
+          prepareMockup();
           device.classList.toggle("device--off", Boolean(step.off));
           device.classList.toggle("device--booting", Boolean(step.booting));
           const showButtonCallout = Boolean(step.pressed);

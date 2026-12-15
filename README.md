@@ -121,7 +121,7 @@ The `#installation` and `#clock` chapters follow the active model. Keep `src/ins
 
 ### Manual image updates
 
-The four lessons start with Fátima from the matching folder in `bg/`. Capture the display area alone, without connector lines, glass or case. The manual uses the same case styles as the lessons in thumbnails and zoom. Round hardware shares the round display examples. Use `amoled175/` for the S3-specific Overview, Settings, Wallpaper and editor captures. Keep the two 1.8-inch orientations in `portrait/` and `landscape/`.
+The lessons use the painted Fátima wallpaper at 22% opacity for readability. Power and charging show the fixed deep-blue Marian emblem for the two-second boot phase. Keep the four splash PNGs in `bg/` aligned with the firmware assets. Inactive beads use opaque fills. Capture the display area alone, without connector lines, glass or case. The manual uses the same case styles as the lessons in thumbnails and zoom. Round hardware shares the round display examples. Use `amoled175/` for the S3-specific Overview, Settings, Wallpaper and editor captures. Keep the two 1.8-inch orientations in `portrait/` and `landscape/`.
 
 Use anonymous example records, a populated history period and the integrated dashboard editors for web captures. Check the scheduler switch against Settings. The dashboard live view has a neutral screen background. The wallpaper preview uses the matching Fátima file. For Italian and Latin, retain localized captions on English interfaces.
 
@@ -129,4 +129,4 @@ Use anonymous example records, a populated history period and the integrated das
 
 Quick Start groups installation, power, charging, navigation and prayer. The same destinations are available in the mobile menu. Keep the initial theme script before external stylesheets on all pages, including the redirect. It reads the shared `dashboard-theme` preference. The lessons finish drawing before the loading screen clears.
 
-The [Companion guide](howto/companion.html?lang=en) uses the manual search, chapter links and image zoom. For example, use `?lang=de#pairing` for Bluetooth pairing. Keep the screen labels in `src/companion.ts` aligned with Flutter. Each of the 13 views under `howto/companion/` uses anonymous sample data, seven app languages and both themes. The Latin guide uses English app screens. The landing page shares the Home, Live view, History and Statistics captures for its six languages.
+The [Companion guide](howto/companion.html?lang=en) uses the manual search, chapter links and image zoom. For example, use `?lang=de#pairing` for Bluetooth pairing. Keep the screen labels in `src/companion.ts` aligned with Flutter. Each of the 14 views under `howto/companion/` uses anonymous sample data, seven app languages and both themes. The Latin guide uses English app screens. The landing page shares the Home, Live view, History and Statistics captures for its six languages.

@@ -21,8 +21,8 @@
             pressed: true,
           },
           {
-            title: "Imago fundi ostenditur",
-            body: "Imago fundi electa per 2 secundas ostenditur.",
+            title: "Signum Mariae",
+            body: "Per duo secunda signum Mariae in circulo aureo in campo caeruleo apparet. Deinde imago ad orandum electa ostenditur. Initio imago Fatimensis adhibetur.",
             booting: true,
           },
           {
@@ -56,7 +56,7 @@
           },
           {
             title: "Index pilae onerationem ostendit",
-            body: "Instrumentum sponte incipit. Post initium, index pilae animatione ostendit SmartRosary onerari.",
+            body: "Fune coniuncto signum Mariae per duo secunda apparet. Deinde signum pilae mobile ostendit pilam onerari.",
             booting: true,
             plugged: true,
           },

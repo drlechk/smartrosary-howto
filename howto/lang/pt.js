@@ -21,8 +21,8 @@
             pressed: true,
           },
           {
-            title: "O papel de parede é apresentado",
-            body: "O papel de parede selecionado é apresentado durante 2 segundos.",
+            title: "Símbolo de Maria ao ligar",
+            body: "O símbolo de Maria aparece durante dois segundos num círculo dourado sobre azul escuro. Segue-se o fundo de oração escolhido. De fábrica, é Fátima.",
             booting: true,
           },
           {
@@ -56,7 +56,7 @@
           },
           {
             title: "O indicador da bateria mostra o carregamento",
-            body: "O dispositivo inicia automaticamente. Após o arranque, o indicador da bateria anima-se para mostrar que o SmartRosary está a carregar.",
+            body: "Ao ligar o cabo, o símbolo de Maria aparece durante dois segundos. Depois, o ícone animado da bateria indica o carregamento.",
             booting: true,
             plugged: true,
           },

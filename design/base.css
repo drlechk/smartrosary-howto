@@ -722,3 +722,12 @@ html[data-starting]::after {
   #manual[data-companion] .manual-layout article {grid-template-columns:1fr}
   #manual[data-companion] article button {order:1; width:min(190px,72%); justify-self:center}
 }
+
+/* Keep the embedded startup emblem independent of wallpaper dimming and controls. */
+.device--booting .screen__art {background:center / 100% 100% no-repeat url('../bg/splash.png')}
+html[data-shape=portrait] .device--booting .screen__art {background-image:url('../bg/portrait/splash.png')}
+html[data-shape=landscape] .device--booting .screen__art {background-image:url('../bg/landscape/splash.png')}
+.device--booting :is(.screen__bg,.screen__shade,.screen-panel) {visibility:hidden!important}
+html[data-shape=round][data-audio=false] .device--booting .screen__art {background-image:url('../bg/c3/splash.png')}
+
+.howto-stage:has(.device--booting) .howto-connector {visibility:hidden}

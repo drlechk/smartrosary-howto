@@ -1580,13 +1580,13 @@ position: absolute;
   background: var(--rest);
 }
 .bead--blue {
-  --rest: rgb(3 169 244 / .28);
+  --rest: #01486a;
   --lit: #2196f3;
   --rim: #90caf9;
   --glow: 66 165 245;
 }
 .bead--red {
-  --rest: rgb(244 67 54 / .28);
+  --rest: #70251f;
   --lit: #ff2a2a;
   --rim: #ff6666;
   --glow: 255 32 32;

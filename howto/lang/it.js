@@ -21,8 +21,8 @@
             pressed: true,
           },
           {
-            title: "Lo sfondo viene visualizzato",
-            body: "Lo sfondo selezionato viene visualizzato per 2 secondi.",
+            title: "Il simbolo di Maria",
+            body: "Il simbolo di Maria appare per due secondi in un cerchio dorato su fondo blu intenso. Poi appare lo sfondo di preghiera scelto. Quello predefinito è Fatima.",
             booting: true,
           },
           {
@@ -56,7 +56,7 @@
           },
           {
             title: "L'indicatore batteria mostra la ricarica",
-            body: "Il dispositivo si avvia automaticamente. Dopo l'avvio, l'indicatore batteria si anima per mostrare che SmartRosary è in carica.",
+            body: "Quando colleghi il cavo, il simbolo di Maria appare per due secondi. Poi l’icona animata della batteria indica la ricarica.",
             booting: true,
             plugged: true,
           },

@@ -21,8 +21,8 @@
             pressed: true,
           },
           {
-            title: "Le fond d’écran est affiché",
-            body: "Le fond d’écran sélectionné est affiché pendant 2 secondes.",
+            title: "Le monogramme de Marie",
+            body: "Le monogramme de Marie apparaît pendant deux secondes dans un cercle doré sur fond bleu nuit. Le fond de prière choisi apparaît ensuite. Par défaut, il représente Fátima.",
             booting: true,
           },
           {
@@ -56,7 +56,7 @@
           },
           {
             title: "L'indicateur de batterie montre la charge",
-            body: "L'appareil démarre automatiquement. Après le démarrage, l'indicateur de batterie s'anime pour montrer que SmartRosary charge.",
+            body: "Au branchement, le monogramme de Marie apparaît pendant deux secondes. L’animation de la batterie indique ensuite la charge.",
             booting: true,
             plugged: true,
           },

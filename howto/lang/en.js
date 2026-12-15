@@ -21,8 +21,8 @@
             pressed: true,
           },
           {
-            title: "Wallpaper is displayed",
-            body: "The selected wallpaper is displayed for 2 seconds.",
+            title: "Marian logo at startup",
+            body: "The Marian logo appears in a gold ring on deep blue for two seconds. Your prayer background then appears. The factory default is Fátima.",
             booting: true,
           },
           {
@@ -56,7 +56,7 @@
           },
           {
             title: "Battery indicator shows charging",
-            body: "The device starts automatically. After startup, the battery indicator animates to show that SmartRosary is charging.",
+            body: "When you connect the cable, the Marian logo appears for two seconds. The animated battery then shows charging.",
             booting: true,
             plugged: true,
           },

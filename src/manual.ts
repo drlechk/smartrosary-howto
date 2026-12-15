@@ -94,6 +94,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
   function add(id:Message,...items:Item[]) { guide.push({id,items}); }
   add('intro',{image:'settings7',title:model.name+' · '+model.size,body:t('modelTip')+' '+model.id},
     {image:'onoff2',title:t('power'),body:model.audio?[powerKeyHint(model.shape,t),t('s3power')].filter(Boolean).join(' '):copy.onoff.steps[0]!.body+' '+copy.onoff.steps[3]!.body},
+    {image:'splash',title:copy.onoff.steps[1]!.title,body:copy.onoff.steps[1]!.body},
     {image:'charging1',title:t('charge'),body:model.shape==='round'?t('plug'):t('socket')+' '+t('plug')});
   const usbLabel=model.shape==='round'
     ? (model.audio?'ESP32-S3 Touch AMOLED 1.75':'SmartRosary ESP32-C3')
@@ -143,6 +144,10 @@ export function chapters(model:Model, lang:Language):Chapter[] {
 }
 
 export function screenshot(row:Item,lang:Language,model:Model) {
+  if(row.image==='splash') {
+    const folder=model.shape==='round'?(model.audio?'':'c3/'):model.shape+'/';
+    return '../bg/'+folder+'splash.png';
+  }
   const hardwareDependent=!row.link || row.image.endsWith('Title') ||
     ['intentions-editor','history-editor','web-installer'].includes(row.image);
   const amoled=model.shape==='round' && model.audio &&

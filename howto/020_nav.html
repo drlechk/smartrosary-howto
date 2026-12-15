@@ -792,7 +792,7 @@
       </label>
     </header>
 
-    <main class="nav-stage" data-step="0" style="--wallpaper-opacity: 0.3">
+    <main class="nav-stage" data-step="0" style="--wallpaper-opacity: 0.22">
       <div class="nav-device-wrap">
         <div class="nav-device-frame">
           <button class="nav-device-arrow nav-device-arrow--up" id="nav-device-up" type="button">↑</button>
@@ -1016,10 +1016,10 @@
                   <div class="settings__label" id="nav-settings4-option-wallpaper"></div>
                   <div class="settings__slider" id="nav-settings4-slider">
                     <div class="settings__slider-track"></div>
-                    <div class="settings__slider-fill" style="width: 30%"></div>
-                    <div class="settings__slider-knob" style="left: 30%"></div>
+                    <div class="settings__slider-fill" style="width: 22%"></div>
+                    <div class="settings__slider-knob" style="left: 22%"></div>
                   </div>
-                  <div class="settings__value" id="nav-settings4-value">30%</div>
+                  <div class="settings__value" id="nav-settings4-value">22%</div>
                 </div>
               </div>
 
@@ -1054,7 +1054,7 @@
                 <svg class="settings__qr" id="nav-settings7-qr" viewBox="3 3 31 31" role="img" aria-label="">
                   <rect width="40" height="40" fill="#fff"></rect>
                 </svg>
-                <div class="settings__qr-more" id="nav-settings7-more">v1.28 · de v1.0</div>
+                <div class="settings__qr-more" id="nav-settings7-more">v1.75 · de v1.47</div>
               </div>
 
                 <div class="gesture-intro" id="gesture-intro" aria-hidden="true">
@@ -1171,7 +1171,7 @@
           screenPositions.audio = { x: -2, y: 1 };
           screenPositions.auto = { x: -2, y: 2 };
         }
-        const wallpapers = ["fatima", "czestochowa", "pmkdus", "guadalupe", "jezus"];
+        const wallpapers = ["fatima", "czestochowa", "pmkdus", "guadalupe", "jezus", "medjugorje"];
         let { common, tutorial, language } = window.SmartRosaryHowtoI18n.getTutorial("nav");
         let steps = tutorial.steps;
         let currentView = null;
@@ -1897,7 +1897,7 @@
           document.getElementById("nav-settings6-title").textContent = getLangText("l005", "Settings");
           document.getElementById("nav-settings6-option-shutdown").textContent = getLangText("l021", "Auto shutdown\nafter inactivity");
           document.getElementById("nav-settings6-never").textContent = getLangText("l022", "Never");
-          document.getElementById("nav-settings7-more").textContent = `v1.28 · ${language} v1.0`;
+          document.getElementById("nav-settings7-more").textContent = `v1.75 · ${language} v1.47`;
           document.getElementById("nav-settings7-qr").setAttribute("aria-label", tutorial.deviceInfo.qrLabel);
           renderPrayerPreview();
           renderStatsPanels();
@@ -1994,7 +1994,7 @@
 
           if (view === currentView) {
             activeMapKey = view;
-            if (view === "rosary" && revealWallpaper) screenBg.style.opacity = "0.3";
+            if (view === "rosary" && revealWallpaper) screenBg.style.opacity = "0.22";
             renderDescription(view);
             updateDirectionalArrows();
             return;
@@ -2016,11 +2016,11 @@
           if (view === "rosary" && revealWallpaper) {
             if (animate) {
               wallpaperTimer = window.setTimeout(() => {
-                screenBg.style.opacity = "0.3";
+                screenBg.style.opacity = "0.22";
                 wallpaperTimer = null;
               }, 280);
             } else {
-              screenBg.style.opacity = "0.3";
+              screenBg.style.opacity = "0.22";
             }
           }
 
@@ -2042,7 +2042,7 @@
           wallpaperTimer = window.setTimeout(() => {
             wallpaperIndex = (wallpaperIndex + 1) % wallpapers.length;
             setWallpaper();
-            screenBg.style.opacity = "0.3";
+            screenBg.style.opacity = "0.22";
             wallpaperTimer = null;
           }, changeDelay);
         }

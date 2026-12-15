@@ -21,8 +21,8 @@
             pressed: true,
           },
           {
-            title: "Hintergrundbild wird angezeigt",
-            body: "Für 2 Sekunden wird das gewählte Hintergrundbild angezeigt.",
+            title: "Marien-Logo beim Start",
+            body: "Beim Einschalten erscheint zwei Sekunden lang das Marien-Logo im goldenen Kreis auf tiefblauem Grund. Danach siehst du dein Gebetsbild. Ab Werk ist Fátima eingestellt.",
             booting: true,
           },
           {
@@ -56,7 +56,7 @@
           },
           {
             title: "Akkuanzeige zeigt den Ladevorgang",
-            body: "Das Gerät startet automatisch. Nach dem Start zeigt die Akkuanzeige durch eine Animation, dass SmartRosary geladen wird.",
+            body: "Beim Anschließen erscheint das Marien-Logo für zwei Sekunden. Danach zeigt das animierte Batteriesymbol den Ladevorgang.",
             booting: true,
             plugged: true,
           },

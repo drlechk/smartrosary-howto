@@ -147,6 +147,14 @@ test('all supported models have translated steps and screenshots', async () => {
           if(['rosary','audio','auto','bell','intentions-editor','history-editor'].includes(row.image)){
             assert.equal(path.includes('/'+model.shape+'/'),model.shape!=='round');
           }
+          if(row.image==='splash'){
+            const folder=model.shape==='round'?(model.audio?'':'c3/'):model.shape+'/';
+            assert.equal(path,'dist/howto/../bg/'+folder+'splash.png');
+            const image=readFileSync(path);
+            assert.equal(image.toString('ascii',1,4),'PNG');
+            assert.equal(image.readUInt32BE(16)+' × '+image.readUInt32BE(20),model.size);
+            continue;
+          }
           assert.ok(path.startsWith('dist/howto/screens/'+lang+'/'),path);
           assert.equal(readFileSync(path).toString('ascii',8,12),'WEBP',path);
         }
@@ -172,7 +180,7 @@ test('profile selection respects links, saved choice and restricted browser stor
 
 test('rectangular previews keep the native resolution of each wallpaper', () => {
   for (const [shape, width, height] of [['portrait',368,448], ['landscape',448,368]]) {
-    for (const name of ['pmkdus','czestochowa','fatima','guadalupe','jezus']) {
+    for (const name of ['pmkdus','czestochowa','fatima','guadalupe','jezus','medjugorje']) {
       const file = 'dist/bg/'+shape+'/'+name+'.png';
       const png = readFileSync(file);
       assert.equal(png.toString('ascii', 12, 16), 'IHDR', file);
@@ -285,7 +293,7 @@ test('the app guide includes localized instructions and both themes for every sc
     const chapters=ctx.guide.companionChapters(lang);
     assert.equal(new Set(chapters.map(c=>c.id)).size,10);
     const rows=chapters.flatMap(c=>c.items);
-    assert.equal(rows.length,13);
+    assert.equal(rows.length,14);
     for(const row of rows){
       assert.ok(row.title && row.body.length>70);
       for(const mode of ['light','dark']){
@@ -294,5 +302,23 @@ test('the app guide includes localized instructions and both themes for every sc
         assert.equal(readFileSync('dist/howto/'+path).toString('ascii',8,12),'WEBP');
       }
     }
+  }
+});
+
+test('inactive prayer beads have opaque fills', () => {
+  const css = readFileSync('dist/styles.css','utf8');
+  for(const color of ['blue','red']) {
+    assert.match(css,new RegExp('[.]bead--'+color+' [{]\\s*--rest: #[0-9a-f]{6};'));
+  }
+});
+
+test('the Marian splash is independent of the selected wallpaper', () => {
+  for(const folder of ['', 'portrait/', 'landscape/']) {
+    assert.ok(existsSync('dist/bg/'+folder+'splash.png'));
+  }
+  for(const lesson of ['010_onoff','011_charging']) {
+    const page=readFileSync('dist/howto/'+lesson+'.html','utf8');
+    assert.match(page,/device--booting/);
+    assert.doesNotMatch(page,/step.booting \? 100/);
   }
 });
