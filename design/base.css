@@ -399,10 +399,14 @@ html[data-site] body .sr-shell {
   width:calc(var(--d)*.836); height:var(--d); aspect-ratio:auto;
   padding:calc(var(--d)*.0617) calc(var(--d)*.084) calc(var(--d)*.0617) calc(var(--d)*.032);
   border-radius:calc(var(--d)*.144);
-  background:
-    linear-gradient(var(--across),transparent 93%,#10101366 94%,#fff1 97%,#08090c99),
-    linear-gradient(var(--axis),#17191e,#777d86 6%,#474c54 17%,#2f3238 48%,#43464b 80%,#17181d 96%,#090a0d);
-  box-shadow:inset 0 0 0 1px #12151a99,0 1px 3px #02061745,0 calc(var(--d)*.035) calc(var(--d)*.06) #0f172a30;
+  /* Inset shadows follow the case radius through both corners. */
+  background:linear-gradient(var(--axis),#24262b 0%,#757b84 6%,#474c54 17%,#2f3238 48%,#43464b 80%,#17181d 96%,#090a0d);
+  box-shadow:
+    inset 0 0 0 1px #12151a99,
+    inset 0 0 calc(var(--d)*.009) calc(var(--d)*.002) #06070bb0,
+    inset 0 0 calc(var(--d)*.008) calc(var(--d)*.014) #e8f3ff18,
+    inset 0 0 calc(var(--d)*.018) calc(var(--d)*.032) #090a0d38,
+    0 1px 3px #02061745,0 calc(var(--d)*.035) calc(var(--d)*.06) #0f172a30;
 }
 html[data-site] body .sr-shell.landscape {
   --axis:to right; --across:to top;
@@ -413,7 +417,9 @@ html[data-site] .device.sr-shell::before {content:none}
 .sr-shell .sr-face {
   position:absolute; inset:0 var(--wall) 0 0; border-radius:inherit; z-index:-1;
   background:linear-gradient(145deg,#676b72,#292c31 14%,#101115 52%,#282a30 75%,#111316);
-  box-shadow:inset 0 1px 2px #ffffff61,inset 0 -2px 3px #050608ac,0 0 3px #000b;
+  box-shadow:inset 0 1px 2px #ffffff61,inset 0 -2px 3px #050608ac,
+    0 0 calc(var(--d)*.005) #000b,
+    0 0 calc(var(--d)*.012) calc(var(--d)*.003) #07090c88;
 }
 .sr-shell.landscape .sr-face {inset:var(--wall) 0 0}
 html[data-site] body .sr-shell :is(.screen,.device__bezel,.display-shot) {

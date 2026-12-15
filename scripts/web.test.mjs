@@ -322,3 +322,14 @@ test('the Marian splash is independent of the selected wallpaper', () => {
     assert.doesNotMatch(page,/step.booting \? 100/);
   }
 });
+
+test('lessons and the wallpaper slider agree on the preview brightness', () => {
+  for (const page of ['010_onoff', '011_charging', '030_praying']) {
+    const html = readFileSync('dist/howto/' + page + '.html', 'utf8');
+    assert.match(html, /id="background-opacity-control"[^>]+value="60"/);
+    assert.match(html, /id="background-opacity-output">60%/);
+  }
+  const nav = readFileSync('dist/howto/020_nav.html', 'utf8');
+  assert.match(nav, /--wallpaper-opacity: 0\.6"/);
+  assert.match(nav, /id="nav-settings4-value">60%/);
+});

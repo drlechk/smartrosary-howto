@@ -668,8 +668,8 @@
           </select>
         </label>
         <label class="opacity-control">
-          <span>Opacity <output id="background-opacity-output">22%</output></span>
-          <input id="background-opacity-control" type="range" min="0" max="100" step="1" value="22" />
+          <span>Opacity <output id="background-opacity-output">60%</output></span>
+          <input id="background-opacity-control" type="range" min="0" max="100" step="1" value="60" />
         </label>
         <button id="download-svg" class="download-btn" type="button">Download SVG</button>
       </form>
@@ -1111,7 +1111,7 @@
           );
         }
 
-        function prepareMockup(backgroundOpacity = 22) {
+        function prepareMockup(backgroundOpacity = Number(backgroundOpacityControl.defaultValue)) {
           browserTimeControl.value = "on";
           dispatch(browserTimeControl, "change");
           bleControl.value = "off";

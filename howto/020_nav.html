@@ -792,7 +792,7 @@
       </label>
     </header>
 
-    <main class="nav-stage" data-step="0" style="--wallpaper-opacity: 0.22">
+    <main class="nav-stage" data-step="0" style="--wallpaper-opacity: 0.6">
       <div class="nav-device-wrap">
         <div class="nav-device-frame">
           <button class="nav-device-arrow nav-device-arrow--up" id="nav-device-up" type="button">↑</button>
@@ -802,7 +802,7 @@
             <div class="device__bezel">
               <div class="screen">
               <div class="screen__art" aria-hidden="true">
-                <div class="screen__bg" style="opacity: 0.6"></div>
+                <div class="screen__bg" style="opacity: var(--wallpaper-opacity)"></div>
                 <div class="screen__shade"></div>
               </div>
 
@@ -1016,10 +1016,10 @@
                   <div class="settings__label" id="nav-settings4-option-wallpaper"></div>
                   <div class="settings__slider" id="nav-settings4-slider">
                     <div class="settings__slider-track"></div>
-                    <div class="settings__slider-fill" style="width: 22%"></div>
-                    <div class="settings__slider-knob" style="left: 22%"></div>
+                    <div class="settings__slider-fill" style="width: 60%"></div>
+                    <div class="settings__slider-knob" style="left: 60%"></div>
                   </div>
-                  <div class="settings__value" id="nav-settings4-value">22%</div>
+                  <div class="settings__value" id="nav-settings4-value">60%</div>
                 </div>
               </div>
 
@@ -1994,7 +1994,7 @@
 
           if (view === currentView) {
             activeMapKey = view;
-            if (view === "rosary" && revealWallpaper) screenBg.style.opacity = "0.22";
+            if (view === "rosary" && revealWallpaper) screenBg.style.opacity = "var(--wallpaper-opacity)";
             renderDescription(view);
             updateDirectionalArrows();
             return;
@@ -2016,11 +2016,11 @@
           if (view === "rosary" && revealWallpaper) {
             if (animate) {
               wallpaperTimer = window.setTimeout(() => {
-                screenBg.style.opacity = "0.22";
+                screenBg.style.opacity = "var(--wallpaper-opacity)";
                 wallpaperTimer = null;
               }, 280);
             } else {
-              screenBg.style.opacity = "0.22";
+              screenBg.style.opacity = "var(--wallpaper-opacity)";
             }
           }
 
@@ -2042,7 +2042,7 @@
           wallpaperTimer = window.setTimeout(() => {
             wallpaperIndex = (wallpaperIndex + 1) % wallpapers.length;
             setWallpaper();
-            screenBg.style.opacity = "0.22";
+            screenBg.style.opacity = "var(--wallpaper-opacity)";
             wallpaperTimer = null;
           }, changeDelay);
         }

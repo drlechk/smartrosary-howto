@@ -851,8 +851,8 @@
           </select>
         </label>
         <label class="opacity-control">
-          <span>Opacity <output id="background-opacity-output">22%</output></span>
-          <input id="background-opacity-control" type="range" min="0" max="100" step="1" value="22" />
+          <span>Opacity <output id="background-opacity-output">60%</output></span>
+          <input id="background-opacity-control" type="range" min="0" max="100" step="1" value="60" />
         </label>
         <button id="download-svg" class="download-btn" type="button">Download SVG</button>
       </form>
@@ -1333,14 +1333,14 @@
           );
         }
 
-        function setChargingWallpaper(opacity = 22) {
+        function setChargingWallpaper(opacity = Number(backgroundOpacityControl.defaultValue)) {
           backgroundControl.value = "fatima";
           backgroundOpacityControl.value = String(opacity);
           screenBg.style.backgroundImage = `url("../bg/${document.documentElement.dataset.wallpaperFolder}fatima.png")`;
           screenBg.style.opacity = String(opacity / 100);
         }
 
-        function prepareMockup(backgroundOpacity = 22) {
+        function prepareMockup(backgroundOpacity = Number(backgroundOpacityControl.defaultValue)) {
           browserTimeControl.value = "on";
           dispatch(browserTimeControl, "change");
           bleControl.value = "off";
@@ -1399,9 +1399,9 @@
 
               device.classList.remove("device--booting");
               updateConnector();
-              setChargingWallpaper(22);
+              setChargingWallpaper();
               dispatch(backgroundOpacityControl, "input");
-              setChargingWallpaper(22);
+              setChargingWallpaper();
               bootSequenceTimer = null;
             }, 2000);
           }

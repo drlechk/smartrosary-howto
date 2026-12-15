@@ -683,8 +683,8 @@
           </select>
         </label>
         <label class="opacity-control">
-          <span>Opacity <output id="background-opacity-output">22%</output></span>
-          <input id="background-opacity-control" type="range" min="0" max="100" step="1" value="22" />
+          <span>Opacity <output id="background-opacity-output">60%</output></span>
+          <input id="background-opacity-control" type="range" min="0" max="100" step="1" value="60" />
         </label>
         <button id="download-svg" class="download-btn" type="button">Download SVG</button>
       </form>
@@ -1324,10 +1324,10 @@
           positionPanels(nextView);
           if (nextView === "rosary") {
             if (!animateWallpaper) {
-              screenBg.style.opacity = "0.22";
+              screenBg.style.opacity = String(Number(backgroundOpacityControl.value) / 100);
             } else {
               wallpaperTimer = window.setTimeout(() => {
-                screenBg.style.opacity = "0.22";
+                screenBg.style.opacity = String(Number(backgroundOpacityControl.value) / 100);
                 wallpaperTimer = null;
               }, 280);
             }
@@ -1335,7 +1335,7 @@
         }
 
         function setWallpaperForView(viewName) {
-          screenBg.style.opacity = viewName === "rosary" ? "0.22" : "0";
+          screenBg.style.opacity = viewName === "rosary" ? String(Number(backgroundOpacityControl.value) / 100) : "0";
         }
 
         function playViewSequence(sequence, initialDelay = 0) {
@@ -1363,11 +1363,11 @@
           document.querySelector(".bluetooth")?.classList.add("bluetooth--off");
           syncDeviceLanguage();
           backgroundControl.value = "fatima";
-          backgroundOpacityControl.value = "22";
+          backgroundOpacityControl.value = backgroundOpacityControl.defaultValue;
           dispatch(backgroundControl, "change");
           dispatch(backgroundOpacityControl, "input");
           screenBg.style.backgroundImage = `url("../bg/${document.documentElement.dataset.wallpaperFolder}fatima.png")`;
-          screenBg.style.opacity = "0.22";
+          screenBg.style.opacity = String(Number(backgroundOpacityControl.value) / 100);
           ensureBeads(step.mysterySet === 6);
           mysteriesSelectionControl.value = String(step.mysterySet ?? 1);
           dispatch(mysteriesSelectionControl, "change");
