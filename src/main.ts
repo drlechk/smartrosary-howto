@@ -39,11 +39,19 @@ function setupNavigation() {
     if(file!=='companion.html' || location.search.includes('device='))url.searchParams.set('device',device);
     return url.href;
   };
+  // Keep the book shortcut beside the compact menu on smaller screens.
+  const compact = matchMedia('(max-width:1180px)');
+  function placeBook() {
+    if (compact.matches) select.after(book);
+    else quick.after(book);
+  }
+  compact.addEventListener('change',placeBook);
   function render() {
     const t=words(language(picker.value));
     tabs.setAttribute('aria-label',t('learn'));
     select.setAttribute('aria-label',t('learn'));
     tabs.replaceChildren(quick);
+    placeBook();
     select.replaceChildren();
     list.replaceChildren();
     const group=document.createElement('optgroup');
@@ -60,9 +68,9 @@ function setupNavigation() {
     };
     link(list,'guide.html#installation',t('installation'));
     for(const [file,key] of pages)link(list,file,t(key));
+    select.add(new Option(t('manual'),'guide.html',false,current==='guide.html'));
     link(tabs,'companion.html',t('appGuide'));
     link(tabs,'dashboard.html',t('dashboardHelp'));
-    select.add(new Option(t('manual'),'guide.html',false,current==='guide.html'));
     if(handbook){
       const chapters=document.createElement('optgroup');
       chapters.label=t('section');
