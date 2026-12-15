@@ -674,7 +674,7 @@
 </head>
   <body>
     <header class="howto-header sr-mast">
-      <a class="howto-home-link sr-home" href="https://drlechk.github.io/smartrosary/" aria-label="Smart Rosary"><img src="../smartrosary-logo.svg" alt="" />Smart Rosary</a>
+      <a class="howto-home-link sr-home" href="https://drlechk.github.io/smartrosary/" aria-label="Smart Rosary"><img src="../smartrosary-logo.svg" alt="" /><div class="sr-wordmark">Smart Rosary<span>How-to</span></div></a>
       <nav id="tutorials"></nav>
       <select id="howto-selector"></select>
       <a id="manual-link" href="guide.html">
@@ -829,10 +829,10 @@
           <select id="background-control">
             <option value="">None</option>
             <option value="czestochowa">Czestochowa</option>
-            <option value="fatima">Fatima</option>
+            <option value="fatima" selected>Fátima</option>
             <option value="guadalupe">Guadalupe</option>
             <option value="jezus">Jezus</option>
-            <option value="pmkdus" selected>PMKDUS</option>
+            <option value="pmkdus">PMKDUS</option>
           </select>
         </label>
         <label class="opacity-control">
@@ -1319,9 +1319,9 @@
         }
 
         function setChargingWallpaper(opacity = 30) {
-          backgroundControl.value = "pmkdus";
+          backgroundControl.value = "fatima";
           backgroundOpacityControl.value = String(opacity);
-          screenBg.style.backgroundImage = `url("../bg/${document.documentElement.dataset.wallpaperFolder}pmkdus.png")`;
+          screenBg.style.backgroundImage = `url("../bg/${document.documentElement.dataset.wallpaperFolder}fatima.png")`;
           screenBg.style.opacity = String(opacity / 100);
         }
 

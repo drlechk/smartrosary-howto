@@ -112,3 +112,9 @@ On audio-capable S3 profiles, move from the individual mystery selector down to 
 ## Initial setup and clock
 
 The `#installation` and `#clock` chapters follow the active model. Keep `src/installation.ts` aligned with the separate web installer. Refresh the four USB form examples and the startup warning in each language when firmware or controls change. The Latin edition uses annotated English installer screens. The Companion app attempts RTC synchronization on connection when supported. Review affected records separately in the history editor.
+
+### Manual image updates
+
+The four lessons start with Fátima from the matching folder in `bg/`. Capture the display area alone, without connector lines, glass or case. The manual uses the same case styles as the lessons in thumbnails and zoom. Round hardware shares the round display examples. Use `amoled175/` for the S3-specific Overview, Settings, Wallpaper and editor captures. Keep the two 1.8-inch orientations in `portrait/` and `landscape/`.
+
+Use anonymous example records, a populated history period and the integrated dashboard editors for web captures. Check the scheduler switch against Settings. The dashboard live view has a neutral screen background. The wallpaper preview uses the matching Fátima file. For Italian and Latin, retain localized captions on English interfaces.

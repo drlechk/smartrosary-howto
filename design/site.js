@@ -647,14 +647,14 @@
       "Elige Coronam Divinae Misericordiae et ad crucem redi. Preces initiales et quinque decades percurre. Post ultimam precem iterum preme ut corona in historia servetur."
     ],
     plan: [
-      "Create an intention, add a start date, mystery and part, then save the schedule. Automatic selection follows the dates. The two intention screens appear only after an intentions package is installed.",
-      "Lege ein Anliegen an, w\xE4hle Startdatum, Geheimnis und Teil und speichere den Plan. Die automatische Auswahl folgt den Daten. Die beiden Ansichten erscheinen erst mit einem installierten Anliegenpaket.",
-      "Dodaj intencj\u0119, dat\u0119, tajemnic\u0119 i cz\u0119\u015B\u0107. Zapisz plan. Wyb\xF3r automatyczny zale\u017Cy od dat. Oba ekrany pojawi\u0105 si\u0119 po instalacji pakietu intencji.",
-      "Ajoutez une intention, la date, le myst\xE8re et la partie. Enregistrez le programme. La s\xE9lection automatique suit les dates. Les deux \xE9crans n\xE9cessitent un pack d\u2019intentions.",
-      "A\xF1ade una intenci\xF3n, fecha, misterio y parte. Guarda el plan. La selecci\xF3n autom\xE1tica sigue las fechas. Ambas pantallas requieren un paquete de intenciones.",
-      "Adicione inten\xE7\xE3o, data, mist\xE9rio e parte. Guarde o plano. A sele\xE7\xE3o autom\xE1tica segue as datas. Ambos os ecr\xE3s exigem um pacote de inten\xE7\xF5es.",
-      "Aggiungi intenzione, data, mistero e parte. Salva il piano. La selezione automatica segue le date. Le due schermate richiedono un pacchetto di intenzioni.",
-      "Adde intentionem, elige diem initii, mysterium et partem. Serva ordinem. Electio automatica dies sequitur. Duae paginae intentionum apparent cum fasciculus intentionum institutus est."
+      "In Intentions, expand the editor below the scheduler. Add an entry or load a preset. Edit the title and description, suggest line breaks and check the preview for your model. Save a JSON copy. Save pending schedule edits before uploading. Upload replaces the entire list and leaves dates attached to their positions.",
+      "\xD6ffne unter \u201EAnliegen\u201C den Editor unterhalb des Planers. F\xFCge einen Eintrag hinzu oder lade eine Vorlage. Bearbeite Titel und Text, w\xE4hle \u201EUmbr\xFCche vorschlagen\u201C und pr\xFCfe die Vorschau f\xFCr dein Modell. Sichere eine JSON-Kopie. Speichere offene Plan\xE4nderungen vor dem \xDCbertragen. Die \xDCbertragung ersetzt die gesamte Liste. Die Termine bleiben an ihren Listenpositionen.",
+      "W sekcji Intencje rozwi\u0144 edytor pod harmonogramem. Dodaj wpis lub wczytaj wz\xF3r. Zmie\u0144 tytu\u0142 i opis, zaproponuj podzia\u0142 wierszy i sprawd\u017A podgl\u0105d dla swojego modelu. Zapisz kopi\u0119 JSON. Przed wys\u0142aniem zapisz zmiany harmonogramu. Wys\u0142anie zast\u0119puje ca\u0142\u0105 list\u0119. Terminy pozostaj\u0105 przypisane do pozycji.",
+      "Dans Intentions, ouvrez l\u2019\xE9diteur sous le planning. Ajoutez une entr\xE9e ou chargez un mod\xE8le. Modifiez le titre et le texte, demandez des sauts de ligne et v\xE9rifiez l\u2019aper\xE7u adapt\xE9 \xE0 votre appareil. Gardez une copie JSON. Enregistrez le planning avant l\u2019envoi. Celui-ci remplace toute la liste et conserve les dates par position.",
+      "En Intenciones, abre el editor bajo el planificador. A\xF1ade una entrada o carga una plantilla. Edita el t\xEDtulo y el texto, solicita saltos de l\xEDnea y comprueba la vista previa de tu modelo. Guarda una copia JSON. Guarda los cambios del plan antes de enviarlo. El env\xEDo sustituye toda la lista y mantiene las fechas en sus posiciones.",
+      "Em Inten\xE7\xF5es, abra o editor abaixo do plano. Adicione uma entrada ou carregue um modelo. Edite o t\xEDtulo e o texto, pe\xE7a sugest\xF5es de quebras de linha e verifique a pr\xE9-visualiza\xE7\xE3o do dispositivo. Guarde uma c\xF3pia JSON. Guarde as altera\xE7\xF5es ao plano antes do envio. O envio substitui a lista inteira e mant\xE9m as datas nas respetivas posi\xE7\xF5es.",
+      "In Intentions apri l\u2019editor sotto il calendario. Aggiungi una voce o carica un modello. Modifica titolo e testo, usa Suggest line breaks e verifica l\u2019anteprima del dispositivo. Salva una copia JSON. Salva le modifiche al calendario prima dell\u2019invio. Il trasferimento sostituisce l\u2019intero elenco e mantiene le date nelle rispettive posizioni.",
+      "In Intentions aperi editorem infra calendarium. Adde intentionem vel elige exemplum. Muta titulum et verba, elige Suggest line breaks et inspice imaginem instrumenti. Serva exemplum JSON. Ante transmissionem serva mutationes calendarii. Transmissio totum indicem substituit. Dies locis suis in indice manent."
     ],
     chart: [
       "Swipe up from the mystery list. Choose day, week, month or year. The history chart requires a running clock. Each decade counts as one fifth. A completed chaplet counts as one.",
@@ -695,6 +695,16 @@
       "Deslize para baixo no ros\xE1rio para trocar o fundo. No painel escolha ficheiro ou modelo, confirme a pr\xE9-visualiza\xE7\xE3o e envie. Se faltar espa\xE7o, apague uma imagem sem uso.",
       "Scorri in basso sul rosario per cambiare sfondo. Nel pannello scegli un file o modello, verifica l\u2019anteprima e caricalo. Se manca spazio elimina un\u2019immagine inutilizzata.",
       "In pagina Rosarii deorsum trahe ut imagines mutes. In tabula aperi Fundum, elige fasciculum aut exemplum, inspice et mitte. Si memoria plena est, dele prius imaginem supervacuam."
+    ],
+    wallFiles: [
+      "From left to right, the file actions download the picture for preview, show it on the rosary, delete it or rename it. The last picture cannot be deleted.",
+      "Die vier Symbole neben jeder Datei haben von links nach rechts folgende Funktionen. Du kannst das Bild zur Vorschau herunterladen, auf dem Rosenkranz anzeigen, l\xF6schen oder umbenennen. Das letzte Bild l\xE4sst sich nicht l\xF6schen.",
+      "Ikony od lewej pozwalaj\u0105 pobra\u0107 obraz do podgl\u0105du, wy\u015Bwietli\u0107 go na r\xF3\u017Ca\u0144cu, usun\u0105\u0107 lub zmieni\u0107 jego nazw\u0119. Ostatniego obrazu nie mo\u017Cna usun\u0105\u0107.",
+      "De gauche \xE0 droite, les ic\xF4nes permettent de t\xE9l\xE9charger l\u2019image pour l\u2019aper\xE7u, de l\u2019afficher sur le rosaire, de la supprimer ou de la renommer. La derni\xE8re image ne peut pas \xEAtre supprim\xE9e.",
+      "De izquierda a derecha, los iconos permiten descargar la imagen para previsualizarla, mostrarla en el rosario, eliminarla o cambiarle el nombre. No se puede eliminar la \xFAltima imagen.",
+      "Da esquerda para a direita, os \xEDcones permitem transferir a imagem para a pr\xE9-visualiza\xE7\xE3o, mostr\xE1-la no ros\xE1rio, apag\xE1-la ou mudar-lhe o nome. N\xE3o \xE9 poss\xEDvel apagar a \xFAltima imagem.",
+      "Da sinistra a destra, le icone permettono di scaricare l\u2019immagine per l\u2019anteprima, mostrarla sul rosario, eliminarla o rinominarla. Non puoi eliminare l\u2019ultima immagine.",
+      "Iconibus a sinistra ad dextram imaginem ad inspiciendum detrahere, in Rosario ostendere, delere aut nomen eius mutare potes. Ultima imago deleri non potest."
     ],
     bell: [
       "Bell feedback",
@@ -776,6 +786,26 @@
       "Scegli raccolta, lingua e voce. Cerca per file, preghiera o testo. Leggi il testo e ascolta prima di scegliere lo stesso pacchetto nel programma di installazione.",
       "Elige seriem, linguam et vocem. Quaere nomen fasciculi, precem aut verba. Aperi textum et audi vocem. Deinde eundem fasciculum in instrumento institutionis elige."
     ],
+    live: [
+      "Live view in Overview",
+      "Live-Ansicht in der \xDCbersicht",
+      "Podgl\u0105d na \u017Cywo w przegl\u0105dzie",
+      "Vue en direct dans l\u2019aper\xE7u",
+      "Vista en directo en el resumen",
+      "Vista em direto na vis\xE3o geral",
+      "Vista dal vivo nella panoramica",
+      "Conspectus rosarii coniuncti"
+    ],
+    liveHelp: [
+      "The loading bar tracks the dashboard, not Bluetooth. Once connected, wait for the first current reading. Overview then shows your model, the active bead and the mystery. Press the rosary button to follow the next bead. The preview uses a neutral background and disappears on disconnect.",
+      "Der Ladebalken zeigt den Start des Dashboards an. Verbinde danach den Rosenkranz und warte auf den ersten aktuellen Ger\xE4testand. In der \xDCbersicht siehst du dein Modell, die aktive Perle und das Geheimnis. Dr\xFCcke die Taste am Rosenkranz und beobachte den Wechsel zur n\xE4chsten Perle. Die Vorschau hat einen neutralen Hintergrund und verschwindet beim Trennen.",
+      "Pasek pokazuje \u0142adowanie panelu. Po po\u0142\u0105czeniu poczekaj na pierwszy aktualny odczyt. W przegl\u0105dzie zobaczysz sw\xF3j model, aktywny paciorek i tajemnic\u0119. Naci\u015Bnij przycisk r\xF3\u017Ca\u0144ca, aby zobaczy\u0107 przej\u015Bcie do nast\u0119pnego paciorka. Podgl\u0105d ma neutralne t\u0142o i znika po roz\u0142\u0105czeniu.",
+      "La barre indique le chargement du tableau de bord. Apr\xE8s la connexion, attendez les premi\xE8res donn\xE9es \xE0 jour. L\u2019aper\xE7u affiche votre mod\xE8le, le grain actif et le myst\xE8re. Appuyez sur le bouton du rosaire pour suivre le passage au grain suivant. Le fond est neutre et l\u2019aper\xE7u dispara\xEEt \xE0 la d\xE9connexion.",
+      "La barra indica la carga del panel. Tras conectarte, espera la primera lectura actualizada. El resumen muestra tu modelo, la cuenta activa y el misterio. Pulsa el bot\xF3n del rosario para ver el paso a la cuenta siguiente. La vista usa un fondo neutro y desaparece al desconectar.",
+      "A barra indica o carregamento do painel. Depois de ligar o ros\xE1rio, aguarde a primeira leitura atualizada. A vis\xE3o geral mostra o modelo, a conta ativa e o mist\xE9rio. Prima o bot\xE3o do ros\xE1rio para acompanhar a passagem \xE0 conta seguinte. A vista tem fundo neutro e desaparece ao desligar.",
+      "La barra indica il caricamento della dashboard. Dopo la connessione attendi i primi dati aggiornati. In Overview vedi il modello, il grano attivo e il mistero. Premi il tasto del rosario per seguire il passaggio al grano successivo. Lo sfondo \xE8 neutro e la vista scompare alla disconnessione.",
+      "Linea progressus indicat tabulam parari. Rosario coniuncto, exspecta dum prima indicia recentia adveniant. In Overview vides exemplar, granum praesens et mysterium. Preme globulum rosarii ut transitum ad proximum granum videas. Imago in fundo simplici ostenditur et nexu soluto evanescit."
+    ],
     connect: [
       "Connect over Bluetooth",
       "\xDCber Bluetooth verbinden",
@@ -837,14 +867,14 @@
       "Historiam corrigere"
     ],
     editHelp: [
-      "Open history.bin locally or connect. Save the original first. Sort by column, edit or delete a record, then download the copy. Upload replaces device history at the start of the transfer. Keep the connection open until confirmation.",
-      "\xD6ffne history.bin lokal oder verbinde das Ger\xE4t. Sichere zuerst das Original. Sortiere \xFCber die Spaltentitel, bearbeite oder l\xF6sche Eintr\xE4ge und lade die Kopie herunter. Beim Hochladen wird der Ger\xE4teverlauf schon zu Beginn ersetzt. Warte auf die Best\xE4tigung.",
-      "Otw\xF3rz history.bin lub po\u0142\u0105cz urz\u0105dzenie. Zapisz orygina\u0142. Sortuj wed\u0142ug kolumn, edytuj lub usu\u0144 wpisy i pobierz kopi\u0119. Wysy\u0142anie zast\u0119puje histori\u0119 ju\u017C na pocz\u0105tku. Poczekaj na potwierdzenie.",
-      "Ouvrez history.bin ou connectez l\u2019appareil. Gardez l\u2019original. Triez par colonne, modifiez ou supprimez les entr\xE9es et t\xE9l\xE9chargez la copie. Le transfert remplace l\u2019historique d\xE8s le d\xE9but. Attendez la confirmation.",
-      "Abre history.bin o conecta el dispositivo. Guarda el original. Ordena por columnas, edita o elimina registros y descarga la copia. La carga reemplaza el historial desde el inicio. Espera la confirmaci\xF3n.",
-      "Abra history.bin ou ligue o dispositivo. Guarde o original. Ordene por coluna, edite ou apague registos e transfira a c\xF3pia. O envio substitui o hist\xF3rico logo no in\xEDcio. Aguarde confirma\xE7\xE3o.",
-      "Apri history.bin o connetti il dispositivo. Salva l\u2019originale. Ordina per colonna, modifica o elimina voci e scarica la copia. L\u2019invio sostituisce la cronologia fin dall\u2019inizio. Attendi la conferma.",
-      "Aperi history.bin in computatro vel instrumentum coniunge. Exemplar primum serva. Ordina per titulos columnarum, corrige vel dele et copiam depone. Missio historiam instrumenti iam ab initio substituit. Confirmationem exspecta."
+      "Expand the editor below the chart. Filter by prayer, part, intention or date. The list starts at 20 entries per page. Choose 10, 20, 50 or 100 below the list. Filters affect only the view. Downloads and transfers include hidden entries.\n\nOpen history.bin locally or connect. Save the original first. Sort by column, edit or delete a record, then download the copy. Upload replaces device history at the start of the transfer. Keep the connection open until confirmation.",
+      "Klappe den Verlaufseditor unter dem Diagramm auf. Filtere nach Gebet, Teil, Anliegen oder Datum. Anfangs siehst du 20 Eintr\xE4ge pro Seite. Unten kannst du 10, 20, 50 oder 100 w\xE4hlen. Die Filter \xE4ndern nur die Anzeige. Downloads und \xDCbertragungen enthalten auch ausgeblendete Eintr\xE4ge.\n\n\xD6ffne history.bin lokal oder verbinde das Ger\xE4t. Sichere zuerst das Original. Sortiere \xFCber die Spaltentitel, bearbeite oder l\xF6sche Eintr\xE4ge und lade die Kopie herunter. Beim Hochladen wird der Ger\xE4teverlauf schon zu Beginn ersetzt. Warte auf die Best\xE4tigung.",
+      "Rozwi\u0144 edytor pod wykresem. Filtruj wed\u0142ug modlitwy, cz\u0119\u015Bci, intencji lub daty. Domy\u015Blnie strona zawiera 20 wpis\xF3w. Na dole wybierz 10, 20, 50 lub 100. Filtry zmieniaj\u0105 tylko widok. Pobieranie i wysy\u0142anie obejmuje te\u017C ukryte wpisy.\n\nOtw\xF3rz history.bin lub po\u0142\u0105cz urz\u0105dzenie. Zapisz orygina\u0142. Sortuj wed\u0142ug kolumn, edytuj lub usu\u0144 wpisy i pobierz kopi\u0119. Wysy\u0142anie zast\u0119puje histori\u0119 ju\u017C na pocz\u0105tku. Poczekaj na potwierdzenie.",
+      "Ouvrez l\u2019\xE9diteur sous le graphique. Filtrez par pri\xE8re, partie, intention ou date. La liste affiche 20 entr\xE9es par page par d\xE9faut. Choisissez 10, 20, 50 ou 100 en bas. Les filtres changent seulement la vue. Les transferts et t\xE9l\xE9chargements incluent les entr\xE9es masqu\xE9es.\n\nOuvrez history.bin ou connectez l\u2019appareil. Gardez l\u2019original. Triez par colonne, modifiez ou supprimez les entr\xE9es et t\xE9l\xE9chargez la copie. Le transfert remplace l\u2019historique d\xE8s le d\xE9but. Attendez la confirmation.",
+      "Abre el editor bajo el gr\xE1fico. Filtra por oraci\xF3n, parte, intenci\xF3n o fecha. Se muestran 20 entradas por p\xE1gina al inicio. Abajo puedes elegir 10, 20, 50 o 100. Los filtros solo afectan a la vista. Las descargas y transferencias incluyen las entradas ocultas.\n\nAbre history.bin o conecta el dispositivo. Guarda el original. Ordena por columnas, edita o elimina registros y descarga la copia. La carga reemplaza el historial desde el inicio. Espera la confirmaci\xF3n.",
+      "Abra o editor abaixo do gr\xE1fico. Filtre por ora\xE7\xE3o, parte, inten\xE7\xE3o ou data. A lista come\xE7a com 20 entradas por p\xE1gina. Escolha 10, 20, 50 ou 100 em baixo. Os filtros alteram apenas a vista. Os envios e ficheiros incluem as entradas ocultas.\n\nAbra history.bin ou ligue o dispositivo. Guarde o original. Ordene por coluna, edite ou apague registos e transfira a c\xF3pia. O envio substitui o hist\xF3rico logo no in\xEDcio. Aguarde confirma\xE7\xE3o.",
+      "Apri l\u2019editor sotto il grafico. Filtra per preghiera, parte, intenzione o data. La lista mostra inizialmente 20 voci per pagina. In basso scegli 10, 20, 50 o 100. I filtri cambiano solo la vista. I trasferimenti e i file includono le voci nascoste.\n\nApri history.bin o connetti il dispositivo. Salva l\u2019originale. Ordina per colonna, modifica o elimina voci e scarica la copia. L\u2019invio sostituisce la cronologia fin dall\u2019inizio. Attendi la conferma.",
+      "Aperi editorem infra diagramma. Elige orationem, partem, intentionem vel diem. Initio pagina 20 orationes ostendit. Infra elige 10, 20, 50 vel 100. Mutatur tantum quod vides. Fasciculi et transmissiones etiam orationes occultas continent.\n\nAperi history.bin in computatro vel instrumentum coniunge. Exemplar primum serva. Ordina per titulos columnarum, corrige vel dele et copiam depone. Missio historiam instrumenti iam ab initio substituit. Confirmationem exspecta."
     ],
     backup: [
       "Back up and restore",
@@ -907,34 +937,34 @@
       "Lingua"
     ],
     averages: [
-      "Compare the average time per bead, decade and rosary in the dashboard. Refresh after completing a prayer.",
-      "Vergleiche im Dashboard die mittlere Dauer pro Perle, Ges\xE4tz und Rosenkranz. Aktualisiere die Werte nach dem Gebet.",
-      "Por\xF3wnaj w panelu \u015Bredni czas paciorka, dziesi\u0105tki i r\xF3\u017Ca\u0144ca. Od\u015Bwie\u017C po modlitwie.",
-      "Comparez les dur\xE9es moyennes par grain, dizaine et chapelet dans le tableau de bord. Actualisez apr\xE8s la pri\xE8re.",
-      "Compara en el panel la duraci\xF3n media por cuenta, decena y rosario. Actualiza despu\xE9s de rezar.",
-      "Compara no painel a dura\xE7\xE3o m\xE9dia por conta, dezena e ros\xE1rio. Atualiza ap\xF3s a ora\xE7\xE3o.",
-      "Confronta nella dashboard la durata media per grano, decina e rosario. Aggiorna dopo la preghiera.",
-      "In tabula compara tempus medium grani, decadis et Rosarii. Renova post orationem."
+      "Compare the average time per bead, decade and rosary in the dashboard. Refresh after completing a prayer.\n\nThe ring and bars share the legend below the bars. Colour identifies the mystery set. Shades distinguish parts I\u2013V. The white segment with an inner outline represents the Chaplet of Peace.",
+      "Vergleiche im Dashboard die mittlere Dauer pro Perle, Ges\xE4tz und Rosenkranz. Aktualisiere die Werte nach dem Gebet.\n\nF\xFCr Ring und S\xE4ulen gilt die Legende unter den S\xE4ulen. Die Farbe steht f\xFCr die Geheimnisreihe, die Abstufungen f\xFCr die Teile I\u2013V. Das wei\xDFe Segment mit Innenkontur steht f\xFCr die Friedenskorone.",
+      "Por\xF3wnaj w panelu \u015Bredni czas paciorka, dziesi\u0105tki i r\xF3\u017Ca\u0144ca. Od\u015Bwie\u017C po modlitwie.\n\nWykres ko\u0142owy i s\u0142upki maj\u0105 wsp\xF3ln\u0105 legend\u0119 pod s\u0142upkami. Kolor oznacza cz\u0119\u015B\u0107 r\xF3\u017Ca\u0144ca, odcienie rozr\xF3\u017Cniaj\u0105 tajemnice I\u2013V. Bia\u0142y wycinek z obrysem wewn\u0119trznym oznacza Koronk\u0119 Pokoju.",
+      "Comparez les dur\xE9es moyennes par grain, dizaine et chapelet dans le tableau de bord. Actualisez apr\xE8s la pri\xE8re.\n\nL\u2019anneau et les barres partagent la l\xE9gende sous les barres. La couleur indique la s\xE9rie de myst\xE8res, les nuances les parties I\u2013V. Le secteur blanc bord\xE9 \xE0 l\u2019int\xE9rieur repr\xE9sente le chapelet de la paix.",
+      "Compara en el panel la duraci\xF3n media por cuenta, decena y rosario. Actualiza despu\xE9s de rezar.\n\nEl anillo y las barras comparten la leyenda inferior. El color indica la serie de misterios y los tonos distinguen las partes I\u2013V. El sector blanco con borde interior representa la Coronilla de la Paz.",
+      "Compara no painel a dura\xE7\xE3o m\xE9dia por conta, dezena e ros\xE1rio. Atualiza ap\xF3s a ora\xE7\xE3o.\n\nO anel e as barras partilham a legenda abaixo das barras. A cor indica a s\xE9rie de mist\xE9rios e os tons distinguem as partes I\u2013V. A sec\xE7\xE3o branca com contorno interior representa o Ter\xE7o da Paz.",
+      "Confronta nella dashboard la durata media per grano, decina e rosario. Aggiorna dopo la preghiera.\n\nL\u2019anello e le colonne condividono la legenda in basso. Il colore indica la serie di misteri e le sfumature le parti I\u2013V. Il settore bianco con bordo interno rappresenta la Corona della Pace.",
+      "In tabula compara tempus medium grani, decadis et Rosarii. Renova post orationem.\n\nAnulus et columnae eandem explicationem infra columnas habent. Color ordinem mysteriorum indicat, gradus coloris partes I\u2013V. Pars alba margine interiore Coronam Pacis significat."
     ],
     review: [
-      "Open History in the dashboard. Check dates and colours for each mystery before editing the file.",
-      "\xD6ffne im Dashboard den Verlauf. Pr\xFCfe Datum und Farben der einzelnen Geheimnisse, bevor du die Datei bearbeitest.",
-      "Otw\xF3rz histori\u0119 w panelu. Sprawd\u017A daty i kolory tajemnic przed edycj\u0105 pliku.",
-      "Ouvrez l\u2019historique dans le tableau de bord. V\xE9rifiez les dates et les couleurs des myst\xE8res avant de modifier le fichier.",
-      "Abre el historial en el panel. Comprueba las fechas y colores de los misterios antes de editar el archivo.",
-      "Abre o hist\xF3rico no painel. Confirma as datas e as cores dos mist\xE9rios antes de editar o ficheiro.",
-      "Apri la cronologia nella dashboard. Controlla date e colori dei misteri prima di modificare il file.",
-      "Aperi historiam in tabula. Antequam fasciculum corrigas, dies et colores mysteriorum inspice."
+      "The top row counts all device entries by mystery. Choose a day, week, month or year and use the arrows. The coloured totals and bars cover that period only. Undated entries appear only in the overall totals. Stripes indicate an intention, which also counts toward its prayer.",
+      "Oben stehen die Gesamtzahlen nach Geheimnis. W\xE4hle Tag, Woche, Monat oder Jahr und bl\xE4ttere mit den Pfeilen. Die farbigen Summen und Balken gelten f\xFCr diesen Zeitraum. Eintr\xE4ge ohne Datum z\xE4hlen nur oben mit. Schraffierte Abschnitte kennzeichnen Anliegen, die auch beim jeweiligen Gebet mitz\xE4hlen.",
+      "G\xF3rny wiersz podaje sumy wed\u0142ug tajemnic. Wybierz dzie\u0144, tydzie\u0144, miesi\u0105c lub rok i u\u017Cyj strza\u0142ek. Kolorowe sumy i s\u0142upki dotycz\u0105 tego okresu. Wpisy bez daty licz\u0105 si\u0119 tylko u g\xF3ry. Kreskowanie oznacza intencj\u0119 liczon\u0105 r\xF3wnie\u017C przy modlitwie.",
+      "La premi\xE8re ligne regroupe tous les enregistrements par myst\xE8re. Choisissez jour, semaine, mois ou ann\xE9e et utilisez les fl\xE8ches. Les totaux color\xE9s et les barres couvrent cette p\xE9riode. Les entr\xE9es sans date comptent seulement en haut. Les hachures indiquent une intention \xE9galement compt\xE9e avec sa pri\xE8re.",
+      "La fila superior muestra los totales por misterio. Elige d\xEDa, semana, mes o a\xF1o y usa las flechas. Las cifras de colores y las barras corresponden al per\xEDodo. Las entradas sin fecha solo cuentan arriba. Las rayas indican una intenci\xF3n que tambi\xE9n cuenta en su oraci\xF3n.",
+      "A primeira linha mostra os totais por mist\xE9rio. Escolha dia, semana, m\xEAs ou ano e use as setas. Os totais a cores e as barras correspondem ao per\xEDodo. As entradas sem data s\xF3 contam em cima. As riscas indicam uma inten\xE7\xE3o que tamb\xE9m conta na respetiva ora\xE7\xE3o.",
+      "La prima riga mostra i totali per mistero. Scegli giorno, settimana, mese o anno e usa le frecce. I totali colorati e le barre riguardano il periodo scelto. Le voci senza data contano solo in alto. Il tratteggio indica un\u2019intenzione conteggiata anche nella preghiera.",
+      "Prima linea summas secundum mysteria ostendit. Elige diem, hebdomadam, mensem vel annum et utere sagittis. Summae coloratae et columnae ad illud tempus pertinent. Orationes sine die tantum supra numerantur. Lineae obliquae intentionem significant quae etiam cum oratione numeratur."
     ],
     transfer: [
-      "Send the plan from the Intentions Editor over Bluetooth. Disconnect, then connect in the dashboard. Open Intentions, review dates and parts and save any changes. With automatic selection the latest start date up to today wins.",
-      "\xDCbertrage den Plan im Anliegen-Editor per Bluetooth und trenne die Verbindung. Verbinde dich im Dashboard neu. Pr\xFCfe unter \u201EGebetsanliegen\u201C die Daten und Teile und speichere \xC4nderungen. Die Automatik nimmt das letzte Startdatum bis einschlie\xDFlich heute.",
-      "Prze\u015Blij plan z edytora intencji przez Bluetooth i roz\u0142\u0105cz urz\u0105dzenie. Po\u0142\u0105cz si\u0119 w panelu. Sprawd\u017A daty i cz\u0119\u015Bci w intencjach i zapisz zmiany. Automat wybiera ostatni\u0105 dat\u0119 rozpocz\u0119cia do dzisiaj w\u0142\u0105cznie.",
-      "Envoyez le programme depuis l\u2019\xE9diteur d\u2019intentions via Bluetooth. D\xE9connectez-vous puis reconnectez-vous au tableau de bord. V\xE9rifiez les dates et parties des intentions et enregistrez les modifications. La s\xE9lection automatique retient la date de d\xE9but la plus r\xE9cente jusqu\u2019\xE0 aujourd\u2019hui inclus.",
-      "Env\xEDa el plan desde el editor de intenciones por Bluetooth. Desconecta y vuelve a conectar en el panel. Revisa las fechas y partes en Intenciones y guarda los cambios. La selecci\xF3n autom\xE1tica toma la \xFAltima fecha de inicio hasta hoy inclusive.",
-      "Envia o plano pelo editor de inten\xE7\xF5es via Bluetooth. Desliga e volta a ligar no painel. Confirma as datas e as partes nas inten\xE7\xF5es e guarda as altera\xE7\xF5es. A sele\xE7\xE3o autom\xE1tica usa a \xFAltima data de in\xEDcio at\xE9 hoje inclusive.",
-      "Invia il piano dall\u2019editor delle intenzioni via Bluetooth. Disconnetti e ricollega nella dashboard. Controlla date e parti nelle intenzioni e salva le modifiche. La selezione automatica usa l\u2019ultima data di inizio fino a oggi incluso.",
-      "Mitte ordinem ex editore intentionum per Bluetooth. Solve conexionem et iterum coniunge in tabula. Inspice dies ac partes et serva mutationes. Electio automatica ultimum diem initii usque ad hodiernum diem eligit."
+      "After a text upload, reconnect and check each entry in the scheduler. Choose Edit, set the start date, mystery and part, then save changes. The switch here and in Settings takes effect immediately. With automatic selection on, the latest start date up to today wins. The device shows the intention screens once a package is installed.",
+      "Verbinde den Rosenkranz nach der Text\xFCbertragung erneut und pr\xFCfe die Zuordnung im Anliegen-Planer. W\xE4hle \u201EBearbeiten\u201C, lege Startdatum, Geheimnis und Teil fest und speichere die \xC4nderungen. Der Schalter im Planer und unter \u201EEinstellungen\u201C wirkt sofort. Bei aktiver Automatik gilt das j\xFCngste Startdatum bis einschlie\xDFlich heute. Die Anliegenansichten am Ger\xE4t erscheinen nach Installation eines Pakets.",
+      "Po wys\u0142aniu tekstu po\u0142\u0105cz r\xF3\u017Caniec ponownie i sprawd\u017A przypisania w harmonogramie. Wybierz edycj\u0119, ustaw dat\u0119 rozpocz\u0119cia, tajemnic\u0119 i cz\u0119\u015B\u0107, a nast\u0119pnie zapisz zmiany. Prze\u0142\u0105cznik w harmonogramie i ustawieniach dzia\u0142a od razu. Automatyczny wyb\xF3r stosuje najnowsz\u0105 dat\u0119 nie p\xF3\u017Aniejsz\u0105 ni\u017C dzi\u015B. Ekrany intencji pojawiaj\u0105 si\u0119 po instalacji pakietu.",
+      "Apr\xE8s l\u2019envoi des textes, reconnectez le rosaire et v\xE9rifiez le planning. Modifiez la date de d\xE9but, le myst\xE8re et la partie, puis enregistrez. Le m\xEAme interrupteur agit imm\xE9diatement dans le planning et les r\xE9glages. Le choix automatique retient la date de d\xE9but la plus r\xE9cente jusqu\u2019\xE0 aujourd\u2019hui inclus. Les \xE9crans d\u2019intentions apparaissent apr\xE8s installation du pack.",
+      "Tras enviar los textos, vuelve a conectar el rosario y revisa el plan. Pulsa Editar, elige la fecha de inicio, el misterio y la parte y guarda los cambios. El interruptor del plan y de Ajustes act\xFAa de inmediato. La selecci\xF3n autom\xE1tica toma la fecha de inicio m\xE1s reciente hasta hoy inclusive. Las pantallas de intenciones aparecen al instalar un paquete.",
+      "Ap\xF3s o envio dos textos, volte a ligar o ros\xE1rio e confira o plano. Edite a data de in\xEDcio, o mist\xE9rio e a parte e guarde as altera\xE7\xF5es. O interruptor do plano e das defini\xE7\xF5es atua de imediato. A sele\xE7\xE3o autom\xE1tica usa a data de in\xEDcio mais recente at\xE9 hoje, inclusive. Os ecr\xE3s de inten\xE7\xF5es aparecem ap\xF3s instalar um pacote.",
+      "Dopo l\u2019invio dei testi ricollega il rosario e controlla le assegnazioni. Scegli Edit, imposta data di inizio, mistero e parte e salva le modifiche. L\u2019interruttore nel calendario e in Settings ha effetto immediato. La selezione automatica usa la data di inizio pi\xF9 recente fino a oggi incluso. Le schermate delle intenzioni compaiono dopo l\u2019installazione del pacchetto.",
+      "Missis verbis, rosarium iterum coniunge et ordinem inspice. Elige Edit, constitue diem initii, mysterium et partem, deinde serva. In calendario et in Settings eadem optio statim valet. Electio automatica diem initii recentissimum usque ad hodiernum eligit. Paginae intentionum apparent cum fasciculus institutus est."
     ],
     nextBead: [
       "Advance through the ten small beads. When voice playback is active, wait for the recording to end.",
@@ -1330,8 +1360,11 @@
 
   // src/manual.ts
   function frameShot(frame, photo, shape) {
-    frame.replaceChildren(photo);
-    if (shape !== "portrait" && shape !== "landscape") return;
+    frame.replaceChildren();
+    if (!shape) {
+      frame.append(photo);
+      return;
+    }
     const bezel = document.createElement("span");
     const glass = document.createElement("span");
     bezel.className = "device__bezel";
@@ -1339,7 +1372,13 @@
     glass.setAttribute("aria-hidden", "true");
     bezel.append(photo, glass);
     frame.append(bezel);
-    addCase(frame, shape);
+    if (shape === "round") {
+      frame.classList.add("device");
+      const knob = el("span");
+      knob.className = "device__knob";
+      knob.setAttribute("aria-hidden", "true");
+      frame.append(knob);
+    } else addCase(frame, shape);
   }
   var dashboard = "https://drlechk.github.io/smartrosary-dashboard/";
   function chapters(model, lang) {
@@ -1437,9 +1476,10 @@
     add(
       "web",
       { image: "consent", title: t("connect"), body: t("connectHelp") },
+      page("overviewTitle", "live", "liveHelp"),
       page("settingsTitle", "settings", "config"),
       page("rcTitle", "remote", "remoteHelp"),
-      page("wpTitle", "screen", "wall")
+      { ...page("wpTitle", "screen", "wall"), body: t("wall") + "\n\n" + t("wallFiles") }
     );
     add(
       "maintenance",
@@ -1452,9 +1492,10 @@
     add("trouble", { image: "settings7", title: t("trouble"), body: t("fix") });
     return guide;
   }
-  function screenshot(row, lang, shape = "round") {
-    const hardwareDependent = !row.link || row.image.endsWith("Title") || row.image === "intentions-editor" || row.image === "web-installer";
-    const folder = shape !== "round" && hardwareDependent ? shape + "/" : "";
+  function screenshot(row, lang, model) {
+    const hardwareDependent = !row.link || row.image.endsWith("Title") || ["intentions-editor", "history-editor", "web-installer"].includes(row.image);
+    const amoled = model.shape === "round" && model.audio && ["overviewTitle", "settingsTitle", "wpTitle", "history-editor", "intentions-editor"].includes(row.image);
+    const folder = amoled ? "amoled175/" : model.shape !== "round" && hardwareDependent ? model.shape + "/" : "";
     return "screens/" + lang + "/" + folder + row.image + ".webp";
   }
   function el(tag, text) {
@@ -1557,7 +1598,7 @@
           const pic = el("img");
           const web = Boolean(row.link);
           pic.loading = "lazy";
-          pic.src = screenshot(row, lang, model.shape);
+          pic.src = screenshot(row, lang, model);
           pic.alt = row.title;
           pic.className = web ? "web-shot" : "display-shot " + model.shape;
           const frame = el("span");

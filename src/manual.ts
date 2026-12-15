@@ -3,8 +3,8 @@ import { addCase, models, currentModel, remember } from './profiles';
 import { installation } from './installation';
 
 function frameShot(frame:HTMLElement,photo:HTMLImageElement,shape:Model['shape'] | undefined) {
-  frame.replaceChildren(photo);
-  if(shape!=='portrait' && shape!=='landscape') return;
+  frame.replaceChildren();
+  if(!shape){ frame.append(photo); return; }
   const bezel=document.createElement('span');
   const glass=document.createElement('span');
   bezel.className='device__bezel';
@@ -12,7 +12,13 @@ function frameShot(frame:HTMLElement,photo:HTMLImageElement,shape:Model['shape']
   glass.setAttribute('aria-hidden','true');
   bezel.append(photo,glass);
   frame.append(bezel);
-  addCase(frame,shape);
+  if(shape==='round'){
+    frame.classList.add('device');
+    const knob=el('span');
+    knob.className='device__knob';
+    knob.setAttribute('aria-hidden','true');
+    frame.append(knob);
+  } else addCase(frame,shape);
 }
 
 type Step = { title:string; body:string };
@@ -92,8 +98,10 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     body:[t('voiceHelp'),install.voice.example,install.voice.update].join('\n\n')
   },
     {image:'auto',title:t('auto'),body:t('autoHelp')},page('listen','listen','listenHelp'));
-  add('web',{image:'consent',title:t('connect'),body:t('connectHelp')},page('settingsTitle','settings','config'),
-    page('rcTitle','remote','remoteHelp'),page('wpTitle','screen','wall'));
+  add('web',{image:'consent',title:t('connect'),body:t('connectHelp')},
+    page('overviewTitle','live','liveHelp'),page('settingsTitle','settings','config'),
+    page('rcTitle','remote','remoteHelp'),
+    {...page('wpTitle','screen','wall'),body:t('wall')+'\n\n'+t('wallFiles')});
   add('maintenance',page('overviewTitle','backup','backupHelp'),page('backupOptions','components','componentsHelp'),
     page('historyTitle','stats','review'),
     page('history-editor','editor','editHelp'),
@@ -102,9 +110,12 @@ export function chapters(model:Model, lang:Language):Chapter[] {
   return guide;
 }
 
-export function screenshot(row:Item,lang:Language,shape:Model['shape']='round') {
-  const hardwareDependent=!row.link || row.image.endsWith('Title') || row.image==='intentions-editor' || row.image==='web-installer';
-  const folder=shape!=='round' && hardwareDependent ? shape+'/' : '';
+export function screenshot(row:Item,lang:Language,model:Model) {
+  const hardwareDependent=!row.link || row.image.endsWith('Title') ||
+    ['intentions-editor','history-editor','web-installer'].includes(row.image);
+  const amoled=model.shape==='round' && model.audio &&
+    ['overviewTitle','settingsTitle','wpTitle','history-editor','intentions-editor'].includes(row.image);
+  const folder=amoled?'amoled175/':model.shape!=='round' && hardwareDependent ? model.shape+'/' : '';
   return 'screens/'+lang+'/'+folder+row.image+'.webp';
 }
 
@@ -208,7 +219,7 @@ export function manual(root:HTMLElement) {
         const pic=el('img');
         const web=Boolean(row.link);
         pic.loading='lazy';
-        pic.src=screenshot(row,lang,model.shape);
+        pic.src=screenshot(row,lang,model);
         pic.alt=row.title;
         pic.className=web?'web-shot':'display-shot '+model.shape;
         const frame=el('span');

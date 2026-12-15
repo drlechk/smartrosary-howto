@@ -129,8 +129,11 @@ test('all supported models have translated steps and screenshots', async () => {
             assert.equal(row.link, 'https://drlechk.github.io/smartrosary-dashboard/#'+anchor);
           }
           assert.ok(row.title && row.body,lang+' '+row.image);
-          const path = 'dist/howto/'+ctx.manual.screenshot(row,lang,model.shape);
-          if(['rosary','audio','auto','bell','intentions-editor'].includes(row.image)){
+          const path = 'dist/howto/'+ctx.manual.screenshot(row,lang,model);
+          if(['overviewTitle','settingsTitle','wpTitle','history-editor','intentions-editor'].includes(row.image)){
+            assert.equal(path.includes('/amoled175/'),model.audio && model.shape==='round');
+          }
+          if(['rosary','audio','auto','bell','intentions-editor','history-editor'].includes(row.image)){
             assert.equal(path.includes('/'+model.shape+'/'),model.shape!=='round');
           }
           assert.ok(path.startsWith('dist/howto/screens/'+lang+'/'),path);
@@ -237,4 +240,13 @@ test('callouts use a straight line or a single elbow around the USB cable', asyn
       }
     }
   }
+});
+
+test('tutorials start with the Fatima wallpaper and share the case with the manual', () => {
+  for (const name of ['010_onoff','011_charging','020_nav','030_praying']) {
+    const page=readFileSync('dist/howto/'+name+'.html','utf8');
+    assert.match(page,name==='020_nav' ? /const wallpapers = \["fatima"/ : /backgroundControl.value = "fatima"/);
+  }
+  assert.match(readFileSync('dist/howto/guide.html','utf8'),/design\/device.css/);
+  assert.match(readFileSync('dist/styles.css','utf8'),/design\/device.css/);
 });
