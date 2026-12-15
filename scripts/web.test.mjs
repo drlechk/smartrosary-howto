@@ -124,6 +124,10 @@ test('all supported models have translated steps and screenshots', async () => {
       for(const {items} of chapters) {
         assert.ok(items.length);
         for(const row of items) {
+          if(['history-editor','entryOptions','intentions-editor'].includes(row.image)){
+            const anchor = row.image === 'intentions-editor' ? 'intentionsEditorTitle' : 'historyEditorTitle';
+            assert.equal(row.link, 'https://drlechk.github.io/smartrosary-dashboard/#'+anchor);
+          }
           assert.ok(row.title && row.body,lang+' '+row.image);
           const path = 'dist/howto/'+ctx.manual.screenshot(row,lang,model.shape);
           if(['rosary','audio','auto','bell','intentions-editor'].includes(row.image)){

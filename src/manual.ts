@@ -40,7 +40,8 @@ export function chapters(model:Model, lang:Language):Chapter[] {
   const page = (image:string,title:Message,body:Message):Item => ({
     image, title:t(title), body:t(body),
     link:image==='backupOptions' ? dashboard+'#overviewTitle' :
-      image==='entryOptions' ? 'https://drlechk.github.io/smartrosary-history-editor/' :
+      image==='entryOptions' || image==='history-editor' ? dashboard+'#historyEditorTitle' :
+      image==='intentions-editor' ? dashboard+'#intentionsEditorTitle' :
       image.endsWith('Title') ? dashboard+'#'+image :
       'https://drlechk.github.io/smartrosary-'+(image==='listen'?'audio':image)+'/'
   });

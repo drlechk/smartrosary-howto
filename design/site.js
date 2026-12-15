@@ -1353,7 +1353,7 @@
       image,
       title: t(title),
       body: t(body),
-      link: image === "backupOptions" ? dashboard + "#overviewTitle" : image === "entryOptions" ? "https://drlechk.github.io/smartrosary-history-editor/" : image.endsWith("Title") ? dashboard + "#" + image : "https://drlechk.github.io/smartrosary-" + (image === "listen" ? "audio" : image) + "/"
+      link: image === "backupOptions" ? dashboard + "#overviewTitle" : image === "entryOptions" || image === "history-editor" ? dashboard + "#historyEditorTitle" : image === "intentions-editor" ? dashboard + "#intentionsEditorTitle" : image.endsWith("Title") ? dashboard + "#" + image : "https://drlechk.github.io/smartrosary-" + (image === "listen" ? "audio" : image) + "/"
     });
     const prayer = (start, end) => copy.praying.steps.slice(start, end).map((step, i) => {
       const index = start + i;
