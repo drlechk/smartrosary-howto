@@ -194,7 +194,7 @@ html[data-site] body .deploy-footer {color:var(--sr-muted);font:500 13px/1.6 Man
 #manual dialog img {max-height:68svh; width:auto; max-width:84vw}
 #manual dialog h2 {font-size:22px; margin:14px 0 0}
 #manual dialog button {display:block; margin:0 0 14px auto; border:0; background:var(--sr-soft); color:var(--sr-ink); border-radius:12px; padding:11px 16px; font:inherit; cursor:pointer}
-@media(max-width:1100px){
+@media(max-width:1180px){
   #tutorials {display:none}
   #howto-selector {display:block; max-width:260px; margin-right:auto}
 }
