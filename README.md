@@ -12,6 +12,8 @@ The Smart Rosary logo opens the [product home page](https://drlechk.github.io/sm
 
 ## Dashboard help
 
+The device manual and dashboard guide share the welcome and transfer screenshots. Capture the full-screen Connect button before pairing and the progress bar during a simulated history read. The dashboard opens only after synchronization. Italian and Latin use the English dashboard with localized explanations.
+
 The [dashboard guide](https://drlechk.github.io/smartrosary-howto/howto/dashboard.html?lang=en) is a separate, searchable manual for the seven dashboard sections. The dashboard question mark opens it in a new tab so the current connection remains available. Its chapter fragments match the dashboard section IDs. Use `?lang=de&device=esp32-s3-touch-amoled-1-8-portrait#historyTitle` to open the corresponding History instructions. Keep `dashboardChapters` in `src/manual.ts` aligned with dashboard navigation.
 
 ## Device manual

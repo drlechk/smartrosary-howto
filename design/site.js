@@ -1005,15 +1005,55 @@
       "Vista dal vivo nella panoramica",
       "Conspectus rosarii coniuncti"
     ],
+    startDashboard: [
+      "Open the dashboard",
+      "Dashboard \xF6ffnen",
+      "Otw\xF3rz panel",
+      "Ouvrir le tableau de bord",
+      "Abrir el panel",
+      "Abrir o painel",
+      "Aprire la dashboard",
+      "Tabulam aperire"
+    ],
+    startDashboardHelp: [
+      "Turn on your rosary and use a browser with Web Bluetooth. On the screen with the Marian emblem, select Connect. Choose the name shown in the device information.",
+      "Schalte den Rosenkranz ein und \xF6ffne das Dashboard in einem Browser mit Web Bluetooth. Klicke unter dem Marien-Logo auf \u201EVerbinden\u201C. W\xE4hle den Namen aus, der in der Ger\xE4teinfo steht.",
+      "W\u0142\u0105cz r\xF3\u017Caniec i otw\xF3rz panel w przegl\u0105darce z Web Bluetooth. Pod znakiem Maryi kliknij \u201EPo\u0142\u0105cz\u201D. Wybierz nazw\u0119 widoczn\u0105 w informacjach o urz\u0105dzeniu.",
+      "Allumez le chapelet et ouvrez le tableau de bord dans un navigateur compatible Web Bluetooth. Cliquez sur \xAB Connecter \xBB sous le symbole marial. Choisissez le nom affich\xE9 dans les informations de l\u2019appareil.",
+      "Enciende el rosario y abre el panel en un navegador con Web Bluetooth. Pulsa \xABConectar\xBB bajo el s\xEDmbolo de Mar\xEDa y elige el nombre que figura en la informaci\xF3n del dispositivo.",
+      "Ligue o ros\xE1rio e abra o painel num navegador com Web Bluetooth. Selecione \xABConectar\xBB sob o s\xEDmbolo de Maria e escolha o nome indicado nas informa\xE7\xF5es do dispositivo.",
+      "Accendi il rosario e apri la dashboard in un browser con Web Bluetooth. Seleziona \xABConnect\xBB sotto il simbolo di Maria e scegli il nome indicato nelle informazioni del dispositivo.",
+      "Accende Rosarium. Aperi tabulam in navigatro quod Web Bluetooth sustinet. Sub signo Mariae elige \xABConnect\xBB, deinde nomen quod in notitiis instrumenti legitur."
+    ],
+    syncTitle: [
+      "Wait for the data",
+      "Daten einlesen",
+      "Pobieranie danych",
+      "Lecture des donn\xE9es",
+      "Lectura de datos",
+      "Leitura dos dados",
+      "Lettura dei dati",
+      "Data legere"
+    ],
+    syncHelp: [
+      "The percentage below the bar shows overall progress. The status identifies the current step, from settings and statistics to wallpapers, intentions and history. The dashboard opens after a successful transfer. If it stops, reconnect. Disconnect returns to the start screen.",
+      "Unter dem Balken siehst du den Gesamtfortschritt in Prozent und welche Daten gerade gelesen werden. Auf Einstellungen und Statistik folgen die Liste der Hintergr\xFCnde, die Anliegen und der Gebetsverlauf. Erst nach erfolgreicher \xDCbertragung \xF6ffnet sich das Dashboard. Bei einem Fehler klicke erneut auf \u201EVerbinden\u201C. Mit \u201ETrennen\u201C kehrst du zum Startbildschirm zur\xFCck.",
+      "Pod paskiem wida\u0107 procent ca\u0142ego transferu oraz aktualny etap. Panel odczytuje ustawienia, statystyki, list\u0119 tapet, intencje i histori\u0119. Otworzy si\u0119 po udanym przes\u0142aniu danych. W razie b\u0142\u0119du po\u0142\u0105cz ponownie. Przycisk \u201ERoz\u0142\u0105cz\u201D przywraca ekran startowy.",
+      "Sous la barre figurent le pourcentage global et les donn\xE9es en cours de lecture. Le tableau de bord lit les r\xE9glages, les statistiques, la liste des fonds, les intentions et l\u2019historique. Il s\u2019ouvre une fois le transfert r\xE9ussi. En cas d\u2019erreur, reconnectez-vous. La d\xE9connexion ram\xE8ne \xE0 l\u2019accueil.",
+      "Bajo la barra aparecen el porcentaje total y el paso actual. Se leen los ajustes, las estad\xEDsticas, la lista de fondos, las intenciones y el historial. El panel se abre al completar la transferencia. Si falla, vuelve a conectar. Al desconectar, vuelves al inicio.",
+      "A barra indica o progresso total. Por baixo v\xEA a percentagem e a etapa atual. O painel l\xEA as defini\xE7\xF5es, as estat\xEDsticas, a lista de fundos, as inten\xE7\xF5es e o hist\xF3rico. Abre ap\xF3s a transfer\xEAncia. Em caso de erro, volte a ligar. Ao desligar, regressa ao in\xEDcio.",
+      "Sotto la barra vedi la percentuale complessiva e la fase in corso. La dashboard legge impostazioni, statistiche, elenco degli sfondi, intenzioni e cronologia. Si apre al termine del trasferimento. In caso di errore, riconnettiti. Disconnettiti per tornare alla schermata iniziale.",
+      "Sub linea vides quot partes centesimae iam transmissae sint et quae data legantur. Tabula legit optiones, numeros, indicem imaginum, intentiones et historiam. Omnibus datis acceptis, tabula aperitur. Si quid deficit, iterum coniunge. Nexu soluto ad initium redis."
+    ],
     liveHelp: [
-      "The loading bar tracks the dashboard, not Bluetooth. Once connected, wait for the first current reading. Overview then shows your model, the active bead and the mystery. Press the rosary button to follow the next bead. The preview uses a neutral background and disappears on disconnect.",
-      "Der Ladebalken zeigt den Start des Dashboards an. Verbinde danach den Rosenkranz und warte auf den ersten aktuellen Ger\xE4testand. In der \xDCbersicht siehst du dein Modell, die aktive Perle und das Geheimnis. Dr\xFCcke die Taste am Rosenkranz und beobachte den Wechsel zur n\xE4chsten Perle. Die Vorschau hat einen neutralen Hintergrund und verschwindet beim Trennen.",
-      "Pasek pokazuje \u0142adowanie panelu. Po po\u0142\u0105czeniu poczekaj na pierwszy aktualny odczyt. W przegl\u0105dzie zobaczysz sw\xF3j model, aktywny paciorek i tajemnic\u0119. Naci\u015Bnij przycisk r\xF3\u017Ca\u0144ca, aby zobaczy\u0107 przej\u015Bcie do nast\u0119pnego paciorka. Podgl\u0105d ma neutralne t\u0142o i znika po roz\u0142\u0105czeniu.",
-      "La barre indique le chargement du tableau de bord. Apr\xE8s la connexion, attendez les premi\xE8res donn\xE9es \xE0 jour. L\u2019aper\xE7u affiche votre mod\xE8le, le grain actif et le myst\xE8re. Appuyez sur le bouton du rosaire pour suivre le passage au grain suivant. Le fond est neutre et l\u2019aper\xE7u dispara\xEEt \xE0 la d\xE9connexion.",
-      "La barra indica la carga del panel. Tras conectarte, espera la primera lectura actualizada. El resumen muestra tu modelo, la cuenta activa y el misterio. Pulsa el bot\xF3n del rosario para ver el paso a la cuenta siguiente. La vista usa un fondo neutro y desaparece al desconectar.",
-      "A barra indica o carregamento do painel. Depois de ligar o ros\xE1rio, aguarde a primeira leitura atualizada. A vis\xE3o geral mostra o modelo, a conta ativa e o mist\xE9rio. Prima o bot\xE3o do ros\xE1rio para acompanhar a passagem \xE0 conta seguinte. A vista tem fundo neutro e desaparece ao desligar.",
-      "La barra indica il caricamento della dashboard. Dopo la connessione attendi i primi dati aggiornati. In Overview vedi il modello, il grano attivo e il mistero. Premi il tasto del rosario per seguire il passaggio al grano successivo. Lo sfondo \xE8 neutro e la vista scompare alla disconnessione.",
-      "Linea progressus indicat tabulam parari. Rosario coniuncto, exspecta dum prima indicia recentia adveniant. In Overview vides exemplar, granum praesens et mysterium. Preme globulum rosarii ut transitum ad proximum granum videas. Imago in fundo simplici ostenditur et nexu soluto evanescit."
+      "Overview shows your model, the active bead and the mystery. Press the rosary button to follow the next bead. The preview uses a neutral background and disappears on disconnect.",
+      "In der \xDCbersicht siehst du dein Modell, die aktive Perle und das Geheimnis. Dr\xFCcke die Taste am Rosenkranz und beobachte den Wechsel zur n\xE4chsten Perle. Die Vorschau hat einen neutralen Hintergrund und verschwindet beim Trennen.",
+      "W przegl\u0105dzie zobaczysz sw\xF3j model, aktywny paciorek i tajemnic\u0119. Naci\u015Bnij przycisk r\xF3\u017Ca\u0144ca, aby zobaczy\u0107 przej\u015Bcie do nast\u0119pnego paciorka. Podgl\u0105d ma neutralne t\u0142o i znika po roz\u0142\u0105czeniu.",
+      "L\u2019aper\xE7u affiche votre mod\xE8le, le grain actif et le myst\xE8re. Appuyez sur le bouton du rosaire pour suivre le passage au grain suivant. Le fond est neutre et l\u2019aper\xE7u dispara\xEEt \xE0 la d\xE9connexion.",
+      "El resumen muestra tu modelo, la cuenta activa y el misterio. Pulsa el bot\xF3n del rosario para ver el paso a la cuenta siguiente. La vista usa un fondo neutro y desaparece al desconectar.",
+      "A vis\xE3o geral mostra o modelo, a conta ativa e o mist\xE9rio. Prima o bot\xE3o do ros\xE1rio para acompanhar a passagem \xE0 conta seguinte. A vista tem fundo neutro e desaparece ao desligar.",
+      "In Overview vedi il modello, il grano attivo e il mistero. Premi il tasto del rosario per seguire il passaggio al grano successivo. Lo sfondo \xE8 neutro e la vista scompare alla disconnessione.",
+      "In Overview vides exemplar, granum praesens et mysterium. Preme globulum rosarii ut transitum ad proximum granum videas. Imago in fundo simplici ostenditur et nexu soluto evanescit."
     ],
     connect: [
       "Connect over Bluetooth",
@@ -1026,14 +1066,14 @@
       "Per Bluetooth coniungere"
     ],
     connectHelp: [
-      "Turn the rosary on. In a Web Bluetooth browser, open Dashboard, press Connect and select the name shown on the information screen. Confirm the request on the rosary. Refresh reads the current data. Disconnect before switching tools. Use the same button to disconnect.",
-      "Schalte den Rosenkranz ein. \xD6ffne das Dashboard in einem Browser mit Web Bluetooth. Klicke auf \u201EVerbinden\u201C, w\xE4hle den Namen der Ger\xE4teinfo und best\xE4tige am Rosenkranz. \u201EAktualisieren\u201C liest die Daten neu ein. Trenne die Verbindung vor dem Wechsel zu einem anderen Dienst. Zum Trennen dr\xFCckst du dieselbe Taste.",
-      "W\u0142\u0105cz r\xF3\u017Caniec. Otw\xF3rz panel w przegl\u0105darce z Web Bluetooth. Kliknij Po\u0142\u0105cz, wybierz nazw\u0119 z informacji o urz\u0105dzeniu i potwierd\u017A na r\xF3\u017Ca\u0144cu. Od\u015Bwie\u017C pobiera dane. Roz\u0142\u0105cz przed zmian\u0105 narz\u0119dzia. Aby si\u0119 roz\u0142\u0105czy\u0107, naci\u015Bnij ten sam przycisk.",
-      "Allumez le rosaire. Ouvrez le tableau de bord avec Web Bluetooth. Cliquez sur Connecter, choisissez le nom affich\xE9 dans les informations et confirmez sur le rosaire. Actualisez les donn\xE9es. D\xE9connectez avant de changer d\u2019outil. Utilisez le m\xEAme bouton pour vous d\xE9connecter.",
-      "Enciende el rosario. Abre el panel con Web Bluetooth, pulsa Conectar, elige el nombre de la pantalla de informaci\xF3n y confirma en el rosario. Actualiza los datos y desconecta antes de cambiar de herramienta. Usa el mismo bot\xF3n para desconectar.",
-      "Ligue o ros\xE1rio. Abra o painel num navegador com Web Bluetooth, prima Ligar, escolha o nome do ecr\xE3 de informa\xE7\xE3o e confirme no ros\xE1rio. Atualize os dados e desligue antes de mudar de ferramenta. Use o mesmo bot\xE3o para desligar.",
-      "Accendi il rosario. Apri il pannello con Web Bluetooth, premi Connetti, scegli il nome indicato nelle informazioni e conferma sul rosario. Aggiorna i dati e disconnetti prima di cambiare strumento. Usa lo stesso pulsante per disconnetterti.",
-      "Accende Rosarium. Aperi tabulam in navigatro quod Web Bluetooth sustinet. Elige Coniunge, deinde nomen instrumenti, et in Rosario confirma. Renova ut data iterum legas. Eodem globulo solve conexionem antequam aliud instrumentum adeas."
+      "Confirm the request on the rosary. Keep it close until the transfer finishes.",
+      "Best\xE4tige die Anfrage auf dem Rosenkranz. Lass ihn w\xE4hrend der \xDCbertragung in der N\xE4he.",
+      "Potwierd\u017A dost\u0119p na r\xF3\u017Ca\u0144cu. Trzymaj go w pobli\u017Cu do ko\u0144ca przesy\u0142ania danych.",
+      "Confirmez la demande sur le chapelet et gardez-le \xE0 proximit\xE9 pendant le transfert.",
+      "Confirma la solicitud en el rosario y mantenlo cerca hasta que termine la transferencia.",
+      "Confirme o pedido no ros\xE1rio e mantenha-o perto at\xE9 ao fim da transfer\xEAncia.",
+      "Conferma la richiesta sul rosario e tienilo vicino fino al termine del trasferimento.",
+      "Confirma in Rosario. Tene illud prope te donec omnia data transmittantur."
     ],
     remote: [
       "Remote control",
@@ -1765,7 +1805,7 @@
       image,
       title: t(title),
       body: t(body),
-      link: image === "backupOptions" ? dashboard + "#overviewTitle" : image === "entryOptions" || image === "history-editor" ? dashboard + "#historyEditorTitle" : image === "intentions-editor" ? dashboard + "#intentionsEditorTitle" : image.endsWith("Title") ? dashboard + "#" + image : "https://drlechk.github.io/smartrosary-" + (image === "listen" ? "audio" : image) + "/"
+      link: ["backupOptions", "dashboard-start", "dashboard-sync"].includes(image) ? dashboard + "#overviewTitle" : image === "entryOptions" || image === "history-editor" ? dashboard + "#historyEditorTitle" : image === "intentions-editor" ? dashboard + "#intentionsEditorTitle" : image.endsWith("Title") ? dashboard + "#" + image : "https://drlechk.github.io/smartrosary-" + (image === "listen" ? "audio" : image) + "/"
     });
   }
   function dashboardChapters(lang) {
@@ -1773,7 +1813,9 @@
     const page = webPage(lang);
     return [
       { id: "overviewTitle", items: [
+        page("dashboard-start", "startDashboard", "startDashboardHelp"),
         { image: "consent", title: t("connect"), body: t("connectHelp") + "\n\n" + t("fix") },
+        page("dashboard-sync", "syncTitle", "syncHelp"),
         page("overviewTitle", "live", "liveHelp"),
         page("overviewTitle", "backup", "backupHelp"),
         page("backupOptions", "components", "componentsHelp")
@@ -1883,7 +1925,9 @@
     );
     add(
       "web",
+      page("dashboard-start", "startDashboard", "startDashboardHelp"),
       { image: "consent", title: t("connect"), body: t("connectHelp") },
+      page("dashboard-sync", "syncTitle", "syncHelp"),
       page("overviewTitle", "live", "liveHelp"),
       page("settingsTitle", "settings", "config"),
       page("rcTitle", "remote", "remoteHelp"),

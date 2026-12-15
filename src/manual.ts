@@ -41,7 +41,7 @@ function webPage(lang:Language) {
   const t = words(lang);
   return (image:string,title:Message,body:Message):Item => ({
     image, title:t(title), body:t(body),
-    link:image==='backupOptions' ? dashboard+'#overviewTitle' :
+    link:['backupOptions','dashboard-start','dashboard-sync'].includes(image) ? dashboard+'#overviewTitle' :
       image==='entryOptions' || image==='history-editor' ? dashboard+'#historyEditorTitle' :
       image==='intentions-editor' ? dashboard+'#intentionsEditorTitle' :
       image.endsWith('Title') ? dashboard+'#'+image :
@@ -54,7 +54,9 @@ export function dashboardChapters(lang:Language):Chapter[] {
   const page = webPage(lang);
   return [
     {id:'overviewTitle',items:[
+      page('dashboard-start','startDashboard','startDashboardHelp'),
       {image:'consent',title:t('connect'),body:t('connectHelp')+'\n\n'+t('fix')},
+      page('dashboard-sync','syncTitle','syncHelp'),
       page('overviewTitle','live','liveHelp'),
       page('overviewTitle','backup','backupHelp'),
       page('backupOptions','components','componentsHelp')
@@ -131,7 +133,9 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     body:[t('voiceHelp'),install.voice.example,install.voice.update].join('\n\n')
   },
     {image:'auto',title:t('auto'),body:t('autoHelp')},page('listen','listen','listenHelp'));
-  add('web',{image:'consent',title:t('connect'),body:t('connectHelp')},
+  add('web',page('dashboard-start','startDashboard','startDashboardHelp'),
+    {image:'consent',title:t('connect'),body:t('connectHelp')},
+    page('dashboard-sync','syncTitle','syncHelp'),
     page('overviewTitle','live','liveHelp'),page('settingsTitle','settings','config'),
     page('rcTitle','remote','remoteHelp'),
     {...page('wpTitle','screen','wall'),body:t('wall')+'\n\n'+t('wallFiles')});
