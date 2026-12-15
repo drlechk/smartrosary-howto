@@ -1,5 +1,6 @@
 import { language, words, type Language, type Message } from './manual-text';
 import { addCase, models, currentModel, remember } from './profiles';
+import { companionChapters, appImage } from './companion';
 import { installation } from './installation';
 
 function frameShot(frame:HTMLElement,photo:HTMLImageElement,shape:Model['shape'] | undefined) {
@@ -33,7 +34,7 @@ declare global {
 export { models };
 type Model = typeof models[number];
 type Item = Step & { image:string; link?:string; action?:{href:string; label:string} };
-type Chapter = { id:Message; items:Item[] };
+export type Chapter = { id:Message; items:Item[] };
 const dashboard = 'https://drlechk.github.io/smartrosary-dashboard/';
 
 function webPage(lang:Language) {
@@ -169,14 +170,17 @@ export function manual(root:HTMLElement) {
     location.assign(url);
   });
   const dashboardOnly=root.hasAttribute('data-dashboard');
-  const first=dashboardOnly?'overviewTitle':'intro';
-  const heading=t(dashboardOnly?'dashboardHelp':'manual');
+  const app=root.hasAttribute('data-companion');
+  const first=app?'appStart':dashboardOnly?'overviewTitle':'intro';
+  const heading=app?'Smart Rosary Companion · '+t('appGuide'):t(dashboardOnly?'dashboardHelp':'manual');
   document.title=heading+' · Smart Rosary';
   const hero=el('section');
   hero.className='manual-hero';
-  hero.append(el('h1',heading),el('p',t(dashboardOnly?'dashboardNote':'note')));
+  hero.append(el('h1',heading),el('p',t(app?'appNote':dashboardOnly?'dashboardNote':'note')));
   const help=el('a',t('dashboardHelp')+' →');
-  if(!dashboardOnly)hero.append(help);
+  const appLink=el('a',app?'Android · APK / iOS · TestFlight ↗':t('appGuide')+' →');
+  if(!dashboardOnly && !app)hero.append(help);
+  hero.append(appLink);
   const controls=el('div');
   controls.className='manual-tools';
   const choice=el('select');
@@ -193,7 +197,7 @@ export function manual(root:HTMLElement) {
   }
   const modelPicker = field('device',choice);
   modelPicker.className = 'sr-model';
-  root.before(modelPicker);
+  if(!app)root.before(modelPicker);
   controls.append(field('search',search),field('section',jump));
   const layout=el('div'),menu=el('nav'),content=el('div'),empty=el('p',t('nothing'));
   menu.setAttribute('aria-label',t('section'));
@@ -214,7 +218,7 @@ export function manual(root:HTMLElement) {
   const urlFor=(chapter:string)=>{
     const url=new URL(location.href);
     url.searchParams.set('lang',lang);
-    url.searchParams.set('device',model.id);
+    if(!app)url.searchParams.set('device',model.id);
     url.hash=chapter;
     return url;
   };
@@ -240,7 +244,11 @@ export function manual(root:HTMLElement) {
     const url=new URL('dashboard.html',location.href);
     url.search=urlFor('').search;
     help.href=url.href;
-    const sections=dashboardOnly?dashboardChapters(lang):chapters(model,lang);
+    const appUrl=new URL(app?'https://drlechk.github.io/smartrosary/app.html':'companion.html',location.href);
+    appUrl.searchParams.set('lang',app && (lang==='la'||lang==='it')?'en':lang);
+    if(!app)appUrl.searchParams.set('device',model.id);
+    appLink.href=appUrl.href;
+    const sections=app?companionChapters(lang):dashboardOnly?dashboardChapters(lang):chapters(model,lang);
     for(const chapter of sections){
       const title=t(chapter.id);
       const items=chapter.items.filter(item=>fold([title,item.title,item.body].join(' ')).includes(filter));
@@ -258,11 +266,16 @@ export function manual(root:HTMLElement) {
         button.type='button';
         button.setAttribute('aria-label',t('enlarge')+' · '+row.title);
         const pic=el('img');
-        const web=Boolean(row.link);
+        const web=app || Boolean(row.link);
         pic.loading='lazy';
-        pic.src=screenshot(row,lang,model);
+        if(app){
+          pic.width=550;
+          pic.height=1143;
+          pic.dataset.view=row.image;
+          pic.src=appImage(row.image,lang,document.documentElement.dataset.srTheme);
+        } else pic.src=screenshot(row,lang,model);
         pic.alt=row.title;
-        pic.className=web?'web-shot':'display-shot '+model.shape;
+        pic.className=app?'app-shot':web?'web-shot':'display-shot '+model.shape;
         const frame=el('span');
         frame.className=web?'':'manual-frame '+model.shape;
         frameShot(frame,pic,web?undefined:model.shape);
@@ -271,6 +284,7 @@ export function manual(root:HTMLElement) {
           enlarged.className=frame.className;
           frameShot(enlarged,photo,web?undefined:model.shape);
           photo.className=pic.className;
+          if(app)photo.dataset.view=row.image;
           photo.src=pic.src;
           photo.alt=pic.alt;
           caption.textContent=row.title;
@@ -306,6 +320,11 @@ export function manual(root:HTMLElement) {
     }
     mark();
   }
+  if(app)document.addEventListener('sr-theme',()=>{
+    for(const pic of root.querySelectorAll<HTMLImageElement>('img[data-view]')){
+      pic.src=appImage(pic.dataset.view!,lang,document.documentElement.dataset.srTheme);
+    }
+  });
   choice.onchange=()=>{
     model=models.find(m=>m.id===choice.value)!;
     remember(model.id);

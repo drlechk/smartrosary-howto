@@ -1,3 +1,15 @@
+@font-face {
+  font-family: Montserrat;
+  src: url(montserrat-latin-ext-400-normal.woff2) format("woff2");
+  unicode-range: U+0100-024F,U+1E00-1EFF;
+  font-display: swap;
+}
+@font-face {
+  font-family: Montserrat;
+  src: url(montserrat-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF,U+2000-206F;
+  font-display: swap;
+}
 /* Marienlicht. Device screens, chart pigments and severity indicators have
    independent palettes. Keep them out of surface and typography overrides. */
 @font-face{font-family:Manrope;src:url(manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
@@ -670,4 +682,44 @@ html[data-audio=false] .voice-line {display:none}
   #installation article {display:block}
   #installation article button {float:right; margin:0 0 16px 20px; width:39%}
   #installation article::after {display:block; clear:both; content:""}
+}
+
+/* Paint only the chosen palette while the interactive lesson initializes. */
+html[data-starting] body {opacity:0; pointer-events:none}
+html[data-starting]::after {
+  content:""; position:fixed; inset:0; z-index:2000;
+  background:var(--sr-page) url(../smartrosary-logo.svg) center / 68px no-repeat;
+  animation:sr-wait .16s ease-out .12s both;
+}
+@keyframes sr-wait {from {opacity:0} to {opacity:1}}
+@media(prefers-reduced-motion:no-preference) {
+  html[data-ready] body {animation:sr-wait .16s ease-out}
+}
+@media(prefers-reduced-motion:reduce) {html[data-starting]::after {animation:none}}
+.quick-start {position:relative}
+#tutorials {gap:4px}
+.quick-start summary {
+  display:flex; align-items:center; min-height:42px; gap:10px; padding:0 14px;
+  font:700 14px Manrope,system-ui,sans-serif; white-space:nowrap; cursor:pointer;
+  border-radius:12px; list-style:none;
+}
+.quick-start summary::-webkit-details-marker {display:none}
+.quick-start summary::after {
+  content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1.6px 1.6px 0;
+  transform:translateY(-2px) rotate(45deg);
+}
+.quick-start[open] summary::after {transform:translateY(2px) rotate(225deg)}
+.quick-start:is([open],:hover,:has([aria-current])) summary {background:var(--sr-soft); color:var(--sr-blue)}
+.quick-start > div {
+  position:absolute; top:calc(100% + 8px); left:0; min-width:220px; padding:6px;
+  border:1px solid var(--sr-line); border-radius:16px; background:var(--sr-card);
+  box-shadow:0 12px 32px rgb(4 23 48 / 15%);
+}
+.manual-hero a {display:inline-block; margin:8px 20px 0 0}
+#manual[data-companion] .manual-layout article {grid-template-columns: minmax(140px,22%) minmax(0,1fr)}
+#manual .app-shot {width:100%; height:auto; border:1px solid var(--sr-line); border-radius:12px; box-shadow:var(--sr-shadow)}
+#manual[data-companion] article p + p {margin-top:14px}
+@media(max-width:740px) {
+  #manual[data-companion] .manual-layout article {grid-template-columns:1fr}
+  #manual[data-companion] article button {order:1; width:min(190px,72%); justify-self:center}
 }

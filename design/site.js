@@ -12,7 +12,9 @@
       const published = url.hostname === "drlechk.github.io" && /^\/smartrosary(?:-(?:dashboard|web-installer|howto|history-editor|intentions(?:-editor)?|audio))?\//.test(url.pathname);
       const local = root.dataset.site === "landing-page" && url.origin === location.origin;
       if (!(published || local) || !/(?:\/|\.html)$/.test(url.pathname)) continue;
-      url.searchParams.set(url.pathname.includes("/smartrosary-audio/") ? "ui" : "lang", lang);
+      const appDownload = url.pathname === "/smartrosary/app.html";
+      const targetLang = appDownload && (lang === "la" || lang === "it") ? "en" : lang;
+      url.searchParams.set(url.pathname.includes("/smartrosary-audio/") ? "ui" : "lang", targetLang);
       if (anchor.href !== url.href) anchor.href = url.href;
     }
     const current = new URL(location.href);
@@ -216,6 +218,19 @@
   // src/manual-text.ts
   var languages = ["en", "de", "pl", "fr", "es", "pt", "it", "la"];
   var messages = {
+    quickStart: ["Quick Start", "Quick Start", "Szybki start", "D\xE9marrage rapide", "Inicio r\xE1pido", "In\xEDcio r\xE1pido", "Avvio rapido", "Initium breve"],
+    appGuide: ["Mobile app guide", "App-Anleitung", "Instrukcja aplikacji", "Guide de l\u2019application", "Gu\xEDa de la app", "Guia da aplica\xE7\xE3o", "Guida dell\u2019app", "De applicatione"],
+    appNote: ["Choose a topic or search for a menu item. Tap a screenshot to enlarge it. All data shown are examples.", "W\xE4hle ein Thema oder suche nach einem Men\xFCpunkt. Tippe auf ein Bild, um es zu vergr\xF6\xDFern. Alle gezeigten Daten sind Beispiele.", "Wybierz temat lub wyszukaj pozycj\u0119 menu. Dotknij zrzutu ekranu, aby go powi\u0119kszy\u0107. Dane s\u0105 przyk\u0142adowe.", "Choisissez un sujet ou recherchez une commande. Touchez une capture pour l\u2019agrandir. Les donn\xE9es sont fictives.", "Elige un tema o busca una opci\xF3n del men\xFA. Toca una captura para ampliarla. Los datos son de ejemplo.", "Escolha um tema ou pesquise uma op\xE7\xE3o do menu. Toque numa imagem para a ampliar. Os dados s\xE3o ilustrativos.", "Scegli un argomento o cerca una voce del menu. Tocca una schermata per ingrandirla. I dati sono di esempio.", "Elige argumentum aut quaere vocabulum. Tange imaginem ut dilatetur. Exempla ficta sunt. Imagines et nomina in applicatione Anglice ostenduntur."],
+    appStart: ["Install and set up", "Installation und Sprache", "Instalacja i j\u0119zyk", "Installation et langue", "Instalaci\xF3n e idioma", "Instala\xE7\xE3o e idioma", "Installazione e lingua", "Institutio et lingua"],
+    pairing: ["Bluetooth connection", "Bluetooth-Verbindung", "Po\u0142\u0105czenie Bluetooth", "Connexion Bluetooth", "Conexi\xF3n Bluetooth", "Liga\xE7\xE3o Bluetooth", "Connessione Bluetooth", "Coniunctio Bluetooth"],
+    appNavigation: ["Find your way around", "Orientierung in der App", "Poruszanie si\u0119 po aplikacji", "Navigation dans l\u2019application", "Navegar por la app", "Navegar na aplica\xE7\xE3o", "Navigare nell\u2019app", "Usus applicationis"],
+    control: ["Live view and controls", "Live-Ansicht und Steuerung", "Podgl\u0105d i sterowanie", "Vue en direct et commandes", "Vista en vivo y controles", "Vista em direto e comandos", "Vista live e comandi", "Imago et moderatio"],
+    personalize: ["Personalize the rosary", "Ger\xE4t anpassen", "Dostosowanie urz\u0105dzenia", "Personnaliser le chapelet", "Personalizar el rosario", "Personalizar o ros\xE1rio", "Personalizzare il rosario", "Instrumentum aptare"],
+    activity: ["History and statistics", "Verlauf und Statistiken", "Historia i statystyki", "Historique et statistiques", "Historial y estad\xEDsticas", "Hist\xF3rico e estat\xEDsticas", "Cronologia e statistiche", "Historia et numeri"],
+    corrections: ["Correct an entry", "Eintrag korrigieren", "Poprawianie wpisu", "Corriger une entr\xE9e", "Corregir un registro", "Corrigir um registo", "Correggere una voce", "Notam corrigere"],
+    schedule: ["Plan intentions", "Gebetsanliegen planen", "Planowanie intencji", "Planifier les intentions", "Programar intenciones", "Agendar inten\xE7\xF5es", "Pianificare le intenzioni", "Intentiones disponere"],
+    safekeeping: ["Back up and restore", "Sichern und wiederherstellen", "Kopia i przywracanie", "Sauvegarde et restauration", "Copia y restauraci\xF3n", "C\xF3pia e restauro", "Backup e ripristino", "Servare et restituere"],
+    packages: ["Firmware, language and voice", "Firmware, Sprache und Stimme", "Firmware, j\u0119zyk i g\u0142os", "Micrologiciel, langue et voix", "Firmware, idioma y voz", "Firmware, idioma e voz", "Firmware, lingua e voce", "Programma, lingua et vox"],
     installation: [
       "Installation guide",
       "Installationsanleitung",
@@ -1368,6 +1383,161 @@
     });
   }
 
+  // src/companion.ts
+  var screens = {
+    "app-settings": [
+      ["App Settings", "Open the Companion download page on your phone. On Android, download the APK, open it and confirm installation. On iPhone, follow the TestFlight instructions on that page.\n\nChoose a language at first launch. Later, open the menu and choose App Settings to change the language or select Light, Dark or System. This changes only the phone interface."],
+      ["App-Einstellungen", "\xD6ffne die Downloadseite auf deinem Smartphone. Lade unter Android die APK herunter, \xF6ffne sie und best\xE4tige die Installation. Auf dem iPhone findest du dort die Hinweise zur Teilnahme an TestFlight.\n\nW\xE4hle beim ersten Start deine Sprache. Sp\xE4ter kannst du unter \u201EApp-Einstellungen\u201C die Sprache \xE4ndern und zwischen Hell, Dunkel und System wechseln. Die Sprache des Rosenkranzes bleibt dabei unver\xE4ndert."],
+      ["Ustawienia aplikacji", "Otw\xF3rz stron\u0119 pobierania na telefonie. Na Androidzie pobierz i otw\xF3rz plik APK, a nast\u0119pnie potwierd\u017A instalacj\u0119. Na iPhonie sprawd\u017A na tej stronie, jak wzi\u0105\u0107 udzia\u0142 w testach przez TestFlight.\n\nPrzy pierwszym uruchomieniu wybierz j\u0119zyk. W ustawieniach aplikacji mo\u017Cesz p\xF3\u017Aniej zmieni\u0107 j\u0119zyk i wybra\u0107 motyw jasny, ciemny lub systemowy. J\u0119zyk r\xF3\u017Ca\u0144ca pozostanie bez zmian."],
+      ["R\xE9glages de l\u2019app", "Ouvrez la page de t\xE9l\xE9chargement sur le t\xE9l\xE9phone. Sous Android, t\xE9l\xE9chargez le fichier APK, ouvrez-le et confirmez l\u2019installation. Sur iPhone, consultez les indications pour participer \xE0 TestFlight.\n\nChoisissez une langue au premier lancement. Dans les r\xE9glages de l\u2019application, vous pourrez changer de langue et choisir le th\xE8me clair, sombre ou celui du syst\xE8me. La langue du chapelet reste inchang\xE9e."],
+      ["Ajustes de la app", "Abre la p\xE1gina de descarga en el m\xF3vil. En Android, descarga el APK, \xE1brelo y confirma la instalaci\xF3n. En el iPhone, consulta las instrucciones de TestFlight en esa p\xE1gina.\n\nElige el idioma al iniciar la app por primera vez. En los ajustes de la app puedes cambiar el idioma y elegir el tema claro, oscuro o del sistema. El idioma del rosario se mantiene."],
+      ["Defini\xE7\xF5es da app", "Abra a p\xE1gina de transfer\xEAncia no telem\xF3vel. No Android, descarregue o APK, abra o ficheiro e confirme a instala\xE7\xE3o. No iPhone, consulte as instru\xE7\xF5es para participar no TestFlight.\n\nEscolha o idioma ao abrir a aplica\xE7\xE3o pela primeira vez. Nas defini\xE7\xF5es da aplica\xE7\xE3o pode mudar o idioma e escolher o tema claro, escuro ou do sistema. O idioma do ros\xE1rio mant\xE9m-se."],
+      ["Impostazioni app", "Apri la pagina di download sul telefono. Su Android scarica e apri il file APK, poi conferma l\u2019installazione. Su iPhone consulta le istruzioni per partecipare a TestFlight.\n\nScegli la lingua al primo avvio. Nelle impostazioni dell\u2019app puoi cambiare lingua e scegliere il tema chiaro, scuro o di sistema. La lingua del rosario resta invariata."],
+      ["App Settings", "In telephono paginam applicationis aperi. In Android fasciculum APK deprome, aperi et institutionem confirma. In iPhone lege quomodo probationibus per TestFlight interesse possis.\n\nPrimo usu linguam elige. In App Settings postea linguam et speciem claram, obscuram vel systematis eligere potes. Lingua rosarii non mutatur."]
+    ],
+    "connection": [
+      ["BLE Connection", "Turn on the rosary and Bluetooth on the phone. Open the menu, select BLE Connection and tap \u201CScan for rosaries\u201D. Allow Bluetooth or nearby device access if asked. Tap your device name and approve the first request on the rosary.\n\nWait for the connected status, then tap \u201CRefresh device data\u201D. If nothing appears, wake the rosary, disconnect any other active client and scan again. For a remembered device use the link icon beside its name."],
+      ["BLE-Verbindung", "Schalte den Rosenkranz und Bluetooth am Handy ein. \xD6ffne im Men\xFC \u201EBLE-Verbindung\u201C und tippe auf \u201ENach Rosenkr\xE4nzen suchen\u201C. Erlaube bei Nachfrage den Zugriff auf Bluetooth oder Ger\xE4te in der N\xE4he. Tippe auf den passenden Ger\xE4tenamen und best\xE4tige die erste Verbindung am Rosenkranz.\n\nWarte auf \u201EVerbunden\u201C und tippe auf \u201EGer\xE4tedaten aktualisieren\u201C. Bleibt die Liste leer, wecke den Rosenkranz auf, trenne bestehende Verbindungen etwa zum Dashboard und suche erneut. Bei einem bekannten Ger\xE4t gen\xFCgt das Kettensymbol neben dem Namen."],
+      ["Po\u0142\u0105czenie BLE", "W\u0142\u0105cz r\xF3\u017Caniec i Bluetooth w telefonie. Otw\xF3rz po\u0142\u0105czenie BLE i wybierz \u201ESzukaj r\xF3\u017Ca\u0144c\xF3w\u201D. Zezw\xF3l na dost\u0119p do Bluetooth lub urz\u0105dze\u0144 w pobli\u017Cu. Dotknij nazwy urz\u0105dzenia i zatwierd\u017A pierwsze po\u0142\u0105czenie na r\xF3\u017Ca\u0144cu.\n\nPo po\u0142\u0105czeniu wybierz \u201EOd\u015Bwie\u017C dane urz\u0105dzenia\u201D. Gdy lista jest pusta, wybud\u017A r\xF3\u017Caniec, roz\u0142\u0105cz inne aktywne po\u0142\u0105czenia i pon\xF3w wyszukiwanie. Przy znanym urz\u0105dzeniu u\u017Cyj ikony \u0142\u0105cza."],
+      ["Connexion BLE", "Allumez le chapelet et activez le Bluetooth du t\xE9l\xE9phone. Dans le menu BLE, touchez \xAB Rechercher des rosaires \xBB. Autorisez l\u2019acc\xE8s Bluetooth ou aux appareils \xE0 proximit\xE9. Choisissez le bon nom et acceptez la premi\xE8re demande sur le chapelet.\n\nUne fois connect\xE9, touchez \xAB Actualiser les donn\xE9es \xBB. Si la liste est vide, r\xE9veillez le chapelet, fermez les autres connexions et relancez la recherche. Pour un appareil m\xE9moris\xE9, touchez le symbole de lien."],
+      ["Conexi\xF3n BLE", "Enciende el rosario y activa el Bluetooth del m\xF3vil. En la conexi\xF3n BLE pulsa \xABBuscar rosarios\xBB. Permite el acceso a Bluetooth o a dispositivos cercanos. Toca el nombre correcto y acepta la primera conexi\xF3n en el rosario.\n\nCuando est\xE9 conectado, pulsa \xABActualizar datos\xBB. Si no aparece, activa la pantalla del rosario, cierra otras conexiones y busca de nuevo. Para un dispositivo guardado, usa el icono de enlace."],
+      ["Liga\xE7\xE3o BLE", "Ligue o ros\xE1rio e ative o Bluetooth do telem\xF3vel. Na liga\xE7\xE3o BLE toque em \xABProcurar ros\xE1rios\xBB. Autorize o acesso ao Bluetooth ou a dispositivos pr\xF3ximos. Escolha o nome correto e aceite o primeiro pedido no ros\xE1rio.\n\nDepois da liga\xE7\xE3o, toque em \xABAtualizar dados\xBB. Se a lista estiver vazia, ative o ecr\xE3 do ros\xE1rio, desligue outras liga\xE7\xF5es e repita a pesquisa. Para um dispositivo guardado use o \xEDcone de liga\xE7\xE3o."],
+      ["Connessione BLE", "Accendi il rosario e attiva il Bluetooth del telefono. In Connessione BLE tocca \xABCerca rosari\xBB. Consenti l\u2019accesso al Bluetooth o ai dispositivi vicini. Tocca il nome corretto e approva la prima richiesta sul rosario.\n\nUna volta connesso, tocca \xABAggiorna dati dispositivo\xBB. Se l\u2019elenco \xE8 vuoto, riattiva lo schermo del rosario, chiudi le altre connessioni e ripeti la ricerca. Per un dispositivo salvato usa l\u2019icona del collegamento."],
+      ["BLE Connection", "Accende rosarium et Bluetooth in telephono. In BLE Connection preme \xABScan for rosaries\xBB. Permitte accessum ad instrumenta propinqua, tange nomen et primam coniunctionem in rosario confirma.\n\nConiunctione facta preme \xABRefresh device data\xBB. Si nihil apparet, excita rosarium, alias coniunctiones solve et iterum quaere. Ad instrumentum iam cognitum elige signum catenae."]
+    ],
+    "home": [
+      ["Home", "The top strip shows the device name, signal and battery when available. Tap it to check the connection. Swipe down on Home to refresh.\n\nUse the bottom bar for Home, Live view and History. More opens the full menu. On a tablet use the sidebar. With several rosaries, check which source is selected before comparing totals. Offline values come from the last sync."],
+      ["Startseite", "Oben siehst du Ger\xE4tenamen, Signalst\xE4rke und Akkustand, soweit verf\xFCgbar. Tippe auf die Leiste, um die Verbindung zu pr\xFCfen. Ziehe die Startseite nach unten, um die Daten zu aktualisieren.\n\nUnten erreichst du Startseite, Live-Ansicht und Verlauf. \xDCber \u201EMehr\u201C \xF6ffnest du das ganze Men\xFC. Auf dem Tablet findest du es seitlich. Pr\xFCfe bei mehreren Rosenkr\xE4nzen die gew\xE4hlte Quelle, bevor du Summen vergleichst. Offline siehst du den letzten synchronisierten Stand."],
+      ["Strona g\u0142\xF3wna", "G\xF3rny pasek pokazuje nazw\u0119, sygna\u0142 i poziom baterii. Dotknij go, aby sprawdzi\u0107 po\u0142\u0105czenie. Przeci\u0105gnij ekran g\u0142\xF3wny w d\xF3\u0142, aby od\u015Bwie\u017Cy\u0107 dane.\n\nNa dole znajdziesz ekran g\u0142\xF3wny, podgl\u0105d, histori\u0119 i pe\u0142ne menu pod trzema kropkami. Na tablecie u\u017Cyj panelu bocznego. Przy kilku r\xF3\u017Ca\u0144cach sprawd\u017A \u017Ar\xF3d\u0142o danych. Bez po\u0142\u0105czenia wida\u0107 ostatnio zsynchronizowane dane."],
+      ["Accueil", "La barre sup\xE9rieure affiche le nom, le signal et la batterie. Touchez-la pour v\xE9rifier la connexion. Tirez l\u2019accueil vers le bas pour actualiser.\n\nEn bas, ouvrez l\u2019accueil, la vue en direct ou l\u2019historique. Les trois points donnent acc\xE8s au menu complet. Sur tablette, utilisez le volet lat\xE9ral. V\xE9rifiez la source si vous avez plusieurs chapelets. Hors ligne, vous voyez la derni\xE8re synchronisation."],
+      ["Inicio", "La barra superior muestra el nombre, la se\xF1al y la bater\xEDa. T\xF3cala para revisar la conexi\xF3n. Desliza hacia abajo en Inicio para actualizar.\n\nAbajo tienes Inicio, la vista en vivo y el historial. Los tres puntos abren el men\xFA completo. En una tableta usa la barra lateral. Si tienes varios rosarios, revisa la fuente elegida. Sin conexi\xF3n ves la \xFAltima sincronizaci\xF3n."],
+      ["In\xEDcio", "A barra superior mostra o nome, o sinal e a bateria. Toque nela para verificar a liga\xE7\xE3o. Arraste a p\xE1gina inicial para baixo para atualizar.\n\nEm baixo encontra o in\xEDcio, a vista em direto e o hist\xF3rico. Os tr\xEAs pontos abrem o menu completo. No tablet use a barra lateral. Se tiver v\xE1rios ros\xE1rios, confirme a origem dos dados. Sem liga\xE7\xE3o v\xEA a \xFAltima sincroniza\xE7\xE3o."],
+      ["Home", "La barra in alto mostra nome, segnale e batteria. Toccala per verificare la connessione. Trascina la Home verso il basso per aggiornare.\n\nIn basso trovi Home, vista live e cronologia. I tre puntini aprono il menu completo. Sul tablet usa la barra laterale. Se hai pi\xF9 rosari, verifica la fonte dei dati. Offline vedi i dati dell\u2019ultima sincronizzazione."],
+      ["Home", "In parte superiore nomen, signum et vim pilae vides. Tange eam ad nexum inspiciendum. Trahe paginam Home deorsum ut data renoventur.\n\nInfra elige Home, Live view, History vel tria puncta ad omnes partes aperiendas. In tabula utere indice laterali. Si plura rosaria habes, fontem inspice. Sine nexu ultima data servata vides."]
+    ],
+    "device": [
+      ["Live view", "Open Live view while connected. Advance one bead on the rosary and watch the highlighted bead move. Pull down to refresh if it stays still. The preview follows the connected display shape and device language."],
+      ["Live-Ansicht", "\xD6ffne die Live-Ansicht bei bestehender Verbindung. Gehe am Rosenkranz eine Perle weiter und beobachte die Markierung auf dem Handy. Bleibt sie stehen, ziehe die Ansicht zum Aktualisieren nach unten. Form und Gebetstext richten sich nach dem verbundenen Ger\xE4t."],
+      ["Widok na \u017Cywo", "Otw\xF3rz podgl\u0105d po po\u0142\u0105czeniu. Przejd\u017A do nast\u0119pnego paciorka na r\xF3\u017Ca\u0144cu i sprawd\u017A, czy przesun\u0119\u0142o si\u0119 zaznaczenie. W razie potrzeby przeci\u0105gnij w d\xF3\u0142. Kszta\u0142t ekranu i j\u0119zyk zale\u017C\u0105 od urz\u0105dzenia."],
+      ["Vue en direct", "Ouvrez la vue en direct apr\xE8s la connexion. Avancez d\u2019un grain sur le chapelet et observez le rep\xE8re. S\u2019il reste immobile, tirez vers le bas pour actualiser. La forme de l\u2019\xE9cran et la langue suivent l\u2019appareil."],
+      ["Vista en directo", "Abre la vista en vivo con el rosario conectado. Avanza una cuenta y observa la marca. Si no cambia, desliza hacia abajo para actualizar. La forma de la pantalla y el idioma corresponden al dispositivo."],
+      ["Vista em direto", "Abra a vista em direto com o ros\xE1rio ligado. Avance uma conta e observe a marca. Se n\xE3o mudar, arraste para baixo para atualizar. O formato do ecr\xE3 e o idioma seguem o dispositivo."],
+      ["Vista live", "Apri la vista live con il rosario connesso. Avanza di un grano e osserva il punto evidenziato. Se resta fermo, trascina verso il basso. Forma dello schermo e lingua seguono il dispositivo."],
+      ["Live view", "Coniuncto rosario aperi Live view. Ad granum sequens progredere et signum observa. Si manet, deorsum trahe. Forma et lingua instrumentum sequuntur."]
+    ],
+    "remote": [
+      ["Remote Control", "Choose Remote Control to operate the rosary. Tap or swipe on the touch surface, or use the arrows and centre key. Try one gesture and check the response on the device. Only controls supported by its firmware appear."],
+      ["Fernsteuerung", "\xD6ffne \u201EFernsteuerung\u201C, um den Rosenkranz zu bedienen. Tippe oder wische auf der Touchfl\xE4che oder nutze die Pfeile und die mittlere Taste. Probiere zun\xE4chst eine einzelne Geste aus und pr\xFCfe die Reaktion am Ger\xE4t. Welche Bedienelemente erscheinen, h\xE4ngt von der Firmware ab."],
+      ["Zdalne sterowanie", "Wybierz zdalne sterowanie. Dotknij pola lub przesu\u0144 po nim palcem albo u\u017Cyj strza\u0142ek i \u015Brodkowego przycisku. Sprawd\u017A reakcj\u0119 r\xF3\u017Ca\u0144ca po jednym ge\u015Bcie. Dost\u0119pne elementy zale\u017C\u0105 od oprogramowania urz\u0105dzenia."],
+      ["T\xE9l\xE9commande", "Ouvrez la t\xE9l\xE9commande. Touchez la surface tactile ou balayez-la, ou utilisez les fl\xE8ches et la touche centrale. V\xE9rifiez le r\xE9sultat sur le chapelet apr\xE8s un geste. Les commandes d\xE9pendent du micrologiciel."],
+      ["Control remoto", "Abre el control remoto. Toca o desliza el dedo en la superficie t\xE1ctil o usa las flechas y el bot\xF3n central. Comprueba el resultado en el rosario tras un gesto. Los controles dependen del firmware."],
+      ["Controlo remoto", "Abra o controlo remoto. Toque ou deslize na superf\xEDcie t\xE1til ou use as setas e o bot\xE3o central. Confirme a resposta no ros\xE1rio ap\xF3s um gesto. Os comandos dependem do firmware."],
+      ["Controllo remoto", "Apri il controllo remoto. Tocca o scorri sulla superficie tattile oppure usa le frecce e il tasto centrale. Verifica la risposta del rosario dopo un gesto. I comandi dipendono dal firmware."],
+      ["Remote Control", "Aperi Remote Control. Tange superficiem aut digitum per eam trahe. Sagittis quoque et clave media uti potes. Post unum gestum effectum in rosario inspice. Instrumenta diversa diversa praebent."]
+    ],
+    "settings": [
+      ["Device Settings", "Connect before changing device settings. Choose whether to resume the last prayer or start with a preset mystery. Check the effect of one change before the next.\n\nAdjust display and wallpaper brightness separately. Choose the idle shutdown time. Pull down to read the values back from the rosary."],
+      ["Ger\xE4teeinstellungen", "Verbinde den Rosenkranz und w\xE4hle, ob du das letzte Gebet fortsetzen oder mit einem festen Geheimnis beginnen m\xF6chtest. Pr\xFCfe nach jeder \xC4nderung die Wirkung am Ger\xE4t.\n\nDie Helligkeit des Displays und die des Hintergrundbildes lassen sich getrennt regeln. Lege fest, wann sich das Ger\xE4t bei Inaktivit\xE4t ausschalten soll. Ziehe die Seite nach unten, um die aktuellen Werte erneut auszulesen."],
+      ["Ustawienia urz\u0105dzenia", "Po\u0142\u0105cz r\xF3\u017Caniec. Wybierz wznawianie ostatniej modlitwy albo sta\u0142\u0105 tajemnic\u0119 na start. Sprawd\u017A efekt na urz\u0105dzeniu.\n\nUstaw osobno jasno\u015B\u0107 ekranu i tapety oraz czas do wy\u0142\u0105czenia. Przeci\u0105gnij w d\xF3\u0142, aby odczyta\u0107 warto\u015Bci ponownie."],
+      ["R\xE9glages de l\u2019appareil", "Connectez le chapelet. Choisissez de reprendre la derni\xE8re pri\xE8re ou de commencer par un myst\xE8re pr\xE9d\xE9fini. V\xE9rifiez le r\xE9sultat sur l\u2019appareil.\n\nR\xE9glez s\xE9par\xE9ment la luminosit\xE9 de l\u2019\xE9cran et celle du fond. Choisissez le d\xE9lai d\u2019arr\xEAt automatique. Tirez vers le bas pour relire les valeurs."],
+      ["Ajustes del dispositivo", "Conecta el rosario. Elige entre reanudar la \xFAltima oraci\xF3n y empezar con un misterio fijo. Comprueba el resultado en el dispositivo.\n\nAjusta por separado el brillo de la pantalla y del fondo. Elige el tiempo de apagado autom\xE1tico. Desliza hacia abajo para volver a leer los valores."],
+      ["Defini\xE7\xF5es do dispositivo", "Ligue o ros\xE1rio. Escolha entre retomar a \xFAltima ora\xE7\xE3o e come\xE7ar com um mist\xE9rio predefinido. Confira o resultado no dispositivo.\n\nAjuste separadamente o brilho do ecr\xE3 e do fundo. Escolha o tempo at\xE9 desligar. Arraste para baixo para voltar a ler os valores."],
+      ["Impostazioni dispositivo", "Connetti il rosario. Scegli se riprendere l\u2019ultima preghiera o iniziare con un mistero predefinito. Controlla il risultato sul dispositivo.\n\nRegola separatamente la luminosit\xE0 dello schermo e dello sfondo. Imposta il tempo di spegnimento automatico. Trascina verso il basso per rileggere i valori."],
+      ["Device Settings", "Rosarium coniunge. Elige utrum orationem pergas an a mysterio definito incipias. Effectum inspice.\n\nLucem imaginis et lucem totius scrinii separatim tempera. Tempus ante exstinctionem elige. Deorsum trahe ut valores relegas."]
+    ],
+    "wallpaper": [
+      ["Wallpaper", "Choose a preset or open a photo from the camera or gallery. Drag and pinch to fit the preview. Check the orientation and upload while connected.\n\nWait for confirmation, then tap the filename to show it. If storage is full, remove a picture you no longer need before retrying."],
+      ["Hintergrundbild", "W\xE4hle eine Vorlage oder ein Foto aus Kamera oder Galerie. Verschiebe das Bild und passe den Ausschnitt mit zwei Fingern an. Pr\xFCfe die Ausrichtung in der Vorschau und lade das Bild bei bestehender Verbindung hoch.\n\nWarte auf die Best\xE4tigung und tippe in der Liste auf den Dateinamen, um das Bild anzuzeigen. Ist der Speicher voll, l\xF6sche zuerst ein Bild, das du nicht mehr brauchst."],
+      ["Tapeta", "Wybierz wz\xF3r lub zdj\u0119cie z aparatu albo galerii. Przesu\u0144 i powi\u0119ksz zdj\u0119cie dwoma palcami. Sprawd\u017A orientacj\u0119 i wy\u015Blij obraz.\n\nPoczekaj na potwierdzenie i dotknij nazwy pliku, aby go wy\u015Bwietli\u0107. Je\u015Bli brakuje miejsca, usu\u0144 niepotrzebny obraz."],
+      ["Fond d\u2019\xE9cran", "Choisissez un mod\xE8le ou une photo de la galerie ou de l\u2019appareil photo. D\xE9placez-la et pincez pour cadrer. V\xE9rifiez l\u2019orientation et envoyez l\u2019image.\n\nAttendez la confirmation puis touchez le nom du fichier pour l\u2019afficher. Si la m\xE9moire est pleine, supprimez une image inutile."],
+      ["Fondo de pantalla", "Elige un dise\xF1o o una foto de la c\xE1mara o galer\xEDa. Arrastra y ajusta el encuadre con dos dedos. Revisa la orientaci\xF3n y env\xEDa la imagen.\n\nEspera la confirmaci\xF3n y toca el nombre del archivo para mostrarlo. Si falta espacio, elimina una imagen que ya no uses."],
+      ["Papel de parede", "Escolha um modelo ou uma fotografia da c\xE2mara ou da galeria. Arraste e ajuste o enquadramento com dois dedos. Confira a orienta\xE7\xE3o e envie a imagem.\n\nAguarde a confirma\xE7\xE3o e toque no nome do ficheiro para o mostrar. Se faltar espa\xE7o, elimine uma imagem desnecess\xE1ria."],
+      ["Sfondo", "Scegli un modello o una foto dalla fotocamera o dalla galleria. Spostala e regola l\u2019inquadratura con due dita. Verifica l\u2019orientamento e invia l\u2019immagine.\n\nAttendi la conferma e tocca il nome del file per visualizzarlo. Se manca spazio elimina un\u2019immagine che non usi pi\xF9."],
+      ["Wallpaper", "Elige imaginem paratam aut photographiam. Move eam et duobus digitis magnitudinem apta. Situm inspice et imaginem mitte.\n\nExspecta confirmationem, deinde nomen tange ut imago appareat. Si memoria plena est, imaginem supervacuam dele."]
+    ],
+    "history": [
+      ["History", "Pull down to sync, then choose day, week, month or year. Move between periods with the arrows. For a weekly view compare the seven bars with the legend. Colours identify prayers and hatching marks intentions.\n\nIf the chart is empty, check the selected rosary, last entry date and period. Go back one week to find earlier records."],
+      ["Verlauf", "Ziehe die Seite zum Synchronisieren nach unten. W\xE4hle Tag, Woche, Monat oder Jahr und wechsle mit den Pfeilen den Zeitraum. In der Wochenansicht steht jeder Balken f\xFCr einen Tag. Die Farben unterscheiden die Gebete, die Schraffur kennzeichnet Anliegen.\n\nIst die Grafik leer, pr\xFCfe die Quelle und das Datum des letzten Eintrags. Gehe mit dem linken Pfeil eine Woche zur\xFCck, um \xE4ltere Gebete zu sehen."],
+      ["Historia", "Przeci\u0105gnij w d\xF3\u0142, aby zsynchronizowa\u0107 dane. Wybierz dzie\u0144, tydzie\u0144, miesi\u0105c lub rok i zmieniaj okres strza\u0142kami. W tygodniu ka\u017Cdy s\u0142upek oznacza dzie\u0144. Kolory rozr\xF3\u017Cniaj\u0105 modlitwy, a kreskowanie oznacza intencje.\n\nJe\u015Bli wykres jest pusty, sprawd\u017A r\xF3\u017Caniec i dat\u0119 ostatniego wpisu. Cofnij si\u0119 o tydzie\u0144."],
+      ["Historique", "Tirez vers le bas pour synchroniser. Choisissez jour, semaine, mois ou ann\xE9e et changez de p\xE9riode avec les fl\xE8ches. Chaque barre de la semaine repr\xE9sente un jour. Les couleurs distinguent les pri\xE8res et les hachures indiquent les intentions.\n\nSi le graphique est vide, v\xE9rifiez le chapelet et la date de la derni\xE8re entr\xE9e. Revenez \xE0 la semaine pr\xE9c\xE9dente."],
+      ["Historial", "Desliza hacia abajo para sincronizar. Elige d\xEDa, semana, mes o a\xF1o y cambia de periodo con las flechas. Cada barra semanal representa un d\xEDa. Los colores identifican oraciones y el rayado indica intenciones.\n\nSi el gr\xE1fico est\xE1 vac\xEDo, revisa el rosario y la fecha del \xFAltimo registro. Retrocede una semana."],
+      ["Hist\xF3rico", "Arraste para baixo para sincronizar. Escolha dia, semana, m\xEAs ou ano e mude o per\xEDodo com as setas. Na semana, cada barra representa um dia. As cores distinguem as ora\xE7\xF5es e as riscas assinalam inten\xE7\xF5es.\n\nSe o gr\xE1fico estiver vazio, confira o ros\xE1rio e a data do \xFAltimo registo. Recue uma semana."],
+      ["Cronologia", "Trascina verso il basso per sincronizzare. Scegli giorno, settimana, mese o anno e cambia periodo con le frecce. Ogni barra settimanale indica un giorno. I colori distinguono le preghiere e il tratteggio indica le intenzioni.\n\nSe il grafico \xE8 vuoto, verifica il rosario e la data dell\u2019ultima voce. Torna alla settimana precedente."],
+      ["History", "Deorsum trahe ut data renoventur. Elige diem, hebdomadam, mensem aut annum. Sagittis tempus muta. In hebdomada singulae columnae singulos dies indicant. Colores orationes, lineae intentiones significant.\n\nSi nihil vides, rosarium et diem ultimae notae inspice. Ad hebdomadam priorem redi."]
+    ],
+    "statistics": [
+      ["Statistics", "Read the average time per bead, decade and rosary first. Scroll down for totals and the distribution of mysteries. Compare like units and the same data source. These totals can cover more than the period shown in History."],
+      ["Statistiken", "Oben findest du die durchschnittliche Dauer pro Perle, Ges\xE4tz und Rosenkranz. Scrolle f\xFCr die Gesamtzeiten und die Verteilung der Geheimnisse nach unten. Vergleiche dieselbe Einheit und dieselbe Datenquelle. Die Gesamtwerte k\xF6nnen mehr als die im Verlauf gew\xE4hlte Woche umfassen."],
+      ["Statystyki", "Na g\xF3rze znajdziesz \u015Bredni czas paciorka, dziesi\u0105tki i r\xF3\u017Ca\u0144ca. Ni\u017Cej sprawd\u017A \u0142\u0105czny czas i podzia\u0142 tajemnic. Por\xF3wnuj te same jednostki i \u017Ar\xF3d\u0142a. Sumy mog\u0105 obejmowa\u0107 wi\u0119cej ni\u017C wybrany tydzie\u0144 historii."],
+      ["Statistiques", "Consultez les dur\xE9es moyennes par grain, dizaine et chapelet. Faites d\xE9filer pour les totaux et la r\xE9partition des myst\xE8res. Comparez les m\xEAmes unit\xE9s et la m\xEAme source. Les totaux peuvent d\xE9passer la p\xE9riode de l\u2019historique."],
+      ["Estad\xEDsticas", "Consulta la media por cuenta, decena y rosario. Baja para ver los totales y el reparto de misterios. Compara la misma unidad y fuente. Los totales pueden abarcar m\xE1s que el periodo del historial."],
+      ["Estat\xEDsticas", "Consulte a dura\xE7\xE3o m\xE9dia por conta, dezena e ros\xE1rio. Des\xE7a para ver os totais e a distribui\xE7\xE3o dos mist\xE9rios. Compare a mesma unidade e origem. Os totais podem abranger mais do que o per\xEDodo do hist\xF3rico."],
+      ["Statistiche", "Controlla la durata media per grano, decina e rosario. Scorri per i totali e la distribuzione dei misteri. Confronta la stessa unit\xE0 e fonte. I totali possono coprire pi\xF9 del periodo della cronologia."],
+      ["Statistics", "Inspice tempus medium unius grani, decadis et rosarii. Infra vides tempora tota et distributionem mysteriorum. Eundem fontem elige. Summa etiam priores hebdomadas complecti potest."]
+    ],
+    "history-editor": [
+      ["History Editor", "Refresh before editing. Filter by date, prayer, part or intention, then tap the pencil beside a record. Correct local date and time, prayer, part or intention. Check the proposed date carefully for an undated entry.\n\nTap \u201CSave as backup\u201D. This creates a local backup. To apply it later, open \u201CBackup & Restore\u201D, review the saved history and restore only the intended data to the correct device."],
+      ["Verlaufseditor", "Aktualisiere den Verlauf vor dem Bearbeiten. Filtere nach Datum, Gebet, Teil oder Anliegen und tippe beim Eintrag auf den Stift. Korrigiere Datum und Ortszeit, Gebet, Teil oder Anliegen. Fehlt das Datum, pr\xFCfe besonders den vorgeschlagenen Tag.\n\nW\xE4hle \u201EAls Sicherung speichern\u201C. Die \xC4nderung liegt zun\xE4chst nur auf dem Handy. \xD6ffne \u201ESicherung & Wiederherstellung\u201C, pr\xFCfe den gesicherten Verlauf und stelle bei Bedarf gezielt den Verlauf auf dem richtigen Ger\xE4t wieder her."],
+      ["Edytor historii", "Od\u015Bwie\u017C histori\u0119 przed edycj\u0105. Filtruj wed\u0142ug daty, modlitwy, cz\u0119\u015Bci lub intencji. Dotknij o\u0142\xF3wka i popraw dane. Przy wpisie bez daty sprawd\u017A proponowany dzie\u0144 i czas lokalny.\n\nWybierz \u201EZapisz jako kopi\u0119 zapasow\u0105\u201D. Zmiana jest lokalna. W \u201EKopia i przywracanie\u201D sprawd\u017A kopi\u0119 i przywr\xF3\u0107 sam\u0105 histori\u0119 na w\u0142a\u015Bciwym urz\u0105dzeniu."],
+      ["\xC9diteur d\u2019historique", "Actualisez avant de modifier. Filtrez par date, pri\xE8re, partie ou intention. Touchez le crayon et corrigez les donn\xE9es. Pour une entr\xE9e sans date, v\xE9rifiez le jour et l\u2019heure locale propos\xE9s.\n\nTouchez \xAB Enregistrer une sauvegarde \xBB. La copie reste sur le t\xE9l\xE9phone. Dans \xAB Sauvegarde et restauration \xBB, v\xE9rifiez la copie et restaurez seulement l\u2019historique sur le bon appareil."],
+      ["Editor del historial", "Actualiza antes de editar. Filtra por fecha, oraci\xF3n, parte o intenci\xF3n. Toca el l\xE1piz y corrige los datos. Si falta la fecha, comprueba el d\xEDa y la hora local propuestos.\n\nPulsa \xABGuardar como copia de seguridad\xBB. La copia queda en el m\xF3vil. En \xABCopia y restauraci\xF3n\xBB rev\xEDsala y restaura solo el historial en el dispositivo correcto."],
+      ["Editor de hist\xF3rico", "Atualize antes de editar. Filtre por data, ora\xE7\xE3o, parte ou inten\xE7\xE3o. Toque no l\xE1pis e corrija os dados. Se faltar a data, confira o dia e a hora local sugeridos.\n\nToque em \xABGuardar como c\xF3pia de seguran\xE7a\xBB. A c\xF3pia fica no telem\xF3vel. Em \xABC\xF3pia e restauro\xBB, reveja a c\xF3pia e restaure apenas o hist\xF3rico no dispositivo certo."],
+      ["Editor della cronologia", "Aggiorna prima di modificare. Filtra per data, preghiera, parte o intenzione. Tocca la matita e correggi i dati. Per una voce senza data verifica giorno e ora locale proposti.\n\nTocca \xABSalva come backup\xBB. La copia resta sul telefono. In \xABBackup e ripristino\xBB controllala e ripristina solo la cronologia sul dispositivo giusto."],
+      ["History Editor", "Primum renova. Elige diem, orationem, partem vel intentionem. Tange stilum et corrige notam. Si dies deest, diem et horam loci propositam examina.\n\nPreme \xABSave as backup\xBB. Exemplar in telephono manet. In \xABBackup & Restore\xBB inspice exemplar et solam historiam in rosario recto restitue."]
+    ],
+    "intentions-editor": [
+      ["Intentions Editor", "Read the current list from the rosary before editing. Choose an entry or create one, enter a title and description and check the preview. A preset package can replace existing entries. Review the list before sending it.\n\nTo schedule an intention, open \u201CIntentions Scheduler\u201D, set its start date, mystery group and part, then enable automatic selection if wanted. Tap \u201CSave schedule\u201D and check the next date on the rosary."],
+      ["Gebetsanliegen-Editor", "Lies vor der Bearbeitung die vorhandenen Anliegen vom Rosenkranz ein. \xD6ffne einen Eintrag oder lege einen neuen an. Gib Titel und Text ein und pr\xFCfe die Vorschau. Ein fertiges Paket kann vorhandene Eintr\xE4ge ersetzen. Kontrolliere die Liste vor dem \xDCbertragen.\n\n\xD6ffne f\xFCr die zeitliche Zuordnung den \u201EGebetsanliegen-Planer\u201C. Stelle Startdatum, Geheimnisgruppe und Teil ein. Aktiviere bei Bedarf die automatische Auswahl nach Startdatum. Tippe auf \u201EZeitplan speichern\u201C und pr\xFCfe die Zuordnung am Rosenkranz."],
+      ["Edytor intencji", "Najpierw odczytaj list\u0119 z r\xF3\u017Ca\u0144ca. Otw\xF3rz lub dodaj wpis, podaj tytu\u0142 i opis i sprawd\u017A podgl\u0105d. Gotowy pakiet mo\u017Ce zast\u0105pi\u0107 istniej\u0105ce wpisy. Sprawd\u017A list\u0119 przed wys\u0142aniem.\n\nW \u201EHarmonogram intencji\u201D ustaw dat\u0119 pocz\u0105tku, grup\u0119 tajemnic i cz\u0119\u015B\u0107. W razie potrzeby w\u0142\u0105cz wyb\xF3r automatyczny. Naci\u015Bnij \u201EZapisz harmonogram\u201D i sprawd\u017A wynik na r\xF3\u017Ca\u0144cu."],
+      ["\xC9diteur d\u2019intentions", "Lisez d\u2019abord les intentions du chapelet. Ouvrez ou cr\xE9ez une entr\xE9e, saisissez titre et texte et v\xE9rifiez l\u2019aper\xE7u. Un lot peut remplacer les entr\xE9es existantes. Relisez la liste avant l\u2019envoi.\n\nDans \xAB Planificateur d\u2019intentions \xBB, r\xE9glez la date de d\xE9but, le groupe de myst\xE8res et la partie. Activez au besoin la s\xE9lection automatique. Touchez \xAB Enregistrer le planning \xBB et v\xE9rifiez le chapelet."],
+      ["Editor de intenciones", "Lee primero la lista del rosario. Abre o crea una entrada, escribe el t\xEDtulo y el texto y revisa la vista previa. Un paquete puede sustituir entradas existentes. Revisa la lista antes de enviarla.\n\nEn \xABProgramador de intenciones\xBB elige fecha inicial, grupo de misterios y parte. Activa la selecci\xF3n autom\xE1tica si quieres. Pulsa \xABGuardar horario\xBB y verifica el rosario."],
+      ["Editor de inten\xE7\xF5es", "Leia primeiro a lista do ros\xE1rio. Abra ou crie uma entrada, escreva o t\xEDtulo e a descri\xE7\xE3o e veja a pr\xE9-visualiza\xE7\xE3o. Um pacote pode substituir entradas existentes. Reveja a lista antes de enviar.\n\nEm \xABAgenda de inten\xE7\xF5es\xBB, defina a data de in\xEDcio, o grupo de mist\xE9rios e a parte. Se quiser, ative a sele\xE7\xE3o autom\xE1tica. Toque em \xABGuardar agenda\xBB e confirme no ros\xE1rio."],
+      ["Editor intenzioni", "Leggi prima l\u2019elenco dal rosario. Apri o crea una voce, inserisci titolo e testo e controlla l\u2019anteprima. Un pacchetto pu\xF2 sostituire le voci presenti. Verifica l\u2019elenco prima dell\u2019invio.\n\nIn \xABProgramma intenzioni\xBB imposta data di inizio, gruppo di misteri e parte. Se vuoi, attiva la selezione automatica. Tocca \xABSalva programma\xBB e verifica sul rosario."],
+      ["Intentions Editor", "Primum lege intentiones e rosario. Aperi aut crea notam. Scribe titulum et textum. Fasciculus alias intentiones delere potest. Antequam mittas, indicem inspice.\n\nIn \xABIntentions Scheduler\xBB elige diem initialem, genus mysteriorum et partem. Si vis, electionem automaticam permitte. Preme \xABSave schedule\xBB et rem in rosario proba."]
+    ],
+    "backup": [
+      ["Backup & Restore", "With the rosary connected, tap \u201CCreate unified backup\u201D. Open the dated record and check which categories were saved. A category marked unavailable is missing from this copy.\n\nBefore restoring, save the current state separately. Verify device name and date, choose only the categories to replace, then tap \u201CRestore selected\u201D. Keep the connection open until completion and refresh the affected screens."],
+      ["Sicherung & Wiederherstellung", "Verbinde das Ger\xE4t und tippe auf \u201EGesamtsicherung erstellen\u201C. \xD6ffne den neuen Eintrag im Sicherungsverlauf. Pr\xFCfe je Kategorie, was tats\xE4chlich gespeichert wurde. Als nicht verf\xFCgbar markierte Daten fehlen in dieser Kopie.\n\nSichere vor einer Wiederherstellung den aktuellen Stand separat. Pr\xFCfe Ger\xE4tenamen und Datum der gew\xFCnschten Kopie. W\xE4hle nur die Kategorien aus, die du ersetzen m\xF6chtest, und tippe auf \u201EAuswahl wiederherstellen\u201C. Warte bis zum Abschluss und aktualisiere danach die betroffenen Ansichten."],
+      ["Kopia i przywracanie", "Po po\u0142\u0105czeniu wybierz \u201EUtw\xF3rz pe\u0142n\u0105 kopi\u0119\u201D. Otw\xF3rz nowy wpis i sprawd\u017A zapisane kategorie. Niedost\u0119pnych danych nie ma w kopii.\n\nPrzed przywr\xF3ceniem zapisz bie\u017C\u0105cy stan osobno. Sprawd\u017A urz\u0105dzenie i dat\u0119, zaznacz tylko kategorie do zast\u0105pienia i wybierz \u201EPrzywr\xF3\u0107 wybrane\u201D. Poczekaj na zako\u0144czenie i od\u015Bwie\u017C dane."],
+      ["Sauvegarde et restauration", "Une fois connect\xE9, touchez \xAB Cr\xE9er une sauvegarde compl\xE8te \xBB. Ouvrez la nouvelle copie et v\xE9rifiez les cat\xE9gories enregistr\xE9es. Les donn\xE9es indisponibles en sont absentes.\n\nSauvegardez s\xE9par\xE9ment l\u2019\xE9tat actuel. V\xE9rifiez le nom et la date, s\xE9lectionnez uniquement les cat\xE9gories \xE0 remplacer et touchez \xAB Restaurer la s\xE9lection \xBB. Attendez la fin puis actualisez."],
+      ["Copia y restauraci\xF3n", "Con el rosario conectado, pulsa \xABCrear copia completa\xBB. Abre la nueva copia y comprueba qu\xE9 categor\xEDas se guardaron. Los datos no disponibles quedan fuera.\n\nGuarda aparte el estado actual. Revisa el nombre y la fecha, elige solo las categor\xEDas que vas a reemplazar y toca \xABRestaurar selecci\xF3n\xBB. Espera al final y actualiza."],
+      ["C\xF3pia e restauro", "Com o ros\xE1rio ligado, toque em \xABCriar c\xF3pia completa\xBB. Abra a nova c\xF3pia e confira as categorias guardadas. Os dados indispon\xEDveis ficam de fora.\n\nGuarde o estado atual em separado. Confira o nome e a data, escolha apenas as categorias a substituir e toque em \xABRestaurar sele\xE7\xE3o\xBB. Aguarde a conclus\xE3o e atualize."],
+      ["Backup e ripristino", "Con il rosario connesso, tocca \xABCrea backup completo\xBB. Apri la nuova copia e verifica le categorie salvate. I dati non disponibili restano esclusi.\n\nSalva a parte lo stato attuale. Controlla nome e data, seleziona solo le categorie da sostituire e tocca \xABRipristina selezionati\xBB. Attendi il termine e aggiorna."],
+      ["Backup & Restore", "Coniuncto rosario preme \xABCreate unified backup\xBB. Aperi novum exemplar et inspice quae servata sint. Quae desunt restitui non possunt.\n\nServa statum praesentem separatim. Inspice nomen et diem. Elige tantum quae restituere vis et preme \xABRestore selected\xBB. Finem exspecta et data renova."]
+    ],
+    "updates": [
+      ["Updates & Data", "Back up first. With internet access and Bluetooth connected, tap \u201CCheck for updates\u201D. Compare the installed and offered versions. Confirm the model and orientation before installing. If unsure, check the hardware label first.\n\nChoose device language and, on supported models, a voice package separately. Transfer one package at a time. Keep the app open until it confirms completion. After a restart reconnect and check the installed version."],
+      ["Updates & Daten", "Erstelle zuerst eine Sicherung. Verbinde das Handy mit dem Internet und den Rosenkranz per Bluetooth. Tippe auf \u201ENach Updates suchen\u201C und vergleiche die installierte mit der angebotenen Version. Pr\xFCfe vor dem Installieren Modell und Ausrichtung. Bei Unklarheiten hilft die Beschriftung am Ger\xE4t.\n\nDie Ger\xE4tesprache und bei kompatiblen Modellen die Stimme w\xE4hlst du getrennt aus. \xDCbertrage jeweils ein Paket und lasse die App bis zur Best\xE4tigung ge\xF6ffnet. Verbinde dich nach einem Neustart erneut und kontrolliere die installierte Version."],
+      ["Aktualizacje i dane", "Utw\xF3rz kopi\u0119. Po\u0142\u0105cz telefon z internetem i r\xF3\u017Caniec przez Bluetooth. Wybierz \u201ESprawd\u017A aktualizacje\u201D. Por\xF3wnaj wersje i przed instalacj\u0105 sprawd\u017A model oraz orientacj\u0119 ekranu.\n\nJ\u0119zyk urz\u0105dzenia i g\u0142os w obs\u0142ugiwanych modelach wybiera si\u0119 oddzielnie. Wysy\u0142aj po jednym pakiecie. Nie zamykaj aplikacji do potwierdzenia. Po restarcie po\u0142\u0105cz si\u0119 ponownie i sprawd\u017A wersj\u0119."],
+      ["Mises \xE0 jour et donn\xE9es", "Cr\xE9ez une sauvegarde. Avec Internet et Bluetooth, touchez \xAB Rechercher des mises \xE0 jour \xBB. Comparez les versions et v\xE9rifiez le mod\xE8le et l\u2019orientation avant l\u2019installation.\n\nChoisissez s\xE9par\xE9ment la langue du chapelet et la voix sur les mod\xE8les compatibles. Transf\xE9rez un lot \xE0 la fois. Gardez l\u2019application ouverte jusqu\u2019\xE0 confirmation. Apr\xE8s red\xE9marrage, reconnectez-vous et contr\xF4lez la version."],
+      ["Actualizaciones y datos", "Crea una copia. Con Internet y Bluetooth, pulsa \xABBuscar actualizaciones\xBB. Compara las versiones y comprueba el modelo y la orientaci\xF3n antes de instalar.\n\nElige por separado el idioma del dispositivo y la voz en modelos compatibles. Env\xEDa un paquete cada vez. Mant\xE9n la app abierta hasta recibir confirmaci\xF3n. Tras el reinicio vuelve a conectar y comprueba la versi\xF3n."],
+      ["Atualiza\xE7\xF5es e dados", "Crie uma c\xF3pia. Com Internet e Bluetooth, toque em \xABProcurar atualiza\xE7\xF5es\xBB. Compare as vers\xF5es e confira o modelo e a orienta\xE7\xE3o antes de instalar.\n\nEscolha separadamente o idioma do dispositivo e a voz nos modelos compat\xEDveis. Transfira um pacote de cada vez. Mantenha a aplica\xE7\xE3o aberta at\xE9 \xE0 confirma\xE7\xE3o. Ap\xF3s o rein\xEDcio, volte a ligar e confira a vers\xE3o."],
+      ["Aggiornamenti e dati", "Crea un backup. Con Internet e Bluetooth attivi tocca \xABControlla aggiornamenti\xBB. Confronta le versioni e verifica modello e orientamento prima di installare.\n\nScegli separatamente la lingua del dispositivo e la voce sui modelli compatibili. Trasferisci un pacchetto alla volta. Lascia aperta l\u2019app fino alla conferma. Dopo il riavvio riconnetti e verifica la versione."],
+      ["Updates & Data", "Primum fac exemplar. Coniunge telephonum interreti et rosarium per Bluetooth. Preme \xABCheck for updates\xBB. Compara versiones et ante institutionem genus et situm scrinii inspice.\n\nLinguam et vocem, si licet, separatim elige. Singulos fasciculos mitte. Applicationem apertam tene usque ad confirmationem. Post novum initium coniunge et versionem inspice."]
+    ]
+  };
+  function appImage(view, lang, theme) {
+    return "companion/" + (lang === "la" ? "en" : lang) + "-" + (theme === "dark" ? "dark" : "light") + "-" + view + ".webp";
+  }
+  function companionChapters(lang) {
+    const item = (image) => {
+      const [title, body] = screens[image][languages.indexOf(lang)];
+      return { image, title, body };
+    };
+    return [
+      { id: "appStart", items: [item("app-settings")] },
+      { id: "pairing", items: [item("connection")] },
+      { id: "appNavigation", items: [item("home")] },
+      { id: "control", items: [item("device"), item("remote")] },
+      { id: "personalize", items: [item("settings"), item("wallpaper")] },
+      { id: "activity", items: [item("history"), item("statistics")] },
+      { id: "corrections", items: [item("history-editor")] },
+      { id: "schedule", items: [item("intentions-editor")] },
+      { id: "safekeeping", items: [item("backup")] },
+      { id: "packages", items: [item("updates")] }
+    ];
+  }
+
   // src/installation.ts
   var instructions = {
     "en": {
@@ -1705,14 +1875,17 @@
       location.assign(url);
     });
     const dashboardOnly = root.hasAttribute("data-dashboard");
-    const first = dashboardOnly ? "overviewTitle" : "intro";
-    const heading = t(dashboardOnly ? "dashboardHelp" : "manual");
+    const app = root.hasAttribute("data-companion");
+    const first = app ? "appStart" : dashboardOnly ? "overviewTitle" : "intro";
+    const heading = app ? "Smart Rosary Companion \xB7 " + t("appGuide") : t(dashboardOnly ? "dashboardHelp" : "manual");
     document.title = heading + " \xB7 Smart Rosary";
     const hero = el("section");
     hero.className = "manual-hero";
-    hero.append(el("h1", heading), el("p", t(dashboardOnly ? "dashboardNote" : "note")));
+    hero.append(el("h1", heading), el("p", t(app ? "appNote" : dashboardOnly ? "dashboardNote" : "note")));
     const help = el("a", t("dashboardHelp") + " \u2192");
-    if (!dashboardOnly) hero.append(help);
+    const appLink = el("a", app ? "Android \xB7 APK / iOS \xB7 TestFlight \u2197" : t("appGuide") + " \u2192");
+    if (!dashboardOnly && !app) hero.append(help);
+    hero.append(appLink);
     const controls = el("div");
     controls.className = "manual-tools";
     const choice = el("select");
@@ -1729,7 +1902,7 @@
     }
     const modelPicker = field("device", choice);
     modelPicker.className = "sr-model";
-    root.before(modelPicker);
+    if (!app) root.before(modelPicker);
     controls.append(field("search", search), field("section", jump));
     const layout2 = el("div"), menu = el("nav"), content = el("div"), empty = el("p", t("nothing"));
     menu.setAttribute("aria-label", t("section"));
@@ -1751,7 +1924,7 @@
     const urlFor = (chapter) => {
       const url = new URL(location.href);
       url.searchParams.set("lang", lang);
-      url.searchParams.set("device", model.id);
+      if (!app) url.searchParams.set("device", model.id);
       url.hash = chapter;
       return url;
     };
@@ -1777,7 +1950,11 @@
       const url = new URL("dashboard.html", location.href);
       url.search = urlFor("").search;
       help.href = url.href;
-      const sections = dashboardOnly ? dashboardChapters(lang) : chapters(model, lang);
+      const appUrl = new URL(app ? "https://drlechk.github.io/smartrosary/app.html" : "companion.html", location.href);
+      appUrl.searchParams.set("lang", app && (lang === "la" || lang === "it") ? "en" : lang);
+      if (!app) appUrl.searchParams.set("device", model.id);
+      appLink.href = appUrl.href;
+      const sections = app ? companionChapters(lang) : dashboardOnly ? dashboardChapters(lang) : chapters(model, lang);
       for (const chapter of sections) {
         const title = t(chapter.id);
         const items = chapter.items.filter((item) => fold([title, item.title, item.body].join(" ")).includes(filter));
@@ -1795,11 +1972,16 @@
           button.type = "button";
           button.setAttribute("aria-label", t("enlarge") + " \xB7 " + row.title);
           const pic = el("img");
-          const web = Boolean(row.link);
+          const web = app || Boolean(row.link);
           pic.loading = "lazy";
-          pic.src = screenshot(row, lang, model);
+          if (app) {
+            pic.width = 550;
+            pic.height = 1143;
+            pic.dataset.view = row.image;
+            pic.src = appImage(row.image, lang, document.documentElement.dataset.srTheme);
+          } else pic.src = screenshot(row, lang, model);
           pic.alt = row.title;
-          pic.className = web ? "web-shot" : "display-shot " + model.shape;
+          pic.className = app ? "app-shot" : web ? "web-shot" : "display-shot " + model.shape;
           const frame = el("span");
           frame.className = web ? "" : "manual-frame " + model.shape;
           frameShot(frame, pic, web ? void 0 : model.shape);
@@ -1808,6 +1990,7 @@
             enlarged.className = frame.className;
             frameShot(enlarged, photo, web ? void 0 : model.shape);
             photo.className = pic.className;
+            if (app) photo.dataset.view = row.image;
             photo.src = pic.src;
             photo.alt = pic.alt;
             caption.textContent = row.title;
@@ -1843,6 +2026,11 @@
       }
       mark();
     }
+    if (app) document.addEventListener("sr-theme", () => {
+      for (const pic of root.querySelectorAll("img[data-view]")) {
+        pic.src = appImage(pic.dataset.view, lang, document.documentElement.dataset.srTheme);
+      }
+    });
     choice.onchange = () => {
       model = models.find((m) => m.id === choice.value);
       remember(model.id);
@@ -1873,38 +2061,65 @@
     const book = document.querySelector("#manual-link");
     const mobile = document.querySelector("#screen-picker");
     const current = location.pathname.split("/").pop();
-    const dashboardOnly = document.querySelector("#manual[data-dashboard]");
+    const handbook = document.querySelector("#manual[data-dashboard],#manual[data-companion]");
+    const quick = document.createElement("details");
+    quick.className = "quick-start";
+    const summary = document.createElement("summary");
+    const list = document.createElement("div");
+    quick.append(summary, list);
+    document.addEventListener("click", (event) => {
+      if (!quick.contains(event.target)) quick.open = false;
+    });
+    quick.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        quick.open = false;
+        summary.focus();
+      }
+    });
+    quick.addEventListener("focusout", (event) => {
+      if (!quick.contains(event.relatedTarget)) quick.open = false;
+    });
     const urlFor = (file) => {
       const url = new URL(file, location.href);
       url.searchParams.set("lang", picker.value);
-      const device2 = document.querySelector("#model")?.value;
-      if (device2) url.searchParams.set("device", device2);
+      const device2 = document.querySelector("#model")?.value ?? currentModel().id;
+      if (file !== "companion.html" || location.search.includes("device=")) url.searchParams.set("device", device2);
       return url.href;
     };
     function render() {
       const t = words(language(picker.value));
-      tabs.setAttribute("aria-label", t(dashboardOnly ? "dashboardHelp" : "learn"));
-      select.setAttribute("aria-label", t(dashboardOnly ? "section" : "learn"));
-      tabs.replaceChildren();
+      tabs.setAttribute("aria-label", t("learn"));
+      select.setAttribute("aria-label", t("learn"));
+      tabs.replaceChildren(quick);
       select.replaceChildren();
-      if (dashboardOnly) {
-        document.querySelector(".sr-wordmark span").textContent = t("dashboardHelp");
-        select.add(new Option(t("dashboardHelp"), ""));
-        for (const section of dashboardOnly.querySelectorAll(".manual-layout section")) {
-          select.add(new Option(section.querySelector("h2").textContent, section.id, false, location.hash === "#" + section.id));
-        }
-      } else for (const [file, key] of pages) {
+      list.replaceChildren();
+      const group = document.createElement("optgroup");
+      group.label = summary.textContent = t("quickStart");
+      select.append(group);
+      const link = (where, file, title) => {
         const a = document.createElement("a");
         a.href = urlFor(file);
-        a.textContent = t(key);
-        if (file === current) a.setAttribute("aria-current", "page");
-        tabs.append(a);
-        select.add(new Option(t(key), file, false, current === file));
+        a.textContent = title;
+        const active = file === current;
+        if (active) a.setAttribute("aria-current", "page");
+        where.append(a);
+        (where === list ? group : select).append(new Option(title, file, false, active));
+      };
+      link(list, "guide.html#installation", t("installation"));
+      for (const [file, key] of pages) link(list, file, t(key));
+      link(tabs, "companion.html", t("appGuide"));
+      link(tabs, "dashboard.html", t("dashboardHelp"));
+      select.add(new Option(t("manual"), "guide.html", false, current === "guide.html"));
+      if (handbook) {
+        const chapters2 = document.createElement("optgroup");
+        chapters2.label = t("section");
+        for (const section of handbook.querySelectorAll(".manual-layout section")) {
+          const hash = "#" + section.id;
+          chapters2.append(new Option(section.querySelector("h2").textContent, hash, false, location.hash === hash));
+        }
+        select.append(chapters2);
       }
-      if (current === "guide.html") {
-        book.setAttribute("aria-current", "page");
-        select.add(new Option(t("manual"), "guide.html", false, true));
-      }
+      if (current === "guide.html") book.setAttribute("aria-current", "page");
       book.href = urlFor("guide.html");
       book.title = t("manual");
       book.setAttribute("aria-label", t("manual"));
@@ -1912,19 +2127,19 @@
       if (mobile) mobile.setAttribute("aria-label", t("screen"));
       picker.setAttribute("aria-label", t("language"));
     }
-    if (dashboardOnly) {
-      select.onchange = () => {
-        if (select.value) location.hash = select.value;
-        else {
-          location.hash = "";
-          window.scrollTo(0, 0);
-        }
-      };
+    select.onchange = () => {
+      if (select.value.startsWith("#")) location.hash = select.value;
+      else location.assign(urlFor(select.value));
+    };
+    if (handbook) {
+      handbook.querySelector("input").addEventListener("input", render);
       addEventListener("hashchange", () => {
-        select.value = location.hash.slice(1);
+        select.value = location.hash || current || "";
       });
-      dashboardOnly.querySelector("input").addEventListener("input", render);
-    } else select.onchange = () => location.assign(urlFor(select.value));
+      if (handbook.hasAttribute("data-dashboard")) {
+        document.querySelector(".sr-wordmark span").textContent = words(language(picker.value))("dashboardHelp");
+      }
+    }
     picker.addEventListener("change", render);
     document.addEventListener("modelchange", render);
     window.addEventListener("load", render, { once: true });
@@ -1957,9 +2172,18 @@
   }
   addEventListener("DOMContentLoaded", () => {
     const root = document.getElementById("manual");
-    if (root) manual(root);
     enableTheme();
+    if (root) manual(root);
     setupNavigation();
+    window.addEventListener("load", async () => {
+      await document.fonts.ready;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const html = document.documentElement;
+        if (!html.hasAttribute("data-starting")) return;
+        delete html.dataset.starting;
+        html.dataset.ready = "";
+      }));
+    }, { once: true });
   });
   if (document.querySelector(".howto-stage,.nav-stage")) {
     preview((lang) => {

@@ -5,7 +5,7 @@ The [SmartRosary Noncommercial Attribution License 1.0](LICENSE) permits noncomm
 
 ## Components and external services
 
-The device simulation uses Montserrat (Google Fonts, SIL OFL) and SmartRosary mockup assets, localization fixtures and sample data. The local SVG export helper is included with the project.
+The device simulation uses local Montserrat Latin and Latin Extended subsets via Fontsource ([SIL OFL](design/Montserrat-LICENSE.txt)) and SmartRosary mockup assets, localization fixtures and sample data. The local SVG export helper is included with the project.
 
 The project license applies only to original material for which the contributors can grant rights. Third-party components, embedded art, fonts, model outputs and separately licensed files retain their original terms. This inventory does not grant rights to them.
 

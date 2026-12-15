@@ -10,7 +10,9 @@ function localizeLinks() {
       /^\/smartrosary(?:-(?:dashboard|web-installer|howto|history-editor|intentions(?:-editor)?|audio))?\//.test(url.pathname);
     const local = root.dataset.site === 'landing-page' && url.origin === location.origin;
     if (!(published || local) || !/(?:\/|\.html)$/.test(url.pathname)) continue;
-    url.searchParams.set(url.pathname.includes('/smartrosary-audio/') ? 'ui' : 'lang',lang);
+    const appDownload=url.pathname==='/smartrosary/app.html';
+    const targetLang=appDownload && (lang==='la'||lang==='it')?'en':lang;
+    url.searchParams.set(url.pathname.includes('/smartrosary-audio/') ? 'ui' : 'lang',targetLang);
     if (anchor.href !== url.href) anchor.href = url.href;
   }
   const current = new URL(location.href);

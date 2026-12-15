@@ -7,7 +7,7 @@ import { Script } from 'node:vm';
 test('release includes the theme, license, local dependencies and all entry points', () => {
   new Script(readFileSync('dist/design/site.js','utf8'));
   for (const name of ['LICENSE','README-LICENSES.md','design/base.css']) assert.ok(existsSync('dist/'+name),name);
-  for (const name of ["howto/010_onoff.html", "howto/011_charging.html", "howto/020_nav.html", "howto/030_praying.html", "howto/guide.html", "howto/dashboard.html"]) {
+  for (const name of ["howto/010_onoff.html", "howto/011_charging.html", "howto/020_nav.html", "howto/030_praying.html", "howto/guide.html", "howto/dashboard.html", "howto/companion.html"]) {
     const file = join('dist',name);
     const html = readFileSync(file,'utf8');
     assert.match(html,/design\/site\.js/);
@@ -256,4 +256,39 @@ test('tutorials start with the Fatima wallpaper and share the case with the manu
   }
   assert.match(readFileSync('dist/howto/guide.html','utf8'),/design\/device.css/);
   assert.match(readFileSync('dist/styles.css','utf8'),/design\/device.css/);
+});
+
+test('the redirect, lessons and guides choose the saved or system theme before loading stylesheets', () => {
+  for (const file of ['index.html', ...['010_onoff','011_charging','020_nav','030_praying','guide','dashboard','companion'].map(name=>'howto/'+name+'.html')]) {
+    const html = readFileSync('dist/'+file, 'utf8');
+    const init = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+    assert.ok(html.indexOf(init)<html.indexOf(file==='index.html'?'location.replace':'rel="stylesheet"'));
+    assert.doesNotMatch(html,/fonts\.googleapis/);
+    for(const [saved,system,expected] of [['light',true,'light'],['dark',false,'dark'],['invalid',true,'dark'],[null,false,'light'],['blocked',true,'dark']]){
+      const root={dataset:{}};
+      runInNewContext(init,{document:{documentElement:root},matchMedia:()=>({matches:system}),
+        localStorage:{getItem:key=>{assert.equal(key,'dashboard-theme');if(saved==='blocked')throw Error();return saved;}}});
+      assert.equal(root.dataset.srTheme,expected,file);
+    }
+  }
+});
+
+test('the app guide includes localized instructions and both themes for every screen', async () => {
+  const bundle=await build({entryPoints:['src/companion.ts'],bundle:true,write:false,format:'iife',globalName:'guide'});
+  const ctx={};
+  runInNewContext(bundle.outputFiles[0].text,ctx);
+  for(const lang of ['en','pl','de','fr','pt','it','es','la']){
+    const chapters=ctx.guide.companionChapters(lang);
+    assert.equal(new Set(chapters.map(c=>c.id)).size,10);
+    const rows=chapters.flatMap(c=>c.items);
+    assert.equal(rows.length,13);
+    for(const row of rows){
+      assert.ok(row.title && row.body.length>70);
+      for(const mode of ['light','dark']){
+        const path=ctx.guide.appImage(row.image,lang,mode);
+        assert.equal(path,'companion/'+(lang==='la'?'en':lang)+'-'+mode+'-'+row.image+'.webp');
+        assert.equal(readFileSync('dist/howto/'+path).toString('ascii',8,12),'WEBP');
+      }
+    }
+  }
 });

@@ -3,6 +3,19 @@ export const languages = ['en','de','pl','fr','es','pt','it','la'] as const;
 export type Language = typeof languages[number];
 type Row = readonly [string,string,string,string,string,string,string,string];
 const messages = {
+  quickStart: ["Quick Start","Quick Start","Szybki start","Démarrage rapide","Inicio rápido","Início rápido","Avvio rapido","Initium breve"],
+  appGuide: ["Mobile app guide","App-Anleitung","Instrukcja aplikacji","Guide de l’application","Guía de la app","Guia da aplicação","Guida dell’app","De applicatione"],
+  appNote: ["Choose a topic or search for a menu item. Tap a screenshot to enlarge it. All data shown are examples.","Wähle ein Thema oder suche nach einem Menüpunkt. Tippe auf ein Bild, um es zu vergrößern. Alle gezeigten Daten sind Beispiele.","Wybierz temat lub wyszukaj pozycję menu. Dotknij zrzutu ekranu, aby go powiększyć. Dane są przykładowe.","Choisissez un sujet ou recherchez une commande. Touchez une capture pour l’agrandir. Les données sont fictives.","Elige un tema o busca una opción del menú. Toca una captura para ampliarla. Los datos son de ejemplo.","Escolha um tema ou pesquise uma opção do menu. Toque numa imagem para a ampliar. Os dados são ilustrativos.","Scegli un argomento o cerca una voce del menu. Tocca una schermata per ingrandirla. I dati sono di esempio.","Elige argumentum aut quaere vocabulum. Tange imaginem ut dilatetur. Exempla ficta sunt. Imagines et nomina in applicatione Anglice ostenduntur."],
+  appStart: ["Install and set up","Installation und Sprache","Instalacja i język","Installation et langue","Instalación e idioma","Instalação e idioma","Installazione e lingua","Institutio et lingua"],
+  pairing: ["Bluetooth connection","Bluetooth-Verbindung","Połączenie Bluetooth","Connexion Bluetooth","Conexión Bluetooth","Ligação Bluetooth","Connessione Bluetooth","Coniunctio Bluetooth"],
+  appNavigation: ["Find your way around","Orientierung in der App","Poruszanie się po aplikacji","Navigation dans l’application","Navegar por la app","Navegar na aplicação","Navigare nell’app","Usus applicationis"],
+  control: ["Live view and controls","Live-Ansicht und Steuerung","Podgląd i sterowanie","Vue en direct et commandes","Vista en vivo y controles","Vista em direto e comandos","Vista live e comandi","Imago et moderatio"],
+  personalize: ["Personalize the rosary","Gerät anpassen","Dostosowanie urządzenia","Personnaliser le chapelet","Personalizar el rosario","Personalizar o rosário","Personalizzare il rosario","Instrumentum aptare"],
+  activity: ["History and statistics","Verlauf und Statistiken","Historia i statystyki","Historique et statistiques","Historial y estadísticas","Histórico e estatísticas","Cronologia e statistiche","Historia et numeri"],
+  corrections: ["Correct an entry","Eintrag korrigieren","Poprawianie wpisu","Corriger une entrée","Corregir un registro","Corrigir um registo","Correggere una voce","Notam corrigere"],
+  schedule: ["Plan intentions","Gebetsanliegen planen","Planowanie intencji","Planifier les intentions","Programar intenciones","Agendar intenções","Pianificare le intenzioni","Intentiones disponere"],
+  safekeeping: ["Back up and restore","Sichern und wiederherstellen","Kopia i przywracanie","Sauvegarde et restauration","Copia y restauración","Cópia e restauro","Backup e ripristino","Servare et restituere"],
+  packages: ["Firmware, language and voice","Firmware, Sprache und Stimme","Firmware, język i głos","Micrologiciel, langue et voix","Firmware, idioma y voz","Firmware, idioma e voz","Firmware, lingua e voce","Programma, lingua et vox"],
   installation: [
     "Installation guide",
     "Installationsanleitung",

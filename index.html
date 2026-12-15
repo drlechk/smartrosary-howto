@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html>
   <head>
+    <style>
+      html { color-scheme:light; background:#f5f9fe }
+      html[data-sr-theme="dark"] { color-scheme:dark; background:#07162a }
+    </style>
+    <script>
+      (() => {
+        let mode;
+        try { mode = localStorage.getItem('dashboard-theme'); } catch {}
+        if (mode !== 'light' && mode !== 'dark') mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.srTheme = mode;
+      })();
+    </script>
     <script>location.replace("howto/010_onoff.html" + location.search + location.hash)</script>
     <noscript><meta http-equiv="refresh" content="0; url=howto/010_onoff.html"></noscript>
   </head>

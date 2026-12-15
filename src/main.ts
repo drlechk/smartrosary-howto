@@ -17,38 +17,62 @@ function setupNavigation() {
   const book=document.querySelector<HTMLAnchorElement>('#manual-link')!;
   const mobile=document.querySelector<HTMLSelectElement>('#screen-picker');
   const current=location.pathname.split('/').pop();
-  const dashboardOnly=document.querySelector('#manual[data-dashboard]');
+  const handbook=document.querySelector<HTMLElement>('#manual[data-dashboard],#manual[data-companion]');
+  const quick = document.createElement('details');
+  quick.className='quick-start';
+  const summary=document.createElement('summary');
+  const list=document.createElement('div');
+  quick.append(summary,list);
+  document.addEventListener('click',event=>{
+    if(!quick.contains(event.target as Node)) quick.open=false;
+  });
+  quick.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){quick.open=false;summary.focus();}
+  });
+  quick.addEventListener('focusout',event=>{
+    if(!quick.contains(event.relatedTarget as Node | null)) quick.open=false;
+  });
   const urlFor=(file:string)=>{
     const url=new URL(file,location.href);
     url.searchParams.set('lang',picker.value);
-    const device=document.querySelector<HTMLSelectElement>('#model')?.value;
-    if(device)url.searchParams.set('device',device);
+    const device=document.querySelector<HTMLSelectElement>('#model')?.value ?? currentModel().id;
+    if(file!=='companion.html' || location.search.includes('device='))url.searchParams.set('device',device);
     return url.href;
   };
   function render() {
     const t=words(language(picker.value));
-    tabs.setAttribute('aria-label',t(dashboardOnly?'dashboardHelp':'learn'));
-    select.setAttribute('aria-label',t(dashboardOnly?'section':'learn'));
-    tabs.replaceChildren();
+    tabs.setAttribute('aria-label',t('learn'));
+    select.setAttribute('aria-label',t('learn'));
+    tabs.replaceChildren(quick);
     select.replaceChildren();
-    if(dashboardOnly){
-      document.querySelector('.sr-wordmark span')!.textContent=t('dashboardHelp');
-      select.add(new Option(t('dashboardHelp'),''));
-      for(const section of dashboardOnly.querySelectorAll('.manual-layout section')){
-        select.add(new Option(section.querySelector('h2')!.textContent!,section.id,false,location.hash==='#'+section.id));
-      }
-    } else for(const [file,key] of pages){
+    list.replaceChildren();
+    const group=document.createElement('optgroup');
+    group.label=summary.textContent=t('quickStart');
+    select.append(group);
+    const link=(where:HTMLElement,file:string,title:string)=>{
       const a=document.createElement('a');
       a.href=urlFor(file);
-      a.textContent=t(key);
-      if(file===current)a.setAttribute('aria-current','page');
-      tabs.append(a);
-      select.add(new Option(t(key),file,false,current===file));
+      a.textContent=title;
+      const active=file===current;
+      if(active)a.setAttribute('aria-current','page');
+      where.append(a);
+      (where===list?group:select).append(new Option(title,file,false,active));
+    };
+    link(list,'guide.html#installation',t('installation'));
+    for(const [file,key] of pages)link(list,file,t(key));
+    link(tabs,'companion.html',t('appGuide'));
+    link(tabs,'dashboard.html',t('dashboardHelp'));
+    select.add(new Option(t('manual'),'guide.html',false,current==='guide.html'));
+    if(handbook){
+      const chapters=document.createElement('optgroup');
+      chapters.label=t('section');
+      for(const section of handbook.querySelectorAll('.manual-layout section')){
+        const hash='#'+section.id;
+        chapters.append(new Option(section.querySelector('h2')!.textContent!,hash,false,location.hash===hash));
+      }
+      select.append(chapters);
     }
-    if(current==='guide.html'){
-      book.setAttribute('aria-current','page');
-      select.add(new Option(t('manual'),'guide.html',false,true));
-    }
+    if(current==='guide.html')book.setAttribute('aria-current','page');
     book.href=urlFor('guide.html');
     book.title=t('manual');
     book.setAttribute('aria-label',t('manual'));
@@ -56,14 +80,17 @@ function setupNavigation() {
     if(mobile)mobile.setAttribute('aria-label',t('screen'));
     picker.setAttribute('aria-label',t('language'));
   }
-  if(dashboardOnly){
-    select.onchange=()=>{
-      if(select.value) location.hash=select.value;
-      else { location.hash=''; window.scrollTo(0,0); }
-    };
-    addEventListener('hashchange',()=>{select.value=location.hash.slice(1);});
-    dashboardOnly.querySelector('input')!.addEventListener('input',render);
-  } else select.onchange=()=>location.assign(urlFor(select.value));
+  select.onchange=()=>{
+    if(select.value.startsWith('#'))location.hash=select.value;
+    else location.assign(urlFor(select.value));
+  };
+  if(handbook){
+    handbook.querySelector('input')!.addEventListener('input',render);
+    addEventListener('hashchange',()=>{select.value=location.hash||current||'';});
+    if(handbook.hasAttribute('data-dashboard')){
+      document.querySelector('.sr-wordmark span')!.textContent=words(language(picker.value))('dashboardHelp');
+    }
+  }
   picker.addEventListener('change',render);
   document.addEventListener('modelchange',render);
   window.addEventListener('load',render,{once:true});
@@ -94,9 +121,19 @@ function setupNavigation() {
 
 addEventListener('DOMContentLoaded',()=>{
   const root=document.getElementById('manual');
-  if(root)manual(root);
   enableTheme();
+  if(root)manual(root);
   setupNavigation();
+  // Lessons set up their first step on load. Let fonts and connectors settle before revealing it.
+  window.addEventListener('load',async()=>{
+    await document.fonts.ready;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      const html=document.documentElement;
+      if(!html.hasAttribute('data-starting'))return;
+      delete html.dataset.starting;
+      html.dataset.ready='';
+    }));
+  },{once:true});
 });
 
 import { preview, soundLabels, currentModel } from './profiles';
