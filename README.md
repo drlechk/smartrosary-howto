@@ -4,7 +4,7 @@ Interactive, multilingual instructional pages for SmartRosary device usage. The 
 
 [Open website](https://drlechk.github.io/smartrosary-howto/)
 
-☕ Enjoying Smart Rosary? [Buy me a coffee](https://buymeacoffee.com/drlechk) to support the project.
+<a href="https://buymeacoffee.com/drlechk"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" width="180"></a>
 
 The [voice chapter](https://drlechk.github.io/smartrosary-howto/howto/guide.html#voice) explains how to add or change a voice over Bluetooth independently of the menu language. Only models with speech output show these instructions. Keep the installation steps aligned with the web installer.
 
