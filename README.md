@@ -8,6 +8,10 @@ The [voice chapter](https://drlechk.github.io/smartrosary-howto/howto/guide.html
 
 The Smart Rosary logo opens the [product home page](https://drlechk.github.io/smartrosary/).
 
+## Dashboard help
+
+The [dashboard guide](https://drlechk.github.io/smartrosary-howto/howto/dashboard.html?lang=en) is a separate, searchable manual for the seven dashboard sections. The dashboard question mark opens it in a new tab so the current connection remains available. Its chapter fragments match the dashboard section IDs. Use `?lang=de&device=esp32-s3-touch-amoled-1-8-portrait#historyTitle` to open the corresponding History instructions. Keep `dashboardChapters` in `src/manual.ts` aligned with dashboard navigation.
+
 ## Device manual
 
 The book in the tutorial header opens the [device manual](https://drlechk.github.io/smartrosary-howto/howto/guide.html?lang=en). Choose the C3, round S3, or portrait or landscape 1.8-inch S3. Share a chapter with the language, hardware ID and fragment in its URL. The four interactive tutorials remain available, including keyboard navigation and a direct screen picker.

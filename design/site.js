@@ -276,6 +276,166 @@
       "Con l\u2019ora errata le preghiere possono restare senza data o avere una data sbagliata. Regolare l\u2019orologio non corregge i dati precedenti. Salva una copia, correggi le voci nell\u2019editor della cronologia, controlla e trasferisci la cronologia corretta.",
       "Hora falsa orationes sine die vel die falso servari possunt. Hora emendata priora non corriguntur. Serva exemplum historiae, corrige partes in editore historiae, examina et historiam emendatam transfer."
     ],
+    dashboardHelp: [
+      "Dashboard help",
+      "Dashboard-Hilfe",
+      "Pomoc panelu",
+      "Aide du tableau de bord",
+      "Ayuda del panel",
+      "Ajuda do painel",
+      "Guida alla dashboard",
+      "Auxilium tabulae"
+    ],
+    dashboardNote: [
+      "Choose your model and a section. Tap a screenshot to enlarge it. Return to the original dashboard tab to continue using your connection.",
+      "W\xE4hle dein Modell und einen Bereich. Tippe auf ein Bild, um es zu vergr\xF6\xDFern. Wechsle zum Bedienen zur\xFCck in den ge\xF6ffneten Dashboard-Tab. Dort bleibt deine Verbindung erhalten.",
+      "Wybierz model i dzia\u0142. Dotknij zrzutu ekranu, aby go powi\u0119kszy\u0107. Wr\xF3\u0107 do pierwotnej karty panelu, aby korzysta\u0107 z istniej\u0105cego po\u0142\u0105czenia.",
+      "Choisissez votre mod\xE8le et une rubrique. Touchez une capture pour l\u2019agrandir. Revenez \xE0 l\u2019onglet initial du tableau de bord pour utiliser la connexion en cours.",
+      "Elige el modelo y la secci\xF3n. Toca una captura para ampliarla. Vuelve a la pesta\xF1a original del panel para seguir usando la conexi\xF3n.",
+      "Escolhe o modelo e a sec\xE7\xE3o. Toca numa imagem para a ampliar. Volta ao separador original do painel para usar a liga\xE7\xE3o atual.",
+      "Scegli il modello e la sezione. Tocca una schermata per ingrandirla. Torna alla scheda originale della dashboard per usare la connessione attiva.",
+      "Elige instrumentum et caput. Tange imaginem ut amplificetur. Redi ad tabulam iam apertam ut nexu utaris."
+    ],
+    overviewTitle: [
+      "Overview",
+      "\xDCbersicht",
+      "Przegl\u0105d",
+      "Aper\xE7u",
+      "Resumen",
+      "Resumo",
+      "Panoramica",
+      "Conspectus"
+    ],
+    historyTitle: [
+      "History",
+      "Verlauf",
+      "Historia",
+      "Historique",
+      "Historial",
+      "Hist\xF3rico",
+      "Cronologia",
+      "Historia"
+    ],
+    avgTitle: [
+      "Statistics",
+      "Statistik",
+      "Statystyki",
+      "Statistiques",
+      "Estad\xEDsticas",
+      "Estat\xEDsticas",
+      "Statistiche",
+      "Numeri"
+    ],
+    intentionsTitle: [
+      "Intentions",
+      "Anliegen",
+      "Intencje",
+      "Intentions",
+      "Intenciones",
+      "Inten\xE7\xF5es",
+      "Intenzioni",
+      "Intentiones"
+    ],
+    wpTitle: [
+      "Wallpaper",
+      "Hintergrund",
+      "Tapeta",
+      "Fond d\u2019\xE9cran",
+      "Fondo",
+      "Fundo",
+      "Sfondo",
+      "Imago"
+    ],
+    rcTitle: [
+      "Remote",
+      "Fernsteuerung",
+      "Sterowanie",
+      "T\xE9l\xE9commande",
+      "Control remoto",
+      "Controle remoto",
+      "Telecomando",
+      "Moderamen"
+    ],
+    settingsTitle: [
+      "Settings",
+      "Einstellungen",
+      "Ustawienia",
+      "R\xE9glages",
+      "Ajustes",
+      "Configura\xE7\xF5es",
+      "Impostazioni",
+      "Optiones"
+    ],
+    period: [
+      "Read a period",
+      "Zeitraum auswerten",
+      "Przegl\u0105d okresu",
+      "Analyser une p\xE9riode",
+      "Consultar un per\xEDodo",
+      "Consultar um per\xEDodo",
+      "Esaminare un periodo",
+      "Tempus inspicere"
+    ],
+    durations: [
+      "Times, ring and bars",
+      "Zeiten, Ring und S\xE4ulen",
+      "Czasy, pier\u015Bcie\u0144 i s\u0142upki",
+      "Dur\xE9es, anneau et barres",
+      "Duraci\xF3n, anillo y barras",
+      "Dura\xE7\xF5es, anel e barras",
+      "Durate, anello e colonne",
+      "Tempora, anulus et columnae"
+    ],
+    planner: [
+      "Intention scheduler",
+      "Anliegen-Planer",
+      "Harmonogram intencji",
+      "Planning des intentions",
+      "Planificador de intenciones",
+      "Planeador de inten\xE7\xF5es",
+      "Calendario delle intenzioni",
+      "Calendarium intentionum"
+    ],
+    write: [
+      "Edit intention texts",
+      "Anliegen bearbeiten",
+      "Edytuj intencje",
+      "Modifier les intentions",
+      "Editar intenciones",
+      "Editar inten\xE7\xF5es",
+      "Modificare le intenzioni",
+      "Intentiones emendare"
+    ],
+    images: [
+      "Preview and manage pictures",
+      "Bilder pr\xFCfen und verwalten",
+      "Podgl\u0105d i zarz\u0105dzanie obrazami",
+      "Aper\xE7u et gestion des images",
+      "Vista previa y gesti\xF3n de im\xE1genes",
+      "Pr\xE9-visualizar e gerir imagens",
+      "Anteprima e gestione delle immagini",
+      "Imagines inspicere et ordinare"
+    ],
+    controls: [
+      "Display and feedback",
+      "Anzeige und R\xFCckmeldung",
+      "Ekran i sygna\u0142y",
+      "Affichage et signaux",
+      "Pantalla y avisos",
+      "Ecr\xE3 e sinais",
+      "Schermo e segnali",
+      "Velum et signa"
+    ],
+    options: [
+      "Adjust screen and wallpaper brightness separately. Set when the rosary switches off. Choose whether it saves your place. On supported S3 models you can enable speech and adjust voice and bell volume separately.",
+      "Stelle die Helligkeit von Display und Hintergrund getrennt ein. W\xE4hle die Zeit bis zum Abschalten und ob der Rosenkranz deine letzte Position speichert. Auf unterst\xFCtzten S3-Modellen kannst du die Sprachausgabe einschalten und die Lautst\xE4rke f\xFCr Stimme und Glocke getrennt regeln.",
+      "Ustaw osobno jasno\u015B\u0107 ekranu i t\u0142a. Wybierz czas wy\u0142\u0105czenia i zdecyduj, czy zapisywa\u0107 ostatni\u0105 pozycj\u0119. W obs\u0142ugiwanych modelach S3 w\u0142\u0105cz mow\u0119 i ustaw osobno g\u0142o\u015Bno\u015B\u0107 g\u0142osu i dzwonka.",
+      "R\xE9glez s\xE9par\xE9ment la luminosit\xE9 de l\u2019\xE9cran et du fond. Choisissez le d\xE9lai d\u2019arr\xEAt et la m\xE9morisation de la position. Sur les S3 compatibles, activez la voix et r\xE9glez s\xE9par\xE9ment le volume de la voix et de la cloche.",
+      "Ajusta por separado el brillo de la pantalla y del fondo. Elige el tiempo de apagado y si se guarda la \xFAltima posici\xF3n. En los S3 compatibles, activa la voz y ajusta por separado el volumen de la voz y la campana.",
+      "Ajusta o brilho do ecr\xE3 e do fundo separadamente. Escolhe o tempo at\xE9 desligar e se queres guardar a posi\xE7\xE3o. Nos S3 compat\xEDveis podes ativar a voz e regular em separado o volume da voz e do sino.",
+      "Regola separatamente la luminosit\xE0 dello schermo e dello sfondo. Scegli il tempo di spegnimento e se salvare la posizione. Sui modelli S3 compatibili attiva la voce e regola separatamente il volume della voce e della campana.",
+      "Claritatem veli et imaginis separatim rege. Elige quando instrumentum exstinguatur et utrum locum servet. Si instrumentum S3 vocem habet, eam excita et sonum vocis et campanae separatim rege."
+    ],
     manual: [
       "Device manual",
       "Ger\xE4tehandbuch",
@@ -947,14 +1107,14 @@
       "In tabula compara tempus medium grani, decadis et Rosarii. Renova post orationem.\n\nAnulus et columnae eandem explicationem infra columnas habent. Color ordinem mysteriorum indicat, gradus coloris partes I\u2013V. Pars alba margine interiore Coronam Pacis significat."
     ],
     review: [
-      "The top row counts all device entries by mystery. Choose a day, week, month or year and use the arrows. The coloured totals and bars cover that period only. Undated entries appear only in the overall totals. Stripes indicate an intention, which also counts toward its prayer.",
-      "Oben stehen die Gesamtzahlen nach Geheimnis. W\xE4hle Tag, Woche, Monat oder Jahr und bl\xE4ttere mit den Pfeilen. Die farbigen Summen und Balken gelten f\xFCr diesen Zeitraum. Eintr\xE4ge ohne Datum z\xE4hlen nur oben mit. Schraffierte Abschnitte kennzeichnen Anliegen, die auch beim jeweiligen Gebet mitz\xE4hlen.",
-      "G\xF3rny wiersz podaje sumy wed\u0142ug tajemnic. Wybierz dzie\u0144, tydzie\u0144, miesi\u0105c lub rok i u\u017Cyj strza\u0142ek. Kolorowe sumy i s\u0142upki dotycz\u0105 tego okresu. Wpisy bez daty licz\u0105 si\u0119 tylko u g\xF3ry. Kreskowanie oznacza intencj\u0119 liczon\u0105 r\xF3wnie\u017C przy modlitwie.",
-      "La premi\xE8re ligne regroupe tous les enregistrements par myst\xE8re. Choisissez jour, semaine, mois ou ann\xE9e et utilisez les fl\xE8ches. Les totaux color\xE9s et les barres couvrent cette p\xE9riode. Les entr\xE9es sans date comptent seulement en haut. Les hachures indiquent une intention \xE9galement compt\xE9e avec sa pri\xE8re.",
-      "La fila superior muestra los totales por misterio. Elige d\xEDa, semana, mes o a\xF1o y usa las flechas. Las cifras de colores y las barras corresponden al per\xEDodo. Las entradas sin fecha solo cuentan arriba. Las rayas indican una intenci\xF3n que tambi\xE9n cuenta en su oraci\xF3n.",
-      "A primeira linha mostra os totais por mist\xE9rio. Escolha dia, semana, m\xEAs ou ano e use as setas. Os totais a cores e as barras correspondem ao per\xEDodo. As entradas sem data s\xF3 contam em cima. As riscas indicam uma inten\xE7\xE3o que tamb\xE9m conta na respetiva ora\xE7\xE3o.",
-      "La prima riga mostra i totali per mistero. Scegli giorno, settimana, mese o anno e usa le frecce. I totali colorati e le barre riguardano il periodo scelto. Le voci senza data contano solo in alto. Il tratteggio indica un\u2019intenzione conteggiata anche nella preghiera.",
-      "Prima linea summas secundum mysteria ostendit. Elige diem, hebdomadam, mensem vel annum et utere sagittis. Summae coloratae et columnae ad illud tempus pertinent. Orationes sine die tantum supra numerantur. Lineae obliquae intentionem significant quae etiam cum oratione numeratur."
+      "The first row shows storage, the total number of entries and the selected period. Choose a day, week, month or year and use the arrows. The coloured totals and bars cover that period only. Undated entries appear only in the overall totals. Stripes indicate an intention, which also counts toward its prayer.",
+      "Oben siehst du die Speicherbelegung, die Gesamtzahl der Eintr\xE4ge und den gew\xE4hlten Zeitraum. W\xE4hle Tag, Woche, Monat oder Jahr und bl\xE4ttere mit den Pfeilen. Die farbigen Summen und Balken gelten f\xFCr diesen Zeitraum. Eintr\xE4ge ohne Datum z\xE4hlen nur oben mit. Schraffierte Abschnitte kennzeichnen Anliegen, die auch beim jeweiligen Gebet mitz\xE4hlen.",
+      "U g\xF3ry wida\u0107 zaj\u0119t\u0105 pami\u0119\u0107, liczb\u0119 wszystkich wpis\xF3w i wybrany okres. Wybierz dzie\u0144, tydzie\u0144, miesi\u0105c lub rok i u\u017Cyj strza\u0142ek. Kolorowe sumy i s\u0142upki dotycz\u0105 tego okresu. Wpisy bez daty licz\u0105 si\u0119 tylko u g\xF3ry. Kreskowanie oznacza intencj\u0119 liczon\u0105 r\xF3wnie\u017C przy modlitwie.",
+      "La premi\xE8re ligne indique l\u2019espace utilis\xE9, le nombre total d\u2019entr\xE9es et la p\xE9riode choisie. Choisissez jour, semaine, mois ou ann\xE9e et utilisez les fl\xE8ches. Les totaux color\xE9s et les barres couvrent cette p\xE9riode. Les entr\xE9es sans date comptent seulement en haut. Les hachures indiquent une intention \xE9galement compt\xE9e avec sa pri\xE8re.",
+      "La primera fila muestra el espacio utilizado, el total de entradas y el per\xEDodo elegido. Elige d\xEDa, semana, mes o a\xF1o y usa las flechas. Las cifras de colores y las barras corresponden al per\xEDodo. Las entradas sin fecha solo cuentan arriba. Las rayas indican una intenci\xF3n que tambi\xE9n cuenta en su oraci\xF3n.",
+      "A primeira linha mostra o espa\xE7o usado, o total de registos e o per\xEDodo escolhido. Escolha dia, semana, m\xEAs ou ano e use as setas. Os totais a cores e as barras correspondem ao per\xEDodo. As entradas sem data s\xF3 contam em cima. As riscas indicam uma inten\xE7\xE3o que tamb\xE9m conta na respetiva ora\xE7\xE3o.",
+      "In alto trovi lo spazio usato, il totale delle voci e il periodo scelto. Scegli giorno, settimana, mese o anno e usa le frecce. I totali colorati e le barre riguardano il periodo scelto. Le voci senza data contano solo in alto. Il tratteggio indica un\u2019intenzione conteggiata anche nella preghiera.",
+      "Prima linea memoriam occupatam, numerum omnium orationum et tempus electum ostendit. Elige diem, hebdomadam, mensem vel annum et utere sagittis. Summae coloratae et columnae ad illud tempus pertinent. Orationes sine die tantum supra numerantur. Lineae obliquae intentionem significant quae etiam cum oratione numeratur."
     ],
     transfer: [
       "After a text upload, reconnect and check each entry in the scheduler. Choose Edit, set the start date, mystery and part, then save changes. The switch here and in Settings takes effect immediately. With automatic selection on, the latest start date up to today wins. The device shows the intention screens once a package is installed.",
@@ -1381,6 +1541,40 @@
     } else addCase(frame, shape);
   }
   var dashboard = "https://drlechk.github.io/smartrosary-dashboard/";
+  function webPage(lang) {
+    const t = words(lang);
+    return (image, title, body) => ({
+      image,
+      title: t(title),
+      body: t(body),
+      link: image === "backupOptions" ? dashboard + "#overviewTitle" : image === "entryOptions" || image === "history-editor" ? dashboard + "#historyEditorTitle" : image === "intentions-editor" ? dashboard + "#intentionsEditorTitle" : image.endsWith("Title") ? dashboard + "#" + image : "https://drlechk.github.io/smartrosary-" + (image === "listen" ? "audio" : image) + "/"
+    });
+  }
+  function dashboardChapters(lang) {
+    const t = words(lang);
+    const page = webPage(lang);
+    return [
+      { id: "overviewTitle", items: [
+        { image: "consent", title: t("connect"), body: t("connectHelp") + "\n\n" + t("fix") },
+        page("overviewTitle", "live", "liveHelp"),
+        page("overviewTitle", "backup", "backupHelp"),
+        page("backupOptions", "components", "componentsHelp")
+      ] },
+      { id: "historyTitle", items: [
+        page("historyTitle", "period", "review"),
+        page("history-editor", "editor", "editHelp"),
+        { ...page("entryOptions", "entry", "entryHelp"), body: t("entryHelp") + "\n\n" + t("clockHistory") }
+      ] },
+      { id: "avgTitle", items: [page("avgTitle", "durations", "averages")] },
+      { id: "intentionsTitle", items: [
+        page("intentionsTitle", "planner", "transfer"),
+        page("intentions-editor", "write", "plan")
+      ] },
+      { id: "wpTitle", items: [{ ...page("wpTitle", "images", "wall"), body: t("wall") + "\n\n" + t("wallFiles") }] },
+      { id: "rcTitle", items: [page("rcTitle", "remote", "remoteHelp")] },
+      { id: "settingsTitle", items: [{ ...page("settingsTitle", "controls", "options"), body: t("options") + "\n\n" + t("config") }] }
+    ];
+  }
   function chapters(model, lang) {
     const t = words(lang);
     const copy = window.SmartRosaryHowtoI18n.dictionaries[lang].tutorials;
@@ -1388,12 +1582,7 @@
       const source = copy.nav.points[image];
       return { image, title: source.title, body: body ?? source.body };
     };
-    const page = (image, title, body) => ({
-      image,
-      title: t(title),
-      body: t(body),
-      link: image === "backupOptions" ? dashboard + "#overviewTitle" : image === "entryOptions" || image === "history-editor" ? dashboard + "#historyEditorTitle" : image === "intentions-editor" ? dashboard + "#intentionsEditorTitle" : image.endsWith("Title") ? dashboard + "#" + image : "https://drlechk.github.io/smartrosary-" + (image === "listen" ? "audio" : image) + "/"
-    });
+    const page = webPage(lang);
     const prayer = (start, end) => copy.praying.steps.slice(start, end).map((step, i) => {
       const index = start + i;
       const body = model.audio && index === 6 ? t("nextBead") : model.audio && index === 9 ? t("finishPrayer") : step.body;
@@ -1515,10 +1704,15 @@
       url.searchParams.set("lang", selector.value);
       location.assign(url);
     });
-    document.title = t("manual") + " \xB7 Smart Rosary";
+    const dashboardOnly = root.hasAttribute("data-dashboard");
+    const first = dashboardOnly ? "overviewTitle" : "intro";
+    const heading = t(dashboardOnly ? "dashboardHelp" : "manual");
+    document.title = heading + " \xB7 Smart Rosary";
     const hero = el("section");
     hero.className = "manual-hero";
-    hero.append(el("h1", t("manual")), el("p", t("note")));
+    hero.append(el("h1", heading), el("p", t(dashboardOnly ? "dashboardNote" : "note")));
+    const help = el("a", t("dashboardHelp") + " \u2192");
+    if (!dashboardOnly) hero.append(help);
     const controls = el("div");
     controls.className = "manual-tools";
     const choice = el("select");
@@ -1564,10 +1758,11 @@
     function updateUrl(chapter) {
       if (location.protocol !== "file:") history.replaceState(null, "", urlFor(chapter));
     }
-    updateUrl(location.hash);
+    const requestedChapter = location.hash;
+    updateUrl(requestedChapter);
     const fold = (value) => value.toLocaleLowerCase(lang).normalize("NFD").replace(/\p{Mark}/gu, "");
     function mark() {
-      const id = location.hash.slice(1) || "intro";
+      const id = location.hash.slice(1) || first;
       for (const a of menu.querySelectorAll("a")) {
         if (a.hash === "#" + id) a.setAttribute("aria-current", "location");
         else a.removeAttribute("aria-current");
@@ -1579,7 +1774,11 @@
       menu.replaceChildren();
       content.replaceChildren();
       jump.replaceChildren();
-      for (const chapter of chapters(model, lang)) {
+      const url = new URL("dashboard.html", location.href);
+      url.search = urlFor("").search;
+      help.href = url.href;
+      const sections = dashboardOnly ? dashboardChapters(lang) : chapters(model, lang);
+      for (const chapter of sections) {
         const title = t(chapter.id);
         const items = chapter.items.filter((item) => fold([title, item.title, item.body].join(" ")).includes(filter));
         if (!items.length) continue;
@@ -1639,7 +1838,7 @@
         content.append(section);
       }
       empty.hidden = content.childElementCount > 0;
-      if (!menu.querySelector('[href$="#' + CSS.escape(location.hash.slice(1) || "intro") + '"]')) {
+      if (!menu.querySelector('[href$="#' + CSS.escape(location.hash.slice(1) || first) + '"]')) {
         updateUrl(content.firstElementChild?.id || "");
       }
       mark();
@@ -1657,7 +1856,7 @@
     });
     addEventListener("hashchange", mark);
     display();
-    if (location.hash) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+    if (requestedChapter) requestAnimationFrame(() => document.getElementById(requestedChapter.slice(1))?.scrollIntoView());
   }
 
   // src/main.ts
@@ -1674,6 +1873,7 @@
     const book = document.querySelector("#manual-link");
     const mobile = document.querySelector("#screen-picker");
     const current = location.pathname.split("/").pop();
+    const dashboardOnly = document.querySelector("#manual[data-dashboard]");
     const urlFor = (file) => {
       const url = new URL(file, location.href);
       url.searchParams.set("lang", picker.value);
@@ -1683,11 +1883,17 @@
     };
     function render() {
       const t = words(language(picker.value));
-      tabs.setAttribute("aria-label", t("learn"));
-      select.setAttribute("aria-label", t("learn"));
+      tabs.setAttribute("aria-label", t(dashboardOnly ? "dashboardHelp" : "learn"));
+      select.setAttribute("aria-label", t(dashboardOnly ? "section" : "learn"));
       tabs.replaceChildren();
       select.replaceChildren();
-      for (const [file, key] of pages) {
+      if (dashboardOnly) {
+        document.querySelector(".sr-wordmark span").textContent = t("dashboardHelp");
+        select.add(new Option(t("dashboardHelp"), ""));
+        for (const section of dashboardOnly.querySelectorAll(".manual-layout section")) {
+          select.add(new Option(section.querySelector("h2").textContent, section.id, false, location.hash === "#" + section.id));
+        }
+      } else for (const [file, key] of pages) {
         const a = document.createElement("a");
         a.href = urlFor(file);
         a.textContent = t(key);
@@ -1706,7 +1912,19 @@
       if (mobile) mobile.setAttribute("aria-label", t("screen"));
       picker.setAttribute("aria-label", t("language"));
     }
-    select.onchange = () => location.assign(urlFor(select.value));
+    if (dashboardOnly) {
+      select.onchange = () => {
+        if (select.value) location.hash = select.value;
+        else {
+          location.hash = "";
+          window.scrollTo(0, 0);
+        }
+      };
+      addEventListener("hashchange", () => {
+        select.value = location.hash.slice(1);
+      });
+      dashboardOnly.querySelector("input").addEventListener("input", render);
+    } else select.onchange = () => location.assign(urlFor(select.value));
     picker.addEventListener("change", render);
     document.addEventListener("modelchange", render);
     window.addEventListener("load", render, { once: true });

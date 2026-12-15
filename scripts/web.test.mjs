@@ -7,7 +7,7 @@ import { Script } from 'node:vm';
 test('release includes the theme, license, local dependencies and all entry points', () => {
   new Script(readFileSync('dist/design/site.js','utf8'));
   for (const name of ['LICENSE','README-LICENSES.md','design/base.css']) assert.ok(existsSync('dist/'+name),name);
-  for (const name of ["howto/010_onoff.html", "howto/011_charging.html", "howto/020_nav.html", "howto/030_praying.html", "howto/guide.html"]) {
+  for (const name of ["howto/010_onoff.html", "howto/011_charging.html", "howto/020_nav.html", "howto/030_praying.html", "howto/guide.html", "howto/dashboard.html"]) {
     const file = join('dist',name);
     const html = readFileSync(file,'utf8');
     assert.match(html,/design\/site\.js/);
@@ -98,6 +98,13 @@ test('all supported models have translated steps and screenshots', async () => {
     const deviceLabel=key=>fixture.copy.find(entry=>entry.key===key).value;
     assert.equal(ctx.manual.models.length,4);
     for(const model of ctx.manual.models){
+      const help = ctx.manual.dashboardChapters(lang);
+      assert.equal(help.map(c=>c.id).join(','),'overviewTitle,historyTitle,avgTitle,intentionsTitle,wpTitle,rcTitle,settingsTitle');
+      for(const row of help.flatMap(c=>c.items)){
+        assert.ok(row.title && row.body,lang+' '+row.image);
+        if(row.link) assert.ok(row.link.startsWith('https://drlechk.github.io/smartrosary-dashboard/#'));
+        assert.ok(existsSync('dist/howto/'+ctx.manual.screenshot(row,lang,model)),lang+' '+row.image);
+      }
       const chapters = ctx.manual.chapters(model,lang);
       assert.equal(chapters.some(c=>c.id==='voice'),model.audio);
       const feedback=chapters.find(c=>c.id==='settings').items[1];

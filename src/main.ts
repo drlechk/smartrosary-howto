@@ -17,6 +17,7 @@ function setupNavigation() {
   const book=document.querySelector<HTMLAnchorElement>('#manual-link')!;
   const mobile=document.querySelector<HTMLSelectElement>('#screen-picker');
   const current=location.pathname.split('/').pop();
+  const dashboardOnly=document.querySelector('#manual[data-dashboard]');
   const urlFor=(file:string)=>{
     const url=new URL(file,location.href);
     url.searchParams.set('lang',picker.value);
@@ -26,11 +27,17 @@ function setupNavigation() {
   };
   function render() {
     const t=words(language(picker.value));
-    tabs.setAttribute('aria-label',t('learn'));
-    select.setAttribute('aria-label',t('learn'));
+    tabs.setAttribute('aria-label',t(dashboardOnly?'dashboardHelp':'learn'));
+    select.setAttribute('aria-label',t(dashboardOnly?'section':'learn'));
     tabs.replaceChildren();
     select.replaceChildren();
-    for(const [file,key] of pages){
+    if(dashboardOnly){
+      document.querySelector('.sr-wordmark span')!.textContent=t('dashboardHelp');
+      select.add(new Option(t('dashboardHelp'),''));
+      for(const section of dashboardOnly.querySelectorAll('.manual-layout section')){
+        select.add(new Option(section.querySelector('h2')!.textContent!,section.id,false,location.hash==='#'+section.id));
+      }
+    } else for(const [file,key] of pages){
       const a=document.createElement('a');
       a.href=urlFor(file);
       a.textContent=t(key);
@@ -49,7 +56,14 @@ function setupNavigation() {
     if(mobile)mobile.setAttribute('aria-label',t('screen'));
     picker.setAttribute('aria-label',t('language'));
   }
-  select.onchange=()=>location.assign(urlFor(select.value));
+  if(dashboardOnly){
+    select.onchange=()=>{
+      if(select.value) location.hash=select.value;
+      else { location.hash=''; window.scrollTo(0,0); }
+    };
+    addEventListener('hashchange',()=>{select.value=location.hash.slice(1);});
+    dashboardOnly.querySelector('input')!.addEventListener('input',render);
+  } else select.onchange=()=>location.assign(urlFor(select.value));
   picker.addEventListener('change',render);
   document.addEventListener('modelchange',render);
   window.addEventListener('load',render,{once:true});

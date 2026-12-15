@@ -1,0 +1,40 @@
+<!doctype html>
+<html data-site="howto" lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart Rosary · Dashboard</title>
+    <link rel="stylesheet" href="../design/device.css">
+    <link rel="stylesheet" href="../design/base.css">
+    <script defer src="../design/site.js"></script>
+  </head>
+  <body>
+    <header class="howto-header sr-mast">
+      <a class="howto-home-link sr-home" href="https://drlechk.github.io/smartrosary/" aria-label="Smart Rosary"><img src="../smartrosary-logo.svg" alt="" /><div class="sr-wordmark">Smart Rosary<span>How-to</span></div></a>
+      <nav id="tutorials"></nav>
+      <select id="howto-selector"></select>
+      <a id="manual-link" href="guide.html">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+        </svg>
+        <span></span>
+      </a>
+      <button id="sr-mode" type="button" hidden aria-label="Theme"></button>
+      <label class="howto-language" for="howto-language-control">
+        <span id="howto-language-label" style="display: none;"></span>
+        <select class="sr-language" id="howto-language-control">
+          <option value="pl">PL</option>
+          <option value="de">DE</option>
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+          <option value="fr">FR</option>
+          <option value="it">IT</option>
+          <option value="pt">PT</option>
+          <option value="la">LA</option>
+        </select>
+      </label>
+    </header>
+    <main id="manual" data-dashboard></main>
+    <script src="deploy-footer.js"></script>
+  </body>
+</html>

@@ -36,14 +36,9 @@ type Item = Step & { image:string; link?:string; action?:{href:string; label:str
 type Chapter = { id:Message; items:Item[] };
 const dashboard = 'https://drlechk.github.io/smartrosary-dashboard/';
 
-export function chapters(model:Model, lang:Language):Chapter[] {
+function webPage(lang:Language) {
   const t = words(lang);
-  const copy = window.SmartRosaryHowtoI18n.dictionaries[lang]!.tutorials;
-  const point = (image:string, body?:string):Item => {
-    const source = copy.nav.points[image]!;
-    return {image,title:source.title,body:body ?? source.body};
-  };
-  const page = (image:string,title:Message,body:Message):Item => ({
+  return (image:string,title:Message,body:Message):Item => ({
     image, title:t(title), body:t(body),
     link:image==='backupOptions' ? dashboard+'#overviewTitle' :
       image==='entryOptions' || image==='history-editor' ? dashboard+'#historyEditorTitle' :
@@ -51,6 +46,42 @@ export function chapters(model:Model, lang:Language):Chapter[] {
       image.endsWith('Title') ? dashboard+'#'+image :
       'https://drlechk.github.io/smartrosary-'+(image==='listen'?'audio':image)+'/'
   });
+}
+
+export function dashboardChapters(lang:Language):Chapter[] {
+  const t = words(lang);
+  const page = webPage(lang);
+  return [
+    {id:'overviewTitle',items:[
+      {image:'consent',title:t('connect'),body:t('connectHelp')+'\n\n'+t('fix')},
+      page('overviewTitle','live','liveHelp'),
+      page('overviewTitle','backup','backupHelp'),
+      page('backupOptions','components','componentsHelp')
+    ]},
+    {id:'historyTitle',items:[
+      page('historyTitle','period','review'),
+      page('history-editor','editor','editHelp'),
+      {...page('entryOptions','entry','entryHelp'),body:t('entryHelp')+'\n\n'+t('clockHistory')}
+    ]},
+    {id:'avgTitle',items:[page('avgTitle','durations','averages')]},
+    {id:'intentionsTitle',items:[
+      page('intentionsTitle','planner','transfer'),
+      page('intentions-editor','write','plan')
+    ]},
+    {id:'wpTitle',items:[{...page('wpTitle','images','wall'),body:t('wall')+'\n\n'+t('wallFiles')}]},
+    {id:'rcTitle',items:[page('rcTitle','remote','remoteHelp')]},
+    {id:'settingsTitle',items:[{...page('settingsTitle','controls','options'),body:t('options')+'\n\n'+t('config')}]}
+  ];
+}
+
+export function chapters(model:Model, lang:Language):Chapter[] {
+  const t = words(lang);
+  const copy = window.SmartRosaryHowtoI18n.dictionaries[lang]!.tutorials;
+  const point = (image:string, body?:string):Item => {
+    const source = copy.nav.points[image]!;
+    return {image,title:source.title,body:body ?? source.body};
+  };
+  const page = webPage(lang);
   const prayer = (start:number,end:number) => copy.praying.steps.slice(start,end)
     .map((step,i)=>{
       const index=start+i;
@@ -137,10 +168,15 @@ export function manual(root:HTMLElement) {
     url.searchParams.set('lang',selector.value);
     location.assign(url);
   });
-  document.title=t('manual')+' · Smart Rosary';
+  const dashboardOnly=root.hasAttribute('data-dashboard');
+  const first=dashboardOnly?'overviewTitle':'intro';
+  const heading=t(dashboardOnly?'dashboardHelp':'manual');
+  document.title=heading+' · Smart Rosary';
   const hero=el('section');
   hero.className='manual-hero';
-  hero.append(el('h1',t('manual')),el('p',t('note')));
+  hero.append(el('h1',heading),el('p',t(dashboardOnly?'dashboardNote':'note')));
+  const help=el('a',t('dashboardHelp')+' →');
+  if(!dashboardOnly)hero.append(help);
   const controls=el('div');
   controls.className='manual-tools';
   const choice=el('select');
@@ -185,10 +221,11 @@ export function manual(root:HTMLElement) {
   function updateUrl(chapter:string) {
     if(location.protocol!=='file:') history.replaceState(null,'',urlFor(chapter));
   }
-  updateUrl(location.hash);
+  const requestedChapter=location.hash;
+  updateUrl(requestedChapter);
   const fold=(value:string)=>value.toLocaleLowerCase(lang).normalize('NFD').replace(/\p{Mark}/gu,'');
   function mark() {
-    const id=location.hash.slice(1) || 'intro';
+    const id=location.hash.slice(1) || first;
     for(const a of menu.querySelectorAll('a')){
       if(a.hash==='#'+id)a.setAttribute('aria-current','location');
       else a.removeAttribute('aria-current');
@@ -200,7 +237,11 @@ export function manual(root:HTMLElement) {
     menu.replaceChildren();
     content.replaceChildren();
     jump.replaceChildren();
-    for(const chapter of chapters(model,lang)){
+    const url=new URL('dashboard.html',location.href);
+    url.search=urlFor('').search;
+    help.href=url.href;
+    const sections=dashboardOnly?dashboardChapters(lang):chapters(model,lang);
+    for(const chapter of sections){
       const title=t(chapter.id);
       const items=chapter.items.filter(item=>fold([title,item.title,item.body].join(' ')).includes(filter));
       if(!items.length)continue;
@@ -260,7 +301,7 @@ export function manual(root:HTMLElement) {
       content.append(section);
     }
     empty.hidden=content.childElementCount>0;
-    if(!menu.querySelector('[href$="#'+CSS.escape(location.hash.slice(1)||'intro')+'"]')){
+    if(!menu.querySelector('[href$="#'+CSS.escape(location.hash.slice(1)||first)+'"]')){
       updateUrl(content.firstElementChild?.id || '');
     }
     mark();
@@ -276,5 +317,5 @@ export function manual(root:HTMLElement) {
   jump.addEventListener('change',()=>{location.hash=jump.value;});
   addEventListener('hashchange',mark);
   display();
-  if(location.hash) requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+  if(requestedChapter) requestAnimationFrame(()=>document.getElementById(requestedChapter.slice(1))?.scrollIntoView());
 }
