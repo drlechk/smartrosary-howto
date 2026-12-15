@@ -30,6 +30,22 @@ export function calloutPath(
   const clearance = Math.min(48, height * .25);
   const stacked = box.bottom <= body.top && box.left < body.left + body.width && box.right > body.left;
 
+  // Approach the lower side key from outside the case, clear of the upper key and port.
+  if (shape === 'portrait' && kind === 'key') {
+    const tip = point(end.right+4,y);
+    if (stacked) {
+      const lane = body.left + body.width + 16;
+      const start = point(Math.min(box.right-inset,lane),box.bottom);
+      const bend = point(lane,(box.bottom+body.top)/2);
+      const detour = start.x === bend.x ? '' : ` V${bend.y} H${bend.x}`;
+      return `M${start.x} ${start.y}${detour} V${tip.y} H${tip.x}`;
+    }
+    const start = point(box.left,Math.max(box.top+clearance,Math.min(box.bottom-clearance,y)));
+    const lane = point((box.left+end.right)/2,y);
+    const detour = start.y === tip.y ? '' : ` H${lane.x} V${tip.y}`;
+    return `M${start.x} ${start.y}${detour} H${tip.x}`;
+  }
+
   if (stacked) {
     // Stay beside the top-mounted cable or crown on narrow layouts.
     const avoidCable = shape === 'landscape' && kind !== 'key';
@@ -59,7 +75,7 @@ export function calloutPath(
     const above = point(x,end.top-4);
     return `M${start.x} ${start.y} H${above.x} V${above.y}`;
   }
-  if ((fromLeft && kind === 'plug') || (kind === 'key' && shape !== 'portrait')) {
+  if ((fromLeft && kind === 'plug') || kind === 'key') {
     const start = point(edge, Math.min(body.top-32, box.top + Math.min(64,height*.38)));
     const above = point(x,end.top-4);
     return `M${start.x} ${start.y} H${above.x} V${above.y}`;

@@ -1033,7 +1033,10 @@
 
         let showStepCopy;
         function applyCopy() {
+          const keyHint = window.profileCopy('powerKey', language).body;
+          if (keyHint) knobHit.setAttribute('aria-label', keyHint);
           showStepCopy = window.stepCards(document.querySelector(".step-copy"), steps.map((step, index) => {
+            if (index === 0 && keyHint) return { title: step.title, body: keyHint + ' ' + step.body };
             const details = window.profileCopy(index === 3 ? 'off' : '', language);
             return { title: details?.title ?? step.title, body: details?.body ?? step.body };
           }));

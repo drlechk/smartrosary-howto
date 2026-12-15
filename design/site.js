@@ -58,6 +58,20 @@
     const inset = Math.min(48, width * 0.145);
     const clearance = Math.min(48, height * 0.25);
     const stacked = box.bottom <= body.top && box.left < body.left + body.width && box.right > body.left;
+    if (shape === "portrait" && kind === "key") {
+      const tip2 = point(end.right + 4, y);
+      if (stacked) {
+        const lane2 = body.left + body.width + 16;
+        const start3 = point(Math.min(box.right - inset, lane2), box.bottom);
+        const bend = point(lane2, (box.bottom + body.top) / 2);
+        const detour2 = start3.x === bend.x ? "" : ` V${bend.y} H${bend.x}`;
+        return `M${start3.x} ${start3.y}${detour2} V${tip2.y} H${tip2.x}`;
+      }
+      const start2 = point(box.left, Math.max(box.top + clearance, Math.min(box.bottom - clearance, y)));
+      const lane = point((box.left + end.right) / 2, y);
+      const detour = start2.y === tip2.y ? "" : ` H${lane.x} V${tip2.y}`;
+      return `M${start2.x} ${start2.y}${detour} H${tip2.x}`;
+    }
     if (stacked) {
       const avoidCable = shape === "landscape" && kind !== "key";
       const avoidCrown = shape === "round" && kind === "battery";
@@ -81,7 +95,7 @@
       const above = point(x, end.top - 4);
       return `M${start2.x} ${start2.y} H${above.x} V${above.y}`;
     }
-    if (fromLeft && kind === "plug" || kind === "key" && shape !== "portrait") {
+    if (fromLeft && kind === "plug" || kind === "key") {
       const start2 = point(edge, Math.min(body.top - 32, box.top + Math.min(64, height * 0.38)));
       const above = point(x, end.top - 4);
       return `M${start2.x} ${start2.y} H${above.x} V${above.y}`;
@@ -761,6 +775,26 @@
       "Una pressione breve fa avanzare la preghiera. Una lunga azzera il progresso. Imposta il tempo di spegnimento per inattivit\xE0.",
       "Brevi pressione globuli ad proximum granum transis. Diutius premendo orationem ab initio repetis. Instrumentum post tempus constitutum sine usu exstinguitur."
     ],
+    powerPortrait: [
+      "The power button is on the right, below the USB-C port.",
+      "Die Einschalttaste liegt rechts unter dem USB-C-Anschluss.",
+      "Przycisk zasilania znajduje si\u0119 po prawej stronie, pod portem USB-C.",
+      "Le bouton marche/arr\xEAt se trouve \xE0 droite, sous le port USB-C.",
+      "El bot\xF3n de encendido est\xE1 en el lado derecho, debajo del puerto USB-C.",
+      "O bot\xE3o de ligar fica do lado direito, abaixo da porta USB-C.",
+      "Il pulsante di accensione si trova sul lato destro, sotto la porta USB-C.",
+      "Globulus ad accendendum in latere dextro infra portum USB-C est."
+    ],
+    powerLandscape: [
+      "The power button is on the top edge, to the right of the USB-C port.",
+      "Die Einschalttaste liegt an der Oberkante rechts neben dem USB-C-Anschluss.",
+      "Przycisk zasilania znajduje si\u0119 na g\xF3rnej kraw\u0119dzi, na prawo od portu USB-C.",
+      "Le bouton marche/arr\xEAt se trouve sur le bord sup\xE9rieur, \xE0 droite du port USB-C.",
+      "El bot\xF3n de encendido est\xE1 en el borde superior, a la derecha del puerto USB-C.",
+      "O bot\xE3o de ligar fica na parte superior, \xE0 direita da porta USB-C.",
+      "Il pulsante di accensione si trova sul bordo superiore, a destra della porta USB-C.",
+      "Globulus ad accendendum in margine superiore ad dextram portus USB-C est."
+    ],
     s3power: [
       "Press the power key to start. Hold it for four seconds to power off. A shorter long press may reset the current prayer.",
       "Dr\xFCcke die Einschalttaste zum Starten. Halte sie zum Ausschalten vier Sekunden gedr\xFCckt. Ein k\xFCrzerer langer Druck kann das laufende Gebet zur\xFCcksetzen.",
@@ -1203,6 +1237,10 @@
     ]
   };
   var words = (lang) => (key) => messages[key][languages.indexOf(lang)];
+  function powerKeyHint(shape, t) {
+    if (shape === "round") return "";
+    return t(shape === "portrait" ? "powerPortrait" : "powerLandscape");
+  }
   function language(value) {
     return languages.find((lang) => lang === value) ?? "en";
   }
@@ -1765,7 +1803,7 @@
     add(
       "intro",
       { image: "settings7", title: model.name + " \xB7 " + model.size, body: t("modelTip") + " " + model.id },
-      { image: "onoff2", title: t("power"), body: model.audio ? t("s3power") : copy.onoff.steps[0].body + " " + copy.onoff.steps[3].body },
+      { image: "onoff2", title: t("power"), body: model.audio ? [powerKeyHint(model.shape, t), t("s3power")].filter(Boolean).join(" ") : copy.onoff.steps[0].body + " " + copy.onoff.steps[3].body },
       { image: "charging1", title: t("charge"), body: model.shape === "round" ? t("plug") : t("socket") + " " + t("plug") }
     );
     const usbLabel = model.shape === "round" ? model.audio ? "ESP32-S3 Touch AMOLED 1.75" : "SmartRosary ESP32-C3" : "Waveshare 1.8 V2 \xB7 " + model.shape;
@@ -2200,6 +2238,7 @@
     const model = currentModel();
     Object.assign(window, { soundLabels, stepCards, profileCopy(key, lang) {
       const t = words(language(lang));
+      if (key === "powerKey") return { body: powerKeyHint(model.shape, t) };
       if (key === "datetime") {
         const url = new URL("guide.html", location.href);
         url.searchParams.set("lang", lang);

@@ -547,6 +547,26 @@ const messages = {
     "Una pressione breve fa avanzare la preghiera. Una lunga azzera il progresso. Imposta il tempo di spegnimento per inattività.",
     "Brevi pressione globuli ad proximum granum transis. Diutius premendo orationem ab initio repetis. Instrumentum post tempus constitutum sine usu exstinguitur.",
   ],
+  powerPortrait: [
+    "The power button is on the right, below the USB-C port.",
+    "Die Einschalttaste liegt rechts unter dem USB-C-Anschluss.",
+    "Przycisk zasilania znajduje się po prawej stronie, pod portem USB-C.",
+    "Le bouton marche/arrêt se trouve à droite, sous le port USB-C.",
+    "El botón de encendido está en el lado derecho, debajo del puerto USB-C.",
+    "O botão de ligar fica do lado direito, abaixo da porta USB-C.",
+    "Il pulsante di accensione si trova sul lato destro, sotto la porta USB-C.",
+    "Globulus ad accendendum in latere dextro infra portum USB-C est.",
+  ],
+  powerLandscape: [
+    "The power button is on the top edge, to the right of the USB-C port.",
+    "Die Einschalttaste liegt an der Oberkante rechts neben dem USB-C-Anschluss.",
+    "Przycisk zasilania znajduje się na górnej krawędzi, na prawo od portu USB-C.",
+    "Le bouton marche/arrêt se trouve sur le bord supérieur, à droite du port USB-C.",
+    "El botón de encendido está en el borde superior, a la derecha del puerto USB-C.",
+    "O botão de ligar fica na parte superior, à direita da porta USB-C.",
+    "Il pulsante di accensione si trova sul bordo superiore, a destra della porta USB-C.",
+    "Globulus ad accendendum in margine superiore ad dextram portus USB-C est.",
+  ],
   s3power: [
     "Press the power key to start. Hold it for four seconds to power off. A shorter long press may reset the current prayer.",
     "Drücke die Einschalttaste zum Starten. Halte sie zum Ausschalten vier Sekunden gedrückt. Ein kürzerer langer Druck kann das laufende Gebet zurücksetzen.",
@@ -978,6 +998,10 @@ const messages = {
 
 export type Message = keyof typeof messages;
 export const words = (lang:Language) => (key:Message):string => messages[key][languages.indexOf(lang)]!;
+export function powerKeyHint(shape:'portrait'|'landscape'|'round', t:ReturnType<typeof words>) {
+  if(shape==='round') return '';
+  return t(shape==='portrait'?'powerPortrait':'powerLandscape');
+}
 export function language(value:string):Language {
   return languages.find(lang => lang === value) ?? 'en';
 }

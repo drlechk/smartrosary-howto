@@ -106,6 +106,10 @@ test('all supported models have translated steps and screenshots', async () => {
         assert.ok(existsSync('dist/howto/'+ctx.manual.screenshot(row,lang,model)),lang+' '+row.image);
       }
       const chapters = ctx.manual.chapters(model,lang);
+      const power=chapters.find(c=>c.id==='intro').items[1].body;
+      assert.equal(power.includes('USB-C'),model.shape!=='round');
+      if(lang==='de' && model.shape==='portrait') assert.match(power,/rechts unter dem USB-C-Anschluss/);
+      if(lang==='de' && model.shape==='landscape') assert.match(power,/Oberkante rechts neben dem USB-C-Anschluss/);
       assert.equal(chapters.some(c=>c.id==='voice'),model.audio);
       const feedback=chapters.find(c=>c.id==='settings').items[1];
       assert.equal(feedback.image,model.audio?'bell':'settings2');
@@ -205,7 +209,7 @@ test('step cards reserve every translation but expose only the current instructi
   assert.equal(container.children[0].children[1].textContent,'Neue Anleitung');
 });
 
-test('callouts use a straight line or a single elbow around the USB cable', async () => {
+test('callouts avoid the USB cable and approach the lower side key from outside the case', async () => {
   const { buildSync } = await import('esbuild');
   const src = buildSync({entryPoints:['src/connectors.ts'],bundle:true,format:'iife',globalName:'connectors',write:false}).outputFiles[0].text;
   const {calloutPath} = new Script(src+';connectors').runInNewContext({document:{querySelector:()=>null}});
@@ -235,10 +239,10 @@ test('callouts use a straight line or a single elbow around the USB cable', asyn
   const topKey = {...battery,top:405};
   assert.equal(calloutPath(desktop,device,topKey,'landscape','key',project),'M840 354 H190 V401');
   const narrow={left:20,right:320,top:100,bottom:230};
-  const sideKey={left:267,right:277,top:410,width:10,height:22};
-  assert.equal(calloutPath(narrow,device,sideKey,'portrait','key',project),'M272 230 V406');
-  const atEdge={...sideKey,left:289,right:299};
-  assert.equal(calloutPath(narrow,device,atEdge,'portrait','key',project),'M261 230 V421 H285');
+  const sideKey={left:289,right:299,top:590,width:10,height:22};
+  assert.equal(calloutPath(narrow,device,sideKey,'portrait','key',project),'M276.5 230 V315 H316 V601 H303');
+  assert.equal(calloutPath(phone,device,sideKey,'portrait','key',project),'M316 350 V601 H303');
+  assert.equal(calloutPath(desktop,device,sideKey,'portrait','key',project),'M840 462 H569.5 V601 H303');
   for(const shape of ['round','portrait','landscape']){
     for(const box of [desktop,phone]){
       for(const top of [260,295,425,512]){

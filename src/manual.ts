@@ -1,4 +1,4 @@
-import { language, words, type Language, type Message } from './manual-text';
+import { language, powerKeyHint, words, type Language, type Message } from './manual-text';
 import { addCase, models, currentModel, remember } from './profiles';
 import { companionChapters, appImage } from './companion';
 import { installation } from './installation';
@@ -93,7 +93,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
   const guide:Chapter[] = [];
   function add(id:Message,...items:Item[]) { guide.push({id,items}); }
   add('intro',{image:'settings7',title:model.name+' · '+model.size,body:t('modelTip')+' '+model.id},
-    {image:'onoff2',title:t('power'),body:model.audio?t('s3power'):copy.onoff.steps[0]!.body+' '+copy.onoff.steps[3]!.body},
+    {image:'onoff2',title:t('power'),body:model.audio?[powerKeyHint(model.shape,t),t('s3power')].filter(Boolean).join(' '):copy.onoff.steps[0]!.body+' '+copy.onoff.steps[3]!.body},
     {image:'charging1',title:t('charge'),body:model.shape==='round'?t('plug'):t('socket')+' '+t('plug')});
   const usbLabel=model.shape==='round'
     ? (model.audio?'ESP32-S3 Touch AMOLED 1.75':'SmartRosary ESP32-C3')
