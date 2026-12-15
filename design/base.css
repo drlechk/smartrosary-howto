@@ -737,3 +737,19 @@ html[data-shape=landscape] .device--booting .screen__art {background-image:url('
 html[data-shape=round][data-audio=false] .device--booting .screen__art {background-image:url('../bg/c3/splash.png')}
 
 .howto-stage:has(.device--booting) .howto-connector {visibility:hidden}
+
+/* The rectangular AMOLED uses larger status glyphs above the mystery badge. */
+.sr-shell .status .battery {
+  width:calc(var(--screen-size) * 0.081);
+  left:calc(50% - var(--screen-size) * 6 / 240);
+}
+.sr-shell .status .bluetooth {
+  width:calc(var(--screen-size) * 14 / 240);
+  height:calc(var(--screen-size) * 18 / 240);
+  left:calc(50% + var(--screen-size) * 13 / 240);
+}
+.sr-shell .time.rosary-view {
+  top:calc(var(--screen-size) * 35 / 240);
+  font-size:calc(var(--screen-size) * 12 / 240);
+}
+.sr-shell .rosary-mystery-title {top:calc(var(--screen-size) * 53 / 240)}

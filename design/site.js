@@ -232,6 +232,9 @@
   // src/manual-text.ts
   var languages = ["en", "de", "pl", "fr", "es", "pt", "it", "la"];
   var messages = {
+    wallpaperRules: ["Prayer wallpapers", "Gebetshintergr\xFCnde", "T\u0142a modlitw", "Fonds de pri\xE8re", "Fondos de oraci\xF3n", "Fundos de ora\xE7\xE3o", "Sfondi di preghiera", "Imagines orationum"],
+    wallpaperRulesHelp: ["Preview for the next firmware and app versions. In Settings, turn on switching and select an installed image for each prayer. Divine Mercy starts with Jesus and Peace with Medjugorje. Open Individual mysteries to override I\u2013V. A manual selection updates the active assignment. Turn switching off to keep one image everywhere.", "Vorschau auf die n\xE4chste Firmware- und App-Version. Aktiviere in den Einstellungen \u201EMit dem Gebet wechseln\u201C und w\xE4hle pro Gebet ein installiertes Bild. F\xFCr die Barmherzigkeitskrone ist Jesus voreingestellt, f\xFCr den Friedensrosenkranz Medjugorje. Unter \u201EEinzelne Geheimnisse\u201C kannst du I\u2013V eigene Bilder geben. Ein manueller Bildwechsel bleibt f\xFCr die aktive Zuordnung gespeichert. Schalte den Wechsel aus, um ein Bild f\xFCr alle Gebete zu behalten.", "Zapowied\u017A kolejnych wersji oprogramowania i aplikacji. W ustawieniach w\u0142\u0105cz zmian\u0119 t\u0142a i wybierz obraz z urz\u0105dzenia dla ka\u017Cdej modlitwy. Dla Koronki do Mi\u0142osierdzia domy\u015Blny jest Jezus, dla r\xF3\u017Ca\u0144ca pokoju Medjugorje. Tajemnicom I\u2013V mo\u017Cesz nada\u0107 osobne t\u0142a. R\u0119czna zmiana zast\u0119puje bie\u017C\u0105cy wyb\xF3r. Wy\u0142\u0105cz zmian\u0119 t\u0142a, aby zachowa\u0107 jeden obraz.", "Aper\xE7u des prochaines versions du micrologiciel et de l\u2019application. Dans les r\xE9glages, activez le changement de fond et choisissez une image install\xE9e par pri\xE8re. Par d\xE9faut, la Mis\xE9ricorde utilise J\xE9sus et la Paix Medjugorje. Vous pouvez choisir une autre image pour chaque myst\xE8re I \xE0 V. Un choix manuel reste associ\xE9 \xE0 la pri\xE8re en cours. D\xE9sactivez le changement pour garder une image partout.", "Avance de las pr\xF3ximas versiones del firmware y la aplicaci\xF3n. En Ajustes, activa el cambio de fondo y elige una imagen instalada para cada oraci\xF3n. La Misericordia usa la imagen de Jes\xFAs y la Paz la de Medjugorje. Puedes elegir otro fondo para los misterios I a V. Un cambio manual se guarda para la oraci\xF3n actual. Desactiva el cambio para conservar una sola imagen.", "Pr\xE9via das pr\xF3ximas vers\xF5es do firmware e da aplica\xE7\xE3o. Nas defini\xE7\xF5es, ative a mudan\xE7a de fundo e escolha uma imagem instalada por ora\xE7\xE3o. A Miseric\xF3rdia usa Jesus e a Paz usa Medjugorje. Pode escolher outro fundo para cada mist\xE9rio de I a V. A escolha manual fica guardada para a ora\xE7\xE3o atual. Desative a mudan\xE7a para manter uma \xFAnica imagem.", "Anteprima delle prossime versioni del firmware e dell\u2019app. Nelle impostazioni attiva il cambio dello sfondo e scegli un\u2019immagine installata per ogni preghiera. Per la Misericordia \xE8 preimpostato Ges\xF9, per la Pace Medjugorje. Puoi scegliere uno sfondo diverso per ogni mistero da I a V. La scelta manuale resta associata alla preghiera corrente. Disattiva il cambio per mantenere una sola immagine.", "In proximis versionibus programmatis et applicationis, in configuratione mutationem imaginum activa et cuique orationi imaginem tribue. Pro Misericordia imago Iesu, pro Pace imago Medjugorje adhibetur. Mysteriis I\u2013V singulas imagines tribuere potes. Imago manu electa orationi servatur. Mutationem exstingue ut una imago semper maneat."],
+    soundDefaults: ["With fresh settings in the next firmware, speech is off and the bell volume is 25%.", "Bei einer Neueinrichtung mit der n\xE4chsten Firmware ist die Sprachausgabe aus und der Signalton steht auf 25 %.", "Po pierwszej konfiguracji z nowym oprogramowaniem g\u0142os jest wy\u0142\u0105czony, a g\u0142o\u015Bno\u015B\u0107 dzwonka wynosi 25%.", "\xC0 la premi\xE8re configuration du prochain micrologiciel, la voix est d\xE9sactiv\xE9e et le volume de la cloche est \xE0 25 %.", "Al configurar el pr\xF3ximo firmware desde cero, la voz est\xE1 desactivada y el volumen del timbre es del 25 %.", "Na configura\xE7\xE3o inicial do pr\xF3ximo firmware, a voz est\xE1 desativada e o volume do sino \xE9 de 25%.", "Alla prima configurazione con il prossimo firmware, la voce \xE8 disattivata e il volume del campanello \xE8 al 25%.", "In proxima versione initio vox exstincta est et sonus campanae ad 25% constituitur."],
     quickStart: ["Quick Start", "Quick Start", "Szybki start", "D\xE9marrage rapide", "Inicio r\xE1pido", "In\xEDcio r\xE1pido", "Avvio rapido", "Initium breve"],
     appGuide: ["Mobile app guide", "App-Anleitung", "Instrukcja aplikacji", "Guide de l\u2019application", "Gu\xEDa de la app", "Guia da aplica\xE7\xE3o", "Guida dell\u2019app", "De applicatione"],
     appNote: ["Choose a topic or search for a menu item. Tap a screenshot to enlarge it. All data shown are examples.", "W\xE4hle ein Thema oder suche nach einem Men\xFCpunkt. Tippe auf ein Bild, um es zu vergr\xF6\xDFern. Alle gezeigten Daten sind Beispiele.", "Wybierz temat lub wyszukaj pozycj\u0119 menu. Dotknij zrzutu ekranu, aby go powi\u0119kszy\u0107. Dane s\u0105 przyk\u0142adowe.", "Choisissez un sujet ou recherchez une commande. Touchez une capture pour l\u2019agrandir. Les donn\xE9es sont fictives.", "Elige un tema o busca una opci\xF3n del men\xFA. Toca una captura para ampliarla. Los datos son de ejemplo.", "Escolha um tema ou pesquise uma op\xE7\xE3o do menu. Toque numa imagem para a ampliar. Os dados s\xE3o ilustrativos.", "Scegli un argomento o cerca una voce del menu. Tocca una schermata per ingrandirla. I dati sono di esempio.", "Elige argumentum aut quaere vocabulum. Tange imaginem ut dilatetur. Exempla ficta sunt. Imagines et nomina in applicatione Anglice ostenduntur."],
@@ -1395,13 +1398,13 @@
   var audioTiles = {
     audio: { title: "l059", label: "l060", volume: 90 },
     auto: { title: "l061", label: "l062", response: "l063" },
-    settings2: { title: "l005", label: "l064", volume: 100 }
+    settings2: { title: "l005", label: "l064", volume: 25 }
   };
   function buildAudioPanel(panel, key) {
     const tile = audioTiles[key];
     panel.classList.add("sr-sound");
     const toggle = (label, checked = false) => `<label><span data-label="${label}"></span><input type="checkbox" role="switch"${checked ? " checked" : ""}></label>`;
-    panel.innerHTML = `<strong data-label="${tile.title}"></strong>` + toggle(tile.label, "volume" in tile) + ("response" in tile ? toggle(tile.response) : `<input type="range" min="0" max="100" value="${tile.volume}"><output>${tile.volume}%</output>`);
+    panel.innerHTML = `<strong data-label="${tile.title}"></strong>` + toggle(tile.label, key === "settings2") + ("response" in tile ? toggle(tile.response) : `<input type="range" min="0" max="100" value="${tile.volume}"><output>${tile.volume}%</output>`);
     const title = panel.querySelector("strong");
     const fitTitle = () => {
       if (!title.offsetWidth) return;
@@ -1422,9 +1425,12 @@
     };
     slider.addEventListener("input", updateVolume);
     updateVolume();
-    if (key === "audio") enabled.addEventListener("change", () => {
+    if (key === "audio") {
       slider.disabled = !enabled.checked;
-    });
+      enabled.addEventListener("change", () => {
+        slider.disabled = !enabled.checked;
+      });
+    }
   }
   function soundLabels(text) {
     if (document.documentElement.dataset.audio !== "true") return;
@@ -1463,6 +1469,7 @@
 
   // src/companion.ts
   var screens = {
+    "prayer-wallpapers": [["Prayer wallpapers", "Preview for the next firmware and app versions. In Settings, turn on switching and select an installed image for each prayer. Divine Mercy starts with Jesus and Peace with Medjugorje. Open Individual mysteries to override I\u2013V. A manual selection updates the active assignment. Turn switching off to keep one image everywhere."], ["Gebetshintergr\xFCnde", "Vorschau auf die n\xE4chste Firmware- und App-Version. Aktiviere in den Einstellungen \u201EMit dem Gebet wechseln\u201C und w\xE4hle pro Gebet ein installiertes Bild. F\xFCr die Barmherzigkeitskrone ist Jesus voreingestellt, f\xFCr den Friedensrosenkranz Medjugorje. Unter \u201EEinzelne Geheimnisse\u201C kannst du I\u2013V eigene Bilder geben. Ein manueller Bildwechsel bleibt f\xFCr die aktive Zuordnung gespeichert. Schalte den Wechsel aus, um ein Bild f\xFCr alle Gebete zu behalten."], ["T\u0142a modlitw", "Zapowied\u017A kolejnych wersji oprogramowania i aplikacji. W ustawieniach w\u0142\u0105cz zmian\u0119 t\u0142a i wybierz obraz z urz\u0105dzenia dla ka\u017Cdej modlitwy. Dla Koronki do Mi\u0142osierdzia domy\u015Blny jest Jezus, dla r\xF3\u017Ca\u0144ca pokoju Medjugorje. Tajemnicom I\u2013V mo\u017Cesz nada\u0107 osobne t\u0142a. R\u0119czna zmiana zast\u0119puje bie\u017C\u0105cy wyb\xF3r. Wy\u0142\u0105cz zmian\u0119 t\u0142a, aby zachowa\u0107 jeden obraz."], ["Fonds de pri\xE8re", "Aper\xE7u des prochaines versions du micrologiciel et de l\u2019application. Dans les r\xE9glages, activez le changement de fond et choisissez une image install\xE9e par pri\xE8re. Par d\xE9faut, la Mis\xE9ricorde utilise J\xE9sus et la Paix Medjugorje. Vous pouvez choisir une autre image pour chaque myst\xE8re I \xE0 V. Un choix manuel reste associ\xE9 \xE0 la pri\xE8re en cours. D\xE9sactivez le changement pour garder une image partout."], ["Fondos de oraci\xF3n", "Avance de las pr\xF3ximas versiones del firmware y la aplicaci\xF3n. En Ajustes, activa el cambio de fondo y elige una imagen instalada para cada oraci\xF3n. La Misericordia usa la imagen de Jes\xFAs y la Paz la de Medjugorje. Puedes elegir otro fondo para los misterios I a V. Un cambio manual se guarda para la oraci\xF3n actual. Desactiva el cambio para conservar una sola imagen."], ["Fundos de ora\xE7\xE3o", "Pr\xE9via das pr\xF3ximas vers\xF5es do firmware e da aplica\xE7\xE3o. Nas defini\xE7\xF5es, ative a mudan\xE7a de fundo e escolha uma imagem instalada por ora\xE7\xE3o. A Miseric\xF3rdia usa Jesus e a Paz usa Medjugorje. Pode escolher outro fundo para cada mist\xE9rio de I a V. A escolha manual fica guardada para a ora\xE7\xE3o atual. Desative a mudan\xE7a para manter uma \xFAnica imagem."], ["Sfondi di preghiera", "Anteprima delle prossime versioni del firmware e dell\u2019app. Nelle impostazioni attiva il cambio dello sfondo e scegli un\u2019immagine installata per ogni preghiera. Per la Misericordia \xE8 preimpostato Ges\xF9, per la Pace Medjugorje. Puoi scegliere uno sfondo diverso per ogni mistero da I a V. La scelta manuale resta associata alla preghiera corrente. Disattiva il cambio per mantenere una sola immagine."], ["Imagines orationum", "In proximis versionibus programmatis et applicationis, in configuratione mutationem imaginum activa et cuique orationi imaginem tribue. Pro Misericordia imago Iesu, pro Pace imago Medjugorje adhibetur. Mysteriis I\u2013V singulas imagines tribuere potes. Imago manu electa orationi servatur. Mutationem exstingue ut una imago semper maneat."]],
     "app-settings": [
       ["App Settings", "Open the Companion download page on your phone. On Android, download the APK, open it and confirm installation. On iPhone, follow the TestFlight instructions on that page.\n\nChoose a language at first launch. Later, open the menu and choose App Settings to change the language or select Light, Dark or System. This changes only the phone interface."],
       ["App-Einstellungen", "\xD6ffne die Downloadseite auf deinem Smartphone. Lade unter Android die APK herunter, \xF6ffne sie und best\xE4tige die Installation. Auf dem iPhone findest du dort die Hinweise zur Teilnahme an TestFlight.\n\nW\xE4hle beim ersten Start deine Sprache. Sp\xE4ter kannst du unter \u201EApp-Einstellungen\u201C die Sprache \xE4ndern und zwischen Hell, Dunkel und System wechseln. Die Sprache des Rosenkranzes bleibt dabei unver\xE4ndert."],
@@ -1617,7 +1624,7 @@
       { id: "pairing", items: [item("connection")] },
       { id: "appNavigation", items: [item("home")] },
       { id: "control", items: [item("device"), item("remote")] },
-      { id: "personalize", items: [item("settings"), item("wallpaper")] },
+      { id: "personalize", items: [item("settings"), item("prayer-wallpapers"), item("wallpaper")] },
       { id: "activity", items: [item("history"), item("statistics")] },
       { id: "corrections", items: [item("history-editor")] },
       { id: "schedule", items: [item("intentions-editor")] },
@@ -1805,7 +1812,7 @@
       image,
       title: t(title),
       body: t(body),
-      link: ["backupOptions", "dashboard-start", "dashboard-sync"].includes(image) ? dashboard + "#overviewTitle" : image === "entryOptions" || image === "history-editor" ? dashboard + "#historyEditorTitle" : image === "intentions-editor" ? dashboard + "#intentionsEditorTitle" : image.endsWith("Title") ? dashboard + "#" + image : "https://drlechk.github.io/smartrosary-" + (image === "listen" ? "audio" : image) + "/"
+      link: ["backupOptions", "dashboard-start", "dashboard-sync"].includes(image) ? dashboard + "#overviewTitle" : image === "entryOptions" || image === "history-editor" ? dashboard + "#historyEditorTitle" : image === "prayer-wallpapers" ? dashboard + "#settingsTitle" : image === "intentions-editor" ? dashboard + "#intentionsEditorTitle" : image.endsWith("Title") ? dashboard + "#" + image : "https://drlechk.github.io/smartrosary-" + (image === "listen" ? "audio" : image) + "/"
     });
   }
   function dashboardChapters(lang) {
@@ -1832,7 +1839,7 @@
       ] },
       { id: "wpTitle", items: [{ ...page("wpTitle", "images", "wall"), body: t("wall") + "\n\n" + t("wallFiles") }] },
       { id: "rcTitle", items: [page("rcTitle", "remote", "remoteHelp")] },
-      { id: "settingsTitle", items: [{ ...page("settingsTitle", "controls", "options"), body: t("options") + "\n\n" + t("config") }] }
+      { id: "settingsTitle", items: [{ ...page("settingsTitle", "controls", "options"), body: t("options") + "\n\n" + t("config") }, page("prayer-wallpapers", "wallpaperRules", "wallpaperRulesHelp")] }
     ];
   }
   function chapters(model, lang) {
@@ -1904,7 +1911,7 @@
     add(
       "settings",
       point("settings1"),
-      model.audio ? { image: "bell", title: t("bell"), body: t("bellHelp") } : point("settings2"),
+      model.audio ? { image: "bell", title: t("bell"), body: t("soundDefaults") + " " + t("bellHelp") } : point("settings2"),
       point("settings6"),
       point("datetime", t("time")),
       point("settings3"),
@@ -1918,7 +1925,7 @@
         image: "audio",
         title: t("speech"),
         action: voiceAction,
-        body: [t("voiceHelp"), install.voice.example, install.voice.update].join("\n\n")
+        body: [t("soundDefaults"), t("voiceHelp"), install.voice.example, install.voice.update].join("\n\n")
       },
       { image: "auto", title: t("auto"), body: t("autoHelp") },
       page("listen", "listen", "listenHelp")
@@ -1930,6 +1937,7 @@
       page("dashboard-sync", "syncTitle", "syncHelp"),
       page("overviewTitle", "live", "liveHelp"),
       page("settingsTitle", "settings", "config"),
+      page("prayer-wallpapers", "wallpaperRules", "wallpaperRulesHelp"),
       page("rcTitle", "remote", "remoteHelp"),
       { ...page("wpTitle", "screen", "wall"), body: t("wall") + "\n\n" + t("wallFiles") }
     );

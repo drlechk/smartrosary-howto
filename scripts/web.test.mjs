@@ -293,7 +293,7 @@ test('the app guide includes localized instructions and both themes for every sc
     const chapters=ctx.guide.companionChapters(lang);
     assert.equal(new Set(chapters.map(c=>c.id)).size,10);
     const rows=chapters.flatMap(c=>c.items);
-    assert.equal(rows.length,14);
+    assert.equal(rows.length,15);
     for(const row of rows){
       assert.ok(row.title && row.body.length>70);
       for(const mode of ['light','dark']){

@@ -109,7 +109,7 @@ export function preview(labels:(lang:string)=>Record<'device'|'round'|'portrait'
 export const audioTiles = {
   audio: { title:'l059', label:'l060', volume:90 },
   auto: { title:'l061', label:'l062', response:'l063' },
-  settings2: { title:'l005', label:'l064', volume:100 },
+  settings2: { title:'l005', label:'l064', volume:25 },
 } as const;
 
 function buildAudioPanel(panel:HTMLElement,key:keyof typeof audioTiles) {
@@ -118,7 +118,7 @@ function buildAudioPanel(panel:HTMLElement,key:keyof typeof audioTiles) {
   const toggle=(label:string,checked=false)=>
     `<label><span data-label="${label}"></span><input type="checkbox" role="switch"${checked?' checked':''}></label>`;
   panel.innerHTML=`<strong data-label="${tile.title}"></strong>`+
-    toggle(tile.label,'volume' in tile)+
+    toggle(tile.label,key==='settings2')+
     ('response' in tile ? toggle(tile.response) :
       `<input type="range" min="0" max="100" value="${tile.volume}"><output>${tile.volume}%</output>`);
 
@@ -145,7 +145,10 @@ function buildAudioPanel(panel:HTMLElement,key:keyof typeof audioTiles) {
   slider.addEventListener('input',updateVolume);
   updateVolume();
   // Only the speech switch's LVGL callback calls setEnabled on the slider.
-  if(key==='audio')enabled.addEventListener('change',()=>{slider.disabled=!enabled.checked;});
+  if(key==='audio'){
+    slider.disabled=!enabled.checked;
+    enabled.addEventListener('change',()=>{slider.disabled=!enabled.checked;});
+  }
 }
 
 export function soundLabels(text:(key:string)=>string) {

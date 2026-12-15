@@ -43,6 +43,7 @@ function webPage(lang:Language) {
     image, title:t(title), body:t(body),
     link:['backupOptions','dashboard-start','dashboard-sync'].includes(image) ? dashboard+'#overviewTitle' :
       image==='entryOptions' || image==='history-editor' ? dashboard+'#historyEditorTitle' :
+      image==='prayer-wallpapers' ? dashboard+'#settingsTitle' :
       image==='intentions-editor' ? dashboard+'#intentionsEditorTitle' :
       image.endsWith('Title') ? dashboard+'#'+image :
       'https://drlechk.github.io/smartrosary-'+(image==='listen'?'audio':image)+'/'
@@ -73,7 +74,7 @@ export function dashboardChapters(lang:Language):Chapter[] {
     ]},
     {id:'wpTitle',items:[{...page('wpTitle','images','wall'),body:t('wall')+'\n\n'+t('wallFiles')}]},
     {id:'rcTitle',items:[page('rcTitle','remote','remoteHelp')]},
-    {id:'settingsTitle',items:[{...page('settingsTitle','controls','options'),body:t('options')+'\n\n'+t('config')}]}
+    {id:'settingsTitle',items:[{...page('settingsTitle','controls','options'),body:t('options')+'\n\n'+t('config')},page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp')]}
   ];
 }
 
@@ -125,18 +126,19 @@ export function chapters(model:Model, lang:Language):Chapter[] {
   add('stats',point('statsHistory',t('chart')+' '+copy.nav.historyHint),
     ...['statsDurations','statsTotals','statsSets','statsParts'].map(key=>point(key)),
     page('avgTitle','stats','averages'));
-  add('settings',point('settings1'),model.audio ? {image:'bell',title:t('bell'),body:t('bellHelp')} : point('settings2'),
+  add('settings',point('settings1'),model.audio ? {image:'bell',title:t('bell'),body:t('soundDefaults')+' '+t('bellHelp')} : point('settings2'),
     point('settings6'),point('datetime',t('time')),point('settings3'),point('settings4'),
     point('settings5',model.shape==='round'?undefined:t('orientation')),point('settings7'));
   if(model.audio && install.voice) add('voice',{
     image:'audio',title:t('speech'),action:voiceAction,
-    body:[t('voiceHelp'),install.voice.example,install.voice.update].join('\n\n')
+    body:[t('soundDefaults'),t('voiceHelp'),install.voice.example,install.voice.update].join('\n\n')
   },
     {image:'auto',title:t('auto'),body:t('autoHelp')},page('listen','listen','listenHelp'));
   add('web',page('dashboard-start','startDashboard','startDashboardHelp'),
     {image:'consent',title:t('connect'),body:t('connectHelp')},
     page('dashboard-sync','syncTitle','syncHelp'),
     page('overviewTitle','live','liveHelp'),page('settingsTitle','settings','config'),
+    page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),
     page('rcTitle','remote','remoteHelp'),
     {...page('wpTitle','screen','wall'),body:t('wall')+'\n\n'+t('wallFiles')});
   add('maintenance',page('overviewTitle','backup','backupHelp'),page('backupOptions','components','componentsHelp'),
