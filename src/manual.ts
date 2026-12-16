@@ -100,7 +100,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     id:'intro',
     tutorial:{href:'010_onoff.html?lang='+lang+'&device='+model.id,label:t('startTutorial')},
     items:[
-      {image:'onoff2',title:t('power'),body:model.audio?[powerKeyHint(model.shape,t),t('s3power')].filter(Boolean).join(' '):copy.onoff.steps[0]!.body+' '+copy.onoff.steps[3]!.body},
+      {image:'power-off',title:t('power'),body:model.audio?[powerKeyHint(model.shape,t),t('s3power')].filter(Boolean).join(' '):copy.onoff.steps[0]!.body+' '+copy.onoff.steps[3]!.body},
       {image:'splash',title:copy.onoff.steps[1]!.title,body:copy.onoff.steps[1]!.body},
       {image:'charging1',title:t('charge'),body:model.shape==='round'?t('plug'):t('socket')+' '+t('plug')}
     ]
@@ -158,6 +158,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
 }
 
 export function screenshot(row:Item,lang:Language,model:Model) {
+  if(row.image==='power-off') return 'screens/power-off.svg';
   if(row.image==='splash') {
     const folder=model.shape==='round'?(model.audio?'':'c3/'):model.shape+'/';
     return '../bg/'+folder+'splash.png';

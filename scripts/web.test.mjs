@@ -123,7 +123,7 @@ test('all supported models have translated steps and screenshots', async () => {
       }
       const chapters = ctx.manual.chapters(model,lang);
       const intro=chapters.find(c=>c.id==='intro');
-      assert.deepEqual(Array.from(intro.items,row=>row.image),['onoff2','splash','charging1']);
+      assert.deepEqual(Array.from(intro.items,row=>row.image),['power-off','splash','charging1']);
       assert.equal(intro.tutorial.href,'010_onoff.html?lang='+lang+'&device='+model.id);
       assert.ok(intro.tutorial.label);
       if(lang==='de') assert.match(intro.tutorial.label,/Animiertes Tutorial „Erste Schritte“/);
@@ -170,6 +170,11 @@ test('all supported models have translated steps and screenshots', async () => {
           }
           if(['rosary','audio','auto','bell','intentions-editor','history-editor'].includes(row.image)){
             assert.equal(path.includes('/'+model.shape+'/'),model.shape!=='round');
+          }
+          if(row.image==='power-off'){
+            assert.equal(path,'dist/howto/screens/power-off.svg');
+            assert.match(readFileSync(path,'utf8'), /<rect width="100%" height="100%" fill="#000"/);
+            continue;
           }
           if(row.image==='splash'){
             const folder=model.shape==='round'?(model.audio?'':'c3/'):model.shape+'/';
