@@ -915,14 +915,14 @@
       "In pagina Rosarii deorsum trahe ut imagines mutes. In tabula aperi Fundum, elige fasciculum aut exemplum, inspice et mitte. Si memoria plena est, dele prius imaginem supervacuam.\n\nIn imaginibus elige Mysteria. Imaginem inspice et mitte. Si instrumentum permittit, imaginem mysteriis in optionibus attribue."
     ],
     wallFiles: [
-      "From left to right, the file actions download the picture for preview, show it on the rosary, delete it or rename it. The last picture cannot be deleted.",
-      "Die vier Symbole neben jeder Datei haben von links nach rechts folgende Funktionen. Du kannst das Bild zur Vorschau herunterladen, auf dem Rosenkranz anzeigen, l\xF6schen oder umbenennen. Das letzte Bild l\xE4sst sich nicht l\xF6schen.",
-      "Ikony od lewej pozwalaj\u0105 pobra\u0107 obraz do podgl\u0105du, wy\u015Bwietli\u0107 go na r\xF3\u017Ca\u0144cu, usun\u0105\u0107 lub zmieni\u0107 jego nazw\u0119. Ostatniego obrazu nie mo\u017Cna usun\u0105\u0107.",
-      "De gauche \xE0 droite, les ic\xF4nes permettent de t\xE9l\xE9charger l\u2019image pour l\u2019aper\xE7u, de l\u2019afficher sur le rosaire, de la supprimer ou de la renommer. La derni\xE8re image ne peut pas \xEAtre supprim\xE9e.",
-      "De izquierda a derecha, los iconos permiten descargar la imagen para previsualizarla, mostrarla en el rosario, eliminarla o cambiarle el nombre. No se puede eliminar la \xFAltima imagen.",
-      "Da esquerda para a direita, os \xEDcones permitem transferir a imagem para a pr\xE9-visualiza\xE7\xE3o, mostr\xE1-la no ros\xE1rio, apag\xE1-la ou mudar-lhe o nome. N\xE3o \xE9 poss\xEDvel apagar a \xFAltima imagem.",
-      "Da sinistra a destra, le icone permettono di scaricare l\u2019immagine per l\u2019anteprima, mostrarla sul rosario, eliminarla o rinominarla. Non puoi eliminare l\u2019ultima immagine.",
-      "Iconibus a sinistra ad dextram imaginem ad inspiciendum detrahere, in Rosario ostendere, delere aut nomen eius mutare potes. Ultima imago deleri non potest."
+      "The list shows the wallpapers installed on the connected rosary. From left to right, the file actions download the picture for preview, show it on the rosary, delete it or rename it. The last picture cannot be deleted.",
+      "Die Liste zeigt die Hintergrundbilder, die auf dem verbundenen Rosenkranz installiert sind. Die vier Symbole neben jeder Datei haben von links nach rechts folgende Funktionen. Du kannst das Bild zur Vorschau herunterladen, auf dem Rosenkranz anzeigen, l\xF6schen oder umbenennen. Das letzte Bild l\xE4sst sich nicht l\xF6schen.",
+      "Lista pokazuje tapety zainstalowane na po\u0142\u0105czonym r\xF3\u017Ca\u0144cu. Ikony od lewej pozwalaj\u0105 pobra\u0107 obraz do podgl\u0105du, wy\u015Bwietli\u0107 go na r\xF3\u017Ca\u0144cu, usun\u0105\u0107 lub zmieni\u0107 jego nazw\u0119. Ostatniego obrazu nie mo\u017Cna usun\u0105\u0107.",
+      "La liste affiche les fonds d\u2019\xE9cran install\xE9s sur le chapelet connect\xE9. De gauche \xE0 droite, les ic\xF4nes permettent de t\xE9l\xE9charger l\u2019image pour l\u2019aper\xE7u, de l\u2019afficher sur le rosaire, de la supprimer ou de la renommer. La derni\xE8re image ne peut pas \xEAtre supprim\xE9e.",
+      "La lista muestra los fondos instalados en el rosario conectado. De izquierda a derecha, los iconos permiten descargar la imagen para previsualizarla, mostrarla en el rosario, eliminarla o cambiarle el nombre. No se puede eliminar la \xFAltima imagen.",
+      "A lista mostra os fundos instalados no ros\xE1rio ligado. Da esquerda para a direita, os \xEDcones permitem transferir a imagem para a pr\xE9-visualiza\xE7\xE3o, mostr\xE1-la no ros\xE1rio, apag\xE1-la ou mudar-lhe o nome. N\xE3o \xE9 poss\xEDvel apagar a \xFAltima imagem.",
+      "L\u2019elenco mostra gli sfondi installati sul rosario connesso. Da sinistra a destra, le icone permettono di scaricare l\u2019immagine per l\u2019anteprima, mostrarla sul rosario, eliminarla o rinominarla. Non puoi eliminare l\u2019ultima immagine.",
+      "Hic index imagines in Rosario coniuncto servatas ostendit. Iconibus a sinistra ad dextram imaginem ad inspiciendum detrahere, in Rosario ostendere, delere aut nomen eius mutare potes. Ultima imago deleri non potest."
     ],
     bell: [
       "Bell feedback",
