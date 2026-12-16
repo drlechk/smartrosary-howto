@@ -144,6 +144,9 @@ test('all supported models have translated steps and screenshots', async () => {
         assert.ok(existsSync('dist/howto/screens/'+lang+'/'+image+'.webp'));
       }
       assert.ok(setup.link.includes('device='+model.id+'#installation'));
+      for (const token of ['USB JTAG/serial debug unit','COM3','cu.usbmodem','/dev/ttyACM0','/dev/ttyUSB0']){
+        assert.ok(setup.body.includes(token),lang+' '+token);
+      }
       assert.equal(setup.body.includes('OmniVoice'),model.audio);
       assert.equal(!!setup.action,model.audio);
       assert.equal(!!setup.battery,model.shape!=='round');
