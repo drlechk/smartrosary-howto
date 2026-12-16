@@ -279,7 +279,7 @@
           settings6: {
             short: "Einst. 3",
             title: "Einstellungen 3/8: Automatisches Ausschalten",
-            body: "Hier bestimmst du, nach welcher Zeit ohne Aktivität sich SmartRosary automatisch ausschaltet.",
+            body: "Ab Firmware 1.80 steht die automatische Abschaltung bei der Ersteinrichtung auf „Nie“. Du kannst 1, 3, 5 oder 10 Minuten wählen. Ein Update behält eine gespeicherte Zeit bei.",
           },
           settings3: {
             short: "Einst. 4",

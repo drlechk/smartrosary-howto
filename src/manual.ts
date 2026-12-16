@@ -73,9 +73,9 @@ export function dashboardChapters(lang:Language):Chapter[] {
       page('intentionsTitle','planner','transfer'),
       page('intentions-editor','write','plan')
     ]},
-    {id:'wpTitle',items:[{...page('wpTitle','images','wall'),body:t('wall')+'\n\n'+t('wallFiles')}]},
+    {id:'wpTitle',items:[{...page('wpTitle','images','wall'),body:t('wall')+'\n\n'+t('wallFiles')+'\n\n'+t('fileAssignment')}]},
     {id:'rcTitle',items:[page('rcTitle','remote','remoteHelp')]},
-    {id:'settingsTitle',items:[{...page('settingsTitle','controls','options'),body:t('options')+'\n\n'+t('config')},{...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:t('wallpaperRulesHelp')+'\n\n'+t('prayerDefaults')}]}
+    {id:'settingsTitle',items:[{...page('settingsTitle','controls','options'),body:[t('options'),t('config'),t('idleTimer'),t('masterMute')].join('\n\n')},{...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:t('wallpaperRulesHelp')+'\n\n'+t('prayerDefaults')}]}
   ];
 }
 
@@ -147,10 +147,10 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     page('dashboard-browsers','mobileBrowser','browserHelp'),
     {image:'consent',title:t('connect'),body:t('connectHelp')},
     page('dashboard-sync','syncTitle','syncHelp'),
-    {...page('overviewTitle','live','liveHelp'),body:t('liveHelp')+' '+t('liveStatus')},page('settingsTitle','settings','config'),
+    {...page('overviewTitle','live','liveHelp'),body:t('liveHelp')+' '+t('liveStatus')},{...page('settingsTitle','settings','config'),body:[t('config'),t('idleTimer'),...(model.audio?[t('masterMute')]:[])].join('\n\n')},
     {...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:t('wallpaperRulesHelp')+'\n\n'+t('prayerDefaults')},
     page('rcTitle','remote','remoteHelp'),
-    {...page('wpTitle','screen','wall'),body:t('wall')+'\n\n'+t('wallFiles')});
+    {...page('wpTitle','screen','wall'),body:t('wall')+'\n\n'+t('wallFiles')+'\n\n'+t('fileAssignment')});
   add('maintenance',page('overviewTitle','backup','backupHelp'),page('backupOptions','components','componentsHelp'),
     page('historyTitle','stats','review'),
     page('history-editor','editor','editHelp'),

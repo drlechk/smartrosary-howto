@@ -279,7 +279,7 @@
           settings6: {
             short: "Def. 3",
             title: "Definições 3/8: desligar automático",
-            body: "Escolha quanto tempo o SmartRosary espera sem atividade antes de se desligar automaticamente.",
+            body: "Desde a versão 1.80, o desligamento automático está definido como «Nunca» na primeira utilização. Podes escolher 1, 3, 5 ou 10 minutos. As atualizações mantêm o tempo guardado.",
           },
           settings3: {
             short: "Def. 4",

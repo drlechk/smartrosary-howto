@@ -288,6 +288,36 @@
   // src/manual-text.ts
   var languages = ["en", "de", "pl", "fr", "es", "pt", "it", "la"];
   var messages = {
+    fileAssignment: [
+      "Open Details and choose a prayer under the file name. The names shown there identify assigned groups and individual exceptions. Under Settings \u2192 Prayer wallpapers you can restore the defaults or keep one image. If a read fails, choose Read again.",
+      "\xD6ffne \u201EDetails\u201C und w\xE4hle unter dem Dateinamen \u201EGebet zuordnen\u201C. Dort siehst du die zugeordneten Gruppen und einzelne Ausnahmen. Unter \u201EEinstellungen \u2192 Gebetshintergr\xFCnde\u201C kannst du die Werkseinstellung wiederherstellen oder ein festes Bild behalten. Bei Verbindungsproblemen tippe auf \u201EErneut lesen\u201C.",
+      "Otw\xF3rz \u201ESzczeg\xF3\u0142y\u201D i wybierz \u201EPrzypisz modlitw\u0119\u201D pod nazw\u0105 pliku. Zobaczysz przypisane grupy i wyj\u0105tki. W ustawieniach tapet modlitw przywr\xF3cisz ustawienia domy\u015Blne lub wybierzesz jeden sta\u0142y obraz. W razie b\u0142\u0119du wybierz \u201EOdczytaj ponownie\u201D.",
+      "Dans \xAB D\xE9tails \xBB, choisissez \xAB Associer une pri\xE8re \xBB sous le fichier. Les groupes et exceptions y figurent. Dans les r\xE9glages des fonds de pri\xE8re, restaurez les valeurs par d\xE9faut ou gardez une image fixe. En cas d\u2019\xE9chec, choisissez \xAB Relire \xBB.",
+      "En \xABDetalles\xBB, elige \xABAsignar una oraci\xF3n\xBB debajo del archivo. Ver\xE1s los grupos y las excepciones. En los ajustes de fondos de oraci\xF3n puedes restaurar los valores predeterminados o mantener una imagen fija. Si falla la lectura, elige \xABVolver a leer\xBB.",
+      "Em \xABDetalhes\xBB, escolhe \xABAtribuir ora\xE7\xE3o\xBB por baixo do ficheiro. A\xED aparecem os grupos e as exce\xE7\xF5es. Nas defini\xE7\xF5es dos fundos de ora\xE7\xE3o podes repor os valores iniciais ou manter uma imagem fixa. Se a leitura falhar, escolhe \xABLer novamente\xBB.",
+      "Apri \xABDetails\xBB e scegli \xABAssign a prayer\xBB sotto il nome del file. Vedrai i gruppi e le eccezioni. Nelle impostazioni degli sfondi puoi ripristinare i valori predefiniti o mantenere una sola immagine. Se la lettura fallisce, scegli \xABRead again\xBB.",
+      "In \xABDetails\xBB elige \xABAssign a prayer\xBB sub nomine fasciculi. Ibi coetus et exceptiones vides. In optionibus imagines pristinas restitue vel unam retine. Si lectio deficit, elige \xABRead again\xBB."
+    ],
+    masterMute: [
+      "On AMOLED models, press BOOT briefly to mute the speaker or restore sound. A crossed-out speaker appears in the dashboard and in Companion 1.0.44 while muted. Voice and bell settings stay unchanged.",
+      "Bei AMOLED-Ger\xE4ten schaltet ein kurzer Druck auf BOOT den Lautsprecher stumm oder wieder frei. Solange er stumm ist, erscheint ein durchgestrichener Lautsprecher im Dashboard und ab Version 1.0.44 in der App. Die Einstellungen f\xFCr Stimme und Glockenton bleiben erhalten.",
+      "W modelach AMOLED naci\u015Bnij kr\xF3tko BOOT, aby wyciszy\u0107 g\u0142o\u015Bnik lub przywr\xF3ci\u0107 d\u017Awi\u0119k. Przekre\u015Blony g\u0142o\u015Bnik w panelu i aplikacji od wersji 1.0.44 oznacza wyciszenie. Ustawienia g\u0142osu i dzwonka pozostaj\u0105 bez zmian.",
+      "Sur les mod\xE8les AMOLED, appuyez bri\xE8vement sur BOOT pour couper ou r\xE9tablir le son. Un haut-parleur barr\xE9 signale le mode silencieux dans le tableau de bord et dans l\u2019application depuis la version 1.0.44. La voix et la cloche conservent leurs r\xE9glages.",
+      "En los modelos AMOLED, pulsa brevemente BOOT para silenciar o reactivar el altavoz. Un altavoz tachado indica silencio en el panel y en la aplicaci\xF3n desde la versi\xF3n 1.0.44. Se mantienen los ajustes de voz y campana.",
+      "Nos modelos AMOLED, prime brevemente BOOT para silenciar ou reativar o som. Um altifalante riscado indica sil\xEAncio no painel e na aplica\xE7\xE3o a partir da vers\xE3o 1.0.44. As defini\xE7\xF5es de voz e campainha mant\xEAm-se.",
+      "Sui modelli AMOLED premi brevemente BOOT per disattivare o ripristinare il suono. Un altoparlante barrato indica il silenzio nel pannello e nell\u2019app dalla versione 1.0.44. Le impostazioni di voce e campana restano invariate.",
+      "In exemplaribus AMOLED breviter preme BOOT ut sonum comprimas vel restituas. Signum transversum in tabula et in applicatione a versione 1.0.44 silentium indicat. Optiones vocis et campanae servantur."
+    ],
+    idleTimer: [
+      "From firmware 1.80 the idle timer defaults to Never. Choose 1, 3, 5 or 10 minutes to enable it. An update keeps a saved timer.",
+      "Ab Firmware 1.80 steht die automatische Abschaltung bei der Ersteinrichtung auf \u201ENie\u201C. Du kannst 1, 3, 5 oder 10 Minuten w\xE4hlen. Ein Update beh\xE4lt eine gespeicherte Zeit bei.",
+      "Od wersji 1.80 domy\u015Blne ustawienie to \u201ENigdy\u201D. Mo\u017Cesz wybra\u0107 1, 3, 5 lub 10 minut bezczynno\u015Bci. Aktualizacja zachowuje zapisany czas.",
+      "Depuis la version 1.80, le d\xE9lai d\u2019arr\xEAt est r\xE9gl\xE9 sur \xAB Jamais \xBB \xE0 la premi\xE8re utilisation. Vous pouvez choisir 1, 3, 5 ou 10 minutes. Une mise \xE0 jour conserve le d\xE9lai enregistr\xE9.",
+      "Desde la versi\xF3n 1.80, el apagado autom\xE1tico viene configurado en \xABNunca\xBB. Puedes elegir 1, 3, 5 o 10 minutos. Las actualizaciones conservan el tiempo guardado.",
+      "Desde a vers\xE3o 1.80, o desligamento autom\xE1tico est\xE1 definido como \xABNunca\xBB na primeira utiliza\xE7\xE3o. Podes escolher 1, 3, 5 ou 10 minutos. As atualiza\xE7\xF5es mant\xEAm o tempo guardado.",
+      "Dalla versione 1.80 lo spegnimento automatico \xE8 impostato su \xABMai\xBB alla prima configurazione. Puoi scegliere 1, 3, 5 o 10 minuti. Gli aggiornamenti mantengono il tempo salvato.",
+      "Inde a versione 1.80 instrumentum per se non exstinguitur, nisi spatium 1, 3, 5 vel 10 minutorum elegeris. Versio nova tempus iam electum servat."
+    ],
     continueCharge: ["Continue to charging", "Weiter zum Laden", "Dalej do \u0142adowania", "Passer \xE0 la recharge", "Continuar con la carga", "Avan\xE7ar para a carga", "Vai alla ricarica", "Ad onerationem"],
     continueNav: ["Continue to navigation", "Weiter zur Navigation", "Dalej do nawigacji", "Passer \xE0 la navigation", "Continuar con la navegaci\xF3n", "Avan\xE7ar para a navega\xE7\xE3o", "Vai alla navigazione", "Ad navigationem"],
     continuePrayer: ["Continue to prayer", "Weiter zum Beten", "Dalej do modlitwy", "Passer \xE0 la pri\xE8re", "Continuar con la oraci\xF3n", "Avan\xE7ar para a ora\xE7\xE3o", "Vai alla preghiera", "Ad orationem"],
@@ -922,7 +952,7 @@
     ],
     turn: [
       "A short press advances the prayer. A long press resets its progress. Use the idle timer to turn the device off automatically.",
-      "Ein kurzer Tastendruck schaltet im Gebet weiter. Langes Dr\xFCcken setzt den Gebetsfortschritt zur\xFCck. Mit der Abschaltzeit schaltet sich das Ger\xE4t bei Inaktivit\xE4t aus.",
+      "Ein kurzer Tastendruck schaltet im Gebet weiter. Langes Dr\xFCcken setzt den Gebetsfortschritt zur\xFCck. Eine automatische Abschaltung kannst du in den Einstellungen aktivieren.",
       "Kr\xF3tkie naci\u015Bni\u0119cie przesuwa modlitw\u0119 do przodu. D\u0142ugie zeruje post\u0119p. Ustaw czas automatycznego wy\u0142\u0105czenia po okresie bezczynno\u015Bci.",
       "Un appui bref fait avancer la pri\xE8re. Un appui long remet la progression \xE0 z\xE9ro. R\xE9glez le d\xE9lai d\u2019extinction automatique.",
       "Una pulsaci\xF3n breve avanza en la oraci\xF3n. Una larga reinicia el progreso. Ajusta el apagado autom\xE1tico por inactividad.",
@@ -1831,6 +1861,7 @@
   function companionChapters(lang) {
     const item = (image) => {
       const [title, body] = screens[image][languages.indexOf(lang)];
+      if (image === "settings") return { image, title, body: [body, words(lang)("masterMute"), words(lang)("idleTimer")].join("\n\n") };
       if (image === "prayer-wallpapers") return { image, title, body: body + "\n\n" + words(lang)("prayerDefaults") };
       return { image, title, body };
     };
@@ -2097,9 +2128,9 @@
         page("intentionsTitle", "planner", "transfer"),
         page("intentions-editor", "write", "plan")
       ] },
-      { id: "wpTitle", items: [{ ...page("wpTitle", "images", "wall"), body: t("wall") + "\n\n" + t("wallFiles") }] },
+      { id: "wpTitle", items: [{ ...page("wpTitle", "images", "wall"), body: t("wall") + "\n\n" + t("wallFiles") + "\n\n" + t("fileAssignment") }] },
       { id: "rcTitle", items: [page("rcTitle", "remote", "remoteHelp")] },
-      { id: "settingsTitle", items: [{ ...page("settingsTitle", "controls", "options"), body: t("options") + "\n\n" + t("config") }, { ...page("prayer-wallpapers", "wallpaperRules", "wallpaperRulesHelp"), body: t("wallpaperRulesHelp") + "\n\n" + t("prayerDefaults") }] }
+      { id: "settingsTitle", items: [{ ...page("settingsTitle", "controls", "options"), body: [t("options"), t("config"), t("idleTimer"), t("masterMute")].join("\n\n") }, { ...page("prayer-wallpapers", "wallpaperRules", "wallpaperRulesHelp"), body: t("wallpaperRulesHelp") + "\n\n" + t("prayerDefaults") }] }
     ];
   }
   function chapters(model, lang) {
@@ -2201,10 +2232,10 @@
       { image: "consent", title: t("connect"), body: t("connectHelp") },
       page("dashboard-sync", "syncTitle", "syncHelp"),
       { ...page("overviewTitle", "live", "liveHelp"), body: t("liveHelp") + " " + t("liveStatus") },
-      page("settingsTitle", "settings", "config"),
+      { ...page("settingsTitle", "settings", "config"), body: [t("config"), t("idleTimer"), ...model.audio ? [t("masterMute")] : []].join("\n\n") },
       { ...page("prayer-wallpapers", "wallpaperRules", "wallpaperRulesHelp"), body: t("wallpaperRulesHelp") + "\n\n" + t("prayerDefaults") },
       page("rcTitle", "remote", "remoteHelp"),
-      { ...page("wpTitle", "screen", "wall"), body: t("wall") + "\n\n" + t("wallFiles") }
+      { ...page("wpTitle", "screen", "wall"), body: t("wall") + "\n\n" + t("wallFiles") + "\n\n" + t("fileAssignment") }
     );
     add(
       "maintenance",

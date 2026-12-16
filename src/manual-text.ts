@@ -3,6 +3,37 @@ export const languages = ['en','de','pl','fr','es','pt','it','la'] as const;
 export type Language = typeof languages[number];
 type Row = readonly [string,string,string,string,string,string,string,string];
 const messages = {
+  fileAssignment: [
+    "Open Details and choose a prayer under the file name. The names shown there identify assigned groups and individual exceptions. Under Settings → Prayer wallpapers you can restore the defaults or keep one image. If a read fails, choose Read again.",
+    "Öffne „Details“ und wähle unter dem Dateinamen „Gebet zuordnen“. Dort siehst du die zugeordneten Gruppen und einzelne Ausnahmen. Unter „Einstellungen → Gebetshintergründe“ kannst du die Werkseinstellung wiederherstellen oder ein festes Bild behalten. Bei Verbindungsproblemen tippe auf „Erneut lesen“.",
+    "Otwórz „Szczegóły” i wybierz „Przypisz modlitwę” pod nazwą pliku. Zobaczysz przypisane grupy i wyjątki. W ustawieniach tapet modlitw przywrócisz ustawienia domyślne lub wybierzesz jeden stały obraz. W razie błędu wybierz „Odczytaj ponownie”.",
+    "Dans « Détails », choisissez « Associer une prière » sous le fichier. Les groupes et exceptions y figurent. Dans les réglages des fonds de prière, restaurez les valeurs par défaut ou gardez une image fixe. En cas d’échec, choisissez « Relire ».",
+    "En «Detalles», elige «Asignar una oración» debajo del archivo. Verás los grupos y las excepciones. En los ajustes de fondos de oración puedes restaurar los valores predeterminados o mantener una imagen fija. Si falla la lectura, elige «Volver a leer».",
+    "Em «Detalhes», escolhe «Atribuir oração» por baixo do ficheiro. Aí aparecem os grupos e as exceções. Nas definições dos fundos de oração podes repor os valores iniciais ou manter uma imagem fixa. Se a leitura falhar, escolhe «Ler novamente».",
+    "Apri «Details» e scegli «Assign a prayer» sotto il nome del file. Vedrai i gruppi e le eccezioni. Nelle impostazioni degli sfondi puoi ripristinare i valori predefiniti o mantenere una sola immagine. Se la lettura fallisce, scegli «Read again».",
+    "In «Details» elige «Assign a prayer» sub nomine fasciculi. Ibi coetus et exceptiones vides. In optionibus imagines pristinas restitue vel unam retine. Si lectio deficit, elige «Read again»."
+  ],
+  masterMute: [
+    "On AMOLED models, press BOOT briefly to mute the speaker or restore sound. A crossed-out speaker appears in the dashboard and in Companion 1.0.44 while muted. Voice and bell settings stay unchanged.",
+    "Bei AMOLED-Geräten schaltet ein kurzer Druck auf BOOT den Lautsprecher stumm oder wieder frei. Solange er stumm ist, erscheint ein durchgestrichener Lautsprecher im Dashboard und ab Version 1.0.44 in der App. Die Einstellungen für Stimme und Glockenton bleiben erhalten.",
+    "W modelach AMOLED naciśnij krótko BOOT, aby wyciszyć głośnik lub przywrócić dźwięk. Przekreślony głośnik w panelu i aplikacji od wersji 1.0.44 oznacza wyciszenie. Ustawienia głosu i dzwonka pozostają bez zmian.",
+    "Sur les modèles AMOLED, appuyez brièvement sur BOOT pour couper ou rétablir le son. Un haut-parleur barré signale le mode silencieux dans le tableau de bord et dans l’application depuis la version 1.0.44. La voix et la cloche conservent leurs réglages.",
+    "En los modelos AMOLED, pulsa brevemente BOOT para silenciar o reactivar el altavoz. Un altavoz tachado indica silencio en el panel y en la aplicación desde la versión 1.0.44. Se mantienen los ajustes de voz y campana.",
+    "Nos modelos AMOLED, prime brevemente BOOT para silenciar ou reativar o som. Um altifalante riscado indica silêncio no painel e na aplicação a partir da versão 1.0.44. As definições de voz e campainha mantêm-se.",
+    "Sui modelli AMOLED premi brevemente BOOT per disattivare o ripristinare il suono. Un altoparlante barrato indica il silenzio nel pannello e nell’app dalla versione 1.0.44. Le impostazioni di voce e campana restano invariate.",
+    "In exemplaribus AMOLED breviter preme BOOT ut sonum comprimas vel restituas. Signum transversum in tabula et in applicatione a versione 1.0.44 silentium indicat. Optiones vocis et campanae servantur."
+  ],
+  idleTimer: [
+    "From firmware 1.80 the idle timer defaults to Never. Choose 1, 3, 5 or 10 minutes to enable it. An update keeps a saved timer.",
+    "Ab Firmware 1.80 steht die automatische Abschaltung bei der Ersteinrichtung auf „Nie“. Du kannst 1, 3, 5 oder 10 Minuten wählen. Ein Update behält eine gespeicherte Zeit bei.",
+    "Od wersji 1.80 domyślne ustawienie to „Nigdy”. Możesz wybrać 1, 3, 5 lub 10 minut bezczynności. Aktualizacja zachowuje zapisany czas.",
+    "Depuis la version 1.80, le délai d’arrêt est réglé sur « Jamais » à la première utilisation. Vous pouvez choisir 1, 3, 5 ou 10 minutes. Une mise à jour conserve le délai enregistré.",
+    "Desde la versión 1.80, el apagado automático viene configurado en «Nunca». Puedes elegir 1, 3, 5 o 10 minutos. Las actualizaciones conservan el tiempo guardado.",
+    "Desde a versão 1.80, o desligamento automático está definido como «Nunca» na primeira utilização. Podes escolher 1, 3, 5 ou 10 minutos. As atualizações mantêm o tempo guardado.",
+    "Dalla versione 1.80 lo spegnimento automatico è impostato su «Mai» alla prima configurazione. Puoi scegliere 1, 3, 5 o 10 minuti. Gli aggiornamenti mantengono il tempo salvato.",
+    "Inde a versione 1.80 instrumentum per se non exstinguitur, nisi spatium 1, 3, 5 vel 10 minutorum elegeris. Versio nova tempus iam electum servat."
+  ],
+
   continueCharge: ["Continue to charging", "Weiter zum Laden", "Dalej do ładowania", "Passer à la recharge", "Continuar con la carga", "Avançar para a carga", "Vai alla ricarica", "Ad onerationem"],
   continueNav: ["Continue to navigation", "Weiter zur Navigation", "Dalej do nawigacji", "Passer à la navigation", "Continuar con la navegación", "Avançar para a navegação", "Vai alla navigazione", "Ad navigationem"],
   continuePrayer: ["Continue to prayer", "Weiter zum Beten", "Dalej do modlitwy", "Passer à la prière", "Continuar con la oración", "Avançar para a oração", "Vai alla preghiera", "Ad orationem"],
@@ -639,7 +670,7 @@ const messages = {
   ],
   turn: [
     "A short press advances the prayer. A long press resets its progress. Use the idle timer to turn the device off automatically.",
-    "Ein kurzer Tastendruck schaltet im Gebet weiter. Langes Drücken setzt den Gebetsfortschritt zurück. Mit der Abschaltzeit schaltet sich das Gerät bei Inaktivität aus.",
+    "Ein kurzer Tastendruck schaltet im Gebet weiter. Langes Drücken setzt den Gebetsfortschritt zurück. Eine automatische Abschaltung kannst du in den Einstellungen aktivieren.",
     "Krótkie naciśnięcie przesuwa modlitwę do przodu. Długie zeruje postęp. Ustaw czas automatycznego wyłączenia po okresie bezczynności.",
     "Un appui bref fait avancer la prière. Un appui long remet la progression à zéro. Réglez le délai d’extinction automatique.",
     "Una pulsación breve avanza en la oración. Una larga reinicia el progreso. Ajusta el apagado automático por inactividad.",

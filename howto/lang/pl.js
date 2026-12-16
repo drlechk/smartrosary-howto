@@ -279,7 +279,7 @@
           settings6: {
             short: "Ustaw. 3",
             title: "Ustawienia 3/8: automatyczne wyłączenie",
-            body: "Wybierz, po jakim czasie bez aktywności SmartRosary ma się automatycznie wyłączyć.",
+            body: "Od wersji 1.80 domyślne ustawienie to „Nigdy”. Możesz wybrać 1, 3, 5 lub 10 minut bezczynności. Aktualizacja zachowuje zapisany czas.",
           },
           settings3: {
             short: "Ustaw. 4",

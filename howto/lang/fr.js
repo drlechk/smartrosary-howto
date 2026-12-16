@@ -279,7 +279,7 @@
           settings6: {
             short: "Régl. 3",
             title: "Réglages 3/8 : arrêt automatique",
-            body: "Choisissez le délai d’inactivité après lequel SmartRosary s’éteint automatiquement.",
+            body: "Depuis la version 1.80, le délai d’arrêt est réglé sur « Jamais » à la première utilisation. Vous pouvez choisir 1, 3, 5 ou 10 minutes. Une mise à jour conserve le délai enregistré.",
           },
           settings3: {
             short: "Régl. 4",

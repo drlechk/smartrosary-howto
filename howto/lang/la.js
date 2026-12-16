@@ -279,7 +279,7 @@
           settings6: {
             short: "Opt. 3",
             title: "Optiones 3/8: exstinctio automatica",
-            body: "Elige quam diu SmartRosary sine actione maneat antequam se ipsum exstinguat.",
+            body: "Inde a versione 1.80 instrumentum per se non exstinguitur, nisi spatium 1, 3, 5 vel 10 minutorum elegeris. Versio nova tempus iam electum servat.",
           },
           settings3: {
             short: "Opt. 4",

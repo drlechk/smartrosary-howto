@@ -279,7 +279,7 @@
           settings6: {
             short: "Impost. 3",
             title: "Impostazioni 3/8: spegnimento automatico",
-            body: "Scegli quanto tempo SmartRosary attende senza attività prima di spegnersi da solo.",
+            body: "Dalla versione 1.80 lo spegnimento automatico è impostato su «Mai» alla prima configurazione. Puoi scegliere 1, 3, 5 o 10 minuti. Gli aggiornamenti mantengono il tempo salvato.",
           },
           settings3: {
             short: "Impost. 4",

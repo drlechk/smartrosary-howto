@@ -279,7 +279,7 @@
           settings6: {
             short: "Settings 3",
             title: "Settings 3/8: auto shutdown",
-            body: "Choose how long SmartRosary waits without activity before it powers itself off.",
+            body: "From firmware 1.80 the idle timer defaults to Never. Choose 1, 3, 5 or 10 minutes to enable it. An update keeps a saved timer.",
           },
           settings3: {
             short: "Settings 4",

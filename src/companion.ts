@@ -187,6 +187,7 @@ export function appImage(view:string,lang:Language,theme?:string) {
 export function companionChapters(lang:Language):Chapter[] {
   const item=(image:keyof typeof screens)=>{
     const [title,body]=screens[image][languages.indexOf(lang)]!;
+    if(image==='settings') return {image,title,body:[body,words(lang)('masterMute'),words(lang)('idleTimer')].join('\n\n')};
     if(image==='prayer-wallpapers') return {image,title,body:body+'\n\n'+words(lang)('prayerDefaults')};
     return {image,title,body};
   };

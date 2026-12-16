@@ -279,7 +279,7 @@
           settings6: {
             short: "Ajustes 3",
             title: "Ajustes 3/8: apagado automático",
-            body: "Elige cuánto tiempo espera SmartRosary sin actividad antes de apagarse automáticamente.",
+            body: "Desde la versión 1.80, el apagado automático viene configurado en «Nunca». Puedes elegir 1, 3, 5 o 10 minutos. Las actualizaciones conservan el tiempo guardado.",
           },
           settings3: {
             short: "Ajustes 4",
