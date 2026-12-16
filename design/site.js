@@ -1018,6 +1018,26 @@
       "Aprire la dashboard",
       "Tabulam aperire"
     ],
+    mobileBrowser: [
+      "Mobile browsers",
+      "Browser auf dem Smartphone",
+      "Przegl\u0105darki mobilne",
+      "Navigateurs mobiles",
+      "Navegadores m\xF3viles",
+      "Navegadores m\xF3veis",
+      "Browser per smartphone",
+      "Navigatra mobilia"
+    ],
+    browserHelp: [
+      "If the browser cannot connect using Web Bluetooth, tap Open in Chrome on Android or Open in Bluefy on iPhone or iPad. You decide whether to switch. Use the store link to install the browser or copy the link and open it in a compatible browser.",
+      "Fehlt Web Bluetooth, tippe auf Android auf \u201EIn Chrome \xF6ffnen\u201C, auf dem iPhone oder iPad auf \u201EIn Bluefy \xF6ffnen\u201C. Erst dann \xF6ffnet sich der andere Browser. \xDCber den Store-Link kannst du ihn installieren. Ohne passenden Store oder bei blockiertem Wechsel kopierst du den Link und \xF6ffnest ihn in einem kompatiblen Browser.",
+      "Je\u015Bli brakuje Web Bluetooth, wybierz Chrome na Androidzie lub Bluefy na iPhonie i iPadzie. Zmiana nast\u0105pi dopiero po dotkni\u0119ciu przycisku. Zainstaluj przegl\u0105dark\u0119 przez link do sklepu lub skopiuj link i otw\xF3rz go w zgodnej przegl\u0105darce.",
+      "Si Web Bluetooth est indisponible, choisissez Chrome sur Android ou Bluefy sur iPhone et iPad. Le changement n\xE9cessite votre accord. Utilisez le lien vers la boutique pour installer le navigateur ou copiez le lien du tableau de bord dans un navigateur compatible.",
+      "Si falta Web Bluetooth, toca Abrir en Chrome en Android o Abrir en Bluefy en iPhone o iPad. T\xFA decides si cambias. Usa el enlace a la tienda para instalar el navegador o copia el enlace del panel y \xE1brelo en un navegador compatible.",
+      "Se o Web Bluetooth n\xE3o estiver dispon\xEDvel, abra o Chrome no Android ou o Bluefy no iPhone ou iPad. A mudan\xE7a requer um toque. Use a liga\xE7\xE3o da loja para instalar o navegador ou copie a liga\xE7\xE3o e abra-a num navegador compat\xEDvel.",
+      "Se Web Bluetooth non \xE8 disponibile, scegli Chrome su Android o Bluefy su iPhone e iPad. Il cambio avviene solo dopo il tuo tocco. Usa il link allo store per installare il browser oppure copia il link e aprilo in un browser compatibile.",
+      "Si Web Bluetooth deest, elige Chrome in Android aut Bluefy in iPhone vel iPad. Navigatrum mutatur tantum si consentis. Utere nexu tabernae aut nexum tabulae exscribe et in navigatro idoneo aperi."
+    ],
     startDashboardHelp: [
       "Turn on your rosary and use a browser with Web Bluetooth. On the screen with the Marian emblem, select Connect. Choose the name shown in the device information.",
       "Schalte den Rosenkranz ein und \xF6ffne das Dashboard in einem Browser mit Web Bluetooth. Klicke unter dem Marien-Logo auf \u201EVerbinden\u201C. W\xE4hle den Namen aus, der in der Ger\xE4teinfo steht.",
@@ -1159,14 +1179,14 @@
       "Programmata instituere"
     ],
     installHelp: [
-      "Choose USB with a data cable or Bluetooth where available. Confirm the detected model and read the release notes. Choose the firmware or a language, intentions or wallpaper package. Keep power and connection steady until completion. After restart check the version in Device info.",
-      "W\xE4hle USB mit Datenkabel oder, falls verf\xFCgbar, Bluetooth. Pr\xFCfe das erkannte Modell und die Versionshinweise. W\xE4hle die Firmware oder ein Sprach-, Anliegen- oder Hintergrundpaket. Halte Stromversorgung und Verbindung bis zum Abschluss aufrecht. Pr\xFCfe nach dem Neustart die Version in der Ger\xE4teinfo.",
-      "Wybierz USB z kablem danych lub Bluetooth, je\u015Bli dost\u0119pny. Sprawd\u017A model i opis wersji. Wybierz oprogramowanie albo pakiet j\u0119zyka, intencji lub tapet. Utrzymaj po\u0142\u0105czenie i zasilanie do ko\u0144ca. Po restarcie sprawd\u017A wersj\u0119.",
-      "Choisissez USB avec un c\xE2ble de donn\xE9es ou Bluetooth si disponible. V\xE9rifiez le mod\xE8le et les notes de version. S\xE9lectionnez le micrologiciel ou un pack de langue, d\u2019intentions ou de fonds. Maintenez connexion et alimentation. V\xE9rifiez la version apr\xE8s red\xE9marrage.",
-      "Elige USB con cable de datos o Bluetooth si est\xE1 disponible. Comprueba el modelo y las notas. Selecciona firmware, idioma, intenciones o fondos. Mant\xE9n alimentaci\xF3n y conexi\xF3n. Tras reiniciar comprueba la versi\xF3n.",
-      "Escolha USB com cabo de dados ou Bluetooth se dispon\xEDvel. Confirme o modelo e as notas de vers\xE3o. Selecione firmware, idioma, inten\xE7\xF5es ou fundos. Mantenha alimenta\xE7\xE3o e liga\xE7\xE3o. Ap\xF3s reiniciar confirme a vers\xE3o.",
-      "Scegli USB con cavo dati o Bluetooth se disponibile. Controlla modello e note di rilascio. Seleziona firmware, lingua, intenzioni o sfondi. Mantieni alimentazione e connessione. Dopo il riavvio controlla la versione.",
-      "Elige USB cum filo datorum vel, si licet, Bluetooth. Inspice exemplar et notas versionis. Elige programma aut fasciculum linguae, intentionum vel imaginum. Serva electricitatem et conexionem usque ad finem. Post initium novum versionem inspice."
+      "Install complete wallpaper sets by USB only. This replaces all wallpapers, including personal pictures.",
+      "Ganze Hintergrundpakete installierst du nur per USB. Dabei werden alle Hintergrundbilder ersetzt, auch eigene.",
+      "Ca\u0142e pakiety tapet instaluj tylko przez USB. Zast\u0105pi to wszystkie tapety, r\xF3wnie\u017C w\u0142asne.",
+      "Les packs complets s\u2019installent uniquement par USB. Toutes les images de fond sont remplac\xE9es, y compris les images personnelles.",
+      "Los paquetes completos se instalan solo por USB. Se sustituyen todos los fondos, tambi\xE9n los personales.",
+      "Os pacotes completos instalam-se apenas por USB. Todos os fundos s\xE3o substitu\xEDdos, incluindo os pessoais.",
+      "I pacchetti completi si installano solo tramite USB. Tutti gli sfondi vengono sostituiti, anche quelli personali.",
+      "Fasciculi integri imaginum per USB tantum instituuntur. Omnes imagines, etiam propriae, substituuntur."
     ],
     fix: [
       "If no device appears, wake it, close other connections and check browser permissions. If a transfer stops, reconnect and check the version or file before repeating. Never guess a model when detection fails.",
@@ -1531,14 +1551,14 @@
       ["Device Settings", "Rosarium coniunge. Elige utrum orationem pergas an a mysterio definito incipias. Effectum inspice.\n\nLucem imaginis et lucem totius scrinii separatim tempera. Tempus ante exstinctionem elige. Deorsum trahe ut valores relegas."]
     ],
     "wallpaper": [
-      ["Wallpaper", "Choose a preset or open a photo from the camera or gallery. Drag and pinch to fit the preview. Check the orientation and upload while connected.\n\nWait for confirmation, then tap the filename to show it. If storage is full, remove a picture you no longer need before retrying."],
-      ["Hintergrundbild", "W\xE4hle eine Vorlage oder ein Foto aus Kamera oder Galerie. Verschiebe das Bild und passe den Ausschnitt mit zwei Fingern an. Pr\xFCfe die Ausrichtung in der Vorschau und lade das Bild bei bestehender Verbindung hoch.\n\nWarte auf die Best\xE4tigung und tippe in der Liste auf den Dateinamen, um das Bild anzuzeigen. Ist der Speicher voll, l\xF6sche zuerst ein Bild, das du nicht mehr brauchst."],
-      ["Tapeta", "Wybierz wz\xF3r lub zdj\u0119cie z aparatu albo galerii. Przesu\u0144 i powi\u0119ksz zdj\u0119cie dwoma palcami. Sprawd\u017A orientacj\u0119 i wy\u015Blij obraz.\n\nPoczekaj na potwierdzenie i dotknij nazwy pliku, aby go wy\u015Bwietli\u0107. Je\u015Bli brakuje miejsca, usu\u0144 niepotrzebny obraz."],
-      ["Fond d\u2019\xE9cran", "Choisissez un mod\xE8le ou une photo de la galerie ou de l\u2019appareil photo. D\xE9placez-la et pincez pour cadrer. V\xE9rifiez l\u2019orientation et envoyez l\u2019image.\n\nAttendez la confirmation puis touchez le nom du fichier pour l\u2019afficher. Si la m\xE9moire est pleine, supprimez une image inutile."],
-      ["Fondo de pantalla", "Elige un dise\xF1o o una foto de la c\xE1mara o galer\xEDa. Arrastra y ajusta el encuadre con dos dedos. Revisa la orientaci\xF3n y env\xEDa la imagen.\n\nEspera la confirmaci\xF3n y toca el nombre del archivo para mostrarlo. Si falta espacio, elimina una imagen que ya no uses."],
-      ["Papel de parede", "Escolha um modelo ou uma fotografia da c\xE2mara ou da galeria. Arraste e ajuste o enquadramento com dois dedos. Confira a orienta\xE7\xE3o e envie a imagem.\n\nAguarde a confirma\xE7\xE3o e toque no nome do ficheiro para o mostrar. Se faltar espa\xE7o, elimine uma imagem desnecess\xE1ria."],
-      ["Sfondo", "Scegli un modello o una foto dalla fotocamera o dalla galleria. Spostala e regola l\u2019inquadratura con due dita. Verifica l\u2019orientamento e invia l\u2019immagine.\n\nAttendi la conferma e tocca il nome del file per visualizzarlo. Se manca spazio elimina un\u2019immagine che non usi pi\xF9."],
-      ["Wallpaper", "Elige imaginem paratam aut photographiam. Move eam et duobus digitis magnitudinem apta. Situm inspice et imaginem mitte.\n\nExspecta confirmationem, deinde nomen tange ut imago appareat. Si memoria plena est, imaginem supervacuam dele."]
+      ["Wallpaper", "Choose a preset or open a photo from the camera or gallery. Drag and pinch to fit the preview. Check the orientation and upload while connected.\n\nWait for confirmation, then tap the filename to show it. If storage is full, remove a picture you no longer need before retrying.\n\nInstall complete wallpaper sets by USB only. This replaces all wallpapers, including personal pictures."],
+      ["Hintergrundbild", "W\xE4hle eine Vorlage oder ein Foto aus Kamera oder Galerie. Verschiebe das Bild und passe den Ausschnitt mit zwei Fingern an. Pr\xFCfe die Ausrichtung in der Vorschau und lade das Bild bei bestehender Verbindung hoch.\n\nWarte auf die Best\xE4tigung und tippe in der Liste auf den Dateinamen, um das Bild anzuzeigen. Ist der Speicher voll, l\xF6sche zuerst ein Bild, das du nicht mehr brauchst.\n\nGanze Hintergrundpakete installierst du nur per USB. Dabei werden alle Hintergrundbilder ersetzt, auch eigene."],
+      ["Tapeta", "Wybierz wz\xF3r lub zdj\u0119cie z aparatu albo galerii. Przesu\u0144 i powi\u0119ksz zdj\u0119cie dwoma palcami. Sprawd\u017A orientacj\u0119 i wy\u015Blij obraz.\n\nPoczekaj na potwierdzenie i dotknij nazwy pliku, aby go wy\u015Bwietli\u0107. Je\u015Bli brakuje miejsca, usu\u0144 niepotrzebny obraz.\n\nCa\u0142e pakiety tapet instaluj tylko przez USB. Zast\u0105pi to wszystkie tapety, r\xF3wnie\u017C w\u0142asne."],
+      ["Fond d\u2019\xE9cran", "Choisissez un mod\xE8le ou une photo de la galerie ou de l\u2019appareil photo. D\xE9placez-la et pincez pour cadrer. V\xE9rifiez l\u2019orientation et envoyez l\u2019image.\n\nAttendez la confirmation puis touchez le nom du fichier pour l\u2019afficher. Si la m\xE9moire est pleine, supprimez une image inutile.\n\nLes packs complets s\u2019installent uniquement par USB. Toutes les images de fond sont remplac\xE9es, y compris les images personnelles."],
+      ["Fondo de pantalla", "Elige un dise\xF1o o una foto de la c\xE1mara o galer\xEDa. Arrastra y ajusta el encuadre con dos dedos. Revisa la orientaci\xF3n y env\xEDa la imagen.\n\nEspera la confirmaci\xF3n y toca el nombre del archivo para mostrarlo. Si falta espacio, elimina una imagen que ya no uses.\n\nLos paquetes completos se instalan solo por USB. Se sustituyen todos los fondos, tambi\xE9n los personales."],
+      ["Papel de parede", "Escolha um modelo ou uma fotografia da c\xE2mara ou da galeria. Arraste e ajuste o enquadramento com dois dedos. Confira a orienta\xE7\xE3o e envie a imagem.\n\nAguarde a confirma\xE7\xE3o e toque no nome do ficheiro para o mostrar. Se faltar espa\xE7o, elimine uma imagem desnecess\xE1ria.\n\nOs pacotes completos instalam-se apenas por USB. Todos os fundos s\xE3o substitu\xEDdos, incluindo os pessoais."],
+      ["Sfondo", "Scegli un modello o una foto dalla fotocamera o dalla galleria. Spostala e regola l\u2019inquadratura con due dita. Verifica l\u2019orientamento e invia l\u2019immagine.\n\nAttendi la conferma e tocca il nome del file per visualizzarlo. Se manca spazio elimina un\u2019immagine che non usi pi\xF9.\n\nI pacchetti completi si installano solo tramite USB. Tutti gli sfondi vengono sostituiti, anche quelli personali."],
+      ["Wallpaper", "Elige imaginem paratam aut photographiam. Move eam et duobus digitis magnitudinem apta. Situm inspice et imaginem mitte.\n\nExspecta confirmationem, deinde nomen tange ut imago appareat. Si memoria plena est, imaginem supervacuam dele.\n\nFasciculi integri imaginum per USB tantum instituuntur. Omnes imagines, etiam propriae, substituuntur."]
     ],
     "history": [
       ["History", "Pull down to sync, then choose day, week, month or year. Move between periods with the arrows. For a weekly view compare the seven bars with the legend. Colours identify prayers and hatching marks intentions.\n\nIf the chart is empty, check the selected rosary, last entry date and period. Go back one week to find earlier records."],
@@ -1590,16 +1610,6 @@
       ["Backup e ripristino", "Con il rosario connesso, tocca \xABCrea backup completo\xBB. Apri la nuova copia e verifica le categorie salvate. I dati non disponibili restano esclusi.\n\nSalva a parte lo stato attuale. Controlla nome e data, seleziona solo le categorie da sostituire e tocca \xABRipristina selezionati\xBB. Attendi il termine e aggiorna."],
       ["Backup & Restore", "Coniuncto rosario preme \xABCreate unified backup\xBB. Aperi novum exemplar et inspice quae servata sint. Quae desunt restitui non possunt.\n\nServa statum praesentem separatim. Inspice nomen et diem. Elige tantum quae restituere vis et preme \xABRestore selected\xBB. Finem exspecta et data renova."]
     ],
-    "wallpaper-package": [
-      ["Wallpaper package", "In Updates & Data choose Painted or Graphic. Check all five previews and tap Install package. Keep the rosary nearby until it restarts. If interrupted, reconnect and transfer the entire package again.\n\nRequires firmware v1.75 or later. Replaces the factory images and restarts after the fifth image. Personal wallpapers are kept."],
-      ["Hintergrundpaket", "\xD6ffne \u201EUpdates & Daten\u201C und w\xE4hle \u201EMalerisch\u201C oder \u201EGrafisch\u201C. Pr\xFCfe die f\xFCnf Vorschaubilder und tippe auf \u201EPaket installieren\u201C. Bleib bis zum Neustart in der N\xE4he des Rosenkranzes. Bei einem Abbruch verbindest du ihn erneut und \xFCbertr\xE4gst das ganze Paket noch einmal.\n\nFirmware ab v1.75 erforderlich. Ersetzt die Werksbilder und startet das Ger\xE4t nach dem f\xFCnften Bild neu. Eigene Bilder bleiben erhalten."],
-      ["Pakiet tapet", "W aktualizacjach wybierz tapety malarskie lub graficzne. Sprawd\u017A pi\u0119\u0107 podgl\u0105d\xF3w i dotknij \u201EZainstaluj pakiet\u201D. Zaczekaj na restart. Po przerwaniu po\u0142\u0105cz si\u0119 ponownie i prze\u015Blij ca\u0142y pakiet.\n\nWymaga wersji v1.75 lub nowszej. Zast\u0119puje tapety fabryczne i uruchamia urz\u0105dzenie ponownie po pi\u0105tym obrazie. W\u0142asne tapety pozostaj\u0105."],
-      ["Pack de fonds d\u2019\xE9cran", "Dans les mises \xE0 jour, s\xE9lectionnez Peintures ou Illustrations. V\xE9rifiez les cinq aper\xE7us et touchez \xAB Installer le pack \xBB. Attendez le red\xE9marrage. En cas d\u2019interruption, reconnectez le chapelet et renvoyez le pack complet.\n\nMicrologiciel v1.75 ou ult\xE9rieur requis. Remplace les fonds d\u2019usine et red\xE9marre apr\xE8s la cinqui\xE8me image. Vos images personnelles sont conserv\xE9es."],
-      ["Paquete de fondos", "En Actualizaciones elige Pinturas o Ilustraciones. Revisa las cinco vistas previas y pulsa \xABInstalar paquete\xBB. Espera al reinicio. Si se interrumpe la conexi\xF3n, vuelve a conectar el rosario y env\xEDa el paquete completo.\n\nRequiere firmware v1.75 o posterior. Sustituye los fondos de f\xE1brica y reinicia el dispositivo tras la quinta imagen. Se conservan tus fondos personales."],
-      ["Pacote de fundos", "Nas atualiza\xE7\xF5es, escolhe Pinturas ou Ilustra\xE7\xF5es. Verifica as cinco pr\xE9-visualiza\xE7\xF5es e toca em \xABInstalar pacote\xBB. Aguarda o rein\xEDcio. Se houver uma interrup\xE7\xE3o, volta a ligar o ros\xE1rio e envia o pacote completo.\n\nRequer firmware v1.75 ou superior. Substitui os fundos de f\xE1brica e reinicia ap\xF3s a quinta imagem. Mant\xE9m os fundos pessoais."],
-      ["Pacchetto sfondi", "Negli aggiornamenti scegli Dipinti o Illustrazioni. Controlla le cinque anteprime e tocca \xABInstalla pacchetto\xBB. Attendi il riavvio. Se il trasferimento si interrompe, ricollega il rosario e invia di nuovo tutto il pacchetto.\n\nRichiede il firmware v1.75 o successivo. Sostituisce gli sfondi di fabbrica e riavvia il dispositivo dopo la quinta immagine. Conserva gli sfondi personali."],
-      ["Wallpaper package", "In renovationibus elige imagines pictas vel graphicas. Inspice quinque imagines et preme \xABInstall package\xBB. Post interruptionem coniunge iterum et mitte totum fasciculum.\n\nA versione v1.75 fasciculum mutare potes per Bluetooth in institutore interretiali vel in renovationibus applicationis. Permitte accessum et exspecta dum instrumentum post quintam imaginem iterum incipiat. Imago PMK D\xFCsseldorf separatim praesto est."]
-    ],
     "updates": [
       ["Updates & Data", "Back up first. With internet access and Bluetooth connected, tap \u201CCheck for updates\u201D. Compare the installed and offered versions. Confirm the model and orientation before installing. If unsure, check the hardware label first.\n\nChoose device language and, on supported models, a voice package separately. Transfer one package at a time. Keep the app open until it confirms completion. After a restart reconnect and check the installed version."],
       ["Updates & Daten", "Erstelle zuerst eine Sicherung. Verbinde das Handy mit dem Internet und den Rosenkranz per Bluetooth. Tippe auf \u201ENach Updates suchen\u201C und vergleiche die installierte mit der angebotenen Version. Pr\xFCfe vor dem Installieren Modell und Ausrichtung. Bei Unklarheiten hilft die Beschriftung am Ger\xE4t.\n\nDie Ger\xE4tesprache und bei kompatiblen Modellen die Stimme w\xE4hlst du getrennt aus. \xDCbertrage jeweils ein Paket und lasse die App bis zur Best\xE4tigung ge\xF6ffnet. Verbinde dich nach einem Neustart erneut und kontrolliere die installierte Version."],
@@ -1629,7 +1639,7 @@
       { id: "corrections", items: [item("history-editor")] },
       { id: "schedule", items: [item("intentions-editor")] },
       { id: "safekeeping", items: [item("backup")] },
-      { id: "packages", items: [item("updates"), item("wallpaper-package")] }
+      { id: "packages", items: [item("updates")] }
     ];
   }
 
@@ -1649,7 +1659,7 @@
       "silent": "The C3 has no speech output. USB installation skips audio on this model.",
       "write": "Select \u201CErase the entire device before flashing\u201D only for a clean install after a backup. This deletes all device data, including prayer history, settings and intentions. Click Connect & Upload, choose the serial port and check the model and erase option before confirming.",
       "finish": "Keep the cable connected until installation completes. Restart if needed, check the language and connect the app to set the clock. If no port appears, try another data cable or USB port.",
-      "update": "Bluetooth is for an existing installation. Select the desired update, choose the correct Smart Rosary and approve access on its display. With firmware v1.75 or later, switch packages under Bluetooth in the web installer or Updates in the app. Approve access and wait for the restart after the fifth image. PMK D\xFCsseldorf is available separately. Warning! Installing via Bluetooth deletes all five previous package wallpapers and replaces them with the selected set. Personal wallpapers are kept. Use the dashboard or the Smart Rosary app to add individual images."
+      "update": "Bluetooth is for an existing installation. Select the desired update, choose the correct Smart Rosary and approve access on its display. Install complete wallpaper sets by USB only. This replaces all wallpapers, including personal pictures. For individual pictures such as PMK D\xFCsseldorf, use Bluetooth in the dashboard or the Smart Rosary app."
     },
     "de": {
       "title": "Installationsanleitung",
@@ -1665,7 +1675,7 @@
       "silent": "Der C3 hat keine Sprachausgabe. Die USB-Installation \xFCberspringt bei diesem Modell die Audiodaten.",
       "write": "Aktiviere \u201EVor dem Flashen vollst\xE4ndig l\xF6schen\u201C nur f\xFCr eine Neuinstallation nach der Datensicherung. Dadurch gehen alle Daten auf dem Ger\xE4t verloren, auch der Gebetsverlauf, die Einstellungen und die Intentionen. Klicke auf \u201EVerbinden & Hochladen\u201C, w\xE4hle den seriellen Anschluss und pr\xFCfe Modell und L\xF6schoption vor der Best\xE4tigung.",
       "finish": "Lass das Kabel bis zur Erfolgsmeldung angeschlossen. Starte das Ger\xE4t bei Bedarf neu, pr\xFCfe die Sprache und verbinde die App zum Stellen der Uhr. Fehlt der Anschluss, probiere ein anderes Datenkabel oder einen anderen USB-Port.",
-      "update": "Bluetooth ist f\xFCr bereits installierte Ger\xE4te gedacht. W\xE4hle das gew\xFCnschte Update, dann den passenden Smart Rosary und best\xE4tige den Zugriff auf seinem Display. Ab Firmware v1.75 kannst du im Web-Installer unter Bluetooth oder in der App unter Updates das Hintergrundpaket wechseln. Best\xE4tige den Zugriff und warte nach dem f\xFCnften Bild auf den Neustart. PMK D\xFCsseldorf ist als Einzelbild verf\xFCgbar. Achtung! \xDCber Bluetooth werden alle f\xFCnf bisherigen Paketbilder gel\xF6scht und durch das gew\xE4hlte Paket ersetzt. Eigene Bilder bleiben erhalten. Einzelne Bilder kannst du \xFCber das Dashboard oder die Smart Rosary App hinzuf\xFCgen."
+      "update": "Bluetooth ist f\xFCr bereits installierte Ger\xE4te gedacht. W\xE4hle das gew\xFCnschte Update, dann den passenden Smart Rosary und best\xE4tige den Zugriff auf seinem Display. Ganze Hintergrundpakete installierst du nur per USB. Dabei werden alle Hintergrundbilder ersetzt, auch eigene. Einzelne Bilder wie PMK D\xFCsseldorf \xFCbertr\xE4gst du per Bluetooth mit dem Dashboard oder der Smart Rosary App."
     },
     "pl": {
       "title": "Instrukcja instalacji",
@@ -1681,7 +1691,7 @@
       "silent": "C3 nie obs\u0142uguje mowy. Instalator USB pomija nagrania dla tego modelu.",
       "write": "Wybierz \u201EWyczy\u015B\u0107 ca\u0142\u0105 pami\u0119\u0107 przed instalacj\u0105\u201D tylko przy czystej instalacji po wykonaniu kopii zapasowej. Utracisz wszystkie dane urz\u0105dzenia, w tym histori\u0119 modlitwy, ustawienia i intencje. Kliknij \u201EPo\u0142\u0105cz i wgraj\u201D, wybierz port szeregowy i przed potwierdzeniem sprawd\u017A model i opcj\u0119 kasowania.",
       "finish": "Nie od\u0142\u0105czaj kabla do zako\u0144czenia instalacji. W razie potrzeby uruchom urz\u0105dzenie ponownie. Sprawd\u017A j\u0119zyk i po\u0142\u0105cz aplikacj\u0119, aby ustawi\u0107 zegar. Je\u015Bli nie ma portu, wypr\xF3buj inny kabel lub port USB.",
-      "update": "Bluetooth s\u0142u\u017Cy do aktualizacji po instalacji. Wybierz aktualizacj\u0119 i w\u0142a\u015Bciwy Smart Rosary, a nast\u0119pnie zezw\xF3l na dost\u0119p na ekranie urz\u0105dzenia. Od wersji v1.75 mo\u017Cesz zmieni\u0107 pakiet przez Bluetooth w instalatorze lub w sekcji aktualizacji w aplikacji. Zezw\xF3l na dost\u0119p i poczekaj na restart po pi\u0105tej tapecie. PMK D\xFCsseldorf jest dost\u0119pna osobno. Uwaga! Instalacja przez Bluetooth usuwa wszystkie pi\u0119\u0107 tapet z poprzedniego pakietu i zast\u0119puje je wybranym zestawem. W\u0142asne tapety pozostaj\u0105. Pojedyncze obrazy mo\u017Cna doda\u0107 w panelu lub w aplikacji Smart Rosary."
+      "update": "Bluetooth s\u0142u\u017Cy do aktualizacji po instalacji. Wybierz aktualizacj\u0119 i w\u0142a\u015Bciwy Smart Rosary, a nast\u0119pnie zezw\xF3l na dost\u0119p na ekranie urz\u0105dzenia. Ca\u0142e pakiety tapet instaluj tylko przez USB. Zast\u0105pi to wszystkie tapety, r\xF3wnie\u017C w\u0142asne. Pojedyncze tapety, np. PMK D\xFCsseldorf, prze\u015Blij przez Bluetooth w panelu lub aplikacji Smart Rosary."
     },
     "fr": {
       "title": "Guide d\u2019installation",
@@ -1697,7 +1707,7 @@
       "silent": "Le C3 ne propose pas de synth\xE8se vocale. L\u2019installation USB ignore les donn\xE9es audio de ce mod\xE8le.",
       "write": "Cochez \xAB Tout effacer avant l\u2019installation \xBB uniquement pour une installation \xE0 neuf apr\xE8s sauvegarde. Toutes les donn\xE9es seront perdues, y compris l\u2019historique de pri\xE8re, les r\xE9glages et les intentions. Cliquez sur \xAB Connecter et t\xE9l\xE9verser \xBB, choisissez le port s\xE9rie et v\xE9rifiez le mod\xE8le et l\u2019option d\u2019effacement avant de confirmer.",
       "finish": "Laissez le c\xE2ble branch\xE9 jusqu\u2019\xE0 la fin. Red\xE9marrez si n\xE9cessaire, v\xE9rifiez la langue et connectez l\u2019application pour r\xE9gler l\u2019heure. Si le port manque, essayez un autre c\xE2ble ou port USB.",
-      "update": "Bluetooth sert aux mises \xE0 jour apr\xE8s installation. Choisissez la mise \xE0 jour et le bon Smart Rosary, puis autorisez l\u2019acc\xE8s sur son \xE9cran. D\xE8s la version v1.75, changez de pack via Bluetooth dans l\u2019installateur web ou dans les mises \xE0 jour de l\u2019application. Autorisez l\u2019acc\xE8s et attendez le red\xE9marrage apr\xE8s la cinqui\xE8me image. PMK D\xFCsseldorf est disponible s\xE9par\xE9ment. Attention ! L\u2019installation par Bluetooth supprime les cinq fonds d\u2019\xE9cran du pack pr\xE9c\xE9dent et les remplace par ceux du pack choisi. Vos images personnelles sont conserv\xE9es. Pour ajouter une seule image, utilisez le tableau de bord ou l\u2019application Smart Rosary."
+      "update": "Bluetooth sert aux mises \xE0 jour apr\xE8s installation. Choisissez la mise \xE0 jour et le bon Smart Rosary, puis autorisez l\u2019acc\xE8s sur son \xE9cran. Les packs complets s\u2019installent uniquement par USB. Toutes les images de fond sont remplac\xE9es, y compris les images personnelles. Pour une seule image comme PMK D\xFCsseldorf, utilisez le Bluetooth depuis le tableau de bord ou l\u2019application Smart Rosary."
     },
     "es": {
       "title": "Gu\xEDa de instalaci\xF3n",
@@ -1713,7 +1723,7 @@
       "silent": "El C3 no tiene salida de voz. La instalaci\xF3n USB omite los datos de audio en este modelo.",
       "write": "Marca \xABBorrar toda la memoria antes de instalar\xBB solo para una instalaci\xF3n limpia tras hacer una copia de seguridad. Se perder\xE1n todos los datos, incluidos el historial de oraci\xF3n, los ajustes y las intenciones. Pulsa \xABConectar y subir\xBB, elige el puerto serie y comprueba el modelo y la opci\xF3n de borrado antes de confirmar.",
       "finish": "Mant\xE9n el cable conectado hasta que termine la instalaci\xF3n. Reinicia si hace falta, comprueba el idioma y conecta la aplicaci\xF3n para ajustar la hora. Si no aparece el puerto, prueba otro cable o puerto USB.",
-      "update": "Bluetooth permite actualizar un dispositivo ya instalado. Elige la actualizaci\xF3n y el Smart Rosary correcto y autoriza el acceso en la pantalla. Desde la versi\xF3n v1.75, cambia el paquete en Bluetooth del instalador web o en Actualizaciones de la app. Autoriza el acceso y espera al reinicio tras la quinta imagen. PMK D\xFCsseldorf se ofrece por separado. \xA1Atenci\xF3n! La instalaci\xF3n por Bluetooth elimina los cinco fondos del paquete anterior y los sustituye por los del paquete elegido. Tus im\xE1genes personales se conservan. Puedes a\xF1adir im\xE1genes individuales desde el panel o la aplicaci\xF3n Smart Rosary."
+      "update": "Bluetooth permite actualizar un dispositivo ya instalado. Elige la actualizaci\xF3n y el Smart Rosary correcto y autoriza el acceso en la pantalla. Los paquetes completos se instalan solo por USB. Se sustituyen todos los fondos, tambi\xE9n los personales. Env\xEDa im\xE1genes individuales como PMK D\xFCsseldorf por Bluetooth desde el panel o la aplicaci\xF3n Smart Rosary."
     },
     "pt": {
       "title": "Guia de instala\xE7\xE3o",
@@ -1729,7 +1739,7 @@
       "silent": "O C3 n\xE3o tem sa\xEDda de voz. A instala\xE7\xE3o USB ignora os dados de \xE1udio neste modelo.",
       "write": "Selecione \xABApagar toda a mem\xF3ria antes de instalar\xBB apenas para uma instala\xE7\xE3o de raiz ap\xF3s uma c\xF3pia de seguran\xE7a. Todos os dados ser\xE3o perdidos, incluindo o hist\xF3rico de ora\xE7\xE3o, as defini\xE7\xF5es e as inten\xE7\xF5es. Prima \xABConectar e enviar\xBB, escolha a porta s\xE9rie e verifique o modelo e a op\xE7\xE3o de apagar antes de confirmar.",
       "finish": "Mantenha o cabo ligado at\xE9 concluir. Reinicie se necess\xE1rio, confirme o idioma e ligue a aplica\xE7\xE3o para acertar o rel\xF3gio. Se n\xE3o aparecer a porta, tente outro cabo ou porta USB.",
-      "update": "O Bluetooth permite atualizar um dispositivo j\xE1 instalado. Selecione a atualiza\xE7\xE3o e o Smart Rosary correto e autorize o acesso no ecr\xE3. Desde a vers\xE3o v1.75, muda o pacote por Bluetooth no instalador web ou em Atualiza\xE7\xF5es na aplica\xE7\xE3o. Autoriza o acesso e aguarda o rein\xEDcio ap\xF3s a quinta imagem. O fundo PMK D\xFCsseldorf est\xE1 dispon\xEDvel separadamente. Aten\xE7\xE3o! A instala\xE7\xE3o por Bluetooth apaga os cinco fundos do pacote anterior e substitui-os pelos do pacote escolhido. As imagens pessoais s\xE3o mantidas. Para adicionar imagens individuais, use o painel ou a aplica\xE7\xE3o Smart Rosary."
+      "update": "O Bluetooth permite atualizar um dispositivo j\xE1 instalado. Selecione a atualiza\xE7\xE3o e o Smart Rosary correto e autorize o acesso no ecr\xE3. Os pacotes completos instalam-se apenas por USB. Todos os fundos s\xE3o substitu\xEDdos, incluindo os pessoais. Transfira imagens individuais como PMK D\xFCsseldorf por Bluetooth no painel ou na aplica\xE7\xE3o Smart Rosary."
     },
     "it": {
       "title": "Guida all\u2019installazione",
@@ -1745,7 +1755,7 @@
       "silent": "Il C3 non ha uscita vocale. L\u2019installazione USB salta i dati audio su questo modello.",
       "write": "Seleziona \xABCancella tutta la memoria prima di installare\xBB solo per un\u2019installazione pulita dopo il backup. Perderai tutti i dati, compresi la cronologia delle preghiere, le impostazioni e le intenzioni. Premi \xABConnetti e carica\xBB, scegli la porta seriale e verifica il modello e l\u2019opzione di cancellazione prima di confermare.",
       "finish": "Lascia collegato il cavo fino al termine. Riavvia se necessario, verifica la lingua e collega l\u2019app per regolare l\u2019ora. Se la porta non appare, prova un altro cavo o un\u2019altra porta USB.",
-      "update": "Bluetooth serve per aggiornare un dispositivo gi\xE0 configurato. Scegli l\u2019aggiornamento e lo Smart Rosary corretto, poi autorizza l\u2019accesso sullo schermo. Dalla versione v1.75 puoi cambiare pacchetto tramite Bluetooth nel programma di installazione web o in Aggiornamenti nell\u2019app. Autorizza l\u2019accesso e attendi il riavvio dopo la quinta immagine. PMK D\xFCsseldorf \xE8 disponibile separatamente. Attenzione! L\u2019installazione tramite Bluetooth elimina tutti e cinque gli sfondi del pacchetto precedente e li sostituisce con quelli selezionati. Le immagini personali vengono conservate. Puoi aggiungere singole immagini dalla dashboard o dall\u2019app Smart Rosary."
+      "update": "Bluetooth serve per aggiornare un dispositivo gi\xE0 configurato. Scegli l\u2019aggiornamento e lo Smart Rosary corretto, poi autorizza l\u2019accesso sullo schermo. I pacchetti completi si installano solo tramite USB. Tutti gli sfondi vengono sostituiti, anche quelli personali. Invia singole immagini come PMK D\xFCsseldorf tramite Bluetooth dalla dashboard o dall\u2019app Smart Rosary."
     },
     "la": {
       "title": "Ratio instituendi",
@@ -1761,7 +1771,7 @@
       "silent": "C3 voce caret. In hoc instrumento soni per USB non scribuntur.",
       "write": "Totam memoriam ante institutionem dele tantum si iam exemplar servavisti. Omnia data, etiam historia precum, optiones et intentiones, delebuntur. Preme bullam connexionis et transmissionis, elige portum serialem et ante confirmationem exemplar fabricae et optionem delendi recognosce.",
       "finish": "Funem ne removeas ante finem. Si opus est, instrumentum rursus accende. Examina linguam et coniunge applicationem ad horologium ordinandum. Si portus deest, alium funem vel portum USB proba.",
-      "update": "Bluetooth ad instrumentum iam instructum renovandum adhibetur. Elige renovationem et instrumentum tuum Smart Rosary. Permitte accessum in ostensorio. A versione v1.75 fasciculum mutare potes per Bluetooth in institutore interretiali vel in renovationibus applicationis. Permitte accessum et exspecta dum instrumentum post quintam imaginem iterum incipiat. Imago PMK D\xFCsseldorf separatim praesto est. Cave! Per Bluetooth omnes quinque imagines fasciculi prioris delentur et imaginibus fasciculi electi substituuntur. Imagines propriae servantur. Singulas imagines per tabulam moderatoriam vel applicationem Smart Rosary addere potes."
+      "update": "Bluetooth ad instrumentum iam instructum renovandum adhibetur. Elige renovationem et instrumentum tuum Smart Rosary. Fasciculi integri imaginum per USB tantum instituuntur. Omnes imagines, etiam propriae, substituuntur. Singulas imagines, velut PMK D\xFCsseldorf, per Bluetooth e tabula vel applicatione Smart Rosary mitte."
     }
   };
   function installation(language2, id, name) {
@@ -1812,7 +1822,7 @@
       image,
       title: t(title),
       body: t(body),
-      link: ["backupOptions", "dashboard-start", "dashboard-sync"].includes(image) ? dashboard + "#overviewTitle" : image === "entryOptions" || image === "history-editor" ? dashboard + "#historyEditorTitle" : image === "prayer-wallpapers" ? dashboard + "#settingsTitle" : image === "intentions-editor" ? dashboard + "#intentionsEditorTitle" : image.endsWith("Title") ? dashboard + "#" + image : "https://drlechk.github.io/smartrosary-" + (image === "listen" ? "audio" : image) + "/"
+      link: ["backupOptions", "dashboard-start", "dashboard-sync", "dashboard-browsers"].includes(image) ? dashboard + "#overviewTitle" : image === "entryOptions" || image === "history-editor" ? dashboard + "#historyEditorTitle" : image === "prayer-wallpapers" ? dashboard + "#settingsTitle" : image === "intentions-editor" ? dashboard + "#intentionsEditorTitle" : image.endsWith("Title") ? dashboard + "#" + image : "https://drlechk.github.io/smartrosary-" + (image === "listen" ? "audio" : image) + "/"
     });
   }
   function dashboardChapters(lang) {
@@ -1821,6 +1831,7 @@
     return [
       { id: "overviewTitle", items: [
         page("dashboard-start", "startDashboard", "startDashboardHelp"),
+        page("dashboard-browsers", "mobileBrowser", "browserHelp"),
         { image: "consent", title: t("connect"), body: t("connectHelp") + "\n\n" + t("fix") },
         page("dashboard-sync", "syncTitle", "syncHelp"),
         page("overviewTitle", "live", "liveHelp"),
@@ -1933,6 +1944,7 @@
     add(
       "web",
       page("dashboard-start", "startDashboard", "startDashboardHelp"),
+      page("dashboard-browsers", "mobileBrowser", "browserHelp"),
       { image: "consent", title: t("connect"), body: t("connectHelp") },
       page("dashboard-sync", "syncTitle", "syncHelp"),
       page("overviewTitle", "live", "liveHelp"),

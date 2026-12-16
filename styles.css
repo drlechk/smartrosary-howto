@@ -929,27 +929,27 @@ position: absolute;
 }
 
 .stats-color--none {
-  background: #808080;
+  background: #91a2b6;
 }
 
 .stats-color--joyful {
-  background: #3399ff;
+  background: #609fdb;
 }
 
 .stats-color--luminous {
-  background: #ffcc00;
+  background: #eac05b;
 }
 
 .stats-color--sorrowful {
-  background: #cc0000;
+  background: #d8797d;
 }
 
 .stats-color--glorious {
-  background: #00cc00;
+  background: #5aaf90;
 }
 
 .stats-color--chaplet {
-  background: #8b4513;
+  background: #ae8065;
 }
 
 .stats__bars {

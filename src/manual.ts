@@ -41,7 +41,7 @@ function webPage(lang:Language) {
   const t = words(lang);
   return (image:string,title:Message,body:Message):Item => ({
     image, title:t(title), body:t(body),
-    link:['backupOptions','dashboard-start','dashboard-sync'].includes(image) ? dashboard+'#overviewTitle' :
+    link:['backupOptions','dashboard-start','dashboard-sync','dashboard-browsers'].includes(image) ? dashboard+'#overviewTitle' :
       image==='entryOptions' || image==='history-editor' ? dashboard+'#historyEditorTitle' :
       image==='prayer-wallpapers' ? dashboard+'#settingsTitle' :
       image==='intentions-editor' ? dashboard+'#intentionsEditorTitle' :
@@ -56,6 +56,7 @@ export function dashboardChapters(lang:Language):Chapter[] {
   return [
     {id:'overviewTitle',items:[
       page('dashboard-start','startDashboard','startDashboardHelp'),
+      page('dashboard-browsers','mobileBrowser','browserHelp'),
       {image:'consent',title:t('connect'),body:t('connectHelp')+'\n\n'+t('fix')},
       page('dashboard-sync','syncTitle','syncHelp'),
       page('overviewTitle','live','liveHelp'),
@@ -135,6 +136,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
   },
     {image:'auto',title:t('auto'),body:t('autoHelp')},page('listen','listen','listenHelp'));
   add('web',page('dashboard-start','startDashboard','startDashboardHelp'),
+    page('dashboard-browsers','mobileBrowser','browserHelp'),
     {image:'consent',title:t('connect'),body:t('connectHelp')},
     page('dashboard-sync','syncTitle','syncHelp'),
     page('overviewTitle','live','liveHelp'),page('settingsTitle','settings','config'),
