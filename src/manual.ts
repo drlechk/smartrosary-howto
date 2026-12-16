@@ -324,7 +324,17 @@ export function manual(root:HTMLElement) {
           video.rel='noopener noreferrer';
           description.append(video);
         }
-        for(const paragraph of row.body.split('\n\n')) description.append(el('p',paragraph));
+        for(const [index,paragraph] of row.body.split('\n\n').entries()){
+          description.append(el('p',paragraph));
+          if(index===0 && chapter.id==='installation' && !app){
+            const start=el('img');
+            start.src='screens/'+lang+'/device-start.webp';
+            start.alt='';
+            start.loading='lazy';
+            start.className='web-shot';
+            description.append(start);
+          }
+        }
         if(row.link){
           const a=el('a',t('open')+' ↗');
           const destination=new URL(row.link);
