@@ -244,7 +244,7 @@
           intentionsList: {
             short: "Anliegen",
             title: "Gebetsanliegen auswählen",
-            body: "In dieser Liste wechselst du zwischen verfügbaren Gebetsanliegen. Das ausgewählte Gebetsanliegen wird anschließend auf dem Anliegen-Bildschirm angezeigt.",
+            body: "In dieser Liste wechselst du zwischen verfügbaren Gebetsanliegen. Das ausgewählte Gebetsanliegen wird anschließend auf dem Anliegen-Bildschirm angezeigt. In der nächsten Firmware zeigt eine Trennzeile vor jedem neuen Durchlauf die Anzahl der Anliegen. Beim Auswählen wird sie übersprungen.",
           },
           statsDurations: {
             short: "Zeiten",

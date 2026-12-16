@@ -244,7 +244,7 @@
           intentionsList: {
             short: "Intenzioni",
             title: "Scegli un'Intenzione",
-            body: "Usa questo elenco per passare tra le intenzioni di preghiera disponibili. L'elemento selezionato viene poi mostrato nella schermata Intenzione.",
+            body: "Usa questo elenco per passare tra le intenzioni di preghiera disponibili. L'elemento selezionato viene poi mostrato nella schermata Intenzione. Nel prossimo firmware, un separatore indica il numero di intenzioni a ogni giro. Non è selezionabile.",
           },
           statsDurations: {
             short: "Tempi",

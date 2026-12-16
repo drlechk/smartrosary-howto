@@ -264,7 +264,13 @@ test('callouts avoid the USB cable and approach the lower side key from outside 
 test('tutorials start with the Fatima wallpaper and share the case with the manual', () => {
   for (const name of ['010_onoff','011_charging','020_nav','030_praying']) {
     const page=readFileSync('dist/howto/'+name+'.html','utf8');
-    assert.match(page,name==='020_nav' ? /const wallpapers = \["fatima"/ : /backgroundControl.value = "fatima"/);
+    if(name==='030_praying'){
+      assert.match(page,/backgroundControl.value = presets\[step.mysterySet\]/);
+      assert.ok(page.includes('"jezus", "medjugorje"'));
+      assert.ok(page.includes('value="medjugorje"'));
+      continue;
+    }
+    assert.match(page,name==='020_nav'  ? /const wallpapers = \["fatima"/ : /backgroundControl.value = "fatima"/);
   }
   assert.match(readFileSync('dist/howto/guide.html','utf8'),/design\/device.css/);
   assert.match(readFileSync('dist/styles.css','utf8'),/design\/device.css/);

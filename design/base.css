@@ -753,3 +753,14 @@ html[data-shape=round][data-audio=false] .device--booting .screen__art {backgrou
   font-size:calc(var(--screen-size) * 12 / 240);
 }
 .sr-shell .rosary-mystery-title {top:calc(var(--screen-size) * 53 / 240)}
+
+#continue-lesson:not([hidden]) {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:40px; padding:8px 16px; border-radius:10px; text-align:center;
+  color:var(--sr-on); background:var(--sr-blue); font:700 14px/1.35 Manrope,sans-serif;
+  text-decoration:none; box-sizing:border-box;
+}
+#continue-lesson::after {content:"→"; margin-left:9px}
+#continue-lesson:hover {filter:brightness(.93)}
+.nav-card #continue-lesson {align-self:center; margin-top:12px}
+.howto-controls #howto-next[hidden], #continue-lesson[hidden] {display:none!important}

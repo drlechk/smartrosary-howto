@@ -244,7 +244,7 @@
           intentionsList: {
             short: "Intencje",
             title: "Wybór Intencji",
-            body: "Na tej liście przełączasz dostępne intencje modlitewne. Wybrana pozycja pojawia się potem na ekranie Intencji.",
+            body: "Na tej liście przełączasz dostępne intencje modlitewne. Wybrana pozycja pojawia się potem na ekranie Intencji. W kolejnej wersji separator pokazuje liczbę intencji przed każdym powtórzeniem listy. Nie można go wybrać.",
           },
           statsDurations: {
             short: "Czasy",

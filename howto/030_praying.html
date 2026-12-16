@@ -679,6 +679,7 @@
             <option value="fatima" selected>Fátima</option>
             <option value="guadalupe">Guadalupe</option>
             <option value="jezus">Jezus</option>
+            <option value="medjugorje">Medjugorje</option>
             <option value="pmkdus">PMKDUS</option>
           </select>
         </label>
@@ -1362,11 +1363,12 @@
           dispatch(bleControl, "change");
           document.querySelector(".bluetooth")?.classList.add("bluetooth--off");
           syncDeviceLanguage();
-          backgroundControl.value = "fatima";
+          const presets = ["fatima", "fatima", "guadalupe", "czestochowa", "medjugorje", "jezus", "medjugorje"];
+          backgroundControl.value = presets[step.mysterySet] ?? "fatima";
           backgroundOpacityControl.value = backgroundOpacityControl.defaultValue;
           dispatch(backgroundControl, "change");
           dispatch(backgroundOpacityControl, "input");
-          screenBg.style.backgroundImage = `url("../bg/${document.documentElement.dataset.wallpaperFolder}fatima.png")`;
+          screenBg.style.backgroundImage = `url("../bg/${document.documentElement.dataset.wallpaperFolder}${backgroundControl.value}.png")`;
           screenBg.style.opacity = String(Number(backgroundOpacityControl.value) / 100);
           ensureBeads(step.mysterySet === 6);
           mysteriesSelectionControl.value = String(step.mysterySet ?? 1);

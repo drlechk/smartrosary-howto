@@ -48,6 +48,12 @@ function setupNavigation() {
   compact.addEventListener('change',placeBook);
   function render() {
     const t=words(language(picker.value));
+    const onward = document.getElementById('continue-lesson') as HTMLAnchorElement | null;
+    const index = pages.findIndex(([file])=>file===current);
+    if (onward && index >= 0 && index < pages.length-1) {
+      onward.href = urlFor(pages[index+1]![0]);
+      onward.textContent = t((['continueCharge','continueNav','continuePrayer'] as const)[index]!);
+    }
     tabs.setAttribute('aria-label',t('learn'));
     select.setAttribute('aria-label',t('learn'));
     tabs.replaceChildren(quick);
@@ -122,7 +128,8 @@ function setupNavigation() {
     const direction=({ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'} as Record<string,string>)[e.key];
     if(!direction)return;
     const id=mobile?'nav-device-'+direction:direction==='left'?'howto-prev':direction==='right'?'howto-next':'';
-    const target=document.getElementById(id);
+    const button=document.getElementById(id);
+    const target=button?.hidden && id==='howto-next' ? document.getElementById('continue-lesson') : button;
     if(target && !target.hasAttribute('disabled') && !target.hidden){e.preventDefault();target.click();}
   });
 }

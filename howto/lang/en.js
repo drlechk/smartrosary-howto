@@ -244,7 +244,7 @@
           intentionsList: {
             short: "Intentions",
             title: "Choose an Intention",
-            body: "Use this list to switch between available prayer intentions. The selected item is then shown on the Intention screen.",
+            body: "Use this list to switch between available prayer intentions. The selected item is then shown on the Intention screen. In the next firmware the divider shows the number of intentions each time the list repeats. You can scroll past it.",
           },
           statsDurations: {
             short: "Times",

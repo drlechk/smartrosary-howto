@@ -1090,6 +1090,7 @@
             </svg>
           </nav>
         </div>
+        <a id="continue-lesson"></a>
       </article>
 
       <aside class="nav-panel" id="nav-panel" aria-label="">
@@ -1875,9 +1876,9 @@
           document.getElementById("nav-intentions-title").textContent = steps[4].short;
           document.getElementById("nav-intention-body").textContent = tutorial.intentionPlaceholder;
           document.getElementById("nav-intention-subtitle").textContent = tutorial.intentionSubtitle;
-          document.getElementById("nav-intentions-item1").textContent = tutorial.intentionItems[0];
-          document.getElementById("nav-intentions-item2").textContent = tutorial.intentionItems[1];
-          document.getElementById("nav-intentions-item3").textContent = tutorial.intentionItems[2];
+          document.getElementById("nav-intentions-item1").textContent = "- 1 " + getLangText("l003", "Intention") + " -";
+          document.getElementById("nav-intentions-item2").textContent = tutorial.intentionSubtitle;
+          document.getElementById("nav-intentions-item3").textContent = document.getElementById("nav-intentions-item1").textContent;
           document.getElementById("nav-settings-title").textContent = getLangText("l005", "Settings");
           document.getElementById("nav-settings-option-selected").textContent = getLangText("l006", "Start the rosary\nwith the selected Mystery");
           document.getElementById("nav-settings-option-last").textContent = getLangText("l007", "Start the rosary\nwith the last state");

@@ -244,7 +244,7 @@
           intentionsList: {
             short: "Intentiones",
             title: "Intentionem eligere",
-            body: "Haec index inter intentiones orationis praesto mutare sinit. Electa deinde in pagina Intentionis ostenditur.",
+            body: "Haec index inter intentiones orationis praesto mutare sinit. Electa deinde in pagina Intentionis ostenditur. In proxima versione linea numerum intentionum ante quemque circuitum indicat. Eligi non potest.",
           },
           statsDurations: {
             short: "Tempora",

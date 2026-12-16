@@ -966,6 +966,7 @@
         <div class="howto-controls">
           <button id="howto-prev" type="button"></button>
           <button id="howto-next" type="button"></button>
+          <a id="continue-lesson" hidden></a>
         </div>
       </aside>
     </main>
@@ -1141,7 +1142,13 @@
             total: steps.length,
           });
           prev.disabled = index === 0;
-          next.disabled = index === steps.length - 1;
+          const last = index === steps.length - 1;
+          const onward = document.getElementById("continue-lesson");
+          const focused = document.activeElement;
+          next.hidden = last;
+          onward.hidden = !last;
+          if (last && focused === next) onward.focus({preventScroll:true});
+          if (!last && focused === onward) next.focus({preventScroll:true});
           progress.forEach((item, progressIndex) => {
             if (progressIndex === index) {
               item.setAttribute("aria-current", "step");

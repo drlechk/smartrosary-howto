@@ -244,7 +244,7 @@
           intentionsList: {
             short: "Intentions",
             title: "Choisir une Intention",
-            body: "Cette liste permet de passer d’une intention de prière disponible à une autre. L’élément choisi s’affiche ensuite sur l’écran Intention.",
+            body: "Cette liste permet de passer d’une intention de prière disponible à une autre. L’élément choisi s’affiche ensuite sur l’écran Intention. Dans le prochain micrologiciel, un séparateur indique le nombre d’intentions à chaque tour. Il ne peut pas être sélectionné.",
           },
           statsDurations: {
             short: "Temps",

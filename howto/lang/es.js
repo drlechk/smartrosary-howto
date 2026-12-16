@@ -244,7 +244,7 @@
           intentionsList: {
             short: "Intenciones",
             title: "Elegir una Intención",
-            body: "Esta lista permite cambiar entre las intenciones de oración disponibles. La selección se muestra después en la pantalla de Intención.",
+            body: "Esta lista permite cambiar entre las intenciones de oración disponibles. La selección se muestra después en la pantalla de Intención. En el próximo firmware, un separador indica el número de intenciones en cada vuelta. No se puede seleccionar.",
           },
           statsDurations: {
             short: "Tiempos",
