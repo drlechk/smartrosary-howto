@@ -33,7 +33,7 @@ declare global {
 
 export { models };
 type Model = typeof models[number];
-type Item = Step & { image:string; link?:string; action?:{href:string; label:string} };
+type Item = Step & { image:string; battery?:{label:string;href:string}; link?:string; action?:{href:string; label:string} };
 export type Chapter = { id:Message; items:Item[] };
 const dashboard = 'https://drlechk.github.io/smartrosary-dashboard/';
 
@@ -106,7 +106,8 @@ export function chapters(model:Model, lang:Language):Chapter[] {
   const install=installation(lang,model.id,usbLabel);
   const setup=page('web-installer','installer','installHelp');
   setup.link+='?device='+model.id+'#installation';
-  setup.body=install.steps.map((step,i)=>(i+1)+'. '+step).join('\n\n')+'\n\n'+install.update;
+  if (install.battery) setup.battery=install.battery;
+  setup.body=install.steps.map((step,i)=>(i+(install.battery ? 2 : 1))+'. '+step).join('\n\n')+'\n\n'+install.update;
   setup.image=model.audio && model.shape==='round'?'install175':'web-installer';
   const voiceAction=install.voice ? {
     href:setup.link!.replace('#installation','#otaAudioBox'),label:install.voice.action
@@ -305,6 +306,13 @@ export function manual(root:HTMLElement) {
         };
         const description=el('div');
         description.append(el('h3',row.title));
+        if (row.battery) {
+          const video=el('a','1. '+row.battery.label+' ↗');
+          video.href=row.battery.href;
+          video.target='_blank';
+          video.rel='noopener noreferrer';
+          description.append(video);
+        }
         for(const paragraph of row.body.split('\n\n')) description.append(el('p',paragraph));
         if(row.link){
           const a=el('a',t('open')+' ↗');

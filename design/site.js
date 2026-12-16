@@ -905,14 +905,14 @@
       "Conversio automatica situm huius programmatis servat. Ut situm verticalem in transversum mutes vel contra, programma congruum institue."
     ],
     wall: [
-      "Swipe down from the rosary to cycle saved pictures. In the dashboard open Wallpapers, choose a file or preset, preview it and upload. If storage is full, remove an unused picture first.\n\nIn the wallpaper gallery, open Mysteries and choose a painted or graphic picture. Preview it, upload it and then assign the installed image in Settings under Prayer wallpapers if your firmware supports it.",
-      "Wische auf dem Rosenkranz nach unten, um gespeicherte Bilder durchzuschalten. \xD6ffne im Dashboard \u201EHintergrund\u201C, w\xE4hle eine Datei oder Vorlage, pr\xFCfe die Vorschau und lade das Bild hoch. Bei vollem Speicher l\xF6sche zuerst ein ungenutztes Bild.\n\n\xD6ffne in der Bildergalerie \u201EGeheimnisse\u201C und w\xE4hle ein malerisches oder grafisches Bild. Pr\xFCfe die Vorschau und lade es hoch. Unterst\xFCtzt deine Firmware die Zuordnung, w\xE4hle das installierte Bild unter Einstellungen \u2192 Gebetshintergr\xFCnde f\xFCr die gew\xFCnschte Gruppe aus.",
-      "Przesu\u0144 palcem w d\xF3\u0142 na r\xF3\u017Ca\u0144cu, aby zmieni\u0107 t\u0142o. W panelu wybierz tapet\u0119 z pliku lub wzoru, sprawd\u017A podgl\u0105d i wy\u015Blij. Je\u015Bli brakuje miejsca, usu\u0144 niepotrzebny obraz.\n\nW galerii tapet otw\xF3rz Tajemnice i wybierz obraz malarski lub graficzny. Sprawd\u017A podgl\u0105d i wy\u015Blij obraz. Je\u015Bli urz\u0105dzenie obs\u0142uguje przypisywanie obraz\xF3w, w ustawieniach otw\xF3rz Tapety modlitw i przypisz tapet\u0119 do grupy.",
-      "Glissez vers le bas sur le rosaire pour changer le fond. Dans le tableau de bord, choisissez un fichier ou un mod\xE8le, v\xE9rifiez l\u2019aper\xE7u et envoyez-le. Si la m\xE9moire est pleine, retirez une image inutilis\xE9e.\n\nDans la galerie de fonds, ouvrez Myst\xE8res. Choisissez une peinture ou une illustration, v\xE9rifiez l\u2019aper\xE7u et envoyez-la. Si le micrologiciel le permet, associez-la au groupe dans les r\xE9glages des fonds de pri\xE8re.",
-      "Desliza hacia abajo en el rosario para cambiar el fondo. Elige un archivo o plantilla en el panel, revisa y sube. Si no queda espacio, borra una imagen que no uses.\n\nEn la galer\xEDa de fondos, abre Misterios. Elige un estilo, revisa la vista previa y sube la imagen. Si el dispositivo lo permite, as\xEDgnala al grupo en Ajustes de fondos de oraci\xF3n.",
-      "Deslize para baixo no ros\xE1rio para trocar o fundo. No painel escolha ficheiro ou modelo, confirme a pr\xE9-visualiza\xE7\xE3o e envie. Se faltar espa\xE7o, apague uma imagem sem uso.\n\nNa galeria de fundos, abra Mist\xE9rios. Escolha um estilo, verifique a pr\xE9-visualiza\xE7\xE3o e envie a imagem. Se o dispositivo permitir, associe a imagem ao grupo nas defini\xE7\xF5es de fundos de ora\xE7\xE3o.",
-      "Scorri in basso sul rosario per cambiare sfondo. Nel pannello scegli un file o modello, verifica l\u2019anteprima e caricalo. Se manca spazio elimina un\u2019immagine inutilizzata.\n\nNella galleria sfondi apri Misteri. Scegli lo stile, controlla l\u2019anteprima e carica l\u2019immagine. Se il dispositivo lo consente, assegnala al gruppo nelle impostazioni degli sfondi di preghiera.",
-      "In pagina Rosarii deorsum trahe ut imagines mutes. In tabula aperi Fundum, elige fasciculum aut exemplum, inspice et mitte. Si memoria plena est, dele prius imaginem supervacuam.\n\nIn imaginibus elige Mysteria. Imaginem inspice et mitte. Si instrumentum permittit, imaginem mysteriis in optionibus attribue."
+      "Swipe down from the rosary to cycle saved pictures. In the dashboard open Wallpapers, choose a file or preset, preview it and upload. If storage is full, remove an unused picture first.\n\nIn the wallpaper gallery, open Saints or Mysteries and choose a painted or graphic picture. Preview it, upload it and then assign the installed image in Settings under Prayer wallpapers if your firmware supports it.",
+      "Wische auf dem Rosenkranz nach unten, um gespeicherte Bilder durchzuschalten. \xD6ffne im Dashboard \u201EHintergrund\u201C, w\xE4hle eine Datei oder Vorlage, pr\xFCfe die Vorschau und lade das Bild hoch. Bei vollem Speicher l\xF6sche zuerst ein ungenutztes Bild.\n\n\xD6ffne in der Bildergalerie \u201EHeilige\u201C oder \u201EGeheimnisse\u201C und w\xE4hle ein malerisches oder grafisches Bild. Pr\xFCfe die Vorschau und lade es hoch. Unterst\xFCtzt deine Firmware die Zuordnung, w\xE4hle das installierte Bild unter Einstellungen \u2192 Gebetshintergr\xFCnde f\xFCr die gew\xFCnschte Gruppe aus.",
+      "Przesu\u0144 palcem w d\xF3\u0142 na r\xF3\u017Ca\u0144cu, aby zmieni\u0107 t\u0142o. W panelu wybierz tapet\u0119 z pliku lub wzoru, sprawd\u017A podgl\u0105d i wy\u015Blij. Je\u015Bli brakuje miejsca, usu\u0144 niepotrzebny obraz.\n\nW galerii tapet otw\xF3rz \u015Awi\u0119ci lub Tajemnice i wybierz obraz malarski lub graficzny. Sprawd\u017A podgl\u0105d i wy\u015Blij obraz. Je\u015Bli urz\u0105dzenie obs\u0142uguje przypisywanie obraz\xF3w, w ustawieniach otw\xF3rz Tapety modlitw i przypisz tapet\u0119 do grupy.",
+      "Glissez vers le bas sur le rosaire pour changer le fond. Dans le tableau de bord, choisissez un fichier ou un mod\xE8le, v\xE9rifiez l\u2019aper\xE7u et envoyez-le. Si la m\xE9moire est pleine, retirez une image inutilis\xE9e.\n\nDans la galerie de fonds, ouvrez Saints ou Myst\xE8res. Choisissez une peinture ou une illustration, v\xE9rifiez l\u2019aper\xE7u et envoyez-la. Si le micrologiciel le permet, associez-la au groupe dans les r\xE9glages des fonds de pri\xE8re.",
+      "Desliza hacia abajo en el rosario para cambiar el fondo. Elige un archivo o plantilla en el panel, revisa y sube. Si no queda espacio, borra una imagen que no uses.\n\nEn la galer\xEDa de fondos, abre Santos o Misterios. Elige un estilo, revisa la vista previa y sube la imagen. Si el dispositivo lo permite, as\xEDgnala al grupo en Ajustes de fondos de oraci\xF3n.",
+      "Deslize para baixo no ros\xE1rio para trocar o fundo. No painel escolha ficheiro ou modelo, confirme a pr\xE9-visualiza\xE7\xE3o e envie. Se faltar espa\xE7o, apague uma imagem sem uso.\n\nNa galeria de fundos, abra Santos ou Mist\xE9rios. Escolha um estilo, verifique a pr\xE9-visualiza\xE7\xE3o e envie a imagem. Se o dispositivo permitir, associe a imagem ao grupo nas defini\xE7\xF5es de fundos de ora\xE7\xE3o.",
+      "Scorri in basso sul rosario per cambiare sfondo. Nel pannello scegli un file o modello, verifica l\u2019anteprima e caricalo. Se manca spazio elimina un\u2019immagine inutilizzata.\n\nNella galleria sfondi apri Santi o Misteri. Scegli lo stile, controlla l\u2019anteprima e carica l\u2019immagine. Se il dispositivo lo consente, assegnala al gruppo nelle impostazioni degli sfondi di preghiera.",
+      "In pagina Rosarii deorsum trahe ut imagines mutes. In tabula aperi Fundum, elige fasciculum aut exemplum, inspice et mitte. Si memoria plena est, dele prius imaginem supervacuam.\n\nIn imaginibus elige Sanctos vel Mysteria. Imaginem inspice et mitte. Si instrumentum permittit, imaginem mysteriis in optionibus attribue."
     ],
     wallFiles: [
       "The list shows the wallpapers installed on the connected rosary. From left to right, the file actions download the picture for preview, show it on the rosary, delete it or rename it. The last picture cannot be deleted.",
@@ -1035,14 +1035,14 @@
       "Navigatra mobilia"
     ],
     browserHelp: [
-      "If the browser cannot connect using Web Bluetooth, tap Open in Chrome on Android or Open in Bluefy on iPhone or iPad. You decide whether to switch. Use the store link to install the browser or copy the link and open it in a compatible browser.",
-      "Fehlt Web Bluetooth, tippe auf Android auf \u201EIn Chrome \xF6ffnen\u201C, auf dem iPhone oder iPad auf \u201EIn Bluefy \xF6ffnen\u201C. Erst dann \xF6ffnet sich der andere Browser. \xDCber den Store-Link kannst du ihn installieren. Ohne passenden Store oder bei blockiertem Wechsel kopierst du den Link und \xF6ffnest ihn in einem kompatiblen Browser.",
-      "Je\u015Bli brakuje Web Bluetooth, wybierz Chrome na Androidzie lub Bluefy na iPhonie i iPadzie. Zmiana nast\u0105pi dopiero po dotkni\u0119ciu przycisku. Zainstaluj przegl\u0105dark\u0119 przez link do sklepu lub skopiuj link i otw\xF3rz go w zgodnej przegl\u0105darce.",
-      "Si Web Bluetooth est indisponible, choisissez Chrome sur Android ou Bluefy sur iPhone et iPad. Le changement n\xE9cessite votre accord. Utilisez le lien vers la boutique pour installer le navigateur ou copiez le lien du tableau de bord dans un navigateur compatible.",
-      "Si falta Web Bluetooth, toca Abrir en Chrome en Android o Abrir en Bluefy en iPhone o iPad. T\xFA decides si cambias. Usa el enlace a la tienda para instalar el navegador o copia el enlace del panel y \xE1brelo en un navegador compatible.",
-      "Se o Web Bluetooth n\xE3o estiver dispon\xEDvel, abra o Chrome no Android ou o Bluefy no iPhone ou iPad. A mudan\xE7a requer um toque. Use a liga\xE7\xE3o da loja para instalar o navegador ou copie a liga\xE7\xE3o e abra-a num navegador compat\xEDvel.",
-      "Se Web Bluetooth non \xE8 disponibile, scegli Chrome su Android o Bluefy su iPhone e iPad. Il cambio avviene solo dopo il tuo tocco. Usa il link allo store per installare il browser oppure copia il link e aprilo in un browser compatibile.",
-      "Si Web Bluetooth deest, elige Chrome in Android aut Bluefy in iPhone vel iPad. Navigatrum mutatur tantum si consentis. Utere nexu tabernae aut nexum tabulae exscribe et in navigatro idoneo aperi."
+      "Samsung Internet also offers Chrome if pairing fails even when Connect is available. If the browser cannot connect using Web Bluetooth, tap Open in Chrome on Android or Open in Bluefy on iPhone or iPad. You decide whether to switch. Use the store link to install the browser or copy the link and open it in a compatible browser.",
+      "In Samsung Internet kannst du auch dann zu Chrome wechseln, wenn \u201EVerbinden\u201C angezeigt wird und die Kopplung scheitert. Fehlt Web Bluetooth, tippe auf Android auf \u201EIn Chrome \xF6ffnen\u201C, auf dem iPhone oder iPad auf \u201EIn Bluefy \xF6ffnen\u201C. Erst dann \xF6ffnet sich der andere Browser. \xDCber den Store-Link kannst du ihn installieren. Ohne passenden Store oder bei blockiertem Wechsel kopierst du den Link und \xF6ffnest ihn in einem kompatiblen Browser.",
+      "W Samsung Internet mo\u017Cesz przej\u015B\u0107 do Chrome tak\u017Ce wtedy, gdy przycisk po\u0142\u0105czenia jest widoczny, ale parowanie si\u0119 nie udaje. Je\u015Bli brakuje Web Bluetooth, wybierz Chrome na Androidzie lub Bluefy na iPhonie i iPadzie. Zmiana nast\u0105pi dopiero po dotkni\u0119ciu przycisku. Zainstaluj przegl\u0105dark\u0119 przez link do sklepu lub skopiuj link i otw\xF3rz go w zgodnej przegl\u0105darce.",
+      "Avec Samsung Internet, vous pouvez passer \xE0 Chrome m\xEAme si le bouton de connexion appara\xEEt et que le jumelage \xE9choue. Si Web Bluetooth est indisponible, choisissez Chrome sur Android ou Bluefy sur iPhone et iPad. Le changement n\xE9cessite votre accord. Utilisez le lien vers la boutique pour installer le navigateur ou copiez le lien du tableau de bord dans un navigateur compatible.",
+      "En Samsung Internet puedes abrir Chrome aunque veas el bot\xF3n de conexi\xF3n y falle el emparejamiento. Si falta Web Bluetooth, toca Abrir en Chrome en Android o Abrir en Bluefy en iPhone o iPad. T\xFA decides si cambias. Usa el enlace a la tienda para instalar el navegador o copia el enlace del panel y \xE1brelo en un navegador compatible.",
+      "No Samsung Internet podes abrir o Chrome mesmo quando o bot\xE3o de liga\xE7\xE3o aparece e o emparelhamento falha. Se o Web Bluetooth n\xE3o estiver dispon\xEDvel, abra o Chrome no Android ou o Bluefy no iPhone ou iPad. A mudan\xE7a requer um toque. Use a liga\xE7\xE3o da loja para instalar o navegador ou copie a liga\xE7\xE3o e abra-a num navegador compat\xEDvel.",
+      "Con Samsung Internet puoi passare a Chrome anche se il pulsante di connessione \xE8 visibile ma l\u2019abbinamento non riesce. Se Web Bluetooth non \xE8 disponibile, scegli Chrome su Android o Bluefy su iPhone e iPad. Il cambio avviene solo dopo il tuo tocco. Usa il link allo store per installare il browser oppure copia il link e aprilo in un browser compatibile.",
+      "In Samsung Internet, si coniunctio deficit, Chrome eligere potes etiam cum bulla coniungendi apparet. Si Web Bluetooth deest, elige Chrome in Android aut Bluefy in iPhone vel iPad. Navigatrum mutatur tantum si consentis. Utere nexu tabernae aut nexum tabulae exscribe et in navigatro idoneo aperi."
     ],
     startDashboardHelp: [
       "Turn on your rosary and use a browser with Web Bluetooth. On the screen with the Marian emblem, select Connect. Choose the name shown in the device information.",
@@ -1557,14 +1557,14 @@
       ["Device Settings", "Rosarium coniunge. Elige utrum orationem pergas an a mysterio definito incipias. Effectum inspice.\n\nLucem imaginis et lucem totius scrinii separatim tempera. Tempus ante exstinctionem elige. Deorsum trahe ut valores relegas."]
     ],
     "wallpaper": [
-      ["Wallpaper", "In the wallpaper gallery, open Mysteries and choose a painted or graphic picture. Preview it, upload it and then assign the installed image in Settings under Prayer wallpapers if your firmware supports it.\n\nChoose a preset or open a photo from the camera or gallery. Drag and pinch to fit the preview. Check the orientation and upload while connected.\n\nWait for confirmation, then tap the filename to show it. If storage is full, remove a picture you no longer need before retrying.\n\nInstall complete wallpaper sets by USB only. This replaces all wallpapers, including personal pictures."],
-      ["Hintergrundbild", "\xD6ffne in der Bildergalerie \u201EGeheimnisse\u201C und w\xE4hle ein malerisches oder grafisches Bild. Pr\xFCfe die Vorschau und lade es hoch. Unterst\xFCtzt deine Firmware die Zuordnung, w\xE4hle das installierte Bild unter Einstellungen \u2192 Gebetshintergr\xFCnde f\xFCr die gew\xFCnschte Gruppe aus.\n\nW\xE4hle eine Vorlage oder ein Foto aus Kamera oder Galerie. Verschiebe das Bild und passe den Ausschnitt mit zwei Fingern an. Pr\xFCfe die Ausrichtung in der Vorschau und lade das Bild bei bestehender Verbindung hoch.\n\nWarte auf die Best\xE4tigung und tippe in der Liste auf den Dateinamen, um das Bild anzuzeigen. Ist der Speicher voll, l\xF6sche zuerst ein Bild, das du nicht mehr brauchst.\n\nGanze Hintergrundpakete installierst du nur per USB. Dabei werden alle Hintergrundbilder ersetzt, auch eigene."],
-      ["Tapeta", "W galerii tapet otw\xF3rz Tajemnice i wybierz obraz malarski lub graficzny. Sprawd\u017A podgl\u0105d i wy\u015Blij obraz. Je\u015Bli urz\u0105dzenie obs\u0142uguje przypisywanie obraz\xF3w, w ustawieniach otw\xF3rz Tapety modlitw i przypisz tapet\u0119 do grupy.\n\nWybierz wz\xF3r lub zdj\u0119cie z aparatu albo galerii. Przesu\u0144 i powi\u0119ksz zdj\u0119cie dwoma palcami. Sprawd\u017A orientacj\u0119 i wy\u015Blij obraz.\n\nPoczekaj na potwierdzenie i dotknij nazwy pliku, aby go wy\u015Bwietli\u0107. Je\u015Bli brakuje miejsca, usu\u0144 niepotrzebny obraz.\n\nCa\u0142e pakiety tapet instaluj tylko przez USB. Zast\u0105pi to wszystkie tapety, r\xF3wnie\u017C w\u0142asne."],
-      ["Fond d\u2019\xE9cran", "Dans la galerie de fonds, ouvrez Myst\xE8res. Choisissez une peinture ou une illustration, v\xE9rifiez l\u2019aper\xE7u et envoyez-la. Si le micrologiciel le permet, associez-la au groupe dans les r\xE9glages des fonds de pri\xE8re.\n\nChoisissez un mod\xE8le ou une photo de la galerie ou de l\u2019appareil photo. D\xE9placez-la et pincez pour cadrer. V\xE9rifiez l\u2019orientation et envoyez l\u2019image.\n\nAttendez la confirmation puis touchez le nom du fichier pour l\u2019afficher. Si la m\xE9moire est pleine, supprimez une image inutile.\n\nLes packs complets s\u2019installent uniquement par USB. Toutes les images de fond sont remplac\xE9es, y compris les images personnelles."],
-      ["Fondo de pantalla", "En la galer\xEDa de fondos, abre Misterios. Elige un estilo, revisa la vista previa y sube la imagen. Si el dispositivo lo permite, as\xEDgnala al grupo en Ajustes de fondos de oraci\xF3n.\n\nElige un dise\xF1o o una foto de la c\xE1mara o galer\xEDa. Arrastra y ajusta el encuadre con dos dedos. Revisa la orientaci\xF3n y env\xEDa la imagen.\n\nEspera la confirmaci\xF3n y toca el nombre del archivo para mostrarlo. Si falta espacio, elimina una imagen que ya no uses.\n\nLos paquetes completos se instalan solo por USB. Se sustituyen todos los fondos, tambi\xE9n los personales."],
-      ["Papel de parede", "Na galeria de fundos, abra Mist\xE9rios. Escolha um estilo, verifique a pr\xE9-visualiza\xE7\xE3o e envie a imagem. Se o dispositivo permitir, associe a imagem ao grupo nas defini\xE7\xF5es de fundos de ora\xE7\xE3o.\n\nEscolha um modelo ou uma fotografia da c\xE2mara ou da galeria. Arraste e ajuste o enquadramento com dois dedos. Confira a orienta\xE7\xE3o e envie a imagem.\n\nAguarde a confirma\xE7\xE3o e toque no nome do ficheiro para o mostrar. Se faltar espa\xE7o, elimine uma imagem desnecess\xE1ria.\n\nOs pacotes completos instalam-se apenas por USB. Todos os fundos s\xE3o substitu\xEDdos, incluindo os pessoais."],
-      ["Sfondo", "Nella galleria sfondi apri Misteri. Scegli lo stile, controlla l\u2019anteprima e carica l\u2019immagine. Se il dispositivo lo consente, assegnala al gruppo nelle impostazioni degli sfondi di preghiera.\n\nScegli un modello o una foto dalla fotocamera o dalla galleria. Spostala e regola l\u2019inquadratura con due dita. Verifica l\u2019orientamento e invia l\u2019immagine.\n\nAttendi la conferma e tocca il nome del file per visualizzarlo. Se manca spazio elimina un\u2019immagine che non usi pi\xF9.\n\nI pacchetti completi si installano solo tramite USB. Tutti gli sfondi vengono sostituiti, anche quelli personali."],
-      ["Wallpaper", "In imaginibus elige Mysteria. Imaginem inspice et mitte. Si instrumentum permittit, imaginem mysteriis in optionibus attribue.\n\nElige imaginem paratam aut photographiam. Move eam et duobus digitis magnitudinem apta. Situm inspice et imaginem mitte.\n\nExspecta confirmationem, deinde nomen tange ut imago appareat. Si memoria plena est, imaginem supervacuam dele.\n\nFasciculi integri imaginum per USB tantum instituuntur. Omnes imagines, etiam propriae, substituuntur."]
+      ["Wallpaper", "In the wallpaper gallery, open Saints or Mysteries and choose a painted or graphic picture. Preview it, upload it and then assign the installed image in Settings under Prayer wallpapers if your firmware supports it.\n\nChoose a preset or open a photo from the camera or gallery. Drag and pinch to fit the preview. Check the orientation and upload while connected.\n\nWait for confirmation, then tap the filename to show it. If storage is full, remove a picture you no longer need before retrying.\n\nInstall complete wallpaper sets by USB only. This replaces all wallpapers, including personal pictures."],
+      ["Hintergrundbild", "\xD6ffne in der Bildergalerie \u201EHeilige\u201C oder \u201EGeheimnisse\u201C und w\xE4hle ein malerisches oder grafisches Bild. Pr\xFCfe die Vorschau und lade es hoch. Unterst\xFCtzt deine Firmware die Zuordnung, w\xE4hle das installierte Bild unter Einstellungen \u2192 Gebetshintergr\xFCnde f\xFCr die gew\xFCnschte Gruppe aus.\n\nW\xE4hle eine Vorlage oder ein Foto aus Kamera oder Galerie. Verschiebe das Bild und passe den Ausschnitt mit zwei Fingern an. Pr\xFCfe die Ausrichtung in der Vorschau und lade das Bild bei bestehender Verbindung hoch.\n\nWarte auf die Best\xE4tigung und tippe in der Liste auf den Dateinamen, um das Bild anzuzeigen. Ist der Speicher voll, l\xF6sche zuerst ein Bild, das du nicht mehr brauchst.\n\nGanze Hintergrundpakete installierst du nur per USB. Dabei werden alle Hintergrundbilder ersetzt, auch eigene."],
+      ["Tapeta", "W galerii tapet otw\xF3rz \u015Awi\u0119ci lub Tajemnice i wybierz obraz malarski lub graficzny. Sprawd\u017A podgl\u0105d i wy\u015Blij obraz. Je\u015Bli urz\u0105dzenie obs\u0142uguje przypisywanie obraz\xF3w, w ustawieniach otw\xF3rz Tapety modlitw i przypisz tapet\u0119 do grupy.\n\nWybierz wz\xF3r lub zdj\u0119cie z aparatu albo galerii. Przesu\u0144 i powi\u0119ksz zdj\u0119cie dwoma palcami. Sprawd\u017A orientacj\u0119 i wy\u015Blij obraz.\n\nPoczekaj na potwierdzenie i dotknij nazwy pliku, aby go wy\u015Bwietli\u0107. Je\u015Bli brakuje miejsca, usu\u0144 niepotrzebny obraz.\n\nCa\u0142e pakiety tapet instaluj tylko przez USB. Zast\u0105pi to wszystkie tapety, r\xF3wnie\u017C w\u0142asne."],
+      ["Fond d\u2019\xE9cran", "Dans la galerie de fonds, ouvrez Saints ou Myst\xE8res. Choisissez une peinture ou une illustration, v\xE9rifiez l\u2019aper\xE7u et envoyez-la. Si le micrologiciel le permet, associez-la au groupe dans les r\xE9glages des fonds de pri\xE8re.\n\nChoisissez un mod\xE8le ou une photo de la galerie ou de l\u2019appareil photo. D\xE9placez-la et pincez pour cadrer. V\xE9rifiez l\u2019orientation et envoyez l\u2019image.\n\nAttendez la confirmation puis touchez le nom du fichier pour l\u2019afficher. Si la m\xE9moire est pleine, supprimez une image inutile.\n\nLes packs complets s\u2019installent uniquement par USB. Toutes les images de fond sont remplac\xE9es, y compris les images personnelles."],
+      ["Fondo de pantalla", "En la galer\xEDa de fondos, abre Santos o Misterios. Elige un estilo, revisa la vista previa y sube la imagen. Si el dispositivo lo permite, as\xEDgnala al grupo en Ajustes de fondos de oraci\xF3n.\n\nElige un dise\xF1o o una foto de la c\xE1mara o galer\xEDa. Arrastra y ajusta el encuadre con dos dedos. Revisa la orientaci\xF3n y env\xEDa la imagen.\n\nEspera la confirmaci\xF3n y toca el nombre del archivo para mostrarlo. Si falta espacio, elimina una imagen que ya no uses.\n\nLos paquetes completos se instalan solo por USB. Se sustituyen todos los fondos, tambi\xE9n los personales."],
+      ["Papel de parede", "Na galeria de fundos, abra Santos ou Mist\xE9rios. Escolha um estilo, verifique a pr\xE9-visualiza\xE7\xE3o e envie a imagem. Se o dispositivo permitir, associe a imagem ao grupo nas defini\xE7\xF5es de fundos de ora\xE7\xE3o.\n\nEscolha um modelo ou uma fotografia da c\xE2mara ou da galeria. Arraste e ajuste o enquadramento com dois dedos. Confira a orienta\xE7\xE3o e envie a imagem.\n\nAguarde a confirma\xE7\xE3o e toque no nome do ficheiro para o mostrar. Se faltar espa\xE7o, elimine uma imagem desnecess\xE1ria.\n\nOs pacotes completos instalam-se apenas por USB. Todos os fundos s\xE3o substitu\xEDdos, incluindo os pessoais."],
+      ["Sfondo", "Nella galleria sfondi apri Santi o Misteri. Scegli lo stile, controlla l\u2019anteprima e carica l\u2019immagine. Se il dispositivo lo consente, assegnala al gruppo nelle impostazioni degli sfondi di preghiera.\n\nScegli un modello o una foto dalla fotocamera o dalla galleria. Spostala e regola l\u2019inquadratura con due dita. Verifica l\u2019orientamento e invia l\u2019immagine.\n\nAttendi la conferma e tocca il nome del file per visualizzarlo. Se manca spazio elimina un\u2019immagine che non usi pi\xF9.\n\nI pacchetti completi si installano solo tramite USB. Tutti gli sfondi vengono sostituiti, anche quelli personali."],
+      ["Wallpaper", "In imaginibus elige Sanctos vel Mysteria. Imaginem inspice et mitte. Si instrumentum permittit, imaginem mysteriis in optionibus attribue.\n\nElige imaginem paratam aut photographiam. Move eam et duobus digitis magnitudinem apta. Situm inspice et imaginem mitte.\n\nExspecta confirmationem, deinde nomen tange ut imago appareat. Si memoria plena est, imaginem supervacuam dele.\n\nFasciculi integri imaginum per USB tantum instituuntur. Omnes imagines, etiam propriae, substituuntur."]
     ],
     "history": [
       ["History", "Pull down to sync, then choose day, week, month or year. Move between periods with the arrows. For a weekly view compare the seven bars with the legend. Colours identify prayers and hatching marks intentions.\n\nIf the chart is empty, check the selected rosary, last entry date and period. Go back one week to find earlier records."],
@@ -1653,6 +1653,7 @@
   // src/installation.ts
   var instructions = {
     "en": {
+      "battery": "Install the battery \xB7 Waveshare video",
       "title": "Installation guide",
       "prepare": "Back up your history and settings before reinstalling. On a computer open the installer in Chrome or Edge, select USB and connect the board with a USB data cable. Close other serial tools.",
       "select": "Check the model printed on the board. Under Hardware select",
@@ -1669,6 +1670,7 @@
       "update": "Bluetooth is for an existing installation. Select the desired update, choose the correct Smart Rosary and approve access on its display. Install complete wallpaper sets by USB only. This replaces all wallpapers, including personal pictures. For individual pictures such as PMK D\xFCsseldorf, use Bluetooth in the dashboard or the Smart Rosary app."
     },
     "de": {
+      "battery": "Akku einbauen \xB7 Waveshare-Video",
       "title": "Installationsanleitung",
       "prepare": "Sichere vor einer Neuinstallation Verlauf und Einstellungen. \xD6ffne den Installer am Computer in Chrome oder Edge. W\xE4hle USB, verbinde das Ger\xE4t mit einem USB-Datenkabel und schlie\xDFe andere Programme, die den Anschluss verwenden.",
       "select": "Pr\xFCfe die Modellbezeichnung auf der Platine. W\xE4hle unter Hardware",
@@ -1685,6 +1687,7 @@
       "update": "Bluetooth ist f\xFCr bereits installierte Ger\xE4te gedacht. W\xE4hle das gew\xFCnschte Update, dann den passenden Smart Rosary und best\xE4tige den Zugriff auf seinem Display. Ganze Hintergrundpakete installierst du nur per USB. Dabei werden alle Hintergrundbilder ersetzt, auch eigene. Einzelne Bilder wie PMK D\xFCsseldorf \xFCbertr\xE4gst du per Bluetooth mit dem Dashboard oder der Smart Rosary App."
     },
     "pl": {
+      "battery": "Monta\u017C akumulatora \xB7 Film Waveshare",
       "title": "Instrukcja instalacji",
       "prepare": "Przed ponown\u0105 instalacj\u0105 zapisz kopi\u0119 historii i ustawie\u0144. Na komputerze otw\xF3rz instalator w Chrome lub Edge. Wybierz USB, pod\u0142\u0105cz urz\u0105dzenie kablem USB do transmisji danych i zamknij inne programy korzystaj\u0105ce z portu.",
       "select": "Sprawd\u017A model na p\u0142ytce. W polu sprz\u0119tu wybierz",
@@ -1701,6 +1704,7 @@
       "update": "Bluetooth s\u0142u\u017Cy do aktualizacji po instalacji. Wybierz aktualizacj\u0119 i w\u0142a\u015Bciwy Smart Rosary, a nast\u0119pnie zezw\xF3l na dost\u0119p na ekranie urz\u0105dzenia. Ca\u0142e pakiety tapet instaluj tylko przez USB. Zast\u0105pi to wszystkie tapety, r\xF3wnie\u017C w\u0142asne. Pojedyncze tapety, np. PMK D\xFCsseldorf, prze\u015Blij przez Bluetooth w panelu lub aplikacji Smart Rosary."
     },
     "fr": {
+      "battery": "Installer la batterie \xB7 Vid\xE9o Waveshare",
       "title": "Guide d\u2019installation",
       "prepare": "Sauvegardez l\u2019historique et les r\xE9glages avant toute r\xE9installation. Sur ordinateur, ouvrez l\u2019installateur dans Chrome ou Edge, choisissez USB et branchez un c\xE2ble USB de donn\xE9es. Fermez les logiciels qui utilisent ce port.",
       "select": "V\xE9rifiez la r\xE9f\xE9rence sur la carte. Dans la liste du mat\xE9riel, choisissez",
@@ -1717,6 +1721,7 @@
       "update": "Bluetooth sert aux mises \xE0 jour apr\xE8s installation. Choisissez la mise \xE0 jour et le bon Smart Rosary, puis autorisez l\u2019acc\xE8s sur son \xE9cran. Les packs complets s\u2019installent uniquement par USB. Toutes les images de fond sont remplac\xE9es, y compris les images personnelles. Pour une seule image comme PMK D\xFCsseldorf, utilisez le Bluetooth depuis le tableau de bord ou l\u2019application Smart Rosary."
     },
     "es": {
+      "battery": "Instalar la bater\xEDa \xB7 V\xEDdeo de Waveshare",
       "title": "Gu\xEDa de instalaci\xF3n",
       "prepare": "Guarda una copia del historial y los ajustes antes de reinstalar. Abre el instalador en Chrome o Edge en el ordenador, elige USB y conecta un cable USB de datos. Cierra otros programas que usen el puerto.",
       "select": "Comprueba el modelo de la placa. En la lista de hardware elige",
@@ -1733,6 +1738,7 @@
       "update": "Bluetooth permite actualizar un dispositivo ya instalado. Elige la actualizaci\xF3n y el Smart Rosary correcto y autoriza el acceso en la pantalla. Los paquetes completos se instalan solo por USB. Se sustituyen todos los fondos, tambi\xE9n los personales. Env\xEDa im\xE1genes individuales como PMK D\xFCsseldorf por Bluetooth desde el panel o la aplicaci\xF3n Smart Rosary."
     },
     "pt": {
+      "battery": "Instalar a bateria \xB7 V\xEDdeo da Waveshare",
       "title": "Guia de instala\xE7\xE3o",
       "prepare": "Guarde uma c\xF3pia do hist\xF3rico e das defini\xE7\xF5es antes de reinstalar. No computador abra o instalador no Chrome ou Edge, escolha USB e ligue um cabo USB de dados. Feche os programas que utilizam a porta.",
       "select": "Confirme o modelo na placa. Na lista de hardware escolha",
@@ -1749,6 +1755,7 @@
       "update": "O Bluetooth permite atualizar um dispositivo j\xE1 instalado. Selecione a atualiza\xE7\xE3o e o Smart Rosary correto e autorize o acesso no ecr\xE3. Os pacotes completos instalam-se apenas por USB. Todos os fundos s\xE3o substitu\xEDdos, incluindo os pessoais. Transfira imagens individuais como PMK D\xFCsseldorf por Bluetooth no painel ou na aplica\xE7\xE3o Smart Rosary."
     },
     "it": {
+      "battery": "Montaggio della batteria \xB7 Video Waveshare",
       "title": "Guida all\u2019installazione",
       "prepare": "Prima di reinstallare salva cronologia e impostazioni. Sul computer apri il programma in Chrome o Edge, scegli USB e collega un cavo USB dati. Chiudi gli altri programmi che usano la porta.",
       "select": "Controlla il modello sulla scheda. Nell\u2019elenco dell\u2019hardware scegli",
@@ -1765,6 +1772,7 @@
       "update": "Bluetooth serve per aggiornare un dispositivo gi\xE0 configurato. Scegli l\u2019aggiornamento e lo Smart Rosary corretto, poi autorizza l\u2019accesso sullo schermo. I pacchetti completi si installano solo tramite USB. Tutti gli sfondi vengono sostituiti, anche quelli personali. Invia singole immagini come PMK D\xFCsseldorf tramite Bluetooth dalla dashboard o dall\u2019app Smart Rosary."
     },
     "la": {
+      "battery": "Accumulatorem inserere \xB7 Pellicula Waveshare",
       "title": "Ratio instituendi",
       "prepare": "Ante restitutionem historiam et optiones serva. In computatro aperi Chrome vel Edge, elige USB et instrumento funem USB ad data transferenda iunge. Claude alia programmata quae eodem portu utuntur.",
       "select": "Examina exemplar in tabula. In indice instrumentorum elige",
@@ -1787,6 +1795,7 @@
     const audio = id !== "esp32-c3-01";
     return {
       title: t.title,
+      battery: rectangular ? { label: t.battery, href: "https://www.youtube.com/watch?v=QyjqcGFo9sU" } : null,
       voice: audio ? { example: t.example, update: t.voiceUpdate, action: t.voiceAction } : null,
       steps: [
         t.prepare,
@@ -1888,7 +1897,8 @@
     const install = installation(lang, model.id, usbLabel);
     const setup = page("web-installer", "installer", "installHelp");
     setup.link += "?device=" + model.id + "#installation";
-    setup.body = install.steps.map((step, i) => i + 1 + ". " + step).join("\n\n") + "\n\n" + install.update;
+    if (install.battery) setup.battery = install.battery;
+    setup.body = install.steps.map((step, i) => i + (install.battery ? 2 : 1) + ". " + step).join("\n\n") + "\n\n" + install.update;
     setup.image = model.audio && model.shape === "round" ? "install175" : "web-installer";
     const voiceAction = install.voice ? {
       href: setup.link.replace("#installation", "#otaAudioBox"),
@@ -2122,6 +2132,13 @@
           };
           const description = el("div");
           description.append(el("h3", row.title));
+          if (row.battery) {
+            const video = el("a", "1. " + row.battery.label + " \u2197");
+            video.href = row.battery.href;
+            video.target = "_blank";
+            video.rel = "noopener noreferrer";
+            description.append(video);
+          }
           for (const paragraph of row.body.split("\n\n")) description.append(el("p", paragraph));
           if (row.link) {
             const a = el("a", t("open") + " \u2197");

@@ -122,6 +122,8 @@ test('all supported models have translated steps and screenshots', async () => {
       assert.ok(setup.link.includes('device='+model.id+'#installation'));
       assert.equal(setup.body.includes('OmniVoice'),model.audio);
       assert.equal(!!setup.action,model.audio);
+      assert.equal(!!setup.battery,model.shape!=='round');
+      if(setup.battery) assert.match(setup.battery.href,/QyjqcGFo9sU$/);
       if(model.audio){
         const voice=chapters.find(c=>c.id==='voice').items[0];
         assert.equal(voice.action.href,setup.action.href);
