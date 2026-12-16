@@ -140,7 +140,9 @@ test('all supported models have translated steps and screenshots', async () => {
         assert.equal(playback.title,deviceLabel('l061'));
       }
       const setup=chapters.find(c=>c.id==='installation').items[0];
-      assert.ok(existsSync('dist/howto/screens/'+lang+'/device-start.webp'));
+      for (const image of ['device-start','usb-erase']) {
+        assert.ok(existsSync('dist/howto/screens/'+lang+'/'+image+'.webp'));
+      }
       assert.ok(setup.link.includes('device='+model.id+'#installation'));
       assert.equal(setup.body.includes('OmniVoice'),model.audio);
       assert.equal(!!setup.action,model.audio);

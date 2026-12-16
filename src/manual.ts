@@ -329,13 +329,13 @@ export function manual(root:HTMLElement) {
         }
         for(const [index,paragraph] of row.body.split('\n\n').entries()){
           description.append(el('p',paragraph));
-          if(index===0 && chapter.id==='installation' && !app){
-            const start=el('img');
-            start.src='screens/'+lang+'/device-start.webp';
-            start.alt='';
-            start.loading='lazy';
-            start.className='web-shot';
-            description.append(start);
+          if(chapter.id==='installation' && !app && (index===0 || index===2)){
+            const detail=el('img');
+            detail.src='screens/'+lang+'/'+(index===0?'device-start':'usb-erase')+'.webp';
+            detail.alt='';
+            detail.loading='lazy';
+            detail.className='web-shot';
+            description.append(detail);
           }
         }
         if(row.link){
