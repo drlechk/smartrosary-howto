@@ -1,4 +1,4 @@
-import { language, powerKeyHint, words, type Language, type Message } from './manual-text';
+import { muteHint, language, powerKeyHint, words, type Language, type Message } from './manual-text';
 import { addCase, models, currentModel, remember } from './profiles';
 import { companionChapters, appImage } from './companion';
 import { installation } from './installation';
@@ -138,9 +138,11 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     point('settings5',[model.shape==='round'?copy.nav.points.settings5!.body:t('orientation'),model.audio?t('lastRotation'):''].filter(Boolean).join(' ')),point('settings7'));
   if(model.audio && install.voice) add('voice',{
     image:'audio',title:t('speech'),action:voiceAction,
-    body:[t('soundDefaults'),t('voiceHelp'),install.voice.example,install.voice.update].join('\n\n')
+    body:[t('soundDefaults'),t('voiceRoute'),t('voicePress'),install.voice.example,install.voice.update].join('\n\n')
   },
-    {image:'auto',title:t('auto'),body:t('autoHelp')},page('listen','listen','listenHelp'));
+    {image:'auto',title:t('auto'),body:t('autoHelp')+' '+t('peaceManual')},
+    ...(model.shape==='round'?[]:[{image:'rosary',title:t('muteTitle'),body:muteHint(model.shape,t)+' '+t('muteDetail')}]),
+    page('listen','listen','listenHelp'));
   add('web',page('dashboard-start','startDashboard','startDashboardHelp'),
     page('dashboard-browsers','mobileBrowser','browserHelp'),
     {image:'consent',title:t('connect'),body:t('connectHelp')},

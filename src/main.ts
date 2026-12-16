@@ -1,8 +1,9 @@
+import './project-links';
 import './language-links';
 import './connectors';
 import { stepCards } from './step-cards';
 import { enableTheme } from './theme';
-import { language, preferredLanguage, powerKeyHint, words } from './manual-text';
+import { muteHint, language, preferredLanguage, powerKeyHint, words } from './manual-text';
 import { manual } from './manual';
 
 const pages = [
@@ -192,7 +193,7 @@ if(document.querySelector('.howto-stage,.nav-stage')){
         url.searchParams.set('lang',lang);
         url.searchParams.set('device',model.id);
         url.hash='voice';
-        return {title:t('speech'),body:t('voiceHelp'),help:t('installation'),href:url.href};
+        return {title:t('speech'),body:t('voiceRoute'),help:t('installation'),href:url.href};
       }
       if(key==='auto')return {title:t('auto'),body:t('autoHelp')};
       if(key==='settings2')return {title:t('bell'),body:t('bellHelp')};
@@ -201,6 +202,8 @@ if(document.querySelector('.howto-stage,.nav-stage')){
       if(key==='prayer9')return {body:t('finishPrayer')};
     }
     if(model.shape!=='round'){
+      if(key==='startSpeech')return {title:t('voiceStart'),body:t('voicePress')};
+      if(key==='mute')return {title:t('muteTitle'),body:muteHint(model.shape,t)};
       if(key==='settings5')return {body:t('orientation')};
       if(key==='plug')return {body:t('socket')+' '+t('plug')};
     }

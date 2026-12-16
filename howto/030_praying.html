@@ -298,6 +298,24 @@
         opacity: 1;
       }
 
+      .sr-shell .sr-aux-key.sr-press { z-index:23; cursor:pointer; }
+      .sr-aux-key.sr-press::after {
+        content:""; position:absolute; inset:-12px; border-radius:14px;
+        border:2px solid #2196f3; box-shadow:0 0 0 6px #2196f333;
+        animation:howto-pulse 1.3s ease-in-out 2;
+      }
+      .sr-speaker {
+        position:absolute; width:calc(var(--screen-size)*.065);
+        left:calc(50% - var(--screen-size)*.112); top:calc(var(--screen-size)*.114);
+        transform:translate(-50%,-50%); color:white; fill:currentColor;
+      }
+      .sr-muted .sr-speaker {color:#ff6868}
+      .sr-muted .waves, .status:not(.sr-muted) .silent {display:none}
+      @media (prefers-reduced-motion:reduce) {
+        .howto-stage .device--ready .screen-panel {transition:none}
+        .howto-stage .device--callout .device__knob-hit::after, .sr-aux-key.sr-press::after {animation:none}
+      }
+
       .howto-stage .device--off .screen__art,
       .howto-stage .device--off .screen-panel {
         opacity: 0 !important;
@@ -545,7 +563,7 @@
         </select>
       </label>
     </header>
-    <main class="howto-stage" data-step="0">
+    <main class="howto-stage" data-prayer-lesson data-step="0">
       <svg class="howto-connector" aria-hidden="true">
         <path />
       </svg>
@@ -1064,6 +1082,8 @@
         const screenPanels = Array.from(document.querySelectorAll(".screen-panel"));
         const screenPanelByName = Object.fromEntries(screenPanels.map((panel) => [panel.dataset.screen, panel]));
         const screenPositions = {
+          audio: { x: -2, y: 1 },
+          auto: { x: -2, y: 2 },
           mysteries: { x: -1, y: 0 },
           rosary: { x: 0, y: 0 },
         };
@@ -1075,7 +1095,65 @@
           0: ["rosary"],
           2: ["mysteries"],
         };
-        let steps = tutorial.steps;
+        const rectangular = document.documentElement.dataset.shape !== 'round';
+        function lessonSteps() {
+          const list = tutorial.steps.map((step, index) => ({...step, lesson: 'prayer' + index}));
+          if (rectangular) {
+            const audioStep = (lesson, view, pressed = false) => ({lesson, view, pressed, mysterySet: 1, bead: 0});
+            list.splice(4, 0, audioStep('audio','audio'), audioStep('auto','auto'),
+              audioStep('startSpeech','rosary',true), audioStep('mute','rosary'));
+          }
+          return list;
+        }
+        let steps = lessonSteps();
+        const aux = device.querySelector('.sr-aux-key');
+        const status = device.querySelector('.status');
+        if (rectangular) {
+          status.insertAdjacentHTML('beforeend', '<svg aria-hidden="true" class="sr-speaker" viewBox="0 0 24 24"><path d="M1 8h5l7-6v20l-7-6H1Z"/><g stroke="currentColor" fill="none" stroke-width="2.3"><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="silent" d="m16 9 7 7m0-7-7 7"/></g></svg>');
+        }
+        let muted = false;
+        function setMute(value) {
+          muted = value;
+          status.classList.toggle('sr-muted', muted);
+          aux?.setAttribute('aria-pressed',String(muted));
+        }
+        function soundStep(step) {
+          if (!aux) return;
+          const muteLesson = step.lesson === 'mute';
+          aux.classList.toggle('sr-press',muteLesson);
+          if (muteLesson) {
+            aux.setAttribute('role','button');
+            aux.setAttribute('aria-label',window.profileCopy('mute',language).title);
+            aux.removeAttribute('aria-hidden');
+            aux.tabIndex = 0;
+          } else {
+            aux.setAttribute('aria-hidden','true');
+            aux.removeAttribute('role');
+            aux.removeAttribute('tabindex');
+          }
+          setMute(false);
+          const animate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const demo = action => {
+            if (animate) sequenceTimers.push(setTimeout(action,750));
+            else action();
+          };
+          if (muteLesson) demo(() => setMute(true));
+          if (step.view === 'audio') {
+            const input = screenPanelByName.audio.querySelector('[role=switch]');
+            const enable = on => { input.checked=on; dispatch(input,'change'); };
+            enable(false);
+            demo(() => enable(true));
+          }
+        }
+        function toggleDemo() {
+          if (steps[currentStep].lesson !== 'mute') return;
+          clearViewSequence();
+          setMute(!muted);
+        }
+        aux?.addEventListener('click',toggleDemo);
+        aux?.addEventListener('keydown',e=>{
+          if (e.key===' ' || e.key==='Enter') {e.preventDefault();toggleDemo();}
+        });
         let currentStep = 0;
         let currentView = "rosary";
         let sequenceTimers = [];
@@ -1085,7 +1163,7 @@
         let showStepCopy;
         function applyCopy() {
           showStepCopy = window.stepCards(document.querySelector(".step-copy"), steps.map((step, index) => {
-            const details = window.profileCopy('prayer' + index, language);
+            const details = window.profileCopy(step.lesson, language);
             return { title: details?.title ?? step.title, body: details?.body ?? step.body };
           }));
           progress = steps.map(() => document.createElement("span"));
@@ -1110,7 +1188,7 @@
           common = copy.common;
           tutorial = copy.tutorial;
           language = copy.language;
-          steps = tutorial.steps;
+          steps = lessonSteps();
           currentStep = Math.min(currentStep, steps.length - 1);
 
           const url = new URL(window.location.href);
@@ -1412,6 +1490,8 @@
           });
 
           prepareMockup(step);
+          window.soundLabels(key => getLanguageEntryValue('lang',key));
+          soundStep(step);
           const previousView = currentView;
           const autoSequence = options.forward
             ? autoSequences[index]
@@ -1428,9 +1508,10 @@
           device.classList.remove("device--booting");
           const showButtonCallout = Boolean(step.pressed);
           device.classList.toggle("device--callout", showButtonCallout);
-          connectorLine.style.opacity = showButtonCallout ? "1" : "0";
+          const callout = showButtonCallout || step.lesson === 'mute';
+          connectorLine.style.opacity = callout ? "1" : "0";
           knob.classList.toggle("device__knob--pressed", Boolean(step.pressed));
-          if (showButtonCallout) requestAnimationFrame(updateConnector);
+          if (callout) requestAnimationFrame(updateConnector);
         }
 
         prev.addEventListener("click", () => {
@@ -1519,7 +1600,7 @@
         window.setInterval(updateClock, 1000);
 
         function updateConnector() {
-          document.dispatchEvent(new CustomEvent("sr-callout", { detail: knobHit }));
+          document.dispatchEvent(new CustomEvent("sr-callout", { detail: steps[currentStep].lesson === "mute" ? aux : knobHit }));
         }
 
         window.addEventListener("load", () => {

@@ -20,6 +20,7 @@
   const timeElement = document.createElement("time");
   timeElement.className = "deploy-footer__time";
   timeElement.dateTime = modified.toISOString();
+  footer.insertAdjacentHTML('beforeend', '<span class="sr-project-links"><a href="https://drlechk.github.io/smartrosary/en.html">Smart Rosary</a><a href="https://drlechk.github.io/smartrosary/privacy-en.html">Privacy</a><a href="https://drlechk.github.io/smartrosary/about-en.html">About us</a></span>');
   footer.append(labelElement, timeElement);
 
   function getLanguage() {

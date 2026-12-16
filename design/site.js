@@ -1,6 +1,62 @@
 // Generated from src/main.ts. Run npm run compile after editing.
 "use strict";
 (() => {
+  // src/project-links.ts
+  var projectLabels = {
+    "en": [
+      "Privacy",
+      "About us"
+    ],
+    "de": [
+      "Datenschutz",
+      "\xDCber uns"
+    ],
+    "pl": [
+      "Prywatno\u015B\u0107",
+      "O nas"
+    ],
+    "fr": [
+      "Confidentialit\xE9",
+      "\xC0 propos"
+    ],
+    "es": [
+      "Privacidad",
+      "Sobre nosotros"
+    ],
+    "pt": [
+      "Privacidade",
+      "Sobre n\xF3s"
+    ],
+    "it": [
+      "Privacy",
+      "Chi siamo"
+    ],
+    "la": [
+      "De notitiis privatis",
+      "De nobis"
+    ]
+  };
+  function projectLinks() {
+    const language2 = document.documentElement.lang.toLowerCase().split("-")[0] || "en";
+    const page = ["en", "pl", "de", "fr", "pt", "es"].includes(language2) ? language2 : "en";
+    const labels = projectLabels[language2] ?? projectLabels.en;
+    const base = "https://drlechk.github.io/smartrosary/";
+    for (const group of document.querySelectorAll(".sr-project-links")) {
+      const links = group.querySelectorAll("a");
+      for (const [i, prefix] of ["", "privacy-", "about-"].entries()) {
+        const link = links[i];
+        if (!link) continue;
+        link.textContent = ["Smart Rosary", ...labels][i];
+        link.href = base + prefix + page + ".html";
+        link.hreflang = page;
+      }
+    }
+  }
+  addEventListener("DOMContentLoaded", () => {
+    projectLinks();
+    new MutationObserver(projectLinks).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  });
+
   // src/language-links.ts
   function localizeLinks() {
     const root = document.documentElement;
@@ -46,7 +102,7 @@
     const box = card.getBoundingClientRect();
     const body = device.getBoundingClientRect();
     const end = target.getBoundingClientRect();
-    const kind = target.matches(".battery") ? "battery" : target.matches(".device__knob-hit") ? "key" : "plug";
+    const kind = target.matches(".battery") ? "battery" : target.matches(".device__knob-hit,.sr-aux-key") ? "key" : "plug";
     const point = (a, b) => new DOMPoint(a, b).matrixTransform(matrix);
     path.setAttribute("d", calloutPath(box, body, end, document.documentElement.dataset.shape, kind, point));
   }
@@ -240,6 +296,96 @@
     liveStatus: ["The top row shows Bluetooth and, when available, battery level, external power and autoplay. The clock advances from the last time the device reported.", "Oben siehst du Bluetooth und, je nach Ger\xE4t, Akkustand, Stromanschluss und automatische Wiedergabe. Die Uhr l\xE4uft ab der zuletzt \xFCbermittelten Ger\xE4tezeit weiter.", "U g\xF3ry wida\u0107 Bluetooth oraz, zale\u017Cnie od urz\u0105dzenia, stan baterii, zasilanie i autoodtwarzanie. Zegar odmierza czas od ostatniego odczytu z urz\u0105dzenia.", "En haut figurent le Bluetooth et, selon l\u2019appareil, la batterie, l\u2019alimentation et la lecture automatique. L\u2019horloge avance \xE0 partir de la derni\xE8re heure re\xE7ue.", "Arriba aparecen Bluetooth y, seg\xFAn el dispositivo, la bater\xEDa, la alimentaci\xF3n y la reproducci\xF3n autom\xE1tica. El reloj avanza desde la \xFAltima hora recibida.", "No topo aparecem o Bluetooth e, conforme o dispositivo, a bateria, a alimenta\xE7\xE3o e a reprodu\xE7\xE3o autom\xE1tica. O rel\xF3gio avan\xE7a a partir da \xFAltima hora recebida.", "In alto appaiono Bluetooth e, se disponibili, batteria, alimentazione e riproduzione automatica. L\u2019orologio avanza dall\u2019ultima ora ricevuta.", "Supra Bluetooth et, si adsunt, status pilae, alimentum et lectio automatica apparent. Horologium ab ultimo tempore accepto procedit."],
     wallpaperRules: ["Prayer wallpapers", "Gebetshintergr\xFCnde", "T\u0142a modlitw", "Fonds de pri\xE8re", "Fondos de oraci\xF3n", "Fundos de ora\xE7\xE3o", "Sfondi di preghiera", "Imagines orationum"],
     wallpaperRulesHelp: ["Requires firmware v1.76 or later. In Settings, turn on switching and select an installed image for each prayer. Divine Mercy starts with Jesus and Peace with Medjugorje. Open Individual mysteries to override I\u2013V. A manual selection updates the active assignment. Turn switching off to keep one image everywhere.", "Ab Firmware v1.76 verf\xFCgbar. Aktiviere in den Einstellungen \u201EMit dem Gebet wechseln\u201C und w\xE4hle pro Gebet ein installiertes Bild. F\xFCr die Barmherzigkeitskrone ist Jesus voreingestellt, f\xFCr den Friedensrosenkranz Medjugorje. Unter \u201EEinzelne Geheimnisse\u201C kannst du I\u2013V eigene Bilder geben. Ein manueller Bildwechsel bleibt f\xFCr die aktive Zuordnung gespeichert. Schalte den Wechsel aus, um ein Bild f\xFCr alle Gebete zu behalten.", "Dost\u0119pne od wersji v1.76. W ustawieniach w\u0142\u0105cz zmian\u0119 t\u0142a i wybierz obraz z urz\u0105dzenia dla ka\u017Cdej modlitwy. Dla Koronki do Mi\u0142osierdzia domy\u015Blny jest Jezus, dla r\xF3\u017Ca\u0144ca pokoju Medjugorje. Tajemnicom I\u2013V mo\u017Cesz nada\u0107 osobne t\u0142a. R\u0119czna zmiana zast\u0119puje bie\u017C\u0105cy wyb\xF3r. Wy\u0142\u0105cz zmian\u0119 t\u0142a, aby zachowa\u0107 jeden obraz.", "Disponible d\xE8s la version v1.76. Dans les r\xE9glages, activez le changement de fond et choisissez une image install\xE9e par pri\xE8re. Par d\xE9faut, la Mis\xE9ricorde utilise J\xE9sus et la Paix Medjugorje. Vous pouvez choisir une autre image pour chaque myst\xE8re I \xE0 V. Un choix manuel reste associ\xE9 \xE0 la pri\xE8re en cours. D\xE9sactivez le changement pour garder une image partout.", "Disponible desde la versi\xF3n v1.76. En Ajustes, activa el cambio de fondo y elige una imagen instalada para cada oraci\xF3n. La Misericordia usa la imagen de Jes\xFAs y la Paz la de Medjugorje. Puedes elegir otro fondo para los misterios I a V. Un cambio manual se guarda para la oraci\xF3n actual. Desactiva el cambio para conservar una sola imagen.", "Dispon\xEDvel a partir da vers\xE3o v1.76. Nas defini\xE7\xF5es, ative a mudan\xE7a de fundo e escolha uma imagem instalada por ora\xE7\xE3o. A Miseric\xF3rdia usa Jesus e a Paz usa Medjugorje. Pode escolher outro fundo para cada mist\xE9rio de I a V. A escolha manual fica guardada para a ora\xE7\xE3o atual. Desative a mudan\xE7a para manter uma \xFAnica imagem.", "Disponibile dalla versione v1.76. Nelle impostazioni attiva il cambio dello sfondo e scegli un\u2019immagine installata per ogni preghiera. Per la Misericordia \xE8 preimpostato Ges\xF9, per la Pace Medjugorje. Puoi scegliere uno sfondo diverso per ogni mistero da I a V. La scelta manuale resta associata alla preghiera corrente. Disattiva il cambio per mantenere una sola immagine.", "A versione 1.76, in configuratione mutationem imaginum activa et cuique orationi imaginem tribue. Pro Misericordia imago Iesu, pro Pace imago Medjugorje adhibetur. Mysteriis I\u2013V singulas imagines tribuere potes. Imago manu electa orationi servatur. Mutationem exstingue ut una imago semper maneat."],
+    muteTitle: [
+      "Mute and unmute",
+      "Ton aus und wieder an",
+      "Wyciszanie i w\u0142\u0105czanie d\u017Awi\u0119ku",
+      "Couper et r\xE9tablir le son",
+      "Silenciar y reactivar",
+      "Silenciar e reativar",
+      "Disattivare e riattivare il suono",
+      "Sonum tollere et reddere"
+    ],
+    mutePortrait: [
+      "Press the upper key on the right, above USB-C.",
+      "Dr\xFCcke kurz die obere Taste rechts \xFCber USB-C.",
+      "Naci\u015Bnij g\xF3rny przycisk po prawej, nad USB-C.",
+      "Appuyez sur le bouton sup\xE9rieur \xE0 droite, au-dessus du port USB-C.",
+      "Pulsa el bot\xF3n superior derecho, encima del USB-C.",
+      "Prima o bot\xE3o superior direito, acima da porta USB-C.",
+      "Premi il tasto superiore a destra, sopra USB-C.",
+      "Preme breviter clavem dextram supra portum USB-C."
+    ],
+    muteLandscape: [
+      "Press the top key left of USB-C.",
+      "Dr\xFCcke kurz die Taste oben links neben USB-C.",
+      "Na g\xF3rnej kraw\u0119dzi naci\u015Bnij przycisk na lewo od USB-C.",
+      "Sur le bord sup\xE9rieur, appuyez \xE0 gauche du port USB-C.",
+      "Pulsa el bot\xF3n del borde superior a la izquierda del USB-C.",
+      "Prima o bot\xE3o no topo \xE0 esquerda da porta USB-C.",
+      "Sul bordo superiore premi il tasto a sinistra di USB-C.",
+      "Preme clavem superiorem ad sinistram portus USB-C."
+    ],
+    muteHelp: [
+      "From v1.79, a red speaker means voice and bell are muted. Press again to restore sound.",
+      "Ab v1.79 zeigt der rote Lautsprecher an, dass Stimme und Glocke stumm sind. Dr\xFCcke erneut f\xFCr Ton.",
+      "Od v1.79 czerwony g\u0142o\u015Bnik oznacza wyciszenie g\u0142osu i dzwonka. Naci\u015Bnij ponownie, by przywr\xF3ci\u0107 d\u017Awi\u0119k.",
+      "Depuis la v1.79, le haut-parleur rouge indique que la voix et la cloche sont coup\xE9es. Appuyez \xE0 nouveau pour les r\xE9tablir.",
+      "Desde la v1.79 el altavoz rojo indica que la voz y la campana est\xE1n silenciadas. Pulsa de nuevo para o\xEDrlas.",
+      "Desde a v1.79 o altifalante vermelho indica que a voz e o sino est\xE3o mudos. Prima novamente para os ouvir.",
+      "Dalla v1.79 l\u2019altoparlante rosso indica che voce e campanello sono silenziati. Premi di nuovo per riattivarli.",
+      "A v1.79 imago rubra indicat vocem et campanam silere. Iterum preme ut sonum reddas."
+    ],
+    muteDetail: [
+      "Muting does not pause playback. The device remembers mute, both volume levels and the individual switches after restart.",
+      "Das Stummschalten pausiert die Wiedergabe nicht. Stummschaltung, beide Lautst\xE4rken und die einzelnen Schalter bleiben beim Neustart erhalten.",
+      "Wyciszenie nie zatrzymuje odtwarzania. Po restarcie urz\u0105dzenie pami\u0119ta wyciszenie, oba poziomy g\u0142o\u015Bno\u015Bci i ustawienia prze\u0142\u0105cznik\xF3w.",
+      "La lecture continue en silence. Apr\xE8s red\xE9marrage, le mode silencieux, les volumes et les interrupteurs sont conserv\xE9s.",
+      "La reproducci\xF3n contin\xFAa en silencio. Al reiniciar se conservan el silencio, ambos vol\xFAmenes y los interruptores.",
+      "A reprodu\xE7\xE3o continua em sil\xEAncio. Ao reiniciar, o sil\xEAncio, os volumes e os interruptores mant\xEAm-se.",
+      "La riproduzione continua in silenzio. Al riavvio restano memorizzati silenzioso, volumi e interruttori.",
+      "Recitatio etiam tacita pergit. Post initium novum silentium, gradus soni et electiones servantur."
+    ],
+    voiceRoute: [
+      "With a voice installed, swipe right twice from the beads, then up once. Enable speech and set the volume.",
+      "Mit installiertem Stimmpaket wischst du vom Gebetsbildschirm zweimal nach rechts und einmal nach oben. Schalte \u201ESprache aktivieren\u201C ein und stelle die Lautst\xE4rke ein.",
+      "Po zainstalowaniu g\u0142osu przesu\u0144 ekran r\xF3\u017Ca\u0144ca dwa razy w prawo i raz w g\xF3r\u0119. W\u0142\u0105cz g\u0142os i ustaw g\u0142o\u015Bno\u015B\u0107.",
+      "Avec une voix install\xE9e, balayez les grains deux fois vers la droite puis une fois vers le haut. Activez la voix et r\xE9glez le volume.",
+      "Con una voz instalada, desliza dos veces a la derecha desde las cuentas y una vez hacia arriba. Activa la voz y ajusta el volumen.",
+      "Com uma voz instalada, deslize duas vezes para a direita a partir das contas e uma vez para cima. Ative a voz e regule o volume.",
+      "Con una voce installata, scorri due volte a destra dai grani e una volta in alto. Attiva la voce e regola il volume.",
+      "Voce instituta, a granis bis dextrorsum, deinde semel sursum trahe. Vocem activa et sonum tempera."
+    ],
+    voiceStart: [
+      "Start listening",
+      "Vorlesen starten",
+      "Rozpocznij odtwarzanie",
+      "Lancer la lecture",
+      "Iniciar la lectura",
+      "Iniciar a leitura",
+      "Avviare la lettura",
+      "Recitationem incipe"
+    ],
+    voicePress: [
+      "Return to the beads. With the cross selected, briefly press the power key to start the opening prayer.",
+      "Kehre zum Gebetsbildschirm zur\xFCck. Stehst du am Kreuz, dr\xFCcke kurz die Einschalttaste. Die Stimme beginnt mit dem Er\xF6ffnungsgebet.",
+      "Wr\xF3\u0107 do r\xF3\u017Ca\u0144ca. Przy krzy\u017Cyku naci\u015Bnij kr\xF3tko przycisk zasilania, aby us\u0142ysze\u0107 modlitw\u0119 pocz\u0105tkow\u0105.",
+      "Revenez aux grains. Sur la croix, appuyez bri\xE8vement sur le bouton de mise en marche pour \xE9couter la pri\xE8re initiale.",
+      "Vuelve a las cuentas. En la cruz, pulsa brevemente el bot\xF3n de encendido para escuchar la oraci\xF3n inicial.",
+      "Volte \xE0s contas. Na cruz, prima brevemente o bot\xE3o de ligar para ouvir a ora\xE7\xE3o inicial.",
+      "Torna ai grani. Sulla croce, premi brevemente il tasto di accensione per ascoltare la preghiera iniziale.",
+      "Redi ad grana. Cruce electa, clavem principalem breviter preme ut primam precem audias."
+    ],
+    peaceManual: [
+      "Advance manually for the Peace Chaplet.",
+      "Bei der Friedenskrone schaltest du von Hand weiter.",
+      "W Koronce Pokoju przechod\u017A dalej r\u0119cznie.",
+      "Pour le chapelet de la paix, avancez manuellement.",
+      "En la Corona de la Paz avanza manualmente.",
+      "Na Coroa da Paz avance manualmente.",
+      "Nella Corona della Pace avanza a mano.",
+      "In corona pacis manu procede."
+    ],
     soundDefaults: ["With fresh settings in firmware v1.76, speech is off and the bell volume is 25%.", "Bei einer Neueinrichtung mit Firmware v1.76 ist die Sprachausgabe aus und der Signalton steht auf 25 %.", "Po pierwszej konfiguracji z wersj\u0105 v1.76 g\u0142os jest wy\u0142\u0105czony, a g\u0142o\u015Bno\u015B\u0107 dzwonka wynosi 25%.", "\xC0 la premi\xE8re configuration de la version v1.76, la voix est d\xE9sactiv\xE9e et le volume de la cloche est \xE0 25 %.", "Al configurar el firmware v1.76 desde cero, la voz est\xE1 desactivada y el volumen del timbre es del 25 %.", "Na configura\xE7\xE3o inicial do firmware v1.76, a voz est\xE1 desativada e o volume do sino \xE9 de 25%.", "Alla prima configurazione con il firmware v1.76, la voce \xE8 disattivata e il volume del campanello \xE8 al 25%.", "In versione 1.76 initio vox exstincta est et sonus campanae ad 25% constituitur."],
     quickStart: ["Quick Start", "Quick Start", "Szybki start", "D\xE9marrage rapide", "Inicio r\xE1pido", "In\xEDcio r\xE1pido", "Avvio rapido", "Initium breve"],
     appGuide: ["Mobile app guide", "App-Anleitung", "Instrukcja aplikacji", "Guide de l\u2019application", "Gu\xEDa de la app", "Guia da aplica\xE7\xE3o", "Guida dell\u2019app", "De applicatione"],
@@ -915,14 +1061,14 @@
       "Elige \xABPainted\xBB vel \xABGraphic\xBB vel utrumque. In \xABSaints\xBB invenies et pristinam imaginem sancti Maximiliani Kolbe et imaginem in eius memoriam apud Auschwitz.\n\nIn pagina Rosarii deorsum trahe ut imagines mutes. In tabula aperi Fundum, elige fasciculum aut exemplum, inspice et mitte. Si memoria plena est, dele prius imaginem supervacuam.\n\nIn imaginibus elige Sanctos vel Mysteria. Imaginem inspice et mitte. Si instrumentum permittit, imaginem mysteriis in optionibus attribue."
     ],
     wallFiles: [
-      "The list shows the wallpapers installed on the connected rosary. From left to right, the file actions download the picture for preview, show it on the rosary, delete it or rename it. The last picture cannot be deleted. After a successful wallpaper upload, the rosary restarts. Wait for it to start up, then reconnect to the dashboard. In the web galleries, the link by the preview opens the Vatican article in a new tab. The code indicates its language. Some articles cover several people.",
-      "Die Liste zeigt die Hintergrundbilder, die auf dem verbundenen Rosenkranz installiert sind. Die vier Symbole neben jeder Datei haben von links nach rechts folgende Funktionen. Du kannst das Bild zur Vorschau herunterladen, auf dem Rosenkranz anzeigen, l\xF6schen oder umbenennen. Das letzte Bild l\xE4sst sich nicht l\xF6schen. Nach dem Hochladen des Hintergrundbilds startet der Rosenkranz neu. Warte, bis er wieder eingeschaltet ist, und verbinde ihn erneut mit dem Dashboard. In den Web-Galerien \xF6ffnet der Link an der Vorschau den Vatikan-Beitrag in einem neuen Tab. Das K\xFCrzel zeigt die Sprache an. Manche Beitr\xE4ge stellen mehrere Menschen vor.",
-      "Lista pokazuje tapety zainstalowane na po\u0142\u0105czonym r\xF3\u017Ca\u0144cu. Ikony od lewej pozwalaj\u0105 pobra\u0107 obraz do podgl\u0105du, wy\u015Bwietli\u0107 go na r\xF3\u017Ca\u0144cu, usun\u0105\u0107 lub zmieni\u0107 jego nazw\u0119. Ostatniego obrazu nie mo\u017Cna usun\u0105\u0107. Po przes\u0142aniu tapety r\xF3\u017Caniec uruchomi si\u0119 ponownie. Poczekaj na zako\u0144czenie uruchamiania i po\u0142\u0105cz si\u0119 ponownie z panelem. W galeriach internetowych link przy podgl\u0105dzie otwiera tekst watyka\u0144ski w nowej karcie. Skr\xF3t wskazuje j\u0119zyk. Niekt\xF3re teksty dotycz\u0105 kilku os\xF3b.",
-      "La liste affiche les fonds d\u2019\xE9cran install\xE9s sur le chapelet connect\xE9. De gauche \xE0 droite, les ic\xF4nes permettent de t\xE9l\xE9charger l\u2019image pour l\u2019aper\xE7u, de l\u2019afficher sur le rosaire, de la supprimer ou de la renommer. La derni\xE8re image ne peut pas \xEAtre supprim\xE9e. Apr\xE8s le transfert du fond d\u2019\xE9cran, le chapelet red\xE9marre. Attendez la fin du red\xE9marrage, puis reconnectez-le au tableau de bord. Dans les galeries web, le lien pr\xE8s de l\u2019aper\xE7u ouvre l\u2019article du Vatican dans un nouvel onglet. Le code indique la langue. Certains articles pr\xE9sentent plusieurs personnes.",
-      "La lista muestra los fondos instalados en el rosario conectado. De izquierda a derecha, los iconos permiten descargar la imagen para previsualizarla, mostrarla en el rosario, eliminarla o cambiarle el nombre. No se puede eliminar la \xFAltima imagen. Al terminar de subir el fondo, el rosario se reinicia. Espera a que se encienda y vuelve a conectarlo al panel. En las galer\xEDas web, el enlace junto a la vista previa abre el art\xEDculo del Vaticano en otra pesta\xF1a. El c\xF3digo indica el idioma. Algunos art\xEDculos presentan a varias personas.",
-      "A lista mostra os fundos instalados no ros\xE1rio ligado. Da esquerda para a direita, os \xEDcones permitem transferir a imagem para a pr\xE9-visualiza\xE7\xE3o, mostr\xE1-la no ros\xE1rio, apag\xE1-la ou mudar-lhe o nome. N\xE3o \xE9 poss\xEDvel apagar a \xFAltima imagem. Ap\xF3s o envio do fundo, o ros\xE1rio reinicia. Aguarde o fim do rein\xEDcio e volte a lig\xE1-lo ao painel. Nas galerias web, o link junto \xE0 pr\xE9-visualiza\xE7\xE3o abre o artigo do Vaticano noutro separador. A sigla indica o idioma. Alguns artigos apresentam v\xE1rias pessoas.",
-      "L\u2019elenco mostra gli sfondi installati sul rosario connesso. Da sinistra a destra, le icone permettono di scaricare l\u2019immagine per l\u2019anteprima, mostrarla sul rosario, eliminarla o rinominarla. Non puoi eliminare l\u2019ultima immagine. Dopo il caricamento dello sfondo il rosario si riavvia. Attendi che si riaccenda e ricollegalo alla dashboard. Nelle gallerie web, il link accanto all\u2019anteprima apre l\u2019articolo del Vaticano in una nuova scheda. La sigla indica la lingua. Alcuni articoli presentano pi\xF9 persone.",
-      "Hic index imagines in Rosario coniuncto servatas ostendit. Iconibus a sinistra ad dextram imaginem ad inspiciendum detrahere, in Rosario ostendere, delere aut nomen eius mutare potes. Ultima imago deleri non potest. Imagine transmissa Rosarium denuo incipit. Exspecta et Rosarium cum tabula iterum coniunge. In imaginum collectionibus interretialibus nexus iuxta imaginem paginam Vaticanam in nova scheda aperit. Litterae linguam indicant. Quaedam paginae de pluribus personis agunt."
+      "Circles show installed presets and empty slots. The arrow marks an unknown image. Select a thumbnail or open Details to access the file actions. From left to right, the file actions download the picture for preview, show it on the rosary, delete it or rename it. The last picture cannot be deleted. After a successful wallpaper upload, the rosary restarts. Wait for it to start up, then reconnect to the dashboard. In the web galleries, the link by the preview opens the Vatican article in a new tab. The code indicates its language. Some articles cover several people.",
+      "Die Kreise zeigen installierte Vorlagen und freie Pl\xE4tze. Ein Pfeil markiert ein unbekanntes Bild. W\xE4hle eine Vorschau oder \xF6ffne \u201EDetails\u201C, um die Dateiaktionen zu sehen. Die vier Symbole neben jeder Datei haben von links nach rechts folgende Funktionen. Du kannst das Bild zur Vorschau herunterladen, auf dem Rosenkranz anzeigen, l\xF6schen oder umbenennen. Das letzte Bild l\xE4sst sich nicht l\xF6schen. Nach dem Hochladen des Hintergrundbilds startet der Rosenkranz neu. Warte, bis er wieder eingeschaltet ist, und verbinde ihn erneut mit dem Dashboard. In den Web-Galerien \xF6ffnet der Link an der Vorschau den Vatikan-Beitrag in einem neuen Tab. Das K\xFCrzel zeigt die Sprache an. Manche Beitr\xE4ge stellen mehrere Menschen vor.",
+      "K\xF3\u0142ka pokazuj\u0105 zainstalowane obrazy i wolne miejsca. Strza\u0142ka oznacza nieznany obraz. Wybierz miniatur\u0119 lub otw\xF3rz \u201ESzczeg\xF3\u0142y\u201D, aby przej\u015B\u0107 do listy plik\xF3w. Ikony od lewej pozwalaj\u0105 pobra\u0107 obraz do podgl\u0105du, wy\u015Bwietli\u0107 go na r\xF3\u017Ca\u0144cu, usun\u0105\u0107 lub zmieni\u0107 jego nazw\u0119. Ostatniego obrazu nie mo\u017Cna usun\u0105\u0107. Po przes\u0142aniu tapety r\xF3\u017Caniec uruchomi si\u0119 ponownie. Poczekaj na zako\u0144czenie uruchamiania i po\u0142\u0105cz si\u0119 ponownie z panelem. W galeriach internetowych link przy podgl\u0105dzie otwiera tekst watyka\u0144ski w nowej karcie. Skr\xF3t wskazuje j\u0119zyk. Niekt\xF3re teksty dotycz\u0105 kilku os\xF3b.",
+      "Les cercles indiquent les images install\xE9es et les places libres. La fl\xE8che signale une image inconnue. S\xE9lectionnez une vignette ou ouvrez \xAB D\xE9tails \xBB pour acc\xE9der aux fichiers. De gauche \xE0 droite, les ic\xF4nes permettent de t\xE9l\xE9charger l\u2019image pour l\u2019aper\xE7u, de l\u2019afficher sur le rosaire, de la supprimer ou de la renommer. La derni\xE8re image ne peut pas \xEAtre supprim\xE9e. Apr\xE8s le transfert du fond d\u2019\xE9cran, le chapelet red\xE9marre. Attendez la fin du red\xE9marrage, puis reconnectez-le au tableau de bord. Dans les galeries web, le lien pr\xE8s de l\u2019aper\xE7u ouvre l\u2019article du Vatican dans un nouvel onglet. Le code indique la langue. Certains articles pr\xE9sentent plusieurs personnes.",
+      "Los c\xEDrculos muestran los fondos y los espacios libres. Una flecha identifica una imagen desconocida. Pulsa una miniatura o abre \xABDetalles\xBB para ver las acciones de archivo. De izquierda a derecha, los iconos permiten descargar la imagen para previsualizarla, mostrarla en el rosario, eliminarla o cambiarle el nombre. No se puede eliminar la \xFAltima imagen. Al terminar de subir el fondo, el rosario se reinicia. Espera a que se encienda y vuelve a conectarlo al panel. En las galer\xEDas web, el enlace junto a la vista previa abre el art\xEDculo del Vaticano en otra pesta\xF1a. El c\xF3digo indica el idioma. Algunos art\xEDculos presentan a varias personas.",
+      "Os c\xEDrculos mostram os fundos e as vagas. A seta indica uma imagem desconhecida. Seleciona uma miniatura ou abre \xABDetalhes\xBB para aceder aos ficheiros. Da esquerda para a direita, os \xEDcones permitem transferir a imagem para a pr\xE9-visualiza\xE7\xE3o, mostr\xE1-la no ros\xE1rio, apag\xE1-la ou mudar-lhe o nome. N\xE3o \xE9 poss\xEDvel apagar a \xFAltima imagem. Ap\xF3s o envio do fundo, o ros\xE1rio reinicia. Aguarde o fim do rein\xEDcio e volte a lig\xE1-lo ao painel. Nas galerias web, o link junto \xE0 pr\xE9-visualiza\xE7\xE3o abre o artigo do Vaticano noutro separador. A sigla indica o idioma. Alguns artigos apresentam v\xE1rias pessoas.",
+      "I cerchi mostrano gli sfondi installati e i posti liberi. La freccia indica un\u2019immagine sconosciuta. Seleziona un\u2019anteprima o apri \xABDettagli\xBB per accedere ai file. Da sinistra a destra, le icone permettono di scaricare l\u2019immagine per l\u2019anteprima, mostrarla sul rosario, eliminarla o rinominarla. Non puoi eliminare l\u2019ultima immagine. Dopo il caricamento dello sfondo il rosario si riavvia. Attendi che si riaccenda e ricollegalo alla dashboard. Nelle gallerie web, il link accanto all\u2019anteprima apre l\u2019articolo del Vaticano in una nuova scheda. La sigla indica la lingua. Alcuni articoli presentano pi\xF9 persone.",
+      "Circuli imagines et loca vacua ostendunt. Sagitta imaginem ignotam indicat. Elige imaginem aut \xABDetails\xBB ut indicem videas. Iconibus a sinistra ad dextram imaginem ad inspiciendum detrahere, in Rosario ostendere, delere aut nomen eius mutare potes. Ultima imago deleri non potest. Imagine transmissa Rosarium denuo incipit. Exspecta et Rosarium cum tabula iterum coniunge. In imaginum collectionibus interretialibus nexus iuxta imaginem paginam Vaticanam in nova scheda aperit. Litterae linguam indicant. Quaedam paginae de pluribus personis agunt."
     ],
     bell: [
       "Bell feedback",
@@ -1321,6 +1467,9 @@
   function language(value) {
     return languages.find((lang) => lang === value) ?? "en";
   }
+  function muteHint(shape, t) {
+    return shape === "round" ? "" : t(shape === "portrait" ? "mutePortrait" : "muteLandscape") + " " + t("muteHelp");
+  }
 
   // src/profiles.ts
   var models = [
@@ -1415,7 +1564,8 @@
         draw2();
       }
     }
-    if (!model.audio || !views && !document.querySelector(".nav-stage")) return;
+    const audioLesson = model.shape !== "round" && document.querySelector("[data-prayer-lesson]");
+    if (!model.audio || !audioLesson && !views && !document.querySelector(".nav-stage")) return;
     const screen = document.querySelector(".screen");
     for (const key of ["audio", "auto"]) {
       views?.add(new Option("", key), views.querySelector('option[value="intentions"]'));
@@ -1514,6 +1664,36 @@
       ["Impostazioni app", "Apri la pagina di download sul telefono. Su Android scarica e apri il file APK, poi conferma l\u2019installazione. Su iPhone consulta le istruzioni per partecipare a TestFlight.\n\nScegli la lingua al primo avvio. Nelle impostazioni dell\u2019app puoi cambiare lingua e scegliere il tema chiaro, scuro o di sistema. La lingua del rosario resta invariata."],
       ["App Settings", "In telephono paginam applicationis aperi. In Android fasciculum APK deprome, aperi et institutionem confirma. In iPhone lege quomodo probationibus per TestFlight interesse possis.\n\nPrimo usu linguam elige. In App Settings postea linguam et speciem claram, obscuram vel systematis eligere potes. Lingua rosarii non mutatur."]
     ],
+    "combined": [
+      ["Read the combined totals", "The app adds the prayer times from the latest data for each rosary. Scroll down to see the totals. Averages remain averages. This view does not change the data on your rosaries."],
+      ["Gemeinsame Gebetszeit", "Die App addiert die Gebetszeiten aus dem letzten Datenstand jedes Rosenkranzes. Scrolle zu \u201EGesamtzeiten\u201C. Die Durchschnittswerte oben bleiben Mittelwerte. Die Zusammenfassung ver\xE4ndert die Daten auf deinen Rosenkr\xE4nzen nicht."],
+      ["\u0141\u0105czny czas modlitwy", "Aplikacja sumuje czasy modlitwy z ostatnich danych ka\u017Cdego r\xF3\u017Ca\u0144ca. Przewi\u0144 w d\xF3\u0142 do sum. U g\xF3ry nadal widzisz \u015Brednie. Ten widok nie zmienia danych na r\xF3\u017Ca\u0144cach."],
+      ["Temps de pri\xE8re cumul\xE9", "L\u2019application additionne les dur\xE9es des derni\xE8res donn\xE9es de chaque chapelet. Faites d\xE9filer pour voir les totaux. Les moyennes restent en haut. Cet affichage ne modifie aucune donn\xE9e sur les chapelets."],
+      ["Tiempo total de oraci\xF3n", "La app suma los tiempos de los \xFAltimos datos de cada rosario. Despl\xE1zate hacia abajo para ver los totales. Arriba se mantienen los promedios. Esta vista no modifica los datos de los rosarios."],
+      ["Tempo total de ora\xE7\xE3o", "A aplica\xE7\xE3o soma os tempos dos dados mais recentes de cada ros\xE1rio. Desloque o ecr\xE3 para baixo para ver os totais. As m\xE9dias continuam no topo. Esta vista n\xE3o altera os dados dos ros\xE1rios."],
+      ["Tempo di preghiera totale", "L\u2019app somma i tempi degli ultimi dati di ogni rosario. Scorri in basso per vedere i totali. Le medie restano in alto. La vista non modifica i dati sui rosari."],
+      ["Tempora coniuncta", "Applicatio tempora precationis ex novissimis utriusque rosarii notitiis addit. Deorsum procede ad summas. Supra tempora media manent. Notitiae in rosariis non mutantur."]
+    ],
+    "sources": [
+      ["Select the data source", "Connect each rosary in turn and refresh its device data. Once two have statistics, open Statistics \u2192 Rosary source. Select a single device or the last option, \u201CCombined statistics\u201D."],
+      ["Datenquelle ausw\xE4hlen", "Verbinde beide Rosenkr\xE4nze nacheinander und tippe jeweils auf \u201EGer\xE4tedaten aktualisieren\u201C. Sobald f\xFCr beide Statistiken vorliegen, \xF6ffne \u201EStatistiken\u201C \u2192 \u201ERosenkranzquelle\u201C. W\xE4hle ein einzelnes Ger\xE4t oder f\xFCr alle Ger\xE4te den letzten Eintrag mit \u201EZusammengefasst\u201C."],
+      ["Wyb\xF3r \u017Ar\xF3d\u0142a", "Po\u0142\u0105cz kolejno oba r\xF3\u017Ca\u0144ce i od\u015Bwie\u017C dane ka\u017Cdego z nich. Gdy oba maj\u0105 statystyki, otw\xF3rz Statystyki \u2192 \u0179r\xF3d\u0142o r\xF3\u017Ca\u0144ca. Wybierz jedno urz\u0105dzenie lub ostatni\u0105 pozycj\u0119 \u201E\u0141\u0105cznie\u201D."],
+      ["Choisir la source", "Connectez chaque chapelet \xE0 tour de r\xF4le et actualisez ses donn\xE9es. Lorsque les deux ont des statistiques, ouvrez Statistiques \u2192 Source du rosaire. Choisissez un chapelet ou la derni\xE8re option \xAB Combin\xE9 \xBB."],
+      ["Elegir la fuente", "Conecta cada rosario por turno y actualiza sus datos. Cuando haya estad\xEDsticas de ambos, abre Estad\xEDsticas \u2192 Fuente del rosario. Selecciona un dispositivo o la \xFAltima opci\xF3n, \xABCombinado\xBB."],
+      ["Escolher a fonte", "Ligue cada ros\xE1rio \xE0 vez e atualize os dados. Quando ambos tiverem estat\xEDsticas, abra Estat\xEDsticas \u2192 Fonte do ros\xE1rio. Escolha um dispositivo ou a \xFAltima op\xE7\xE3o, \xABCombinado\xBB."],
+      ["Scegliere l\u2019origine", "Collega a turno ciascun rosario e aggiorna i dati. Quando entrambi hanno statistiche, apri Statistiche \u2192 Origine rosario. Scegli un dispositivo o l\u2019ultima voce, \xABCombinato\xBB."],
+      ["Fontem eligere", "Utrumque rosarium vicissim coniunge et notitias renova. Cum utriusque rationes adsint, aperi \xABStatistics\xBB et \xABRosary source\xBB. Elige unum rosarium aut \xABCombined statistics\xBB."]
+    ],
+    "paired": [
+      ["Use two rosaries in turn", "Disconnect the first rosary without unpairing it. Scan for the second, connect and approve access on its screen. Both stay under \u201CPaired rosaries\u201D. Tap the link icon beside the one you want to use. Only one can be connected at a time."],
+      ["Zwei Rosenkr\xE4nze im Wechsel", "Trenne die Verbindung zum ersten Rosenkranz, ohne ihn zu entkoppeln. Suche den zweiten, verbinde ihn und erlaube den Zugriff auf seinem Display. Beide bleiben unter \u201EGekoppelte Rosenkr\xE4nze\u201C gespeichert. Tippe auf das Kettensymbol beim gew\xFCnschten Ger\xE4t. Du kannst jeweils einen Rosenkranz verbinden."],
+      ["Korzystanie z dw\xF3ch r\xF3\u017Ca\u0144c\xF3w", "Roz\u0142\u0105cz pierwszy r\xF3\u017Caniec bez usuwania parowania. Wyszukaj drugi, po\u0142\u0105cz go i zezw\xF3l na dost\u0119p na jego ekranie. Oba pozostan\u0105 na li\u015Bcie sparowanych r\xF3\u017Ca\u0144c\xF3w. Dotknij ikony \u0142a\u0144cucha obok wybranego urz\u0105dzenia. Jednocze\u015Bnie mo\u017Cna po\u0142\u0105czy\u0107 jeden r\xF3\u017Caniec."],
+      ["Alterner entre deux chapelets", "D\xE9connectez le premier chapelet sans supprimer son jumelage. Recherchez le second, connectez-le et autorisez l\u2019acc\xE8s sur son \xE9cran. Les deux restent jumel\xE9s. Touchez le maillon \xE0 c\xF4t\xE9 du chapelet choisi. Un seul peut \xEAtre connect\xE9 \xE0 la fois."],
+      ["Alternar dos rosarios", "Desconecta el primero sin desvincularlo. Busca el segundo, con\xE9ctalo y autoriza el acceso en su pantalla. Ambos quedan en la lista de rosarios vinculados. Toca el icono de cadena junto al que quieras usar. Solo puedes conectar uno a la vez."],
+      ["Alternar entre dois ros\xE1rios", "Desligue o primeiro sem anular o emparelhamento. Procure o segundo, ligue-o e autorize o acesso no respetivo ecr\xE3. Ambos ficam emparelhados. Toque no \xEDcone da corrente junto do ros\xE1rio pretendido. S\xF3 pode ligar um de cada vez."],
+      ["Alternare due rosari", "Disconnetti il primo senza rimuovere l\u2019abbinamento. Cerca il secondo, collegalo e autorizza l\u2019accesso sul suo schermo. Entrambi restano abbinati. Tocca la catena accanto al rosario desiderato. Puoi collegarne uno alla volta."],
+      ["Duo rosaria alternatim adhibere", "Primum rosarium disiunge, servato vinculo. Alterum quaere et coniunge. In eius velo aditum permitte. In indice \xABPaired rosaries\xBB signum catenae iuxta rosarium electum tange. Unum tantum simul coniungitur."]
+    ],
     "connection": [
       ["BLE Connection", "Turn on the rosary and Bluetooth on the phone. Open the menu, select BLE Connection and tap \u201CScan for rosaries\u201D. Allow Bluetooth or nearby device access if asked. Tap your device name and approve the first request on the rosary.\n\nWait for the connected status, then tap \u201CRefresh device data\u201D. If nothing appears, wake the rosary, disconnect any other active client and scan again. For a remembered device use the link icon beside its name."],
       ["BLE-Verbindung", "Schalte den Rosenkranz und Bluetooth am Handy ein. \xD6ffne im Men\xFC \u201EBLE-Verbindung\u201C und tippe auf \u201ENach Rosenkr\xE4nzen suchen\u201C. Erlaube bei Nachfrage den Zugriff auf Bluetooth oder Ger\xE4te in der N\xE4he. Tippe auf den passenden Ger\xE4tenamen und best\xE4tige die erste Verbindung am Rosenkranz.\n\nWarte auf \u201EVerbunden\u201C und tippe auf \u201EGer\xE4tedaten aktualisieren\u201C. Bleibt die Liste leer, wecke den Rosenkranz auf, trenne bestehende Verbindungen etwa zum Dashboard und suche erneut. Bei einem bekannten Ger\xE4t gen\xFCgt das Kettensymbol neben dem Namen."],
@@ -1563,6 +1743,16 @@
       ["Defini\xE7\xF5es do dispositivo", "Ligue o ros\xE1rio. Escolha entre retomar a \xFAltima ora\xE7\xE3o e come\xE7ar com um mist\xE9rio predefinido. Confira o resultado no dispositivo.\n\nAjuste separadamente o brilho do ecr\xE3 e do fundo. Escolha o tempo at\xE9 desligar. Arraste para baixo para voltar a ler os valores."],
       ["Impostazioni dispositivo", "Connetti il rosario. Scegli se riprendere l\u2019ultima preghiera o iniziare con un mistero predefinito. Controlla il risultato sul dispositivo.\n\nRegola separatamente la luminosit\xE0 dello schermo e dello sfondo. Imposta il tempo di spegnimento automatico. Trascina verso il basso per rileggere i valori."],
       ["Device Settings", "Rosarium coniunge. Elige utrum orationem pergas an a mysterio definito incipias. Effectum inspice.\n\nLucem imaginis et lucem totius scrinii separatim tempera. Tempus ante exstinctionem elige. Deorsum trahe ut valores relegas."]
+    ],
+    "installed": [
+      ["Installed wallpapers", "From version 1.0.43 the circles show images on your rosary and available slots. Open Details to see file names. Tap a circle to display an image on the rosary or download a preview by Bluetooth. The arrow marks unrecognized files. Confirm deletion separately. You must keep one image."],
+      ["Installierte Hintergrundbilder", "Ab Version 1.0.43 siehst du die Bilder auf deinem Rosenkranz und die freien Pl\xE4tze als Kreise. Unter \u201EDetails\u201C findest du die Dateinamen. Tippe auf einen Kreis, um das Bild auf dem Rosenkranz anzuzeigen oder die Vorschau per Bluetooth zu laden. Der Pfeil kennzeichnet unbekannte Dateien. Das L\xF6schen best\xE4tigst du separat. Ein Bild muss bleiben."],
+      ["Zainstalowane tapety", "Od wersji 1.0.43 k\xF3\u0142ka pokazuj\u0105 obrazy na r\xF3\u017Ca\u0144cu i wolne miejsca. Wybierz \u201ESzczeg\xF3\u0142y\u201D, aby zobaczy\u0107 nazwy plik\xF3w. Dotknij k\xF3\u0142ka, aby wy\u015Bwietli\u0107 obraz na r\xF3\u017Ca\u0144cu lub pobra\u0107 podgl\u0105d przez Bluetooth. Strza\u0142ka oznacza nierozpoznany plik. Usuni\u0119cie wymaga potwierdzenia. Jeden obraz musi pozosta\u0107."],
+      ["Fonds install\xE9s", "Depuis la version 1.0.43, les cercles indiquent les images du chapelet et les places libres. \xAB D\xE9tails \xBB affiche les noms de fichiers. Touchez un cercle pour afficher l\u2019image sur le chapelet ou charger un aper\xE7u via Bluetooth. La fl\xE8che indique un fichier inconnu. Confirmez la suppression s\xE9par\xE9ment. Gardez au moins une image."],
+      ["Fondos instalados", "Desde la versi\xF3n 1.0.43 los c\xEDrculos indican las im\xE1genes del rosario y los espacios libres. En \xABDetalles\xBB ver\xE1s los nombres de archivo. Toca un c\xEDrculo para mostrar la imagen en el rosario o descargar la vista previa por Bluetooth. La flecha indica un archivo desconocido. Confirma la eliminaci\xF3n por separado. Debe quedar una imagen."],
+      ["Fundos instalados", "Desde a vers\xE3o 1.0.43, os c\xEDrculos mostram as imagens do ros\xE1rio e os espa\xE7os livres. Em \xABDetalhes\xBB encontras os nomes dos ficheiros. Toca num c\xEDrculo para mostrar a imagem no ros\xE1rio ou transferir a pr\xE9-visualiza\xE7\xE3o por Bluetooth. A seta indica um ficheiro desconhecido. Confirma a elimina\xE7\xE3o \xE0 parte. Mant\xE9m pelo menos uma imagem."],
+      ["Sfondi installati", "Dalla versione 1.0.43 i cerchi mostrano le immagini sul rosario e i posti liberi. In \xABDettagli\xBB trovi i nomi dei file. Tocca un cerchio per mostrare l\u2019immagine sul rosario o scaricare l\u2019anteprima via Bluetooth. La freccia indica un file sconosciuto. Conferma separatamente l\u2019eliminazione. Conserva almeno un\u2019immagine."],
+      ["Imagines in Rosario", "A versione 1.0.43 circuli imagines in Rosario et loca vacua ostendunt. Elige \xABDetails\xBB ut nomina videas. Tange circulum ut imaginem in Rosario ostendas vel per Bluetooth inspicias. Sagitta imaginem ignotam indicat. Deletionem confirma. Una saltem imago servanda est."]
     ],
     "wallpaper": [
       ["Wallpaper", "Enter a name, place or motif in the search field. Try Kolbe or Fatima. Accents are optional. The category counts reflect your search and style choices. Apostles also appear under Saints.\n\nUse the Painted and Graphic checkboxes to show either style or both. Under Saints you can choose between the original portrait of St. Maximilian Kolbe and the Auschwitz memorial image.\n\nIn the wallpaper gallery, open Saints or Mysteries and choose a painted or graphic picture. Preview it, upload it and then assign the installed image in Settings under Prayer wallpapers if your firmware supports it.\n\nChoose a preset or open a photo from the camera or gallery. Drag and pinch to fit the preview. Check the orientation and upload while connected.\n\nWait for confirmation, then tap the filename to show it. If storage is full, remove a picture you no longer need before retrying.\n\nInstall complete wallpaper sets by USB only. This replaces all wallpapers, including personal pictures."],
@@ -1646,11 +1836,11 @@
     };
     return [
       { id: "appStart", items: [item("app-settings")] },
-      { id: "pairing", items: [item("connection")] },
+      { id: "pairing", items: [item("connection"), item("paired")] },
       { id: "appNavigation", items: [item("home")] },
       { id: "control", items: [item("device"), item("remote")] },
-      { id: "personalize", items: [item("settings"), item("prayer-wallpapers"), item("wallpaper")] },
-      { id: "activity", items: [item("history"), item("statistics")] },
+      { id: "personalize", items: [item("settings"), item("prayer-wallpapers"), item("installed"), item("wallpaper")] },
+      { id: "activity", items: [item("history"), item("statistics"), item("sources"), item("combined")] },
       { id: "corrections", items: [item("history-editor")] },
       { id: "schedule", items: [item("intentions-editor")] },
       { id: "safekeeping", items: [item("backup")] },
@@ -1963,9 +2153,10 @@
         image: "audio",
         title: t("speech"),
         action: voiceAction,
-        body: [t("soundDefaults"), t("voiceHelp"), install.voice.example, install.voice.update].join("\n\n")
+        body: [t("soundDefaults"), t("voiceRoute"), t("voicePress"), install.voice.example, install.voice.update].join("\n\n")
       },
-      { image: "auto", title: t("auto"), body: t("autoHelp") },
+      { image: "auto", title: t("auto"), body: t("autoHelp") + " " + t("peaceManual") },
+      ...model.shape === "round" ? [] : [{ image: "rosary", title: t("muteTitle"), body: muteHint(model.shape, t) + " " + t("muteDetail") }],
       page("listen", "listen", "listenHelp")
     );
     add(
@@ -2408,7 +2599,7 @@
           url.searchParams.set("lang", lang);
           url.searchParams.set("device", model.id);
           url.hash = "voice";
-          return { title: t("speech"), body: t("voiceHelp"), help: t("installation"), href: url.href };
+          return { title: t("speech"), body: t("voiceRoute"), help: t("installation"), href: url.href };
         }
         if (key === "auto") return { title: t("auto"), body: t("autoHelp") };
         if (key === "settings2") return { title: t("bell"), body: t("bellHelp") };
@@ -2417,6 +2608,8 @@
         if (key === "prayer9") return { body: t("finishPrayer") };
       }
       if (model.shape !== "round") {
+        if (key === "startSpeech") return { title: t("voiceStart"), body: t("voicePress") };
+        if (key === "mute") return { title: t("muteTitle"), body: muteHint(model.shape, t) };
         if (key === "settings5") return { body: t("orientation") };
         if (key === "plug") return { body: t("socket") + " " + t("plug") };
       }

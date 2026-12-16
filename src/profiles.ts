@@ -89,7 +89,8 @@ export function preview(labels:(lang:string)=>Record<'device'|'round'|'portrait'
       draw();
     }
   }
-  if(!model.audio || (!views && !document.querySelector('.nav-stage')))return;
+  const audioLesson=model.shape!=='round' && document.querySelector('[data-prayer-lesson]');
+  if(!model.audio || (!audioLesson && !views && !document.querySelector('.nav-stage')))return;
   const screen=document.querySelector('.screen')!;
   for(const key of ['audio','auto'] as const){
     views?.add(new Option('',key),views.querySelector<HTMLOptionElement>('option[value="intentions"]'));

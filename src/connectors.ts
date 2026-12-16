@@ -12,7 +12,7 @@ function draw() {
   const box = card.getBoundingClientRect();
   const body = device.getBoundingClientRect();
   const end = target.getBoundingClientRect();
-  const kind = target.matches('.battery') ? 'battery' : target.matches('.device__knob-hit') ? 'key' : 'plug';
+  const kind = target.matches('.battery') ? 'battery' : target.matches('.device__knob-hit,.sr-aux-key') ? 'key' : 'plug';
   const point = (a: number,b: number) => new DOMPoint(a,b).matrixTransform(matrix);
   path.setAttribute('d',calloutPath(box,body,end,document.documentElement.dataset.shape,kind,point));
 }
