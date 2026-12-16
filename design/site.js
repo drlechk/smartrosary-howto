@@ -1095,14 +1095,14 @@
       "Per Bluetooth coniungere"
     ],
     connectHelp: [
-      "Confirm the request on the rosary. Keep it close until the transfer finishes.",
-      "Best\xE4tige die Anfrage auf dem Rosenkranz. Lass ihn w\xE4hrend der \xDCbertragung in der N\xE4he.",
-      "Potwierd\u017A dost\u0119p na r\xF3\u017Ca\u0144cu. Trzymaj go w pobli\u017Cu do ko\u0144ca przesy\u0142ania danych.",
-      "Confirmez la demande sur le chapelet et gardez-le \xE0 proximit\xE9 pendant le transfert.",
-      "Confirma la solicitud en el rosario y mantenlo cerca hasta que termine la transferencia.",
-      "Confirme o pedido no ros\xE1rio e mantenha-o perto at\xE9 ao fim da transfer\xEAncia.",
-      "Conferma la richiesta sul rosario e tienilo vicino fino al termine del trasferimento.",
-      "Confirma in Rosario. Tene illud prope te donec omnia data transmittantur."
+      "Tap the green \u201CAllow\u201D button on the left of the rosary display. Keep the device nearby until the transfer finishes.",
+      "Tippe auf dem Rosenkranz links auf die gr\xFCne Schaltfl\xE4che \u201EErlauben\u201C. Lass das Ger\xE4t w\xE4hrend der \xDCbertragung in der N\xE4he.",
+      "Na ekranie r\xF3\u017Ca\u0144ca dotknij zielonego przycisku \u201EZezw\xF3l\u201D po lewej stronie. Trzymaj urz\u0105dzenie w pobli\u017Cu do ko\u0144ca przesy\u0142ania danych.",
+      "Sur le chapelet, touchez le bouton vert \xAB Autoriser \xBB \xE0 gauche. Gardez le chapelet \xE0 proximit\xE9 pendant le transfert.",
+      "En la pantalla del rosario, toca el bot\xF3n verde \xABPermitir\xBB de la izquierda. Mant\xE9n el dispositivo cerca hasta que termine la transferencia.",
+      "No ecr\xE3 do ros\xE1rio, toque no bot\xE3o verde \xABPermitir\xBB \xE0 esquerda. Mantenha o dispositivo por perto at\xE9 ao fim da transfer\xEAncia.",
+      "Sul display del rosario tocca il pulsante verde \xABConsenti\xBB a sinistra. Tieni il dispositivo vicino fino al termine del trasferimento.",
+      "In Rosario tange bullam viridem \xABPermitte\xBB ad sinistram. Tene illud prope te donec omnia data transmittantur."
     ],
     remote: [
       "Remote control",
@@ -1663,7 +1663,7 @@
     "en": {
       "battery": "Install the battery \xB7 Waveshare video",
       "title": "Installation guide",
-      "prepare": "Choose \u201CExisting device\u201D for updates or \u201CNew device\u201D for the first USB installation. Back up your history and settings before reinstalling. On a computer open the installer in Chrome or Edge, select USB and connect the board with a USB data cable. Close other serial tools.",
+      "prepare": "Choose \u201CExisting device\u201D for updates or \u201CNew device\u201D for the first USB installation. Use \u201CBack\u201D next to USB to change your choice. Back up your history and settings before reinstalling. On a computer open the installer in Chrome or Edge, select USB and connect the board with a USB data cable. Close other serial tools.",
       "select": "Check the model printed on the board. Under Hardware select",
       "rect": "For the rectangular Waveshare ESP32-S3 Touch AMOLED 1.8, check for V2. Order the version with a case (1.8-EN) and a battery. Choose portrait for an upright display or landscape for a wide one. Changing orientation requires the other firmware.",
       "round": "Use the C3 option for the round ESP32-C3 only. For the round 1.75\u2033 AMOLED select ESP32-S3 Touch AMOLED 1.75.",
@@ -1680,7 +1680,7 @@
     "de": {
       "battery": "Akku einbauen \xB7 Waveshare-Video",
       "title": "Installationsanleitung",
-      "prepare": "W\xE4hle zuerst \u201EVorhandenes Ger\xE4t\u201C f\xFCr ein Update oder \u201ENeues Ger\xE4t\u201C f\xFCr die erste USB-Installation. Sichere vor einer Neuinstallation Verlauf und Einstellungen. \xD6ffne den Installer am Computer in Chrome oder Edge. W\xE4hle USB, verbinde das Ger\xE4t mit einem USB-Datenkabel und schlie\xDFe andere Programme, die den Anschluss verwenden.",
+      "prepare": "W\xE4hle zuerst \u201EVorhandenes Ger\xE4t\u201C f\xFCr ein Update oder \u201ENeues Ger\xE4t\u201C f\xFCr die erste USB-Installation. Mit \u201EZur\xFCck\u201C neben USB kannst du deine Auswahl \xE4ndern. Sichere vor einer Neuinstallation Verlauf und Einstellungen. \xD6ffne den Installer am Computer in Chrome oder Edge. W\xE4hle USB, verbinde das Ger\xE4t mit einem USB-Datenkabel und schlie\xDFe andere Programme, die den Anschluss verwenden.",
       "select": "Pr\xFCfe die Modellbezeichnung auf der Platine. W\xE4hle unter Hardware",
       "rect": "Pr\xFCfe beim rechteckigen Waveshare ESP32-S3 Touch AMOLED 1.8 die Kennzeichnung V2. Bestelle die Variante mit Geh\xE4use (1.8-EN) und Akku. W\xE4hle \u201Eportrait\u201C f\xFCr Hochformat oder \u201Elandscape\u201C f\xFCr Querformat. F\xFCr einen Wechsel brauchst du die jeweils andere Firmware.",
       "round": "W\xE4hle die C3-Option nur f\xFCr den runden ESP32-C3. F\xFCr das runde 1,75-Zoll-Modell w\xE4hle ESP32-S3 Touch AMOLED 1.75.",
@@ -1697,7 +1697,7 @@
     "pl": {
       "battery": "Monta\u017C akumulatora \xB7 Film Waveshare",
       "title": "Instrukcja instalacji",
-      "prepare": "Na pocz\u0105tku wybierz \u201EU\u017Cywane urz\u0105dzenie\u201D przy aktualizacji lub \u201ENowe urz\u0105dzenie\u201D przy pierwszej instalacji przez USB. Przed ponown\u0105 instalacj\u0105 zapisz kopi\u0119 historii i ustawie\u0144. Na komputerze otw\xF3rz instalator w Chrome lub Edge. Wybierz USB, pod\u0142\u0105cz urz\u0105dzenie kablem USB do transmisji danych i zamknij inne programy korzystaj\u0105ce z portu.",
+      "prepare": "Na pocz\u0105tku wybierz \u201EU\u017Cywane urz\u0105dzenie\u201D przy aktualizacji lub \u201ENowe urz\u0105dzenie\u201D przy pierwszej instalacji przez USB. Aby zmieni\u0107 wyb\xF3r, kliknij \u201EWstecz\u201D obok USB. Przed ponown\u0105 instalacj\u0105 zapisz kopi\u0119 historii i ustawie\u0144. Na komputerze otw\xF3rz instalator w Chrome lub Edge. Wybierz USB, pod\u0142\u0105cz urz\u0105dzenie kablem USB do transmisji danych i zamknij inne programy korzystaj\u0105ce z portu.",
       "select": "Sprawd\u017A model na p\u0142ytce. W polu sprz\u0119tu wybierz",
       "rect": "Na prostok\u0105tnym Waveshare ESP32-S3 Touch AMOLED 1.8 sprawd\u017A oznaczenie V2. Zam\xF3w wersj\u0119 z obudow\u0105 (1.8-EN) i akumulatorem. Wybierz \u201Eportrait\u201D dla uk\u0142adu pionowego lub \u201Elandscape\u201D dla poziomego. Zmiana uk\u0142adu wymaga innej wersji oprogramowania.",
       "round": "Opcja C3 jest tylko dla okr\u0105g\u0142ego ESP32-C3. Dla okr\u0105g\u0142ego ekranu 1,75\u2033 wybierz ESP32-S3 Touch AMOLED 1.75.",
@@ -1714,7 +1714,7 @@
     "fr": {
       "battery": "Installer la batterie \xB7 Vid\xE9o Waveshare",
       "title": "Guide d\u2019installation",
-      "prepare": "Choisissez \xAB\xA0Appareil existant\xA0\xBB pour une mise \xE0 jour ou \xAB\xA0Nouvel appareil\xA0\xBB pour une premi\xE8re installation par USB. Sauvegardez l\u2019historique et les r\xE9glages avant toute r\xE9installation. Sur ordinateur, ouvrez l\u2019installateur dans Chrome ou Edge, choisissez USB et branchez un c\xE2ble USB de donn\xE9es. Fermez les logiciels qui utilisent ce port.",
+      "prepare": "Choisissez \xAB\xA0Appareil existant\xA0\xBB pour une mise \xE0 jour ou \xAB\xA0Nouvel appareil\xA0\xBB pour une premi\xE8re installation par USB. Pour modifier votre choix, cliquez sur \xAB Retour \xBB \xE0 c\xF4t\xE9 de USB. Sauvegardez l\u2019historique et les r\xE9glages avant toute r\xE9installation. Sur ordinateur, ouvrez l\u2019installateur dans Chrome ou Edge, choisissez USB et branchez un c\xE2ble USB de donn\xE9es. Fermez les logiciels qui utilisent ce port.",
       "select": "V\xE9rifiez la r\xE9f\xE9rence sur la carte. Dans la liste du mat\xE9riel, choisissez",
       "rect": "Sur le Waveshare ESP32-S3 Touch AMOLED 1.8 rectangulaire, v\xE9rifiez la mention V2. Commandez la version avec bo\xEEtier (1.8-EN) et batterie. Choisissez \xAB portrait \xBB \xE0 la verticale ou \xAB landscape \xBB \xE0 l\u2019horizontale. Changer de format n\xE9cessite l\u2019autre micrologiciel.",
       "round": "R\xE9servez l\u2019option C3 au mod\xE8le rond ESP32-C3. Pour l\u2019\xE9cran rond de 1,75\u2033, choisissez ESP32-S3 Touch AMOLED 1.75.",
@@ -1731,7 +1731,7 @@
     "es": {
       "battery": "Instalar la bater\xEDa \xB7 V\xEDdeo de Waveshare",
       "title": "Gu\xEDa de instalaci\xF3n",
-      "prepare": "Elige \xABDispositivo existente\xBB para actualizar o \xABDispositivo nuevo\xBB para la primera instalaci\xF3n por USB. Guarda una copia del historial y los ajustes antes de reinstalar. Abre el instalador en Chrome o Edge en el ordenador, elige USB y conecta un cable USB de datos. Cierra otros programas que usen el puerto.",
+      "prepare": "Elige \xABDispositivo existente\xBB para actualizar o \xABDispositivo nuevo\xBB para la primera instalaci\xF3n por USB. Para cambiar tu elecci\xF3n, pulsa \xABVolver\xBB junto a USB. Guarda una copia del historial y los ajustes antes de reinstalar. Abre el instalador en Chrome o Edge en el ordenador, elige USB y conecta un cable USB de datos. Cierra otros programas que usen el puerto.",
       "select": "Comprueba el modelo de la placa. En la lista de hardware elige",
       "rect": "En el Waveshare ESP32-S3 Touch AMOLED 1.8 rectangular comprueba la marca V2. Pide la versi\xF3n con carcasa (1.8-EN) y bater\xEDa. Elige \xABportrait\xBB en vertical o \xABlandscape\xBB en horizontal. Para cambiar de formato se necesita el otro firmware.",
       "round": "Usa C3 solo para el ESP32-C3 redondo. Para el modelo redondo de 1,75\u2033 elige ESP32-S3 Touch AMOLED 1.75.",
@@ -1748,7 +1748,7 @@
     "pt": {
       "battery": "Instalar a bateria \xB7 V\xEDdeo da Waveshare",
       "title": "Guia de instala\xE7\xE3o",
-      "prepare": "Escolha \xABDispositivo existente\xBB para atualizar ou \xABNovo dispositivo\xBB para a primeira instala\xE7\xE3o por USB. Guarde uma c\xF3pia do hist\xF3rico e das defini\xE7\xF5es antes de reinstalar. No computador abra o instalador no Chrome ou Edge, escolha USB e ligue um cabo USB de dados. Feche os programas que utilizam a porta.",
+      "prepare": "Escolha \xABDispositivo existente\xBB para atualizar ou \xABNovo dispositivo\xBB para a primeira instala\xE7\xE3o por USB. Para alterar a escolha, selecione \xABVoltar\xBB junto de USB. Guarde uma c\xF3pia do hist\xF3rico e das defini\xE7\xF5es antes de reinstalar. No computador abra o instalador no Chrome ou Edge, escolha USB e ligue um cabo USB de dados. Feche os programas que utilizam a porta.",
       "select": "Confirme o modelo na placa. Na lista de hardware escolha",
       "rect": "No Waveshare ESP32-S3 Touch AMOLED 1.8 retangular confirme a indica\xE7\xE3o V2. Encomende a vers\xE3o com caixa (1.8-EN) e bateria. Escolha \xABportrait\xBB na vertical ou \xABlandscape\xBB na horizontal. Para mudar de formato precisa do outro firmware.",
       "round": "Use C3 apenas para o ESP32-C3 redondo. Para o modelo redondo de 1,75\u2033 escolha ESP32-S3 Touch AMOLED 1.75.",
@@ -1765,7 +1765,7 @@
     "it": {
       "battery": "Montaggio della batteria \xB7 Video Waveshare",
       "title": "Guida all\u2019installazione",
-      "prepare": "Scegli \xABDispositivo esistente\xBB per aggiornare o \xABNuovo dispositivo\xBB per la prima installazione via USB. Prima di reinstallare salva cronologia e impostazioni. Sul computer apri il programma in Chrome o Edge, scegli USB e collega un cavo USB dati. Chiudi gli altri programmi che usano la porta.",
+      "prepare": "Scegli \xABDispositivo esistente\xBB per aggiornare o \xABNuovo dispositivo\xBB per la prima installazione via USB. Per cambiare la scelta, premi \xABIndietro\xBB accanto a USB. Prima di reinstallare salva cronologia e impostazioni. Sul computer apri il programma in Chrome o Edge, scegli USB e collega un cavo USB dati. Chiudi gli altri programmi che usano la porta.",
       "select": "Controlla il modello sulla scheda. Nell\u2019elenco dell\u2019hardware scegli",
       "rect": "Sul Waveshare ESP32-S3 Touch AMOLED 1.8 rettangolare verifica la sigla V2. Ordina la versione con custodia (1.8-EN) e batteria. Scegli \xABportrait\xBB in verticale o \xABlandscape\xBB in orizzontale. Per cambiare orientamento serve l\u2019altro firmware.",
       "round": "Usa C3 solo per il modello rotondo ESP32-C3. Per il modello rotondo da 1,75\u2033 scegli ESP32-S3 Touch AMOLED 1.75.",
@@ -1782,7 +1782,7 @@
     "la": {
       "battery": "Accumulatorem inserere \xB7 Pellicula Waveshare",
       "title": "Ratio instituendi",
-      "prepare": "Ad renovationem elige \xABExisting device\xBB, ad primam institutionem per USB elige \xABNew device\xBB. Ante restitutionem historiam et optiones serva. In computatro aperi Chrome vel Edge, elige USB et instrumento funem USB ad data transferenda iunge. Claude alia programmata quae eodem portu utuntur.",
+      "prepare": "Ad renovationem elige \xABExisting device\xBB, ad primam institutionem per USB elige \xABNew device\xBB. Ad electionem mutandam preme \xABBack\xBB iuxta USB. Ante restitutionem historiam et optiones serva. In computatro aperi Chrome vel Edge, elige USB et instrumento funem USB ad data transferenda iunge. Claude alia programmata quae eodem portu utuntur.",
       "select": "Examina exemplar in tabula. In indice instrumentorum elige",
       "rect": "In instrumento rectangulo Waveshare ESP32-S3 Touch AMOLED 1.8 quaere notam V2. Exemplar cum theca (1.8-EN) et accumulatore eme. Elige \xABportrait\xBB ad situm erectum vel \xABlandscape\xBB ad transversum. Ad situm mutandum alia programmatis versio requiritur.",
       "round": "Elige C3 solum pro ESP32-C3 rotundo. Pro instrumento rotundo 1.75\u2033 elige ESP32-S3 Touch AMOLED 1.75.",
@@ -1997,7 +1997,7 @@
       return "../bg/" + folder2 + "splash.png";
     }
     const hardwareDependent = !row.link || row.image.endsWith("Title") || ["intentions-editor", "history-editor", "web-installer"].includes(row.image);
-    const amoled = model.shape === "round" && model.audio && (["overviewTitle", "settingsTitle", "wpTitle", "history-editor", "intentions-editor"].includes(row.image) || /^praying[3-9]$/.test(row.image));
+    const amoled = model.shape === "round" && model.audio && (["overviewTitle", "settingsTitle", "wpTitle", "history-editor", "intentions-editor", "consent"].includes(row.image) || /^praying[3-9]$/.test(row.image));
     const folder = amoled ? "amoled175/" : model.shape !== "round" && hardwareDependent ? model.shape + "/" : "";
     return "screens/" + lang + "/" + folder + row.image + ".webp";
   }

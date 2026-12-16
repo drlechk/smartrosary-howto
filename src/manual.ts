@@ -165,7 +165,7 @@ export function screenshot(row:Item,lang:Language,model:Model) {
   const hardwareDependent=!row.link || row.image.endsWith('Title') ||
     ['intentions-editor','history-editor','web-installer'].includes(row.image);
   const amoled=model.shape==='round' && model.audio &&
-    (['overviewTitle','settingsTitle','wpTitle','history-editor','intentions-editor'].includes(row.image)
+    (['overviewTitle','settingsTitle','wpTitle','history-editor','intentions-editor','consent'].includes(row.image)
       || /^praying[3-9]$/.test(row.image));
   const folder=amoled?'amoled175/':model.shape!=='round' && hardwareDependent ? model.shape+'/' : '';
   return 'screens/'+lang+'/'+folder+row.image+'.webp';

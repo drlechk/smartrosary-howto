@@ -111,6 +111,13 @@ test('all supported models have translated steps and screenshots', async () => {
       assert.equal(help.map(c=>c.id).join(','),'overviewTitle,historyTitle,avgTitle,intentionsTitle,wpTitle,rcTitle,settingsTitle');
       for(const row of help.flatMap(c=>c.items)){
         assert.ok(row.title && row.body,lang+' '+row.image);
+        if(row.image==='consent'){
+          assert.ok(row.body.includes(deviceLabel('l017')),lang);
+          const data=readFileSync('dist/howto/'+ctx.manual.screenshot(row,lang,model));
+          assert.equal(data.toString('ascii',12,16),'VP8L');
+          const size=data.readUInt32LE(21);
+          assert.equal([1+(size&16383),1+((size>>>14)&16383)].join(' × '),model.size);
+        }
         if(row.link) assert.ok(row.link.startsWith('https://drlechk.github.io/smartrosary-dashboard/#'));
         assert.ok(existsSync('dist/howto/'+ctx.manual.screenshot(row,lang,model)),lang+' '+row.image);
       }
