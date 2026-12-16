@@ -1427,7 +1427,8 @@ function renderRosaryMysteryScrollText() {
         fwupdatePercent.textContent = "20%";
         fwupdateBytes.textContent = "(294 kB / 1471 kB)";
         renderStats();
-        document.documentElement.lang = languageControl.value;
+        // Embedded previews do not own the tutorial's language or its URL.
+        if (!document.getElementById("howto-language-control")) document.documentElement.lang = languageControl.value;
         renderMysteriesRoller();
         renderMysteryRoller();
         renderRosaryMysteryTitle();

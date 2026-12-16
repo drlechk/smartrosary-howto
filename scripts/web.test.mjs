@@ -86,6 +86,15 @@ test('saved choice wins over system settings and translated labels track the nex
   assert.equal(button.title, 'Dark mode');
 });
 
+test('a shared language takes priority over a saved choice and browser defaults',async()=>{
+  const bundle=await build({entryPoints:['src/manual-text.ts'],bundle:true,write:false,format:'iife',globalName:'text'});
+  const {preferredLanguage}=runInNewContext(bundle.outputFiles[0].text+'\ntext',{});
+  assert.equal(preferredLanguage('pl','de','en-US'),'pl');
+  assert.equal(preferredLanguage(null,'de','en-US'),'de');
+  assert.equal(preferredLanguage('unknown',null,'fr-CA'),'fr');
+  assert.equal(preferredLanguage(null,null,'xx'),'en');
+});
+
 test('all supported models have translated steps and screenshots', async () => {
   const bundle = await build({entryPoints:['src/manual.ts'],bundle:true,write:false,format:'iife',globalName:'manual'});
   const ctx = {window:{}};

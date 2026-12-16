@@ -178,9 +178,8 @@ function el<K extends keyof HTMLElementTagNameMap>(tag:K,text?:string) {
 }
 
 export function manual(root:HTMLElement) {
-  const params=new URLSearchParams(location.search);
   const selector=document.querySelector<HTMLSelectElement>('#howto-language-control')!;
-  const lang=language(params.get('lang') || navigator.language.split('-')[0] || 'en');
+  const lang=language(selector.value);
   const t=words(lang);
   document.documentElement.lang=lang;
   selector.value=lang;

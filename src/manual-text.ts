@@ -1072,6 +1072,15 @@ export function powerKeyHint(shape:'portrait'|'landscape'|'round', t:ReturnType<
   if(shape==='round') return '';
   return t(shape==='portrait'?'powerPortrait':'powerLandscape');
 }
+export function preferredLanguage(...candidates:(string | null)[]):Language {
+  for(const candidate of candidates){
+    const code=candidate?.trim().toLowerCase().split('-')[0];
+    const found=languages.find(lang=>lang===code);
+    if(found)return found;
+  }
+  return 'en';
+}
+
 export function language(value:string):Language {
   return languages.find(lang => lang === value) ?? 'en';
 }

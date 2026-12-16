@@ -1310,6 +1310,14 @@
     if (shape === "round") return "";
     return t(shape === "portrait" ? "powerPortrait" : "powerLandscape");
   }
+  function preferredLanguage(...candidates) {
+    for (const candidate of candidates) {
+      const code = candidate?.trim().toLowerCase().split("-")[0];
+      const found = languages.find((lang) => lang === code);
+      if (found) return found;
+    }
+    return "en";
+  }
   function language(value) {
     return languages.find((lang) => lang === value) ?? "en";
   }
@@ -1999,9 +2007,8 @@
     return node;
   }
   function manual(root) {
-    const params = new URLSearchParams(location.search);
     const selector = document.querySelector("#howto-language-control");
-    const lang = language(params.get("lang") || navigator.language.split("-")[0] || "en");
+    const lang = language(selector.value);
     const t = words(lang);
     document.documentElement.lang = lang;
     selector.value = lang;
@@ -2203,6 +2210,26 @@
     ["020_nav.html", "nav"],
     ["030_praying.html", "prayer"]
   ];
+  var languagePicker = document.querySelector("#howto-language-control");
+  if (languagePicker) {
+    const key = "sr-howto-lang";
+    let saved = null;
+    try {
+      saved = localStorage.getItem(key);
+    } catch {
+    }
+    const requested = new URLSearchParams(location.search).get("lang");
+    document.documentElement.lang = languagePicker.value = preferredLanguage(requested, saved, navigator.language);
+    languagePicker.addEventListener("change", () => {
+      try {
+        localStorage.setItem(key, languagePicker.value);
+      } catch {
+      }
+    });
+    window.addEventListener("pageshow", () => {
+      languagePicker.value = document.documentElement.lang;
+    });
+  }
   function setupNavigation() {
     const picker = document.querySelector("#howto-language-control");
     const tabs = document.querySelector("#tutorials");
@@ -2225,8 +2252,8 @@
         summary.focus();
       }
     });
-    quick.addEventListener("focusout", (event) => {
-      if (!quick.contains(event.relatedTarget)) quick.open = false;
+    document.addEventListener("focusin", (event) => {
+      if (!quick.contains(event.target)) quick.open = false;
     });
     const urlFor = (file) => {
       const url = new URL(file, location.href);

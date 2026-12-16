@@ -2,13 +2,29 @@ import './language-links';
 import './connectors';
 import { stepCards } from './step-cards';
 import { enableTheme } from './theme';
-import { language, powerKeyHint, words } from './manual-text';
+import { language, preferredLanguage, powerKeyHint, words } from './manual-text';
 import { manual } from './manual';
 
 const pages = [
   ['010_onoff.html','power'], ['011_charging.html','charge'],
   ['020_nav.html','nav'], ['030_praying.html','prayer']
 ] as const;
+
+// Run before the lesson scripts read the document language. In the manuals
+// this bundle is deferred, so the same selector is already available there.
+const languagePicker=document.querySelector<HTMLSelectElement>('#howto-language-control');
+if(languagePicker){
+  const key='sr-howto-lang';
+  let saved: string | null = null;
+  try { saved=localStorage.getItem(key); } catch { /* Storage is optional. */ }
+  const requested=new URLSearchParams(location.search).get('lang');
+  document.documentElement.lang=languagePicker.value=preferredLanguage(requested,saved,navigator.language);
+  languagePicker.addEventListener('change',()=>{
+    try { localStorage.setItem(key,languagePicker.value); } catch { /* The URL still carries the choice. */ }
+  });
+  // Safari can restore a previous form value when navigating through history.
+  window.addEventListener('pageshow',()=>{languagePicker.value=document.documentElement.lang;});
+}
 
 function setupNavigation() {
   const picker=document.querySelector<HTMLSelectElement>('#howto-language-control')!;
@@ -29,8 +45,9 @@ function setupNavigation() {
   quick.addEventListener('keydown',event=>{
     if(event.key==='Escape'){quick.open=false;summary.focus();}
   });
-  quick.addEventListener('focusout',event=>{
-    if(!quick.contains(event.relatedTarget as Node | null)) quick.open=false;
+  // WebKit can blur the summary with no relatedTarget before a link's click.
+  document.addEventListener('focusin',event=>{
+    if(!quick.contains(event.target as Node)) quick.open=false;
   });
   const urlFor=(file:string)=>{
     const url=new URL(file,location.href);
