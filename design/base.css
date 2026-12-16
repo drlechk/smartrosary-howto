@@ -179,6 +179,8 @@ html[data-site] body .deploy-footer {color:var(--sr-muted);font:500 13px/1.6 Man
 .manual-layout {display:grid; grid-template-columns:240px minmax(0,1fr); gap:32px; align-items:start}
 .manual-layout nav {position:sticky; top:88px; max-height:calc(100svh - 108px); overflow:auto; padding:4px}
 #manual a {color:var(--sr-blue); text-underline-offset:4px; font-size:14px; font-weight:700}
+#manual .manual-tutorial {display:inline-block; padding:11px 16px; margin-bottom:16px; border-radius:12px; background:var(--sr-soft); font-size:16px; text-decoration:none}
+#manual .manual-tutorial:is(:hover,:focus-visible) {text-decoration:underline}
 #manual nav a {display:block; padding:9px 12px; border-radius:10px; text-decoration:none; color:var(--sr-muted)}
 #manual nav a:is([aria-current],:hover) {color:var(--sr-blue); background:var(--sr-soft)}
 .manual-layout section {scroll-margin-top:94px; margin-bottom:36px}

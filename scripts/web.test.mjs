@@ -106,7 +106,12 @@ test('all supported models have translated steps and screenshots', async () => {
         assert.ok(existsSync('dist/howto/'+ctx.manual.screenshot(row,lang,model)),lang+' '+row.image);
       }
       const chapters = ctx.manual.chapters(model,lang);
-      const power=chapters.find(c=>c.id==='intro').items[1].body;
+      const intro=chapters.find(c=>c.id==='intro');
+      assert.deepEqual(Array.from(intro.items,row=>row.image),['onoff2','splash','charging1']);
+      assert.equal(intro.tutorial.href,'010_onoff.html?lang='+lang+'&device='+model.id);
+      assert.ok(intro.tutorial.label);
+      if(lang==='de') assert.match(intro.tutorial.label,/Animiertes Tutorial „Erste Schritte“/);
+      const power=intro.items[0].body;
       assert.equal(power.includes('USB-C'),model.shape!=='round');
       if(lang==='de' && model.shape==='portrait') assert.match(power,/rechts unter dem USB-C-Anschluss/);
       if(lang==='de' && model.shape==='landscape') assert.match(power,/Oberkante rechts neben dem USB-C-Anschluss/);

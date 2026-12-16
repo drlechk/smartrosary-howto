@@ -764,15 +764,15 @@
       "Rotondo",
       "Rotundum"
     ],
-    modelTip: [
-      "Use the model list above to select your device and screen orientation. The instructions and navigation adapt to your selection. Check the hardware ID in the dashboard before choosing firmware. Match the size and orientation shown below.",
-      "W\xE4hle oben dein Ger\xE4t und die Displayausrichtung aus. Anleitung und Navigation passen sich deiner Auswahl an. Pr\xFCfe die Hardware-ID im Dashboard, bevor du Firmware ausw\xE4hlst. Vergleiche Gr\xF6\xDFe und Ausrichtung mit der Angabe unten.",
-      "Wybierz u g\xF3ry model i orientacj\u0119 ekranu. Instrukcja i nawigacja dostosuj\u0105 si\u0119 do wyboru. Przed wyborem oprogramowania sprawd\u017A identyfikator sprz\u0119tu w panelu. Por\xF3wnaj rozmiar i orientacj\u0119 poni\u017Cej.",
-      "Choisissez en haut votre appareil et l\u2019orientation de l\u2019\xE9cran. Le guide et la navigation s\u2019adaptent \xE0 votre choix. V\xE9rifiez l\u2019identifiant mat\xE9riel dans le tableau de bord avant de choisir le micrologiciel. Comparez les dimensions et l\u2019orientation ci-dessous.",
-      "Elige arriba tu dispositivo y la orientaci\xF3n de la pantalla. La gu\xEDa y la navegaci\xF3n se adaptan a tu elecci\xF3n. Comprueba el identificador de hardware en el panel antes de elegir el firmware. Compara el tama\xF1o y la orientaci\xF3n indicados abajo.",
-      "Escolha acima o dispositivo e a orienta\xE7\xE3o do ecr\xE3. O guia e a navega\xE7\xE3o adaptam-se \xE0 sua escolha. Verifique o identificador do equipamento no painel antes de escolher o firmware. Compare o tamanho e a orienta\xE7\xE3o abaixo.",
-      "Scegli in alto il dispositivo e l\u2019orientamento dello schermo. La guida e la navigazione si adattano alla scelta. Prima di scegliere il firmware, controlla l\u2019ID hardware nel pannello. Confronta dimensioni e orientamento indicati sotto.",
-      "Elige supra genus instrumenti et situm ostensorii. Praecepta et navigatio ad electionem tuam accommodantur. Antequam programma eligas, indicem exemplaris in tabula inspice. Compara magnitudinem et situm cum his indiciis."
+    startTutorial: [
+      "Start the animated \u201CFirst steps\u201D tutorial",
+      "Animiertes Tutorial \u201EErste Schritte\u201C starten",
+      "Uruchom animowany samouczek \u201EPierwsze kroki\u201D",
+      "Lancer le tutoriel anim\xE9 \xAB Premiers pas \xBB",
+      "Iniciar el tutorial animado \xABPrimeros pasos\xBB",
+      "Iniciar o tutorial animado \xABPrimeiros passos\xBB",
+      "Avvia il tutorial animato \xABPrimi passi\xBB",
+      "Incipe institutionem \xABInitia\xBB imaginibus motis illustratam"
     ],
     turn: [
       "A short press advances the prayer. A long press resets its progress. Use the idle timer to turn the device off automatically.",
@@ -1886,13 +1886,15 @@
     function add(id, ...items) {
       guide.push({ id, items });
     }
-    add(
-      "intro",
-      { image: "settings7", title: model.name + " \xB7 " + model.size, body: t("modelTip") + " " + model.id },
-      { image: "onoff2", title: t("power"), body: model.audio ? [powerKeyHint(model.shape, t), t("s3power")].filter(Boolean).join(" ") : copy.onoff.steps[0].body + " " + copy.onoff.steps[3].body },
-      { image: "splash", title: copy.onoff.steps[1].title, body: copy.onoff.steps[1].body },
-      { image: "charging1", title: t("charge"), body: model.shape === "round" ? t("plug") : t("socket") + " " + t("plug") }
-    );
+    guide.push({
+      id: "intro",
+      tutorial: { href: "010_onoff.html?lang=" + lang + "&device=" + model.id, label: t("startTutorial") },
+      items: [
+        { image: "onoff2", title: t("power"), body: model.audio ? [powerKeyHint(model.shape, t), t("s3power")].filter(Boolean).join(" ") : copy.onoff.steps[0].body + " " + copy.onoff.steps[3].body },
+        { image: "splash", title: copy.onoff.steps[1].title, body: copy.onoff.steps[1].body },
+        { image: "charging1", title: t("charge"), body: model.shape === "round" ? t("plug") : t("socket") + " " + t("plug") }
+      ]
+    });
     const usbLabel = model.shape === "round" ? model.audio ? "ESP32-S3 Touch AMOLED 1.75" : "SmartRosary ESP32-C3" : "Waveshare 1.8 V2 \xB7 " + model.shape;
     const install = installation(lang, model.id, usbLabel);
     const setup = page("web-installer", "installer", "installHelp");
@@ -2091,7 +2093,7 @@
       const sections = app ? companionChapters(lang) : dashboardOnly ? dashboardChapters(lang) : chapters(model, lang);
       for (const chapter of sections) {
         const title = t(chapter.id);
-        const items = chapter.items.filter((item) => fold([title, item.title, item.body].join(" ")).includes(filter));
+        const items = chapter.items.filter((item) => fold([title, chapter.tutorial?.label, item.title, item.body].join(" ")).includes(filter));
         if (!items.length) continue;
         const link = el("a", title);
         link.href = urlFor(chapter.id).href;
@@ -2100,6 +2102,12 @@
         const section = el("section");
         section.id = chapter.id;
         section.append(el("h2", title));
+        if (chapter.tutorial) {
+          const tutorial = el("a", chapter.tutorial.label + " \u2192");
+          tutorial.className = "manual-tutorial";
+          tutorial.href = chapter.tutorial.href;
+          section.append(tutorial);
+        }
         for (const row of items) {
           const article = el("article");
           const button = el("button");

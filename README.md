@@ -18,6 +18,8 @@ The [dashboard guide](https://drlechk.github.io/smartrosary-howto/howto/dashboar
 
 ## Device manual
 
+The [First steps chapter](https://drlechk.github.io/smartrosary-howto/howto/guide.html?lang=en#intro) links directly to the animated power lesson. The link keeps the selected language, model and orientation. The device QR screen is available in troubleshooting.
+
 The book in the tutorial header opens the [device manual](https://drlechk.github.io/smartrosary-howto/howto/guide.html?lang=en). Choose the C3, round S3, or portrait or landscape 1.8-inch S3. Share a chapter with the language, hardware ID and fragment in its URL. The four interactive tutorials remain available, including keyboard navigation and a direct screen picker.
 
 - Edit navigation and the searchable manual in TypeScript under `src/`. All eight tutorial languages (DE, EN, PL, ES, FR, IT, PT and LA) use the same chapter structure and translated device-specific instructions.

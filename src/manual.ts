@@ -34,7 +34,7 @@ declare global {
 export { models };
 type Model = typeof models[number];
 type Item = Step & { image:string; battery?:{label:string;href:string}; link?:string; action?:{href:string; label:string} };
-export type Chapter = { id:Message; items:Item[] };
+export type Chapter = { id:Message; items:Item[]; tutorial?:{href:string; label:string} };
 const dashboard = 'https://drlechk.github.io/smartrosary-dashboard/';
 
 function webPage(lang:Language) {
@@ -96,10 +96,15 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     });
   const guide:Chapter[] = [];
   function add(id:Message,...items:Item[]) { guide.push({id,items}); }
-  add('intro',{image:'settings7',title:model.name+' · '+model.size,body:t('modelTip')+' '+model.id},
-    {image:'onoff2',title:t('power'),body:model.audio?[powerKeyHint(model.shape,t),t('s3power')].filter(Boolean).join(' '):copy.onoff.steps[0]!.body+' '+copy.onoff.steps[3]!.body},
-    {image:'splash',title:copy.onoff.steps[1]!.title,body:copy.onoff.steps[1]!.body},
-    {image:'charging1',title:t('charge'),body:model.shape==='round'?t('plug'):t('socket')+' '+t('plug')});
+  guide.push({
+    id:'intro',
+    tutorial:{href:'010_onoff.html?lang='+lang+'&device='+model.id,label:t('startTutorial')},
+    items:[
+      {image:'onoff2',title:t('power'),body:model.audio?[powerKeyHint(model.shape,t),t('s3power')].filter(Boolean).join(' '):copy.onoff.steps[0]!.body+' '+copy.onoff.steps[3]!.body},
+      {image:'splash',title:copy.onoff.steps[1]!.title,body:copy.onoff.steps[1]!.body},
+      {image:'charging1',title:t('charge'),body:model.shape==='round'?t('plug'):t('socket')+' '+t('plug')}
+    ]
+  });
   const usbLabel=model.shape==='round'
     ? (model.audio?'ESP32-S3 Touch AMOLED 1.75':'SmartRosary ESP32-C3')
     : 'Waveshare 1.8 V2 · '+model.shape;
@@ -265,7 +270,7 @@ export function manual(root:HTMLElement) {
     const sections=app?companionChapters(lang):dashboardOnly?dashboardChapters(lang):chapters(model,lang);
     for(const chapter of sections){
       const title=t(chapter.id);
-      const items=chapter.items.filter(item=>fold([title,item.title,item.body].join(' ')).includes(filter));
+      const items=chapter.items.filter(item=>fold([title,chapter.tutorial?.label,item.title,item.body].join(' ')).includes(filter));
       if(!items.length)continue;
       const link=el('a',title);
       link.href=urlFor(chapter.id).href;
@@ -274,6 +279,12 @@ export function manual(root:HTMLElement) {
       const section=el('section');
       section.id=chapter.id;
       section.append(el('h2',title));
+      if(chapter.tutorial){
+        const tutorial=el('a',chapter.tutorial.label+' →');
+        tutorial.className='manual-tutorial';
+        tutorial.href=chapter.tutorial.href;
+        section.append(tutorial);
+      }
       for(const row of items){
         const article=el('article');
         const button=el('button');
