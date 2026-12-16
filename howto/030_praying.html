@@ -680,6 +680,10 @@
             <option value="guadalupe">Guadalupe</option>
             <option value="jezus">Jezus</option>
             <option value="medjugorje">Medjugorje</option>
+            <option value="joyful" data-mystery>Joyful</option>
+            <option value="luminous" data-mystery>Luminous</option>
+            <option value="sorrowful" data-mystery>Sorrowful</option>
+            <option value="glorious" data-mystery>Glorious</option>
             <option value="pmkdus">PMKDUS</option>
           </select>
         </label>
@@ -1363,7 +1367,9 @@
           dispatch(bleControl, "change");
           document.querySelector(".bluetooth")?.classList.add("bluetooth--off");
           syncDeviceLanguage();
-          const presets = ["fatima", "fatima", "guadalupe", "czestochowa", "medjugorje", "jezus", "medjugorje"];
+          const presets = document.documentElement.dataset.audio === "true"
+            ? ["fatima", "joyful", "luminous", "sorrowful", "glorious", "jezus", "medjugorje"]
+            : ["fatima", "fatima", "guadalupe", "czestochowa", "medjugorje", "jezus", "medjugorje"];
           backgroundControl.value = presets[step.mysterySet] ?? "fatima";
           backgroundOpacityControl.value = backgroundOpacityControl.defaultValue;
           dispatch(backgroundControl, "change");

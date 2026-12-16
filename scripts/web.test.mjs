@@ -187,7 +187,7 @@ test('profile selection respects links, saved choice and restricted browser stor
 
 test('rectangular previews keep the native resolution of each wallpaper', () => {
   for (const [shape, width, height] of [['portrait',368,448], ['landscape',448,368]]) {
-    for (const name of ['pmkdus','czestochowa','fatima','guadalupe','jezus','medjugorje']) {
+    for (const name of ['pmkdus','czestochowa','fatima','guadalupe','jezus','medjugorje','joyful','luminous','sorrowful','glorious']) {
       const file = 'dist/bg/'+shape+'/'+name+'.png';
       const png = readFileSync(file);
       assert.equal(png.toString('ascii', 12, 16), 'IHDR', file);
