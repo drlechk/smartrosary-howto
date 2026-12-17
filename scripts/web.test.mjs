@@ -140,7 +140,7 @@ test('all supported models have translated steps and screenshots', async () => {
         assert.equal(playback.title,deviceLabel('l061'));
       }
       const setup=chapters.find(c=>c.id==='installation').items[0];
-      for (const image of ['device-start','usb-erase']) {
+      for (const image of ['device-start','setup-routes','setup-audio','usb-erase']) {
         assert.ok(existsSync('dist/howto/screens/'+lang+'/'+image+'.webp'));
       }
       assert.ok(setup.link.includes('device='+model.id+'#installation'));
@@ -201,11 +201,13 @@ test('all supported models have translated steps and screenshots', async () => {
   }
 });
 
-test('profile selection respects links, saved choice and restricted browser storage', async () => {
+test('profile selection starts in portrait and respects explicit device links', async () => {
   const { buildSync } = await import('esbuild');
   const src = buildSync({entryPoints:['src/profiles.ts'],bundle:true,format:'iife',globalName:'profiles',write:false}).outputFiles[0].text;
   const context = {URLSearchParams,location:{search:''},localStorage:{getItem(){return 'esp32-c3-01'}}};
   const profiles = new (await import("node:vm")).Script(src+';profiles').runInNewContext(context);
+  assert.equal(profiles.currentModel().shape,'portrait');
+  context.location.search='?device=esp32-c3-01';
   assert.equal(profiles.currentModel().audio,false);
   context.location.search='?device=esp32-s3-touch-amoled-1-8-landscape';
   assert.equal(profiles.currentModel().shape,'landscape');
@@ -213,7 +215,7 @@ test('profile selection respects links, saved choice and restricted browser stor
   context.localStorage=null;
   context.location.search='';
   assert.equal(profiles.currentModel().shape,'portrait');
-  profiles.remember('esp32-c3-01');
+
 });
 
 test('rectangular previews keep the native resolution of each wallpaper', () => {

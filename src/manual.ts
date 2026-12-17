@@ -1,5 +1,5 @@
 import { muteHint, language, powerKeyHint, words, type Language, type Message } from './manual-text';
-import { addCase, models, currentModel, remember } from './profiles';
+import { addCase, models, currentModel } from './profiles';
 import { companionChapters, appImage } from './companion';
 import { installation } from './installation';
 
@@ -331,9 +331,12 @@ export function manual(root:HTMLElement) {
         }
         for(const [index,paragraph] of row.body.split('\n\n').entries()){
           description.append(el('p',paragraph));
-          if(chapter.id==='installation' && !app && (index===0 || index===2)){
+          if(chapter.id!=='installation' || app) continue;
+          const images = index===0 ? ['device-start','setup-routes'] :
+            index===2 ? ['usb-erase'] : index===3 && model.audio ? ['setup-audio'] : [];
+          for (const image of images) {
             const detail=el('img');
-            detail.src='screens/'+lang+'/'+(index===0?'device-start':'usb-erase')+'.webp';
+            detail.src='screens/'+lang+'/'+image+'.webp';
             detail.alt='';
             detail.loading='lazy';
             detail.className='web-shot';
@@ -374,7 +377,6 @@ export function manual(root:HTMLElement) {
   });
   choice.onchange=()=>{
     model=models.find(m=>m.id===choice.value)!;
-    remember(model.id);
     updateUrl(location.hash);
     choice.dispatchEvent(new Event('modelchange',{bubbles:true}));
     display();

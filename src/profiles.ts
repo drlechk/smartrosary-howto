@@ -1,17 +1,13 @@
 export const models = [
-  {id:'esp32-c3-01', name:'ESP32-C3 · 1.28″', shape:'round', size:'240 × 240', audio:false},
-  {id:'esp32-s3-touch-amoled-1-75', name:'ESP32-S3 AMOLED · 1.75″', shape:'round', size:'466 × 466', audio:true},
   {id:'esp32-s3-touch-amoled-1-8-portrait', name:'Waveshare ESP32-S3 Touch AMOLED · 1.8″ V2', shape:'portrait', size:'368 × 448', audio:true},
-  {id:'esp32-s3-touch-amoled-1-8-landscape', name:'Waveshare ESP32-S3 Touch AMOLED · 1.8″ V2', shape:'landscape', size:'448 × 368', audio:true}
+  {id:'esp32-s3-touch-amoled-1-8-landscape', name:'Waveshare ESP32-S3 Touch AMOLED · 1.8″ V2', shape:'landscape', size:'448 × 368', audio:true},
+  {id:'esp32-c3-01', name:'ESP32-C3 · 1.28″', shape:'round', size:'240 × 240', audio:false},
+  {id:'esp32-s3-touch-amoled-1-75', name:'ESP32-S3 AMOLED · 1.75″', shape:'round', size:'466 × 466', audio:true}
 ] as const;
 
 export function currentModel() {
-  let id=new URLSearchParams(location.search).get('device');
-  try { id ??= localStorage.getItem('sr-model'); } catch { /* private browsing */ }
-  return models.find(m=>m.id===id) ?? models[2];
-}
-export function remember(id:string) {
-  try { localStorage.setItem('sr-model',id); } catch { /* keep using URL */ }
+  const id=new URLSearchParams(location.search).get('device');
+  return models.find(m=>m.id===id) ?? models[0];
 }
 
 export function addCase(frame:HTMLElement,shape:'portrait'|'landscape') {
@@ -67,7 +63,6 @@ export function preview(labels:(lang:string)=>Record<'device'|'round'|'portrait'
     select.replaceChildren(...models.map(m=>new Option(m.name.replace('ESP32-S3 Touch ','')+' · '+t[m.shape],m.id,false,m===model)));
   }
   select.onchange=()=>{
-    remember(select.value);
     const url=new URL(location.href);
     url.searchParams.set('device',select.value);
     url.searchParams.set('lang',picker.value);

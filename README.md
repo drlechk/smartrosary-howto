@@ -115,13 +115,13 @@ Credit **SmartRosary and its contributors**. Noncommercial forks and changes are
 
 ## Device profiles
 
-Select the board and display orientation above the tutorial or in the simulator controls. A `?device=` link takes priority over a locally saved choice. The default preview is the Waveshare ESP32-S3 Touch AMOLED 1.8 V2 in portrait mode. Its firmware targets end in `-1-8-portrait` (368 × 448) or `-1-8-landscape` (448 × 368). Changing the preview does not rotate or reflash a device.
+Select the board and display orientation above the tutorial or in the simulator controls. Only an explicit `?device=` link overrides the portrait default. Round units are limited test devices. The default preview is the Waveshare ESP32-S3 Touch AMOLED 1.8 V2 in portrait mode. Its firmware targets end in `-1-8-portrait` (368 × 448) or `-1-8-landscape` (448 × 368). Changing the preview does not rotate or reflash a device.
 
 On audio-capable S3 profiles, move from the individual mystery selector down to Voice and then Autoplay (swipe up twice). On fresh settings in the upcoming firmware, speech starts disabled with its volume at 90%. Autoplay and alternating prayer have independent switches. The second tile under the rosary controls the bell with a separate volume starting at 25%. The C3 keeps its vibration switch there. The preview simulates the controls without playing audio. When refreshing the manual, capture `audio.webp`, `auto.webp` and `bell.webp` from these three tiles for each language and S3 shape. Check them against `lv_settings.cpp` and `lv_screens.cpp`. Listen to the samples on the [audio page](https://drlechk.github.io/smartrosary-audio/) and use the installer to transfer a compatible package. The C3 has no speech controls.
 
 ## Initial setup and clock
 
-The `#installation` and `#clock` chapters follow the active model. Keep `src/installation.ts` aligned with the separate web installer. Refresh the four USB form examples and the startup warning in each language when firmware or controls change. The Latin edition uses annotated English installer screens. The Companion app attempts RTC synchronization on connection when supported. Review affected records separately in the history editor.
+The `#installation` and `#clock` chapters follow the active model. Keep `src/installation.ts` aligned with the separate web installer. Refresh the guided/direct choice, guided audio samples, four USB form examples and the startup warning in each language when firmware or controls change. The Latin edition uses annotated English installer screens. The Companion app attempts RTC synchronization on connection when supported. Review affected records separately in the history editor.
 
 ### Manual image updates
 
