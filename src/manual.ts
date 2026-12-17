@@ -234,7 +234,26 @@ export function manual(root:HTMLElement) {
   zoom.addEventListener('click',e=>{if(e.target===zoom)zoom.close();});
   const enlarged=el('span');
   enlarged.append(photo);
-  zoom.append(close,enlarged,caption);
+  const resize=el('button','＋');
+  resize.type='button';
+  resize.setAttribute('aria-label',t('enlarge'));
+  resize.setAttribute('aria-pressed','false');
+  resize.onclick=()=>{
+    const full=zoom.classList.toggle('natural');
+    resize.textContent=full?'−':'＋';
+    resize.setAttribute('aria-pressed',String(full));
+    enlarged.scrollTo(0,0);
+  };
+  zoom.append(close,resize,enlarged,caption);
+  function openPreview(){
+    zoom.classList.remove('natural');
+    resize.hidden=!photo.classList.contains('web-shot');
+    resize.textContent='＋';
+    resize.setAttribute('aria-pressed','false');
+    zoom.showModal();
+    enlarged.scrollTo(0,0);
+    zoom.scrollTo(0,0);
+  }
   root.append(hero,controls,layout,empty,zoom);
 
   let model:Model=currentModel();
@@ -261,6 +280,10 @@ export function manual(root:HTMLElement) {
     jump.value=id;
   }
   function display(){
+    if (!app) {
+      document.documentElement.dataset.shape=model.shape;
+      document.documentElement.dataset.audio=String(model.audio);
+    }
     const filter=fold(search.value.trim());
     menu.replaceChildren();
     content.replaceChildren();
@@ -318,7 +341,7 @@ export function manual(root:HTMLElement) {
           photo.src=pic.src;
           photo.alt=pic.alt;
           caption.textContent=row.title;
-          zoom.showModal();
+          openPreview();
         };
         const description=el('div');
         description.append(el('h3',row.title));
@@ -333,14 +356,36 @@ export function manual(root:HTMLElement) {
           description.append(el('p',paragraph));
           if(chapter.id!=='installation' || app) continue;
           const images = index===0 ? ['device-start','setup-routes'] :
-            index===2 ? ['usb-erase'] : index===3 && model.audio ? ['setup-audio'] : [];
+            index===1 && model.shape!=='round' ? ['setup-model'] :
+            index===2 && model.audio ? ['setup-intentions'] :
+            index===3 ? [...(model.audio ? ['setup-audio'] : []), ...(model.shape==='portrait' ? ['setup-wallpapers','setup-review'] : []), 'usb-erase'] : [];
           for (const image of images) {
             const detail=el('img');
             detail.src='screens/'+lang+'/'+image+'.webp';
             detail.alt='';
             detail.loading='lazy';
             detail.className='web-shot';
-            description.append(detail);
+            const preview=el('button');
+            preview.type='button';
+            preview.className='install-preview';
+            const name=({
+              'device-start':t('installer'), 'setup-routes':t('installation'), 'setup-model':t('device'),
+              'setup-intentions':t('intentionsTitle'), 'setup-wallpapers':t('wpTitle'),
+              'setup-review':t('installer'), 'setup-audio':t('listen'), 'usb-erase':t('installation')
+            } as Record<string,string>)[image] || row.title;
+            preview.setAttribute('aria-label',t('enlarge')+' · '+name);
+            preview.title=t('enlarge');
+            preview.append(detail);
+            preview.onclick=()=>{
+              enlarged.className='';
+              frameShot(enlarged,photo,undefined);
+              photo.className='web-shot';
+              photo.src=detail.src;
+              photo.alt=name;
+              caption.textContent=name;
+              openPreview();
+            };
+            description.append(preview);
           }
         }
         if(row.link){
