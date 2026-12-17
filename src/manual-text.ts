@@ -1045,6 +1045,7 @@ const messages = {
     "Salva e ripristina",
     "Copiam servare et restituere",
   ],
+  soundChoice: ["Sound themes","Klangthemen","Motywy dźwiękowe","Thèmes sonores","Temas sonoros","Temas sonoros","Temi sonori","Genera sonorum"],
   backupHelp: [
     "When connected, Overview shows bytes and percentages for history.bin and saved intentions (≈ estimated). Each section repeats its value. Refresh to read again. A dash means no data is available. In Overview, back up all data before a reset or update. Keep the file. To restore, choose the saved file, review the data and confirm. Refresh to check the result. Reset erases data.",
     "Nach dem Verbinden zeigt die Übersicht den Speicherbedarf von history.bin und den gespeicherten Anliegen (≈ geschätzt) in Bytes und Prozent. In „Verlauf“ und „Anliegen“ steht der jeweilige Wert erneut. „Aktualisieren“ liest die Werte neu ein. Ein Strich bedeutet, dass der Wert fehlt. Sichere vor einem Reset oder Update in der Übersicht alle Daten und bewahre die Datei auf. Zum Wiederherstellen wähle die Datei, prüfe die Daten und bestätige. Kontrolliere das Ergebnis mit „Aktualisieren“. Zurücksetzen löscht Daten.",

@@ -358,7 +358,7 @@ export function manual(root:HTMLElement) {
           const images = index===0 ? ['device-start','setup-routes'] :
             index===1 && model.shape!=='round' ? ['setup-model'] :
             index===2 && model.audio ? ['setup-intentions'] :
-            index===3 ? [...(model.audio ? ['setup-audio'] : []), ...(model.shape==='portrait' ? ['setup-wallpapers','setup-review'] : []), 'usb-erase'] : [];
+            index===3 ? [...(model.audio ? ['setup-tones','setup-audio'] : []), ...(model.shape==='portrait' ? ['setup-wallpapers','setup-review'] : []), 'usb-erase'] : [];
           for (const image of images) {
             const detail=el('img');
             detail.src='screens/'+lang+'/'+image+'.webp';
@@ -371,7 +371,7 @@ export function manual(root:HTMLElement) {
             const name=({
               'device-start':t('installer'), 'setup-routes':t('installation'), 'setup-model':t('device'),
               'setup-intentions':t('intentionsTitle'), 'setup-wallpapers':t('wpTitle'),
-              'setup-review':t('installer'), 'setup-audio':t('listen'), 'usb-erase':t('installation')
+              'setup-review':t('installer'), 'setup-tones':t('soundChoice'), 'setup-audio':t('listen'), 'usb-erase':t('installation')
             } as Record<string,string>)[image] || row.title;
             preview.setAttribute('aria-label',t('enlarge')+' · '+name);
             preview.title=t('enlarge');
