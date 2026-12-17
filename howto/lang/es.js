@@ -204,6 +204,7 @@
         panelBody: "Toca el dispositivo y desliza hacia una posición mostrada en el mapa de navegación con forma de cruz.",
         miniNavLabel: "Mapa de navegación con forma de cruz",
         optionalNote: "(opcional si está instalado y activado)",
+        legendHint: "La leyenda cuenta cada grupo de misterios por separado. Cada cinco decenas completas, el número aumenta en uno. Cada punto a la derecha indica una decena completa más. Por ejemplo, un 1 con dos puntos significa siete decenas. Al completar diez, verás un 2 sin puntos.",
         historyHint: "Desliza a la izquierda para ir más al pasado y a la derecha para volver hacia ahora. Cambia el período entre día, semana, mes y año.",
         historySwipeHint: "Izquierda para historial anterior, derecha hacia ahora.",
         touchHint: "Toca el dispositivo y desliza en la dirección deseada.",

@@ -25,7 +25,7 @@ function frameShot(frame:HTMLElement,photo:HTMLImageElement,shape:Model['shape']
 type Step = { title:string; body:string };
 type Copy = {
   onoff:{steps:Step[]}; charging:{steps:Step[]}; praying:{steps:Step[]};
-  nav:{points: Record<string,Step>; historyHint:string};
+  nav:{points: Record<string,Step>; historyHint:string; legendHint:string};
 };
 declare global {
   interface Window { SmartRosaryHowtoI18n: { dictionaries:Record<string,{tutorials:Copy}> } }
@@ -130,8 +130,10 @@ export function chapters(model:Model, lang:Language):Chapter[] {
   add('peace',...prayer(10,15));
   add('intent',point('intentions'),point('intentionsList'),page('intentions-editor','intent','plan'),
     page('intentionsTitle','intent','transfer'));
-  add('stats',point('statsHistory',t('chart')+' '+copy.nav.historyHint),
-    ...['statsDurations','statsTotals','statsSets','statsParts'].map(key=>point(key)),
+  const withLegend = (text:string) => text+'\n\n'+copy.nav.legendHint;
+  add('stats',point('statsHistory',withLegend(t('chart')+' '+copy.nav.historyHint)),
+    point('statsDurations'),point('statsTotals'),
+    point('statsSets',withLegend(copy.nav.points.statsSets!.body)),point('statsParts'),
     page('avgTitle','stats','averages'));
   add('settings',point('settings1'),model.audio ? {image:'bell',title:t('bell'),body:t('soundDefaults')+' '+t('bellHelp')} : point('settings2'),
     point('settings6'),point('datetime',t('time')),point('settings3'),point('settings4'),

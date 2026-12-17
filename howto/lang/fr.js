@@ -204,6 +204,7 @@
         panelBody: "Touchez l’appareil et balayez vers une position indiquée sur la carte de navigation en forme de croix.",
         miniNavLabel: "Carte de navigation en forme de croix",
         optionalNote: "(facultatif si installé et activé)",
+        legendHint: "La légende compte séparément chaque série de mystères. Le nombre augmente de un toutes les cinq dizaines terminées. Chaque petit point à droite représente une dizaine supplémentaire terminée. Ainsi, 1 suivi de deux points signifie sept dizaines. À dix dizaines, tu vois 2 sans point.",
         historyHint: "Balayez vers la gauche pour remonter plus loin dans le passé, vers la droite pour revenir vers maintenant. Changez la période entre jour, semaine, mois et année.",
         historySwipeHint: "À gauche pour l'historique ancien, à droite vers maintenant.",
         touchHint: "Touchez l’appareil et balayez dans la direction souhaitée.",

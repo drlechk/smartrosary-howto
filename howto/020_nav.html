@@ -1851,8 +1851,10 @@
           }
           optionalNote.textContent = tutorial.optionalNote;
           optionalNote.hidden = key !== "intentions" && key !== "intentions-list";
-          historyHint.textContent = tutorial.historyHint || "Swipe left to go farther into the past, right to return toward now. Change the period between day, week, month, and year.";
-          historyHint.hidden = key !== "stats-history";
+          const showLegend = key === "stats-history" || key === "stats-sets";
+          historyHint.textContent = [key === "stats-history" && tutorial.historyHint, showLegend && tutorial.legendHint]
+            .filter(Boolean).join(" ");
+          historyHint.hidden = !historyHint.textContent;
           renderMap();
         }
 

@@ -204,6 +204,7 @@
         panelBody: "Tocca il dispositivo e scorri verso una posizione indicata nella mappa di navigazione a croce.",
         miniNavLabel: "Mappa di navigazione a croce",
         optionalNote: "(opzionale se installato e abilitato)",
+        legendHint: "La legenda conta separatamente ogni gruppo di misteri. Ogni cinque decine completate il numero aumenta di uno. Ogni puntino a destra indica una decina in più recitata per intero. Ad esempio, 1 con due puntini significa sette decine. A dieci decine vedrai 2 senza puntini.",
         historyHint: "Scorri a sinistra per andare più indietro nel passato, a destra per tornare verso il presente. Cambia periodo tra giorno, settimana, mese e anno.",
         historySwipeHint: "Scorri a sinistra per la cronologia più vecchia, a destra verso il presente.",
         touchHint: "Tocca il dispositivo e scorri nella direzione desiderata.",

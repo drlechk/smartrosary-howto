@@ -161,6 +161,10 @@ test('all supported models have translated steps and screenshots', async () => {
       assert.equal(setup.body.includes('1.8-EN'),model.shape!=='round');
       assert.ok(chapters.find(c=>c.id==='clock').items[1].body.includes('4/8'));
       assert.equal(new Set(chapters.map(c=>c.id)).size,chapters.length);
+      const legend = ctx.window.SmartRosaryHowtoI18n.dictionaries[lang].tutorials.nav.legendHint;
+      assert.match(legend,/\b1\b.*\b2\b/);
+      const stats = chapters.find(c=>c.id==='stats').items;
+      assert.deepEqual(Array.from(stats.filter(row=>row.body.includes(legend)),row=>row.image),['statsHistory','statsSets']);
       for(const {items} of chapters) {
         assert.ok(items.length);
         for(const row of items) {

@@ -1051,14 +1051,14 @@
       "In Intentions aperi editorem infra calendarium. Adde intentionem vel elige exemplum. Muta titulum et verba, elige Suggest line breaks et inspice imaginem instrumenti. Serva exemplum JSON. Ante transmissionem serva mutationes calendarii. Transmissio totum indicem substituit. Dies locis suis in indice manent."
     ],
     chart: [
-      "Swipe up from the mystery list. Choose day, week, month or year. The history chart requires a running clock. Each decade counts as one fifth. A completed chaplet counts as one.",
-      "Wische in der Geheimnisliste nach oben. W\xE4hle Tag, Woche, Monat oder Jahr. Die Verlaufsgrafik ben\xF6tigt eine laufende Uhr. Jedes Ges\xE4tz z\xE4hlt als ein F\xFCnftel, jede abgeschlossene Krone als eins.",
-      "Przesu\u0144 list\u0119 tajemnic w g\xF3r\u0119. Wybierz dzie\u0144, tydzie\u0144, miesi\u0105c lub rok. Historia wymaga dzia\u0142aj\u0105cego zegara. Dziesi\u0105tka liczy si\u0119 jako jedna pi\u0105ta, pe\u0142na koronka jako jeden.",
-      "Glissez vers le haut depuis les myst\xE8res. Choisissez jour, semaine, mois ou ann\xE9e. L\u2019horloge doit fonctionner. Une dizaine vaut un cinqui\xE8me et un chapelet complet vaut un.",
-      "Desliza hacia arriba en los misterios. Elige d\xEDa, semana, mes o a\xF1o. El reloj debe funcionar. Una decena cuenta como un quinto y una coronilla completa como uno.",
-      "Deslize para cima nos mist\xE9rios. Escolha dia, semana, m\xEAs ou ano. O rel\xF3gio tem de funcionar. Uma dezena vale um quinto e um ter\xE7o completo vale um.",
-      "Scorri verso l\u2019alto dai misteri. Scegli giorno, settimana, mese o anno. L\u2019orologio deve funzionare. Una decina vale un quinto e una corona completa vale uno.",
-      "In indice mysteriorum sursum trahe. Elige diem, hebdomadam, mensem aut annum. Horologium ad historiam requiritur. Quaelibet decas quintam partem valet, corona perfecta unam."
+      "Swipe up from the mystery list. The chart needs a running clock. Each completed chaplet counts as one.",
+      "Wische in der Geheimnisliste nach oben. F\xFCr den Verlauf muss die Uhr laufen. Jede vollst\xE4ndig gebetete Krone z\xE4hlt als eins.",
+      "Przesu\u0144 list\u0119 tajemnic w g\xF3r\u0119. Historia wymaga dzia\u0142aj\u0105cego zegara. Ka\u017Cda odm\xF3wiona w ca\u0142o\u015Bci koronka liczy si\u0119 jako jedna.",
+      "Balaye vers le haut depuis la liste des myst\xE8res. L\u2019horloge doit fonctionner. Chaque chapelet termin\xE9 compte pour un.",
+      "Desliza hacia arriba en la lista de misterios. El reloj debe funcionar. Cada coronilla completa cuenta como una unidad.",
+      "Desliza para cima na lista de mist\xE9rios. O rel\xF3gio tem de funcionar. Cada coroa completa conta como uma unidade.",
+      "Scorri verso l\u2019alto dalla lista dei misteri. L\u2019orologio deve funzionare. Ogni coroncina completa vale uno.",
+      "In indice mysteriorum sursum trahe. Horologium ad historiam requiritur. Quaelibet corona perfecta pro una numeratur."
     ],
     time: [
       "Set day, month, year and local time using the rollers. Check them before praying. Entries recorded without a clock remain undated until edited.",
@@ -2196,10 +2196,14 @@
       page("intentions-editor", "intent", "plan"),
       page("intentionsTitle", "intent", "transfer")
     );
+    const withLegend = (text) => text + "\n\n" + copy.nav.legendHint;
     add(
       "stats",
-      point("statsHistory", t("chart") + " " + copy.nav.historyHint),
-      ...["statsDurations", "statsTotals", "statsSets", "statsParts"].map((key) => point(key)),
+      point("statsHistory", withLegend(t("chart") + " " + copy.nav.historyHint)),
+      point("statsDurations"),
+      point("statsTotals"),
+      point("statsSets", withLegend(copy.nav.points.statsSets.body)),
+      point("statsParts"),
       page("avgTitle", "stats", "averages")
     );
     add(

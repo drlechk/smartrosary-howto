@@ -204,6 +204,7 @@
         panelBody: "Instrumentum tange et ad locum in tabula navigationis cruciformi monstratum trahe.",
         miniNavLabel: "Tabula navigationis cruciformis",
         optionalNote: "(optionale, si institutum et activum est)",
+        legendHint: "In singulis mysteriorum ordinibus decades separatim numerantur. Quinque decadibus completis numerus uno augetur. Unumquodque punctum ad dextram unam praeterea decadem completam significat. Numerus 1 cum duobus punctis septem decades indicat. Decem decadibus completis vides 2 sine punctis.",
         historyHint: "Sinistrorsum trahe ut longius in praeteritum eas, dextrorsum ut ad nunc redeas. Tempus inter diem, hebdomadam, mensem et annum mutare potes.",
         historySwipeHint: "Sinistra ad vetera, dextra ad nunc.",
         touchHint: "Instrumentum tange et in partem desideratam trahe.",

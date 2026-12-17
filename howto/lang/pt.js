@@ -204,6 +204,7 @@
         panelBody: "Toque no dispositivo e deslize na direção de uma posição apresentada no mapa de navegação em forma de cruz.",
         miniNavLabel: "Mapa de navegação em forma de cruz",
         optionalNote: "(opcional se estiver instalado e ativado)",
+        legendHint: "A legenda conta cada grupo de mistérios em separado. A cada cinco dezenas completas, o número aumenta uma unidade. Cada ponto à direita indica mais uma dezena completa. Por exemplo, 1 com dois pontos significa sete dezenas. Ao completares dez, verás 2 sem pontos.",
         historyHint: "Deslize para a esquerda para ir mais longe no passado e para a direita para voltar até agora. Altere o período entre dia, semana, mês e ano.",
         historySwipeHint: "Esquerda para histórico antigo, direita até agora.",
         touchHint: "Toque no dispositivo e deslize na direção pretendida.",

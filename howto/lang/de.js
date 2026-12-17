@@ -204,6 +204,7 @@
         panelBody: "Berühre das Gerät und wische in Richtung einer Position auf der kreuzförmigen Navigationskarte.",
         miniNavLabel: "Kreuzförmige Navigationskarte",
         optionalNote: "(optional, wenn installiert und aktiviert)",
+        legendHint: "Die Legende zählt jede Geheimnisgruppe für sich. Je fünf vollständig gebetete Gesätze erhöhen die Zahl um eins. Jeder kleine Punkt rechts daneben steht für ein weiteres abgeschlossenes Gesätz. Eine 1 mit zwei Punkten bedeutet also sieben Gesätze. Bei zehn Gesätzen siehst du eine 2 ohne Punkte.",
         historyHint: "Nach links geht es weiter in die Vergangenheit, nach rechts zurück bis heute. Den Zeitraum kannst du zwischen Tag, Woche, Monat und Jahr wechseln.",
         historySwipeHint: "Links weiter zurück, rechts zurück bis heute.",
         touchHint: "Gerät berühren und in die gewünschte Richtung wischen.",

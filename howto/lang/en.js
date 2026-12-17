@@ -204,6 +204,7 @@
         panelBody: "Touch the device and swipe toward a position shown in the cross-shaped navigation map.",
         miniNavLabel: "Cross-shaped navigation map",
         optionalNote: "(optional if installed and enabled)",
+        legendHint: "The legend counts each set of mysteries separately. Every five completed decades add one to the number. Each small dot to its right stands for one more completed decade. For example, 1 with two dots means seven decades. At ten, you see 2 with no dots.",
         historyHint: "Swipe left to go farther into the past, right to return toward now. Change the period between day, week, month, and year.",
         historySwipeHint: "Swipe left for older history, right toward now.",
         touchHint: "Touch the device and swipe in the desired direction.",

@@ -204,6 +204,7 @@
         panelBody: "Dotknij urządzenia i przesuń palcem w stronę pozycji pokazanej na krzyżowej mapie nawigacji.",
         miniNavLabel: "Krzyżowa mapa nawigacji",
         optionalNote: "(opcjonalne, jeśli zainstalowano i włączono)",
+        legendHint: "Legenda podlicza każdą część różańca osobno. Po każdych pięciu odmówionych dziesiątkach liczba rośnie o jeden. Każda kropka po prawej oznacza jedną dodatkową odmówioną dziesiątkę. Na przykład 1 z dwiema kropkami oznacza siedem dziesiątek. Po dziesięciu zobaczysz 2 bez kropek.",
         historyHint: "Przesuń w lewo, aby cofnąć się dalej w historię, a w prawo, aby wrócić do teraz. Okres można zmienić między dniem, tygodniem, miesiącem i rokiem.",
         historySwipeHint: "W lewo starsza historia, w prawo powrót do teraz.",
         touchHint: "Dotknij urządzenia i przesuń palcem w wybranym kierunku.",
