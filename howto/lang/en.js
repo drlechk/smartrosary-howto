@@ -22,7 +22,7 @@
           },
           {
             title: "Marian logo at startup",
-            body: "The Marian logo appears in a gold ring on deep blue for two seconds. Your prayer background then appears. The factory default is Fátima.",
+            body: "For two seconds the landscape shows the Marian logo in a gold ring, Smart Rosary and the firmware version. Your prayer background then appears. The factory default is Fátima.",
             booting: true,
           },
           {
@@ -56,7 +56,7 @@
           },
           {
             title: "Battery indicator shows charging",
-            body: "When you connect the cable, the Marian logo appears for two seconds. The animated battery then shows charging.",
+            body: "When you connect the cable, the start screen appears for two seconds. The animated battery then shows charging.",
             booting: true,
             plugged: true,
           },

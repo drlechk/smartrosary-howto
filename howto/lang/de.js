@@ -22,7 +22,7 @@
           },
           {
             title: "Marien-Logo beim Start",
-            body: "Beim Einschalten erscheint zwei Sekunden lang das Marien-Logo im goldenen Kreis auf tiefblauem Grund. Danach siehst du dein Gebetsbild. Ab Werk ist Fátima eingestellt.",
+            body: "Zwei Sekunden lang siehst du vor einer Landschaft das Marien-Logo im goldenen Ring, den Schriftzug Smart Rosary und die Firmware-Version. Danach siehst du dein Gebetsbild. Ab Werk ist Fátima eingestellt.",
             booting: true,
           },
           {
@@ -56,7 +56,7 @@
           },
           {
             title: "Akkuanzeige zeigt den Ladevorgang",
-            body: "Beim Anschließen erscheint das Marien-Logo für zwei Sekunden. Danach zeigt das animierte Batteriesymbol den Ladevorgang.",
+            body: "Beim Anschließen erscheint zwei Sekunden lang der Startbildschirm. Danach zeigt das animierte Batteriesymbol den Ladevorgang.",
             booting: true,
             plugged: true,
           },

@@ -22,7 +22,7 @@
           },
           {
             title: "Znak Maryi przy uruchamianiu",
-            body: "Przez dwie sekundy widać znak Maryi w złotym kręgu na granatowym tle. Potem pojawia się wybrana tapeta modlitwy. Fabrycznie ustawiona jest Fatima.",
+            body: "Przez dwie sekundy na tle krajobrazu widać znak Maryi w złotym kręgu, napis Smart Rosary i wersję oprogramowania. Potem pojawia się wybrana tapeta modlitwy. Fabrycznie ustawiona jest Fatima.",
             booting: true,
           },
           {
@@ -56,7 +56,7 @@
           },
           {
             title: "Wskaźnik baterii pokazuje ładowanie",
-            body: "Po podłączeniu kabla przez dwie sekundy widać znak Maryi. Następnie animacja baterii pokazuje ładowanie.",
+            body: "Po podłączeniu kabla przez dwie sekundy widać ekran startowy. Następnie animacja baterii pokazuje ładowanie.",
             booting: true,
             plugged: true,
           },

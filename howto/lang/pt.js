@@ -22,7 +22,7 @@
           },
           {
             title: "Símbolo de Maria ao ligar",
-            body: "O símbolo de Maria aparece durante dois segundos num círculo dourado sobre azul escuro. Segue-se o fundo de oração escolhido. De fábrica, é Fátima.",
+            body: "Durante dois segundos, uma paisagem serve de fundo ao símbolo de Maria num círculo dourado, ao nome Smart Rosary e à versão do firmware. Segue-se o fundo de oração escolhido. De fábrica, é Fátima.",
             booting: true,
           },
           {
@@ -56,7 +56,7 @@
           },
           {
             title: "O indicador da bateria mostra o carregamento",
-            body: "Ao ligar o cabo, o símbolo de Maria aparece durante dois segundos. Depois, o ícone animado da bateria indica o carregamento.",
+            body: "Ao ligar o cabo, o ecrã inicial aparece durante dois segundos. Depois, o ícone animado da bateria indica o carregamento.",
             booting: true,
             plugged: true,
           },

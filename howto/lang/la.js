@@ -22,7 +22,7 @@
           },
           {
             title: "Signum Mariae",
-            body: "Per duo secunda signum Mariae in circulo aureo in campo caeruleo apparet. Deinde imago ad orandum electa ostenditur. Initio imago Fatimensis adhibetur.",
+            body: "Per duo secunda ante prospectum regionis apparent signum Mariae in circulo aureo, nomen Smart Rosary et numerus versionis programmatis. Deinde imago ad orandum electa ostenditur. Initio imago Fatimensis adhibetur.",
             booting: true,
           },
           {
@@ -56,7 +56,7 @@
           },
           {
             title: "Index pilae onerationem ostendit",
-            body: "Fune coniuncto signum Mariae per duo secunda apparet. Deinde signum pilae mobile ostendit pilam onerari.",
+            body: "Fune coniuncto imago initialis per duo secunda apparet. Deinde signum pilae mobile ostendit pilam onerari.",
             booting: true,
             plugged: true,
           },

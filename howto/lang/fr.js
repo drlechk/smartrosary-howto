@@ -22,7 +22,7 @@
           },
           {
             title: "Le monogramme de Marie",
-            body: "Le monogramme de Marie apparaît pendant deux secondes dans un cercle doré sur fond bleu nuit. Le fond de prière choisi apparaît ensuite. Par défaut, il représente Fátima.",
+            body: "Pendant deux secondes, un paysage apparaît avec le monogramme de Marie dans un cercle doré, le nom Smart Rosary et la version du micrologiciel. Le fond de prière choisi apparaît ensuite. Par défaut, il représente Fátima.",
             booting: true,
           },
           {
@@ -56,7 +56,7 @@
           },
           {
             title: "L'indicateur de batterie montre la charge",
-            body: "Au branchement, le monogramme de Marie apparaît pendant deux secondes. L’animation de la batterie indique ensuite la charge.",
+            body: "Au branchement, l’écran de démarrage apparaît pendant deux secondes. L’animation de la batterie indique ensuite la charge.",
             booting: true,
             plugged: true,
           },

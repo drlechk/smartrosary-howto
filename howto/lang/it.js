@@ -22,7 +22,7 @@
           },
           {
             title: "Il simbolo di Maria",
-            body: "Il simbolo di Maria appare per due secondi in un cerchio dorato su fondo blu intenso. Poi appare lo sfondo di preghiera scelto. Quello predefinito è Fatima.",
+            body: "Per due secondi, sullo sfondo di un paesaggio appaiono il simbolo di Maria in un cerchio dorato, la scritta Smart Rosary e la versione del firmware. Poi appare lo sfondo di preghiera scelto. Quello predefinito è Fatima.",
             booting: true,
           },
           {
@@ -56,7 +56,7 @@
           },
           {
             title: "L'indicatore batteria mostra la ricarica",
-            body: "Quando colleghi il cavo, il simbolo di Maria appare per due secondi. Poi l’icona animata della batteria indica la ricarica.",
+            body: "Quando colleghi il cavo, la schermata iniziale appare per due secondi. Poi l’icona animata della batteria indica la ricarica.",
             booting: true,
             plugged: true,
           },
