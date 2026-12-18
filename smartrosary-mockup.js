@@ -264,7 +264,7 @@
           settings6Title: "Ustawienia",
           settings6OptionShutdown: "Auto wyłączenie",
           settings7Url: "rosary-A1B2D3E4",
-          settings7More: "v1.80 · pl v1.47",
+          settings7More: "v1.84 · pl v1.47",
           fwupdateTitle: "Aktualizacja systemu",
           fwupdateFile: "firmware.bin",
           fwupdatePercent: "20%",
@@ -298,7 +298,7 @@
           settings6Title: "Settings",
           settings6OptionShutdown: "Auto shutdown",
           settings7Url: "rosary-A1B2D3E4",
-          settings7More: "v1.80 · en v1.47",
+          settings7More: "v1.84 · en v1.47",
           fwupdateTitle: "System update",
           fwupdateFile: "firmware.bin",
           fwupdatePercent: "20%",
@@ -332,7 +332,7 @@
           settings6Title: "Einstellungen",
           settings6OptionShutdown: "Automatisches Herunterfahren",
           settings7Url: "rosary-A1B2D3E4",
-          settings7More: "v1.80 · de v1.47",
+          settings7More: "v1.84 · de v1.47",
           fwupdateTitle: "Systemaktualisierung",
           fwupdateFile: "firmware.bin",
           fwupdatePercent: "20%",
@@ -575,6 +575,8 @@
       const getMysteriesEntries = () => {
         const entries = getLanguageData()?.mysteries?.mS?.split("\n").filter(Boolean) ?? ["-", "radosne (pon.|so.)", "świałta (czw.)"];
 
+        // The demo has a scheduled intention. Keep the language fixture unchanged.
+        if (entries.length >= 7 && !entries.at(-1).endsWith(" (Auto)")) entries[entries.length - 1] += " (Auto)";
         return entries.length > 0 ? entries : ["-"];
       };
       const fallbackIntentions = {

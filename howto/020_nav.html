@@ -1054,7 +1054,7 @@
                 <svg class="settings__qr" id="nav-settings7-qr" viewBox="3 3 31 31" role="img" aria-label="">
                   <rect width="40" height="40" fill="#fff"></rect>
                 </svg>
-                <div class="settings__qr-more" id="nav-settings7-more">v1.80 · de v1.47</div>
+                <div class="settings__qr-more" id="nav-settings7-more">v1.84 · de v1.47</div>
               </div>
 
                 <div class="gesture-intro" id="gesture-intro" aria-hidden="true">
@@ -1226,6 +1226,8 @@
         const getMysteriesEntries = () => {
           const entries = getLanguageData()?.mysteries?.mS?.split("\n").filter(Boolean) ?? ["-", "radosne (pon./so.)", "światła (czw.)"];
 
+          // The demo has a scheduled intention. Keep the language fixture unchanged.
+          if (entries.length >= 7 && !entries.at(-1).endsWith(" (Auto)")) entries[entries.length - 1] += " (Auto)";
           return entries.length > 0 ? entries : ["-"];
         };
         const mockStats = window.MOCKUP_STATS_DATA || { stats: { sets: {}, totals: {}, durations: {} }, setsParts: {} };
@@ -1723,6 +1725,10 @@
         }
 
         function getCopyForKey(key) {
+          if (key === "mysteries") {
+            const point = getPointCopy(key);
+            return { ...point, body: point.body + " " + window.profileCopy("scheduledIntention", language).body };
+          }
           const extra = window.profileCopy(key, language);
           if (extra) return { ...getPointCopy(key), ...extra };
           const pointCopy = getPointCopy(key);
@@ -1900,7 +1906,7 @@
           document.getElementById("nav-settings6-title").textContent = getLangText("l005", "Settings");
           document.getElementById("nav-settings6-option-shutdown").textContent = getLangText("l021", "Auto shutdown\nafter inactivity");
           document.getElementById("nav-settings6-never").textContent = getLangText("l022", "Never");
-          document.getElementById("nav-settings7-more").textContent = `v1.80 · ${language} v1.47`;
+          document.getElementById("nav-settings7-more").textContent = `v1.84 · ${language} v1.47`;
           document.getElementById("nav-settings7-qr").setAttribute("aria-label", tutorial.deviceInfo.qrLabel);
           renderPrayerPreview();
           renderStatsPanels();

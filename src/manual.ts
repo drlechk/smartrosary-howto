@@ -43,6 +43,7 @@ function webPage(lang:Language) {
     image, title:t(title), body:t(body),
     link:['backupOptions','dashboard-start','dashboard-sync','dashboard-browsers'].includes(image) ? dashboard+'#overviewTitle' :
       image==='entryOptions' || image==='history-editor' ? dashboard+'#historyEditorTitle' :
+      image==='wallpaper-search' ? dashboard+'#wpTitle' :
       image==='prayer-wallpapers' ? dashboard+'#settingsTitle' :
       image==='intentions-editor' ? dashboard+'#intentionsEditorTitle' :
       image.endsWith('Title') ? dashboard+'#'+image :
@@ -73,9 +74,9 @@ export function dashboardChapters(lang:Language):Chapter[] {
       page('intentionsTitle','planner','transfer'),
       page('intentions-editor','write','plan')
     ]},
-    {id:'wpTitle',items:[{...page('wpTitle','images','wall'),body:t('wall')+'\n\n'+t('wallFiles')+'\n\n'+t('fileAssignment')}]},
+    {id:'wpTitle',items:[page('wallpaper-search','searchImages','searchImagesHelp'),{...page('wpTitle','images','wall'),body:t('wall')+'\n\n'+t('wallFiles')+'\n\n'+t('fileAssignment')}]},
     {id:'rcTitle',items:[page('rcTitle','remote','remoteHelp')]},
-    {id:'settingsTitle',items:[{...page('settingsTitle','controls','options'),body:[t('options'),t('config'),t('idleTimer'),t('masterMute')].join('\n\n')},{...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:t('wallpaperRulesHelp')+'\n\n'+t('prayerDefaults')}]}
+    {id:'settingsTitle',items:[{...page('settingsTitle','controls','options'),body:[t('options'),t('config'),t('idleTimer'),t('usbOff'),t('masterMute')].join('\n\n')},{...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:t('wallpaperRulesHelp')+'\n\n'+t('prayerDefaults')}]}
   ];
 }
 
@@ -102,7 +103,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     items:[
       {image:'power-off',title:t('power'),body:model.audio?[powerKeyHint(model.shape,t),t('s3power')].filter(Boolean).join(' '):copy.onoff.steps[0]!.body+' '+copy.onoff.steps[3]!.body},
       {image:'splash',title:copy.onoff.steps[1]!.title,body:copy.onoff.steps[1]!.body},
-      {image:'charging1',title:t('charge'),body:model.shape==='round'?t('plug'):t('socket')+' '+t('plug')}
+      {image:'charging1',title:t('charge'),body:model.shape==='round'?t('plug'):t('socket')+' '+t('plug')+'\n\n'+t('usbOff')}
     ]
   });
   const usbLabel=model.shape==='round'
@@ -123,7 +124,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
   add('clock',{image:'warning',title:t('warning'),body:t('clockSync')},
     point('datetime',t('clockSet')),
     {...page('history-editor','editor','editHelp'),body:t('clockHistory')});
-  add('nav',point('rosary',t('directions')),point('mysteries',t('wheel')),point('mystery'),
+  add('nav',point('rosary',t('directions')),point('mysteries',t('wheel')+' '+t('scheduledIntention')),point('mystery'),
     {image:'wallpaper',title:copy.nav.points.wallpaper!.title,body:t('wall')});
   add('rosary',{image:'praying0',title:t('rosary'),body:t('turn')},...prayer(2,10));
   add('mercy',{image:'mercy',title:t('mercy'),body:t('mercySteps')});
@@ -149,9 +150,10 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     page('dashboard-browsers','mobileBrowser','browserHelp'),
     {image:'consent',title:t('connect'),body:t('connectHelp')},
     page('dashboard-sync','syncTitle','syncHelp'),
-    {...page('overviewTitle','live','liveHelp'),body:t('liveHelp')+' '+t('liveStatus')},{...page('settingsTitle','settings','config'),body:[t('config'),t('idleTimer'),...(model.audio?[t('masterMute')]:[])].join('\n\n')},
+    {...page('overviewTitle','live','liveHelp'),body:t('liveHelp')+' '+t('liveStatus')},{...page('settingsTitle','settings','config'),body:[t('config'),t('idleTimer'),...(model.shape==='round'?[]:[t('usbOff')]),...(model.audio?[t('masterMute')]:[])].join('\n\n')},
     {...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:t('wallpaperRulesHelp')+'\n\n'+t('prayerDefaults')},
     page('rcTitle','remote','remoteHelp'),
+    page('wallpaper-search','searchImages','searchImagesHelp'),
     {...page('wpTitle','screen','wall'),body:t('wall')+'\n\n'+t('wallFiles')+'\n\n'+t('fileAssignment')});
   add('maintenance',page('overviewTitle','backup','backupHelp'),page('backupOptions','components','componentsHelp'),
     page('historyTitle','stats','review'),
@@ -168,9 +170,9 @@ export function screenshot(row:Item,lang:Language,model:Model) {
     return '../bg/'+folder+'splash.png';
   }
   const hardwareDependent=!row.link || row.image.endsWith('Title') ||
-    ['intentions-editor','history-editor','web-installer'].includes(row.image);
+    ['intentions-editor','history-editor','web-installer','prayer-wallpapers','wallpaper-search'].includes(row.image);
   const amoled=model.shape==='round' && model.audio &&
-    (['overviewTitle','settingsTitle','wpTitle','history-editor','intentions-editor','consent'].includes(row.image)
+    (['overviewTitle','settingsTitle','wpTitle','avgTitle','historyTitle','intentionsTitle','rcTitle','prayer-wallpapers','wallpaper-search','history-editor','intentions-editor','consent'].includes(row.image)
       || /^praying[3-9]$/.test(row.image));
   const folder=amoled?'amoled175/':model.shape!=='round' && hardwareDependent ? model.shape+'/' : '';
   return 'screens/'+lang+'/'+folder+row.image+'.webp';
@@ -357,8 +359,10 @@ export function manual(root:HTMLElement) {
           if(chapter.id!=='installation' || app) continue;
           const images = index===0 ? ['device-start','setup-routes'] :
             index===1 && model.shape!=='round' ? ['setup-model'] :
-            index===2 && model.audio ? ['setup-intentions'] :
-            index===3 ? [...(model.audio ? ['setup-tones','setup-audio'] : []), ...(model.shape==='portrait' ? ['setup-wallpapers','setup-review'] : []), 'usb-erase'] : [];
+            index===3 && model.audio ? ['setup-tones','setup-audio'] :
+            index===4 && model.shape==='portrait' ? ['setup-wallpapers'] :
+            index===5 ? [model.audio ? 'setup-intentions' : 'setup-intentions-c3'] :
+            index===6 ? (model.shape==='portrait' ? ['setup-review','usb-erase'] : ['usb-erase']) : [];
           for (const image of images) {
             const detail=el('img');
             detail.src='screens/'+lang+'/'+image+'.webp';
@@ -370,7 +374,7 @@ export function manual(root:HTMLElement) {
             preview.className='install-preview';
             const name=({
               'device-start':t('installer'), 'setup-routes':t('installation'), 'setup-model':t('device'),
-              'setup-intentions':t('intentionsTitle'), 'setup-wallpapers':t('wpTitle'),
+              'setup-intentions':t('intentionsTitle'), 'setup-intentions-c3':t('intentionsTitle'), 'setup-wallpapers':t('wpTitle'),
               'setup-review':t('installer'), 'setup-tones':t('soundChoice'), 'setup-audio':t('listen'), 'usb-erase':t('installation')
             } as Record<string,string>)[image] || row.title;
             preview.setAttribute('aria-label',t('enlarge')+' · '+name);

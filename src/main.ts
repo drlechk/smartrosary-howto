@@ -179,6 +179,7 @@ if(document.querySelector('.howto-stage,.nav-stage')){
   const model=currentModel();
   Object.assign(window,{soundLabels, stepCards, profileCopy(key:string,lang:string){
     const t=words(language(lang));
+    if(key==='scheduledIntention')return {body:t('scheduledIntention')};
     if(key==='powerKey')return {body:powerKeyHint(model.shape,t)};
     if(key==='datetime'){
       const url=new URL('guide.html',location.href);
@@ -205,6 +206,7 @@ if(document.querySelector('.howto-stage,.nav-stage')){
       if(key==='startSpeech')return {title:t('voiceStart'),body:t('voicePress')};
       if(key==='mute')return {title:t('muteTitle'),body:muteHint(model.shape,t)};
       if(key==='settings5')return {body:t('orientation')};
+      if(key==='unplug')return {title:t('unplugTitle'),body:t('unplugHelp')};
       if(key==='plug')return {body:t('socket')+' '+t('plug')};
     }
     return undefined;

@@ -122,6 +122,8 @@ test('all supported models have translated steps and screenshots', async () => {
         assert.ok(existsSync('dist/howto/'+ctx.manual.screenshot(row,lang,model)),lang+' '+row.image);
       }
       const chapters = ctx.manual.chapters(model,lang);
+      const roller=chapters.find(c=>c.id==='nav').items.find(row=>row.image==='mysteries');
+      assert.ok(roller.body.includes(deviceLabel('mS').split('\n').at(-1)+' (Auto)'),lang+' '+model.id);
       const intro=chapters.find(c=>c.id==='intro');
       assert.deepEqual(Array.from(intro.items,row=>row.image),['power-off','splash','charging1']);
       assert.equal(intro.tutorial.href,'010_onoff.html?lang='+lang+'&device='+model.id);
@@ -174,7 +176,7 @@ test('all supported models have translated steps and screenshots', async () => {
           }
           assert.ok(row.title && row.body,lang+' '+row.image);
           const path = 'dist/howto/'+ctx.manual.screenshot(row,lang,model);
-          if(['overviewTitle','settingsTitle','wpTitle','history-editor','intentions-editor'].includes(row.image)){
+          if(['overviewTitle','settingsTitle','wpTitle','avgTitle','historyTitle','intentionsTitle','rcTitle','prayer-wallpapers','wallpaper-search','history-editor','intentions-editor'].includes(row.image)){
             assert.equal(path.includes('/amoled175/'),model.audio && model.shape==='round');
           }
           if(['rosary','audio','auto','bell','intentions-editor','history-editor'].includes(row.image)){
