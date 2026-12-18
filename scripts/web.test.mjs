@@ -140,7 +140,7 @@ test('all supported models have translated steps and screenshots', async () => {
         assert.equal(playback.title,deviceLabel('l061'));
       }
       const setup=chapters.find(c=>c.id==='installation').items[0];
-      for (const image of ['device-start','setup-routes','setup-tones','setup-audio','setup-intentions','setup-wallpapers','setup-model','setup-review','usb-erase']) {
+      for (const image of ['device-start','setup-routes','setup-tones','setup-audio','setup-wallpapers','setup-intentions','setup-intentions-c3','setup-model','setup-review','usb-erase']) {
         assert.ok(existsSync('dist/howto/screens/'+lang+'/'+image+'.webp'));
       }
       assert.ok(setup.link.includes('device='+model.id+'#installation'));
