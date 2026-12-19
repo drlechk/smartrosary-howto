@@ -258,7 +258,7 @@
         background: #2196f3;
       }
 
-      /* Turn the whole device, pause, then reorient the display in place. */
+      /* Snap the display upright on the final frame of the case turn. */
       .howto-stage[data-rotation] .howto-connector { visibility: hidden; }
       .howto-stage[data-rotation] .sr-shell { rotate: 180deg; }
       .howto-stage[data-rotation] .sr-shell .device__bezel { rotate: -180deg; }
@@ -268,7 +268,7 @@
           animation: turn-device var(--case-duration) ease-in-out both;
         }
         .howto-stage[data-rotation] .sr-shell .device__bezel {
-          animation: flip-screen 120ms ease-out calc(var(--case-duration) + 60ms) both;
+          animation: flip-screen var(--case-duration) steps(1, end) both;
         }
         @keyframes turn-device {
           0%, 10% { rotate: 0deg; scale: 1; }
