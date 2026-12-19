@@ -102,7 +102,8 @@ test('all supported models have translated steps and screenshots', async () => {
   runInNewContext(bundle.outputFiles[0].text,ctx);
   for (const lang of ['pl','en','de','fr','pt','it','es','la']) {
     runInNewContext(readFileSync('howto/lang/'+lang+'.js','utf8'),ctx);
-    const turn = ctx.window.SmartRosaryHowtoI18n.getTutorial('charging',lang).tutorial.rotation;
+    const turn = ctx.window.SmartRosaryHowtoI18n.getTutorial('onoff',lang).tutorial.rotation;
+    assert.equal(ctx.window.SmartRosaryHowtoI18n.getTutorial('charging',lang).tutorial.rotation, undefined);
     assert.match(turn.title, /180/);
     assert.match(turn.body, /Auto/);
     const fixture={window:{registerNvsEditorFixture: f=>{fixture.copy=f.state.entries;}}};
@@ -137,6 +138,13 @@ test('all supported models have translated steps and screenshots', async () => {
       if(lang==='de' && model.shape==='portrait') assert.match(power,/rechts unter dem USB-C-Anschluss/);
       if(lang==='de' && model.shape==='landscape') assert.match(power,/Oberkante rechts neben dem USB-C-Anschluss/);
       assert.equal(chapters.some(c=>c.id==='voice'),model.audio);
+      const muted=chapters.flatMap(c=>c.items).find(row=>row.image==='muted');
+      assert.equal(Boolean(muted),model.shape!=='round');
+      if(muted) assert.notEqual(ctx.manual.screenshot(muted,lang,model),ctx.manual.screenshot({image:'rosary'},lang,model));
+      for(const image of ['rosary','mercy','charging1','wallpaper','praying0','praying14','audio','bell']){
+        const path=ctx.manual.screenshot({image},lang,model);
+        assert.equal(path.includes('/amoled175/'),model.audio && model.shape==='round');
+      }
       const feedback=chapters.find(c=>c.id==='settings').items[1];
       assert.equal(feedback.image,model.audio?'bell':'settings2');
       if(model.audio){

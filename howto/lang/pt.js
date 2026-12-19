@@ -10,6 +10,10 @@
     },
     tutorials: {
       onoff: {
+        rotation: {
+          title: "Rotação automática de 180°",
+          body: "Volta a ligar o rosário. Escolhe a orientação «Auto» e roda o dispositivo 180°. Assim que o mantiveres imóvel, a imagem volta à posição correta. O formato vertical ou horizontal mantém-se.",
+        },
         documentTitle: "Smart Rosary: Ligar e desligar",
         panelTitle: "Ligar e desligar",
         panelBody: "Percorra os passos com Seguinte ou Anterior. O cartão indica o botão utilizado em cada passo.",
@@ -44,7 +48,6 @@
         ],
       },
       charging: {
-        rotation: {"title": "Rotação automática de 180°", "body": "Se necessário, volta a ligar o rosário. Escolhe a orientação «Auto» e roda o dispositivo 180°. A porta USB muda de lado e a imagem volta à posição correta. O formato vertical ou horizontal mantém-se."},
         documentTitle: "Smart Rosary Howto: Carregamento",
         panelTitle: "Carregamento",
         panelBody: "Carregue o dispositivo usando um cabo USB-C. Liga automaticamente quando conectado.",

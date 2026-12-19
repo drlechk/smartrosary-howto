@@ -10,6 +10,10 @@
     },
     tutorials: {
       onoff: {
+        rotation: {
+          title: "Automatyczny obrót o 180°",
+          body: "Włącz różaniec ponownie. Ustaw orientację na „Auto” i obróć urządzenie o 180°. Gdy zatrzymasz ruch, obraz obróci się tak, by można go było odczytać. Układ pionowy pozostaje pionowy, a poziomy pozostaje poziomy.",
+        },
         documentTitle: "Smart Rosary: Włączanie i wyłączanie",
         panelTitle: "Włączanie i wyłączanie",
         panelBody: "Przechodź między krokami za pomocą przycisków Dalej i Wstecz. Karta wskazuje przycisk używany w danym kroku.",
@@ -44,7 +48,6 @@
         ],
       },
       charging: {
-        rotation: {"title": "Automatyczny obrót o 180°", "body": "W razie potrzeby ponownie włącz różaniec. Ustaw orientację na „Auto” i obróć urządzenie o 180°. Gniazdo USB znajdzie się po przeciwnej stronie, a obraz znów będzie czytelny. Układ pionowy pozostaje pionowy, a poziomy pozostaje poziomy."},
         documentTitle: "Smart Rosary Howto: Ładowanie",
         panelTitle: "Ładowanie",
         panelBody: "Naładuj urządzenie za pomocą kabla USB-C. Włącza się ono automatycznie po podłączeniu.",

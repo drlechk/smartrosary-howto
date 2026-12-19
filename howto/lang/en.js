@@ -10,6 +10,10 @@
     },
     tutorials: {
       onoff: {
+        rotation: {
+          title: "Automatic 180° rotation",
+          body: "Switch the rosary back on. Set the orientation to “Auto” and turn the device 180°. When you hold it still, the display flips upright. Portrait stays portrait and landscape stays landscape.",
+        },
         documentTitle: "Smart Rosary Howto: Power on and off",
         panelTitle: "Power on and off",
         panelBody: "Move through each step with Next or Back. The card points to the button the user should press in this flow.",
@@ -44,7 +48,6 @@
         ],
       },
       charging: {
-        rotation: {"title": "Automatic 180° rotation", "body": "Turn the rosary back on if needed. Set orientation to “Auto” and turn it 180°. The USB port moves to the opposite side and the display turns upright again. Portrait stays portrait and landscape stays landscape."},
         documentTitle: "Smart Rosary Howto: Charging",
         panelTitle: "Charging",
         panelBody: "Charge the device using a USB-C cable. It turns on automatically when plugged in.",

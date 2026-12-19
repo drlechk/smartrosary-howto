@@ -22,6 +22,8 @@ export function addCase(frame:HTMLElement,shape:'portrait'|'landscape') {
   }
 }
 
+const speaker = '<svg aria-hidden="true" class="sr-speaker" viewBox="0 0 24 24"><path d="M1 8h5l7-6v20l-7-6H1Z"/><g stroke="currentColor" fill="none" stroke-width="2.3"><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="silent" d="m16 9 7 7m0-7-7 7"/></g></svg>';
+
 export function preview(labels:(lang:string)=>Record<'device'|'round'|'portrait'|'landscape',string>) {
   const model=currentModel();
   const root=document.documentElement;
@@ -41,6 +43,7 @@ export function preview(labels:(lang:string)=>Record<'device'|'round'|'portrait'
     }
   }
   root.dataset.audio=String(model.audio);
+  if(model.audio) device?.querySelector('.status')?.insertAdjacentHTML('afterbegin',speaker);
   const views=document.querySelector<HTMLSelectElement>('.stage #view-control');
   const picker=document.querySelector<HTMLSelectElement>(views?'#language-control':'#howto-language-control')!;
   const label=document.createElement('label');
@@ -117,6 +120,14 @@ function buildAudioPanel(panel:HTMLElement,key:keyof typeof audioTiles) {
     toggle(tile.label,key==='settings2')+
     ('response' in tile ? toggle(tile.response) :
       `<input type="range" min="0" max="100" value="${tile.volume}"><output>${tile.volume}%</output>`);
+
+  if('volume' in tile){
+    const symbol=document.createElement('span');
+    symbol.className='sr-sound-status';
+    symbol.setAttribute('aria-hidden','true');
+    symbol.innerHTML=speaker;
+    panel.append(symbol);
+  }
 
   // Fit long translations within the narrower chord near the top of a round screen.
   const title=panel.querySelector('strong')!;

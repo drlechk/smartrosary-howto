@@ -304,13 +304,6 @@
         border:2px solid #2196f3; box-shadow:0 0 0 6px #2196f333;
         animation:howto-pulse 1.3s ease-in-out 2;
       }
-      .sr-speaker {
-        position:absolute; width:calc(var(--screen-size)*.065);
-        left:calc(50% - var(--screen-size)*.112); top:calc(var(--screen-size)*.114);
-        transform:translate(-50%,-50%); color:white; fill:currentColor;
-      }
-      .sr-muted .sr-speaker {color:#ff6868}
-      .sr-muted .waves, .status:not(.sr-muted) .silent {display:none}
       @media (prefers-reduced-motion:reduce) {
         .howto-stage .device--ready .screen-panel {transition:none}
         .howto-stage .device--callout .device__knob-hit::after, .sr-aux-key.sr-press::after {animation:none}
@@ -534,7 +527,7 @@
         }
       }
     </style>
-    <link rel="stylesheet" href="../design/base.css">
+    <link rel="stylesheet" href="../design/base.css?v=power-sound-3">
 
 </head>
   <body>
@@ -1013,7 +1006,7 @@
       </aside>
     </main>
 
-    <script src="../design/site.js?v=navigation-2"></script>
+    <script src="../design/site.js?v=power-sound-3"></script>
     <script src="../mystery-title.js"></script>
     <script src="../smartrosary-language-fixtures.js"></script>
     <script src="../lang/pl.js"></script>
@@ -1107,14 +1100,10 @@
         }
         let steps = lessonSteps();
         const aux = device.querySelector('.sr-aux-key');
-        const status = device.querySelector('.status');
-        if (rectangular) {
-          status.insertAdjacentHTML('beforeend', '<svg aria-hidden="true" class="sr-speaker" viewBox="0 0 24 24"><path d="M1 8h5l7-6v20l-7-6H1Z"/><g stroke="currentColor" fill="none" stroke-width="2.3"><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="silent" d="m16 9 7 7m0-7-7 7"/></g></svg>');
-        }
         let muted = false;
         function setMute(value) {
           muted = value;
-          status.classList.toggle('sr-muted', muted);
+          device.classList.toggle('sr-muted', muted);
           aux?.setAttribute('aria-pressed',String(muted));
         }
         function soundStep(step) {

@@ -144,7 +144,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     body:[t('soundDefaults'),t('voiceRoute'),t('voicePress'),install.voice.example,install.voice.update].join('\n\n')
   },
     {image:'auto',title:t('auto'),body:t('autoHelp')+' '+t('peaceManual')},
-    ...(model.shape==='round'?[]:[{image:'rosary',title:t('muteTitle'),body:muteHint(model.shape,t)+' '+t('muteDetail')}]),
+    ...(model.shape==='round'?[]:[{image:'muted',title:t('muteTitle'),body:muteHint(model.shape,t)+' '+t('muteDetail')}]),
     page('listen','listen','listenHelp'));
   add('web',page('dashboard-start','startDashboard','startDashboardHelp'),
     page('dashboard-browsers','mobileBrowser','browserHelp'),
@@ -173,7 +173,8 @@ export function screenshot(row:Item,lang:Language,model:Model) {
     ['intentions-editor','history-editor','web-installer','prayer-wallpapers','wallpaper-search'].includes(row.image);
   const amoled=model.shape==='round' && model.audio &&
     (['overviewTitle','settingsTitle','wpTitle','avgTitle','historyTitle','intentionsTitle','rcTitle','prayer-wallpapers','wallpaper-search','history-editor','intentions-editor','consent'].includes(row.image)
-      || /^praying[3-9]$/.test(row.image));
+      || ['charging1','rosary','wallpaper','mercy','audio','bell'].includes(row.image)
+      || /^praying(0|[3-9]|1[1-4])$/.test(row.image));
   const folder=amoled?'amoled175/':model.shape!=='round' && hardwareDependent ? model.shape+'/' : '';
   return 'screens/'+lang+'/'+folder+row.image+'.webp';
 }

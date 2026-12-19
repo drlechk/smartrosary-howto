@@ -750,6 +750,26 @@ html[data-shape=round][data-audio=false] .device--booting .screen__art {backgrou
   height:calc(var(--screen-size) * 18 / 240);
   left:calc(50% + var(--screen-size) * 13 / 240);
 }
+/* LVGL places the battery in the middle on devices with audio. */
+html[data-audio=true] .device .status {--speaker-gap:calc(var(--screen-size) * 19 / 240)}
+html[data-audio=true] .device.sr-shell .status {--speaker-gap:calc(var(--screen-size) * 22 / 240)}
+html[data-audio=true] .device .status .battery {left:50%}
+html[data-audio=true] .device .status .bluetooth {left:calc(50% + var(--speaker-gap))}
+.sr-speaker {color:white;fill:currentColor}
+.status .sr-speaker {
+  position:absolute; width:calc(var(--screen-size) * .0625);
+  left:calc(50% - var(--speaker-gap)); top:calc(var(--screen-size) * 27 / 240);
+  transform:translate(-50%,-50%);
+}
+.sr-sound-status {
+  position:absolute;display:grid;place-items:center;
+  top:calc(105 * var(--u));left:calc(50% + 44 * var(--u));
+  width:calc(35 * var(--u));height:calc(35 * var(--u));
+  border-radius:50%;background:#30333a;
+}
+.sr-sound-status .sr-speaker {width:calc(15 * var(--u))}
+.device.sr-muted .sr-speaker {color:#ff6868}
+.device.sr-muted .sr-speaker .waves, .device:not(.sr-muted) .sr-speaker .silent {display:none}
 .sr-shell .time.rosary-view {
   top:calc(var(--screen-size) * 35 / 240);
   font-size:calc(var(--screen-size) * 12 / 240);

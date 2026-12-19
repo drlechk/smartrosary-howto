@@ -10,6 +10,10 @@
     },
     tutorials: {
       onoff: {
+        rotation: {
+          title: "Conversio automatica per 180°",
+          body: "Rosarium iterum accende. Elige «Auto» et rosarium per 180° verte. Ubi instrumentum immotum tenes, imago rursus recta apparet. Forma verticalis vel horizontalis eadem manet.",
+        },
         documentTitle: "Smart Rosary: Accendere et exstinguere",
         panelTitle: "Accendere et exstinguere",
         panelBody: "Per gradus Porro vel Retro procede. Chartula globulum in quoque gradu adhibendum indicat.",
@@ -44,7 +48,6 @@
         ],
       },
       charging: {
-        rotation: {"title": "Conversio automatica per 180°", "body": "Si opus est, rosarium iterum accende. Elige «Auto» et rosarium per 180° verte. Porta USB ad partem oppositam transit et imago rursus recta apparet. Situs verticalis vel transversus idem manet."},
         documentTitle: "Smart Rosary Howto: De incursu",
         panelTitle: "Incursus",
         panelBody: "Instrumentum per filum USB-C incurre. Sponte accenditur cum annectitur.",

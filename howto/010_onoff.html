@@ -242,7 +242,8 @@
 
       .howto-progress {
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
         gap: 8px;
         width: min(320px, 100%);
       }
@@ -255,6 +256,29 @@
 
       .howto-progress span[aria-current="step"] {
         background: #2196f3;
+      }
+
+      /* Turn the whole device, pause, then reorient the display in place. */
+      .howto-stage[data-rotation] .howto-connector { visibility: hidden; }
+      .howto-stage[data-rotation] .sr-shell { rotate: 180deg; }
+      .howto-stage[data-rotation] .sr-shell .device__bezel { rotate: -180deg; }
+      @media (prefers-reduced-motion: no-preference) {
+        .howto-stage[data-rotation] .sr-shell {
+          --case-duration: 1100ms;
+          animation: turn-device var(--case-duration) ease-in-out both;
+        }
+        .howto-stage[data-rotation] .sr-shell .device__bezel {
+          animation: flip-screen 120ms ease-out calc(var(--case-duration) + 60ms) both;
+        }
+        @keyframes turn-device {
+          0%, 10% { rotate: 0deg; scale: 1; }
+          55% { scale: .74; }
+          100% { rotate: 180deg; scale: 1; }
+        }
+        @keyframes flip-screen {
+          from { rotate: 0deg; }
+          to { rotate: -180deg; }
+        }
       }
 
       .howto-stage .device__knob {
@@ -501,7 +525,7 @@
         }
       }
     </style>
-    <link rel="stylesheet" href="../design/base.css">
+    <link rel="stylesheet" href="../design/base.css?v=power-sound-3">
 
 </head>
   <body>
@@ -956,13 +980,7 @@
       <aside class="howto-panel" id="howto-panel" aria-label="">
         <h2 id="howto-panel-title"></h2>
         <p id="howto-panel-body"></p>
-        <div class="howto-progress" id="howto-progress" aria-label="">
-          <span aria-current="step"></span>
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
+        <div class="howto-progress" id="howto-progress" aria-label=""></div>
         <div class="howto-controls">
           <button id="howto-prev" type="button"></button>
           <button id="howto-next" type="button"></button>
@@ -971,7 +989,7 @@
       </aside>
     </main>
 
-    <script src="../design/site.js?v=navigation-2"></script>
+    <script src="../design/site.js?v=power-sound-3"></script>
     <script src="../mystery-title.js"></script>
     <script src="../smartrosary-language-fixtures.js"></script>
     <script src="../lang/pl.js"></script>
@@ -993,14 +1011,14 @@
     <script src="../dom-to-svg.js"></script>
     <script src="../smartrosary-mockup.js?v=navigation-2"></script>
     <script src="howto-i18n.js"></script>
-    <script src="lang/de.js"></script>
-    <script src="lang/en.js"></script>
-    <script src="lang/pl.js"></script>
-    <script src="lang/es.js"></script>
-    <script src="lang/fr.js"></script>
-    <script src="lang/it.js"></script>
-    <script src="lang/la.js"></script>
-    <script src="lang/pt.js"></script>
+    <script src="lang/de.js?v=power-turn-2"></script>
+    <script src="lang/en.js?v=power-turn-2"></script>
+    <script src="lang/pl.js?v=power-turn-2"></script>
+    <script src="lang/es.js?v=power-turn-2"></script>
+    <script src="lang/fr.js?v=power-turn-2"></script>
+    <script src="lang/it.js?v=power-turn-2"></script>
+    <script src="lang/la.js?v=power-turn-2"></script>
+    <script src="lang/pt.js?v=power-turn-2"></script>
     <script>
       (() => {
         let { common, tutorial, language } = window.SmartRosaryHowtoI18n.getTutorial("onoff");
@@ -1019,7 +1037,6 @@
         const progressWrap = document.getElementById("howto-progress");
         const prev = document.getElementById("howto-prev");
         const next = document.getElementById("howto-next");
-        const progress = Array.from(document.querySelectorAll(".howto-progress span"));
         const viewControl = document.getElementById("view-control");
         const mockupLanguageControl = document.getElementById("language-control");
         const browserTimeControl = document.getElementById("browser-time-control");
@@ -1029,7 +1046,13 @@
         const mysteriesSelectionControl = document.getElementById("mysteries-selection-control");
         const mysteriesTitle = document.getElementById("mysteries-title");
         const rosaryMysteryTitle = document.getElementById("rosary-mystery-title");
-        let steps = tutorial.steps;
+        function powerSteps() {
+          return device.classList.contains('sr-shell') && tutorial.rotation
+            ? [...tutorial.steps, { ...tutorial.rotation, rotation: true, on: true }]
+            : tutorial.steps;
+        }
+        let steps = powerSteps();
+        const progress = steps.map(() => progressWrap.appendChild(document.createElement("span")));
         let currentStep = 0;
 
         let showStepCopy;
@@ -1060,7 +1083,7 @@
           common = copy.common;
           tutorial = copy.tutorial;
           language = copy.language;
-          steps = tutorial.steps;
+          steps = powerSteps();
           currentStep = Math.min(currentStep, steps.length - 1);
 
           const url = new URL(window.location.href);
@@ -1136,6 +1159,7 @@
 
           currentStep = index;
           stage.dataset.step = String(index);
+          stage.toggleAttribute("data-rotation", Boolean(step.rotation));
           showStepCopy(index);
           kicker.textContent = window.SmartRosaryHowtoI18n.format(common.stepCounter, {
             current: index + 1,

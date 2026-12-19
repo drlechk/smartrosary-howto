@@ -10,6 +10,10 @@
     },
     tutorials: {
       onoff: {
+        rotation: {
+          title: "Giro automático de 180°",
+          body: "Vuelve a encender el rosario. Selecciona la orientación «Auto» y gira el dispositivo 180°. Al dejar de moverlo, la imagen se endereza. Se mantiene el formato vertical u horizontal.",
+        },
         documentTitle: "Smart Rosary: Encender y apagar",
         panelTitle: "Encender y apagar",
         panelBody: "Recorre los pasos con Siguiente o Anterior. La tarjeta señala el botón que se utiliza en cada paso.",
@@ -44,7 +48,6 @@
         ],
       },
       charging: {
-        rotation: {"title": "Giro automático de 180°", "body": "Vuelve a encender el rosario si hace falta. Elige la orientación «Auto» y gira el dispositivo 180°. El puerto USB cambia de lado y la pantalla vuelve a quedar derecha. Se mantiene el formato vertical u horizontal."},
         documentTitle: "Smart Rosary Howto: Carga",
         panelTitle: "Carga",
         panelBody: "Cargue el dispositivo utilizando un cable USB-C. Se enciende automáticamente cuando se conecta.",

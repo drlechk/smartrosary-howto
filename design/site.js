@@ -1566,6 +1566,7 @@
       frame.append(part);
     }
   }
+  var speaker = '<svg aria-hidden="true" class="sr-speaker" viewBox="0 0 24 24"><path d="M1 8h5l7-6v20l-7-6H1Z"/><g stroke="currentColor" fill="none" stroke-width="2.3"><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="silent" d="m16 9 7 7m0-7-7 7"/></g></svg>';
   function preview(labels) {
     const model = currentModel();
     const root = document.documentElement;
@@ -1584,6 +1585,7 @@
       }
     }
     root.dataset.audio = String(model.audio);
+    if (model.audio) device2?.querySelector(".status")?.insertAdjacentHTML("afterbegin", speaker);
     const views = document.querySelector(".stage #view-control");
     const picker = document.querySelector(views ? "#language-control" : "#howto-language-control");
     const label = document.createElement("label");
@@ -1651,6 +1653,13 @@
     panel.classList.add("sr-sound");
     const toggle = (label, checked = false) => `<label><span data-label="${label}"></span><input type="checkbox" role="switch"${checked ? " checked" : ""}></label>`;
     panel.innerHTML = `<strong data-label="${tile.title}"></strong>` + toggle(tile.label, key === "settings2") + ("response" in tile ? toggle(tile.response) : `<input type="range" min="0" max="100" value="${tile.volume}"><output>${tile.volume}%</output>`);
+    if ("volume" in tile) {
+      const symbol = document.createElement("span");
+      symbol.className = "sr-sound-status";
+      symbol.setAttribute("aria-hidden", "true");
+      symbol.innerHTML = speaker;
+      panel.append(symbol);
+    }
     const title = panel.querySelector("strong");
     const fitTitle = () => {
       if (!title.offsetWidth) return;
@@ -2276,7 +2285,7 @@
         body: [t("soundDefaults"), t("voiceRoute"), t("voicePress"), install.voice.example, install.voice.update].join("\n\n")
       },
       { image: "auto", title: t("auto"), body: t("autoHelp") + " " + t("peaceManual") },
-      ...model.shape === "round" ? [] : [{ image: "rosary", title: t("muteTitle"), body: muteHint(model.shape, t) + " " + t("muteDetail") }],
+      ...model.shape === "round" ? [] : [{ image: "muted", title: t("muteTitle"), body: muteHint(model.shape, t) + " " + t("muteDetail") }],
       page("listen", "listen", "listenHelp")
     );
     add(
@@ -2310,7 +2319,7 @@
       return "../bg/" + folder2 + "splash.png";
     }
     const hardwareDependent = !row.link || row.image.endsWith("Title") || ["intentions-editor", "history-editor", "web-installer", "prayer-wallpapers", "wallpaper-search"].includes(row.image);
-    const amoled = model.shape === "round" && model.audio && (["overviewTitle", "settingsTitle", "wpTitle", "avgTitle", "historyTitle", "intentionsTitle", "rcTitle", "prayer-wallpapers", "wallpaper-search", "history-editor", "intentions-editor", "consent"].includes(row.image) || /^praying[3-9]$/.test(row.image));
+    const amoled = model.shape === "round" && model.audio && (["overviewTitle", "settingsTitle", "wpTitle", "avgTitle", "historyTitle", "intentionsTitle", "rcTitle", "prayer-wallpapers", "wallpaper-search", "history-editor", "intentions-editor", "consent"].includes(row.image) || ["charging1", "rosary", "wallpaper", "mercy", "audio", "bell"].includes(row.image) || /^praying(0|[3-9]|1[1-4])$/.test(row.image));
     const folder = amoled ? "amoled175/" : model.shape !== "round" && hardwareDependent ? model.shape + "/" : "";
     return "screens/" + lang + "/" + folder + row.image + ".webp";
   }
