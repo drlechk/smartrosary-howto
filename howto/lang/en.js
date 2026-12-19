@@ -44,6 +44,7 @@
         ],
       },
       charging: {
+        rotation: {"title": "Automatic 180° rotation", "body": "Turn the rosary back on if needed. Set orientation to “Auto” and turn it 180°. The USB port moves to the opposite side and the display turns upright again. Portrait stays portrait and landscape stays landscape."},
         documentTitle: "Smart Rosary Howto: Charging",
         panelTitle: "Charging",
         panelBody: "Charge the device using a USB-C cable. It turns on automatically when plugged in.",

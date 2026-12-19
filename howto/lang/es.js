@@ -44,6 +44,7 @@
         ],
       },
       charging: {
+        rotation: {"title": "Giro automático de 180°", "body": "Vuelve a encender el rosario si hace falta. Elige la orientación «Auto» y gira el dispositivo 180°. El puerto USB cambia de lado y la pantalla vuelve a quedar derecha. Se mantiene el formato vertical u horizontal."},
         documentTitle: "Smart Rosary Howto: Carga",
         panelTitle: "Carga",
         panelBody: "Cargue el dispositivo utilizando un cable USB-C. Se enciende automáticamente cuando se conecta.",

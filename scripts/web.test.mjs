@@ -100,8 +100,11 @@ test('all supported models have translated steps and screenshots', async () => {
   const ctx = {window:{}};
   runInNewContext(readFileSync('howto/howto-i18n.js','utf8'),ctx);
   runInNewContext(bundle.outputFiles[0].text,ctx);
-  for (const lang of ['en','pl','de','fr','pt','it','es','la']) {
+  for (const lang of ['pl','en','de','fr','pt','it','es','la']) {
     runInNewContext(readFileSync('howto/lang/'+lang+'.js','utf8'),ctx);
+    const turn = ctx.window.SmartRosaryHowtoI18n.getTutorial('charging',lang).tutorial.rotation;
+    assert.match(turn.title, /180/);
+    assert.match(turn.body, /Auto/);
     const fixture={window:{registerNvsEditorFixture: f=>{fixture.copy=f.state.entries;}}};
     runInNewContext(readFileSync('lang/'+lang+'.js','utf8'),fixture);
     const deviceLabel=key=>fixture.copy.find(entry=>entry.key===key).value;

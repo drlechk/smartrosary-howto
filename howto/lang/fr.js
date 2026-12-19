@@ -44,6 +44,7 @@
         ],
       },
       charging: {
+        rotation: {"title": "Rotation automatique à 180°", "body": "Rallumez le chapelet si nécessaire. Choisissez l’orientation « Auto » et tournez l’appareil de 180°. Le port USB change de côté et l’affichage se remet à l’endroit. Le format portrait ou paysage reste inchangé."},
         documentTitle: "Smart Rosary Howto: Charge",
         panelTitle: "Charge",
         panelBody: "Chargez l'appareil à l'aide d'un câble USB-C. Il s'allume automatiquement lorsqu'il est branché.",

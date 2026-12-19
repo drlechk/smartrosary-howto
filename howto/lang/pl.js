@@ -44,6 +44,7 @@
         ],
       },
       charging: {
+        rotation: {"title": "Automatyczny obrót o 180°", "body": "W razie potrzeby ponownie włącz różaniec. Ustaw orientację na „Auto” i obróć urządzenie o 180°. Gniazdo USB znajdzie się po przeciwnej stronie, a obraz znów będzie czytelny. Układ pionowy pozostaje pionowy, a poziomy pozostaje poziomy."},
         documentTitle: "Smart Rosary Howto: Ładowanie",
         panelTitle: "Ładowanie",
         panelBody: "Naładuj urządzenie za pomocą kabla USB-C. Włącza się ono automatycznie po podłączeniu.",

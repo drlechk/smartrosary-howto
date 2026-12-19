@@ -44,6 +44,7 @@
         ],
       },
       charging: {
+        rotation: {"title": "Automatisch um 180° drehen", "body": "Schalte den Rosenkranz bei Bedarf wieder ein. Stelle die Ausrichtung auf „Auto“ und drehe das Gerät um 180°. Die USB-Buchse wechselt die Seite und die Anzeige richtet sich wieder auf. Hochformat bleibt Hochformat, Querformat bleibt Querformat."},
         documentTitle: "Smart Rosary Howto: Laden",
         panelTitle: "Laden",
         panelBody: "Laden Sie das Gerät mit einem USB-C-Kabel auf. Es schaltet sich automatisch ein, wenn es angeschlossen wird.",

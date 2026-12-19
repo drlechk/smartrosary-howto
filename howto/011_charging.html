@@ -6,6 +6,23 @@
     <style>
       html { color-scheme:light; background:#f5f9fe }
       html[data-sr-theme="dark"] { color-scheme:dark; background:#07162a }
+      /* The case and USB port turn first. Auto then restores the upright display. */
+      .howto-stage[data-rotation] :is(.howto-connector,.sr-plug-axis) { visibility: hidden; }
+      .howto-stage[data-rotation] .sr-shell { rotate: 180deg; }
+      .howto-stage[data-rotation] .device__bezel { rotate: -180deg; }
+      @media (prefers-reduced-motion: no-preference) {
+        .howto-stage[data-rotation] .sr-shell { animation: turn-case 1.5s ease-in-out both; }
+        .howto-stage[data-rotation] .device__bezel { animation: turn-display 1.5s ease-in-out both; }
+        @keyframes turn-case {
+          0%,12% { rotate: 0deg; scale: 1; }
+          37% { scale: .74; }
+          66%,100% { rotate: 180deg; scale: 1; }
+        }
+        @keyframes turn-display {
+          0%,64% { rotate: 0deg; }
+          100% { rotate: -180deg; }
+        }
+      }
     </style>
     <script>
       (() => {
@@ -1181,14 +1198,14 @@
     <script src="../dom-to-svg.js"></script>
     <script src="../smartrosary-mockup.js?v=navigation-2"></script>
     <script src="howto-i18n.js"></script>
-    <script src="lang/de.js"></script>
-    <script src="lang/en.js"></script>
-    <script src="lang/pl.js"></script>
-    <script src="lang/es.js"></script>
-    <script src="lang/fr.js"></script>
-    <script src="lang/it.js"></script>
-    <script src="lang/la.js"></script>
-    <script src="lang/pt.js"></script>
+    <script src="lang/de.js?v=rotation-1"></script>
+    <script src="lang/en.js?v=rotation-1"></script>
+    <script src="lang/pl.js?v=rotation-1"></script>
+    <script src="lang/es.js?v=rotation-1"></script>
+    <script src="lang/fr.js?v=rotation-1"></script>
+    <script src="lang/it.js?v=rotation-1"></script>
+    <script src="lang/la.js?v=rotation-1"></script>
+    <script src="lang/pt.js?v=rotation-1"></script>
     <script>
       (() => {
         let { common, tutorial, language } = window.SmartRosaryHowtoI18n.getTutorial("charging");
@@ -1235,7 +1252,10 @@
                   charging: true,
                 }
               : null,
-            finalStep,
+            { ...finalStep, key: 'unplug' },
+            device.classList.contains('sr-shell') && tutorial.rotation
+              ? { ...tutorial.rotation, rotation: true, on: true, plugged: false }
+              : null,
           ].filter(Boolean);
         }
 
@@ -1250,7 +1270,7 @@
         let showStepCopy;
         function applyCopy() {
           showStepCopy = window.stepCards(document.querySelector(".step-copy"), steps.map((step, index) => {
-            const details = window.profileCopy(index === 0 ? 'plug' : index === steps.length - 1 ? 'unplug' : '', language);
+            const details = window.profileCopy(index === 0 ? 'plug' : step.key ?? '', language);
             return { title: details?.title ?? step.title, body: details?.body ?? step.body };
           }));
           document.documentElement.lang = language;
@@ -1368,6 +1388,7 @@
 
           currentStep = index;
           stage.dataset.step = String(index);
+          stage.toggleAttribute('data-rotation', Boolean(step.rotation));
           showStepCopy(index);
           kicker.textContent = window.SmartRosaryHowtoI18n.format(common.stepCounter, {
             current: index + 1,
@@ -1497,6 +1518,7 @@
         window.setInterval(updateClock, 1000);
 
         function updateConnector() {
+          if (steps[currentStep]?.rotation) return;
           document.dispatchEvent(new CustomEvent("sr-callout", { detail: currentStep === 1 ? document.querySelector(".battery") : document.querySelector(".usbc-head") }));
         }
 
