@@ -76,7 +76,7 @@ export function dashboardChapters(lang:Language):Chapter[] {
     ]},
     {id:'wpTitle',items:[page('wallpaper-search','searchImages','searchImagesHelp'),{...page('wpTitle','images','wall'),body:t('wall')+'\n\n'+t('wallFiles')+'\n\n'+t('fileAssignment')}]},
     {id:'rcTitle',items:[page('rcTitle','remote','remoteHelp')]},
-    {id:'settingsTitle',items:[{...page('settingsTitle','controls','options'),body:[t('options'),t('config'),t('idleTimer'),t('usbOff'),t('masterMute')].join('\n\n')},{...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:t('wallpaperRulesHelp')+'\n\n'+t('prayerDefaults')}]}
+    {id:'settingsTitle',items:[{...page('settingsTitle','controls','options'),body:[t('options'),t('config'),t('idleTimer'),t('usbOff')+' '+t('usbAvailability'),t('masterMute')].join('\n\n')},{...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:t('wallpaperRulesHelp')+'\n\n'+t('prayerDefaults')}]}
   ];
 }
 
@@ -85,7 +85,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
   const copy = window.SmartRosaryHowtoI18n.dictionaries[lang]!.tutorials;
   const point = (image:string, body?:string):Item => {
     const source = copy.nav.points[image]!;
-    return {image,title:source.title,body:body ?? source.body};
+    return {image,title:model.shape==='round'?source.title:source.title.replace('/8','/10'),body:body ?? source.body};
   };
   const page = webPage(lang);
   const prayer = (start:number,end:number) => copy.praying.steps.slice(start,end)
@@ -103,7 +103,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     items:[
       {image:'power-off',title:t('power'),body:model.audio?[powerKeyHint(model.shape,t),t('s3power')].filter(Boolean).join(' '):copy.onoff.steps[0]!.body+' '+copy.onoff.steps[3]!.body},
       {image:'splash',title:copy.onoff.steps[1]!.title,body:copy.onoff.steps[1]!.body},
-      {image:'charging1',title:t('charge'),body:model.shape==='round'?t('plug'):t('socket')+' '+t('plug')+'\n\n'+t('usbOff')}
+      {image:'charging1',title:t('charge'),body:(model.shape==='round'?'':t('socket')+' ')+t('plug')+'\n\n'+t('usbOff')+' '+t('usbAvailability')}
     ]
   });
   const usbLabel=model.shape==='round'
@@ -137,7 +137,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     point('statsSets',withLegend(copy.nav.points.statsSets!.body)),point('statsParts'),
     page('avgTitle','stats','averages'));
   add('settings',point('settings1'),model.audio ? {image:'bell',title:t('bell'),body:t('soundDefaults')+' '+t('bellHelp')} : point('settings2'),
-    point('settings6'),point('datetime',t('time')),point('settings3'),point('settings4'),
+    point('settings6'),point('settingsUsb',t('usbSwitch')+'\n\n'+t('usbAvailability')),point('datetime',t('time')),point('settings3'),point('settings4'),
     point('settings5',[model.shape==='round'?copy.nav.points.settings5!.body:t('orientation'),model.audio?t('lastRotation'):''].filter(Boolean).join(' ')),point('settings7'));
   if(model.audio && install.voice) add('voice',{
     image:'audio',title:t('speech'),action:voiceAction,
@@ -150,7 +150,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     page('dashboard-browsers','mobileBrowser','browserHelp'),
     {image:'consent',title:t('connect'),body:t('connectHelp')},
     page('dashboard-sync','syncTitle','syncHelp'),
-    {...page('overviewTitle','live','liveHelp'),body:t('liveHelp')+' '+t('liveStatus')},{...page('settingsTitle','settings','config'),body:[t('config'),t('idleTimer'),...(model.shape==='round'?[]:[t('usbOff')]),...(model.audio?[t('masterMute')]:[])].join('\n\n')},
+    {...page('overviewTitle','live','liveHelp'),body:t('liveHelp')+' '+t('liveStatus')},{...page('settingsTitle','settings','config'),body:[t('config'),t('idleTimer'),t('usbOff')+' '+t('usbAvailability'),...(model.audio?[t('masterMute')]:[])].join('\n\n')},
     {...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:t('wallpaperRulesHelp')+'\n\n'+t('prayerDefaults')},
     page('rcTitle','remote','remoteHelp'),
     page('wallpaper-search','searchImages','searchImagesHelp'),

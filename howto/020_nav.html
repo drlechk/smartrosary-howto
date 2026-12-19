@@ -447,7 +447,7 @@
         bottom: 0;
         display: grid;
         grid-template-columns: repeat(7, 29px);
-        grid-template-rows: repeat(10, 23px);
+        grid-template-rows: repeat(11, 23px);
         width: max-content;
         gap: 0;
         transform: translateX(-50%) scale(var(--nav-map-scale));
@@ -699,7 +699,7 @@
 
         .nav-map {
           grid-template-columns: repeat(7, 24px);
-          grid-template-rows: repeat(10, 18px);
+          grid-template-rows: repeat(11, 18px);
         }
 
         .nav-map__item {
@@ -746,7 +746,7 @@
 
         .nav-map {
           grid-template-columns: repeat(7, 21px);
-          grid-template-rows: repeat(10, 15px);
+          grid-template-rows: repeat(11, 15px);
         }
 
         .nav-map__dot {
@@ -950,7 +950,7 @@
               </div>
 
               <div class="screen-panel settings3-view settings" data-screen="settings3" aria-hidden="true">
-                <div class="settings__num" id="nav-settings3-num">5/8</div>
+                <div class="settings__num" id="nav-settings3-num">6/8</div>
                 <h1 class="settings__title" id="nav-settings3-title"></h1>
                 <div class="settings__option settings__option--single">
                   <div class="settings__label" id="nav-settings3-option-brightness"></div>
@@ -963,8 +963,17 @@
                 </div>
               </div>
 
+              <div class="screen-panel settings-usb-view settings" data-screen="settingsUsb" aria-hidden="true">
+                <div class="settings__num">4/8</div>
+                <h1 class="settings__title" id="nav-usb-title"></h1>
+                <div class="settings__option settings__option--single">
+                  <div class="settings__label" id="nav-usb-label"></div>
+                  <div class="settings__switch settings__switch-single settings__switch--on"><span></span></div>
+                </div>
+              </div>
+
               <div class="screen-panel datetime-view settings" data-screen="datetime" aria-hidden="true">
-                <div class="settings__num" id="nav-datetime-num">4/8</div>
+                <div class="settings__num" id="nav-datetime-num">5/8</div>
                 <h1 class="settings__title datetime__title" id="nav-datetime-title"></h1>
                 <div class="settings__subtitle datetime__subtitle" id="nav-datetime-subtitle"></div>
 
@@ -1010,7 +1019,7 @@
               </div>
 
               <div class="screen-panel settings4-view settings" data-screen="settings4" aria-hidden="true">
-                <div class="settings__num" id="nav-settings4-num">6/8</div>
+                <div class="settings__num" id="nav-settings4-num">7/8</div>
                 <h1 class="settings__title" id="nav-settings4-title"></h1>
                 <div class="settings__option settings__option--single">
                   <div class="settings__label" id="nav-settings4-option-wallpaper"></div>
@@ -1024,7 +1033,7 @@
               </div>
 
               <div class="screen-panel settings5-view settings" data-screen="settings5" aria-hidden="true">
-                <div class="settings__num" id="nav-settings5-num">7/8</div>
+                <div class="settings__num" id="nav-settings5-num">8/8</div>
                 <h1 class="settings__title" id="nav-settings5-title"></h1>
                 <div class="settings__option settings__option--single">
                   <div class="settings__label" id="nav-settings5-option-orientation"></div>
@@ -1139,11 +1148,12 @@
           settings1: { x: 0, y: 1 },
           settings2: { x: 0, y: 2 },
           settings6: { x: 0, y: 3 },
-          datetime: { x: 0, y: 4 },
-          settings3: { x: 0, y: 5 },
-          settings4: { x: 0, y: 6 },
-          settings5: { x: 0, y: 7 },
-          settings7: { x: 0, y: 8 },
+          settingsUsb: { x: 0, y: 4 },
+          datetime: { x: 0, y: 5 },
+          settings3: { x: 0, y: 6 },
+          settings4: { x: 0, y: 7 },
+          settings5: { x: 0, y: 8 },
+          settings7: { x: 0, y: 9 },
         };
         const navigationMap = {
           mystery: { right: "mysteries" },
@@ -1158,8 +1168,9 @@
           "intentions-list": { left: "intentions" },
           settings1: { up: "rosary", down: "settings2" },
           settings2: { up: "settings1", down: "settings6" },
-          settings6: { up: "settings2", down: "datetime" },
-          datetime: { up: "settings6", down: "settings3" },
+          settings6: { up: "settings2", down: "settingsUsb" },
+          settingsUsb: { up: "settings6", down: "datetime" },
+          datetime: { up: "settingsUsb", down: "settings3" },
           settings3: { up: "datetime", down: "settings4" },
           settings4: { up: "settings3", down: "settings5" },
           settings5: { up: "settings4", down: "settings7" },
@@ -1695,18 +1706,19 @@
             1: `${getLangText("l006", "Start with selected Mystery")} / ${getLangText("l007", "Start with last state")}`,
             2: getLangText("l009", "Haptic feedback (vibration)"),
             3: getLangText("l021", "Auto shutdown after inactivity"),
-            4: getLangText("l055", "Date/time"),
-            5: getLangText("l010", "Screen brightness"),
-            6: getLangText("l011", "Wallpaper brightness"),
-            7: getLangText("l012", "Screen orientation"),
-            8: tutorial.deviceInfo.body,
+            4: tutorial.points.settingsUsb.title,
+            5: getLangText("l055", "Date/time"),
+            6: getLangText("l010", "Screen brightness"),
+            7: getLangText("l011", "Wallpaper brightness"),
+            8: getLangText("l012", "Screen orientation"),
+            9: tutorial.deviceInfo.body,
           };
 
           return descriptions[page];
         }
 
         function getSettingsMapTitle(page) {
-          return page === 8 ? tutorial.deviceInfo.short : getSettingsPageBody(page);
+          return page === 9 ? tutorial.deviceInfo.short : getSettingsPageBody(page);
         }
 
         function getPointCopy(key) {
@@ -1721,7 +1733,7 @@
           const pointKey = pointKeyByScreen[key] ?? key;
           const point = tutorial.points?.[pointKey];
 
-          return point ? { short: point.short, title: point.title, body: point.body } : null;
+          return point ? { short: point.short, title: document.documentElement.dataset.shape === "round" ? point.title : point.title.replace("/8","/10"), body: point.body } : null;
         }
 
         function getCopyForKey(key) {
@@ -1770,16 +1782,17 @@
             settings1: 1,
             settings2: 2,
             settings6: 3,
-            datetime: 4,
-            settings3: 5,
-            settings4: 6,
-            settings5: 7,
-            settings7: 8,
+            settingsUsb: 4,
+            datetime: 5,
+            settings3: 6,
+            settings4: 7,
+            settings5: 8,
+            settings7: 9,
           };
           if (Object.hasOwn(settingsPageByKey, key)) {
             const page = settingsPageByKey[key];
 
-            if (page === 8) return tutorial.deviceInfo;
+            if (page === 9) return tutorial.deviceInfo;
 
             return {
               short: `${tutorial.settings.short} ${page}`,
@@ -1811,11 +1824,12 @@
             { key: "settings1", column: 5, row: 3 },
             { key: "settings2", column: 5, row: 4 },
             { key: "settings6", column: 5, row: 5 },
-            { key: "datetime", column: 5, row: 6 },
-            { key: "settings3", column: 5, row: 7 },
-            { key: "settings4", column: 5, row: 8 },
-            { key: "settings5", column: 5, row: 9 },
-            { key: "settings7", column: 5, row: 10 },
+            { key: "settingsUsb", column: 5, row: 6 },
+            { key: "datetime", column: 5, row: 7 },
+            { key: "settings3", column: 5, row: 8 },
+            { key: "settings4", column: 5, row: 9 },
+            { key: "settings5", column: 5, row: 10 },
+            { key: "settings7", column: 5, row: 11 },
           ];
         }
 
@@ -1897,6 +1911,12 @@
           window.soundLabels(getLangText);
           document.getElementById("nav-settings3-title").textContent = getLangText("l005", "Settings");
           document.getElementById("nav-settings3-option-brightness").textContent = getLangText("l010", "Screen brightness");
+          const usbLabels = {"de": "Beim Abziehen von\nUSB ausschalten", "en": "Power off when\nUSB is unplugged", "es": "Apagar al\ndesconectar el USB", "fr": "Éteindre au retrait\ndu câble USB", "it": "Spegni quando\nscolleghi il cavo USB", "la": "Exstingue remoto\nfune USB", "pl": "Wyłącz po odłączeniu\nkabla USB", "pt": "Desligar ao retirar\no cabo USB"};
+          document.getElementById("nav-usb-title").textContent = getLangText("l005", "Settings");
+          document.getElementById("nav-usb-label").textContent = usbLabels[language] || usbLabels.en;
+          if (document.documentElement.dataset.shape !== "round") {
+            document.querySelectorAll(".settings__num").forEach(el => {el.textContent = el.textContent.replace("/8","/10")});
+          }
           document.getElementById("nav-datetime-title").textContent = getLangText("l005", "Settings");
           document.getElementById("nav-datetime-subtitle").textContent = getLangText("l055", "Date/time");
           document.getElementById("nav-settings4-title").textContent = getLangText("l005", "Settings");
@@ -2016,7 +2036,7 @@
           if (view === "stats-history") showHistoryGestureHint();
           positionPanels(view);
 
-          [...horizontalViews, ...statsViews, "settings1", "settings2", "settings6", "datetime", "settings3", "settings4", "settings5", "settings7"].forEach((name) => {
+          [...horizontalViews, ...statsViews, "settings1", "settings2", "settings6", "settingsUsb", "datetime", "settings3", "settings4", "settings5", "settings7"].forEach((name) => {
             device.classList.toggle(`device--${name}`, name === view);
           });
           device.classList.toggle("device--stats", view.startsWith("stats-"));

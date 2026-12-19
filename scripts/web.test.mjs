@@ -145,7 +145,12 @@ test('all supported models have translated steps and screenshots', async () => {
         const path=ctx.manual.screenshot({image},lang,model);
         assert.equal(path.includes('/amoled175/'),model.audio && model.shape==='round');
       }
-      const feedback=chapters.find(c=>c.id==='settings').items[1];
+      const settings=chapters.find(c=>c.id==='settings').items;
+      assert.equal(settings.slice(2,5).map(row=>row.image).join(','),'settings6,settingsUsb,datetime');
+      assert.ok(settings[3].title.includes(model.shape==='round'?'4/8':'4/10'));
+      assert.ok(settings[3].body.includes('USB'));
+      assert.ok(existsSync('dist/howto/'+ctx.manual.screenshot(settings[3],lang,model)));
+      const feedback=settings[1];
       assert.equal(feedback.image,model.audio?'bell':'settings2');
       if(model.audio){
         const [speech,playback]=chapters.find(c=>c.id==='voice').items;

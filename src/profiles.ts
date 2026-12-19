@@ -116,11 +116,13 @@ function buildAudioPanel(panel:HTMLElement,key:keyof typeof audioTiles) {
   panel.classList.add('sr-sound');
   const toggle=(label:string,checked=false)=>
     `<label><span data-label="${label}"></span><input type="checkbox" role="switch"${checked?' checked':''}></label>`;
+  const number=panel.querySelector('.settings__num');
   panel.innerHTML=`<strong data-label="${tile.title}"></strong>`+
     toggle(tile.label,key==='settings2')+
     ('response' in tile ? toggle(tile.response) :
       `<input type="range" min="0" max="100" value="${tile.volume}"><output>${tile.volume}%</output>`);
 
+  if(number)panel.prepend(number);
   if('volume' in tile){
     const symbol=document.createElement('span');
     symbol.className='sr-sound-status';

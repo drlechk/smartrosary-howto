@@ -24,25 +24,35 @@ const messages = {
     "In tabula et in imagine praesentanea signum album sonum indicat, rubrum linea transversa notatum silentium. A sinistra ad dextram vides signum soni, statum pilae et signum Bluetooth. In exemplaribus AMOLED breviter preme BOOT ut sonum comprimas vel restituas. Signum transversum in tabula et in applicatione a versione 1.0.44 silentium indicat. Optiones vocis et campanae servantur.\n\nA versione 1.82 in exemplaribus AMOLED sonos cum voce institue. In optionibus sub «Sound theme» genus sonorum videre et mutare potes. Initio «Evening light» adhibetur. Imagines precum infra optiones generales sunt."
   ],
   unplugTitle: ["Unplug the cable", "USB-Kabel abziehen", "Odłącz kabel USB", "Débrancher le câble USB", "Desconecta el cable USB", "Retira o cabo USB", "Scollega il cavo USB", "Funem USB detrahe"],
-  unplugHelp: [
-    "The rosary turns off by default. To keep it on, turn off “Power off when USB is unplugged” in Dashboard settings with compatible firmware.",
-    "Standardmäßig geht der Rosary aus. Soll er anbleiben, deaktiviere mit passender Firmware im Dashboard unter Einstellungen „Beim Abziehen des USB-Kabels ausschalten“.",
-    "Domyślnie różaniec się wyłączy. Aby pozostał włączony, w ustawieniach panelu wyłącz opcję „Wyłącz po odłączeniu kabla USB”. Wymaga zgodnego oprogramowania.",
-    "Par défaut, le rosaire s’éteint. Avec un micrologiciel compatible, désactivez « Éteindre au débranchement du câble USB » dans les réglages du tableau de bord pour continuer.",
-    "Por defecto, el rosario se apaga. Con firmware compatible, desactiva «Apagar al desconectar el cable USB» en los ajustes del panel para continuar.",
-    "Por predefinição, o rosário desliga-se. Com firmware compatível, desativa «Desligar ao retirar o cabo USB» nas definições do painel para continuar.",
-    "Di norma il rosario si spegne. Con firmware compatibile, disattiva «Power off when USB is unplugged» nelle impostazioni del pannello per continuare.",
-    "Fune detracto rosarium exstinguitur. Ut accensum maneat, si programma id permittit, optionem «Power off when USB is unplugged» in tabula inactiva."
+  usbAvailability: [
+    "Available on the device with the SD-Karte development firmware. With v1.84, use the Dashboard on the rectangular model.",
+    "Die Geräteseite gibt es in der Entwicklungsversion „SD-Karte“. Mit v1.84 findest du den Schalter beim rechteckigen Modell im Dashboard.",
+    "Ta strona jest dostępna na urządzeniu w wersji rozwojowej „SD-Karte”. W wersji 1.84 dla modelu prostokątnego użyj przełącznika w panelu.",
+    "Cette page est disponible sur l’appareil avec la version de développement « SD-Karte ». En v1.84, utilisez le tableau de bord pour le modèle rectangulaire.",
+    "Esta página está disponible en el dispositivo con la versión de desarrollo «SD-Karte». En la v1.84, usa el panel para el modelo rectangular.",
+    "Esta página está disponível no dispositivo com a versão de desenvolvimento «SD-Karte». Na v1.84, usa o painel para o modelo retangular.",
+    "Questa pagina è disponibile sul dispositivo con la versione di sviluppo «SD-Karte». Con la v1.84 usa il pannello per il modello rettangolare.",
+    "Haec pagina in instrumento praesto est cum versione experimentali «SD-Karte». In versione 1.84 ad exemplar rectangulum regendum tabula utere."
+  ],
+  usbSwitch: [
+    "Unplugging the USB cable always stops charging. The switch on the page after the shutdown timer controls what happens next.\n\nOn (default) — The rosary turns off when you unplug it.\n\nOff — The rosary stays on and runs on battery. You can continue praying immediately. The setting is saved. The inactivity timer still applies.",
+    "Wenn du das USB-Kabel abziehst, endet der Ladevorgang. Mit dem Schalter direkt nach dem Ausschalttimer bestimmst du, was danach passiert.\n\nEin (Standard) – Der Rosenkranz schaltet sich beim Abziehen aus.\n\nAus – Der Rosenkranz bleibt an und läuft mit Akku weiter. Du kannst direkt weiterbeten. Die Einstellung bleibt gespeichert. Der Ausschalttimer gilt weiterhin.",
+    "Po odłączeniu kabla USB ładowanie zawsze się kończy. Przełącznik na stronie po ustawieniu czasu bezczynności decyduje, co stanie się dalej.\n\nWłączony (domyślnie) – Różaniec wyłącza się po odłączeniu kabla.\n\nWyłączony – Różaniec działa dalej na baterii. Możesz od razu kontynuować modlitwę. Urządzenie zapamięta wybór. Ustawiony czas bezczynności nadal obowiązuje.",
+    "Le débranchement du câble USB arrête la charge. L’interrupteur situé après la minuterie d’arrêt détermine la suite.\n\nActivé (par défaut) – Le rosaire s’éteint au débranchement.\n\nDésactivé – Le rosaire reste allumé sur batterie. Vous pouvez continuer à prier immédiatement. Le choix est mémorisé. La minuterie reste active.",
+    "Al desconectar el cable USB, la carga termina. El interruptor de la página siguiente al temporizador de apagado determina qué ocurre después.\n\nActivado (por defecto) – El rosario se apaga al desconectar el cable.\n\nDesactivado – El rosario sigue encendido con la batería. Puedes seguir rezando de inmediato. Se guarda la elección. El temporizador sigue funcionando.",
+    "Ao retirar o cabo USB, o carregamento termina. O interruptor na página a seguir ao temporizador determina o que acontece depois.\n\nAtivado (por predefinição) – O rosário desliga-se ao retirar o cabo.\n\nDesativado – O rosário continua ligado com a bateria. Podes continuar a rezar de imediato. A escolha fica guardada. O temporizador mantém-se ativo.",
+    "Quando scolleghi il cavo USB, la ricarica termina. L’interruttore nella pagina dopo il timer di spegnimento determina cosa succede dopo.\n\nAttivo (predefinito) – Il rosario si spegne quando scolleghi il cavo.\n\nDisattivato – Il rosario resta acceso a batteria. Puoi continuare subito a pregare. La scelta viene salvata. Il timer resta attivo.",
+    "Fune USB detracto pila iam non oneratur. Optio in pagina post tempus cessationis statuit quid deinde fiat.\n\nSi optio valet, ut initio, rosarium fune detracto exstinguitur.\n\nSi optio non valet, rosarium vi pilae accensum manet. Statim orare pergere potes. Electio servatur. Tempus cessationis manet in vigore."
   ],
   usbOff: [
-    "On rectangular 1.8 models with compatible firmware, Settings includes “Power off when USB is unplugged”. It is on by default. Turn it off to continue on battery power. The device saves your choice. The inactivity timer stays independent.",
-    "Beim rechteckigen 1,8-Zoll-Modell mit passender Firmware findest du im Dashboard unter Einstellungen „Beim Abziehen des USB-Kabels ausschalten“. Standardmäßig ist die Option aktiv. Schalte sie aus, wenn du mit Akku weiterbeten möchtest. Das Gerät speichert die Wahl. Der Ausschalttimer bleibt unabhängig davon eingestellt.",
-    "W prostokątnym modelu 1,8″ ze zgodnym oprogramowaniem w ustawieniach panelu znajdziesz opcję „Wyłącz po odłączeniu kabla USB”. Domyślnie jest włączona. Wyłącz ją, aby modlić się dalej na baterii. Urządzenie zapamięta wybór. Czas bezczynności ustawia się osobno.",
-    "Sur le modèle rectangulaire 1,8″ avec un micrologiciel compatible, le réglage « Éteindre au débranchement du câble USB » est activé par défaut dans le tableau de bord. Désactivez-le pour continuer sur batterie. L’appareil mémorise ce choix. Le délai d’arrêt reste indépendant.",
-    "En el modelo rectangular de 1,8″ con firmware compatible, «Apagar al desconectar el cable USB» está activo por defecto en los ajustes del panel. Desactívalo para continuar con la batería. El dispositivo guarda tu elección. El temporizador se configura por separado.",
-    "No modelo retangular de 1,8″ com firmware compatível, a opção «Desligar ao retirar o cabo USB» está ativa por predefinição nas definições do painel. Desativa-a para continuar com a bateria. O dispositivo guarda a escolha. O temporizador é independente.",
-    "Sul modello rettangolare da 1,8″ con firmware compatibile, nelle impostazioni del pannello «Power off when USB is unplugged» è attivo per impostazione predefinita. Disattivalo per continuare a batteria. Il dispositivo salva la scelta. Il timer resta indipendente.",
-    "In exemplari rectangulo 1,8″ cum programmate apto, optio «Power off when USB is unplugged» in tabula initio valet. Eam inactiva ut, fune USB detracto, orare pergas. Instrumentum electionem servat. Tempus cessationis separatim statuitur."
+    "By default the rosary switches off when you unplug USB. To continue on battery, turn this option off on the page after the shutdown timer or in Dashboard settings. The choice is saved. The inactivity timer still applies.",
+    "Beim Abziehen des USB-Kabels schaltet sich der Rosenkranz standardmäßig aus. Soll er mit Akku weiterlaufen, schalte diese Option direkt nach dem Ausschalttimer am Gerät oder in den Dashboard-Einstellungen aus. Die Auswahl bleibt gespeichert. Der Timer gilt unabhängig davon.",
+    "Domyślnie różaniec wyłącza się po odłączeniu kabla USB. Aby nadal korzystać z baterii, wyłącz tę opcję na stronie za ustawieniem czasu bezczynności lub w ustawieniach panelu. Różaniec zapamięta wybór. Czas bezczynności działa niezależnie.",
+    "Par défaut, le rosaire s’éteint quand vous débranchez le câble USB. Pour continuer sur batterie, désactivez cette option sur la page qui suit la minuterie d’arrêt ou dans les réglages du tableau de bord. Le choix est mémorisé. La minuterie reste indépendante.",
+    "Por defecto, el rosario se apaga al desconectar el cable USB. Para seguir con la batería, desactiva esta opción en la página siguiente al temporizador de apagado o en los ajustes del panel. La elección se guarda. El temporizador sigue funcionando por separado.",
+    "Por predefinição, o rosário desliga-se ao retirar o cabo USB. Para continuar com a bateria, desativa esta opção na página a seguir ao temporizador ou nas definições do painel. A escolha fica guardada. O temporizador mantém-se independente.",
+    "Di norma il rosario si spegne quando scolleghi il cavo USB. Per continuare a batteria, disattiva questa opzione nella pagina dopo il timer di spegnimento o nelle impostazioni del pannello. La scelta viene salvata. Il timer resta indipendente.",
+    "Fune USB detracto rosarium ex more exstinguitur. Ut vi pilae uti pergas, hanc optionem in pagina post tempus cessationis vel in optionibus tabulae inactiva. Electio servatur. Tempus cessationis separatim valet."
   ],
   idleTimer: [
     "From firmware 1.80 the idle timer defaults to Never. Choose 1, 3, 5 or 10 minutes to enable it. An update keeps a saved timer.",
