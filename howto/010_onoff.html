@@ -1267,7 +1267,8 @@
 
         window.addEventListener("load", () => {
           applyCopy();
-          renderStep(0);
+          const rotation = location.hash === "#rotation" && steps.at(-1)?.rotation;
+          renderStep(rotation ? steps.length - 1 : 0);
           updateConnector();
         });
         window.addEventListener("resize", updateConnector);
