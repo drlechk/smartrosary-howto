@@ -397,7 +397,11 @@ test('the app guide includes localized instructions and both themes for every sc
     const chapters=ctx.guide.companionChapters(lang);
     assert.equal(new Set(chapters.map(c=>c.id)).size,10);
     const rows=chapters.flatMap(c=>c.items);
-    assert.equal(rows.length,18);
+    assert.equal(rows.length,21);
+    assert.match(rows.find(row=>row.image==='mystery-pack').body,/2\.01/);
+    assert.doesNotMatch(rows.find(row=>row.image==='connection').body,/PIN/);
+    assert.match(rows.find(row=>row.image==='card').body,/SD/);
+    assert.ok(rows.some(row=>row.image==='photo'));
     for(const name of ['paired','sources','combined']) assert.ok(rows.some(row=>row.image===name));
     assert.ok(rows.some(row=>row.image==='installed'));
     assert.ok(!rows.some(row=>row.image==='wallpaper-package'));
