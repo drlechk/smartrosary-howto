@@ -160,8 +160,6 @@ html[data-site] body :is(.nav-card,.howto-card,.nav-panel,.howto-panel) p {font:
 html[data-site] body .nav-device-arrow {background:var(--sr-soft); color:var(--sr-ink); border:1px solid var(--sr-line); box-shadow:none}
 html[data-site] body .nav-device-arrow:enabled:hover {background:var(--sr-blue); color:var(--sr-on)}
 html[data-site] .nav-card__divider {background:var(--sr-line);box-shadow:none}
-html[data-site] .nav-map__dot {border-color:var(--sr-muted)}
-html[data-site] .nav-map__item[aria-current] .nav-map__dot {background:var(--sr-blue);border-color:var(--sr-blue)}
 html[data-site] body .deploy-footer {color:var(--sr-muted);font:500 13px/1.6 Manrope,system-ui,sans-serif;text-align:center;padding:16px;opacity:1}
 #manual {
   width:min(1130px,92%); margin:0 auto 60px; overflow-wrap:anywhere;
@@ -357,9 +355,6 @@ html[data-site] body .nav-panel {gap:8px}
 }
 @media (width > 920px) and (height <= 850px) {
   html[data-site] body .nav-stage {
-    --nav-map-scale:clamp(.8, calc((100svh - 540px) / 230px), 1);
-    --nav-map-wrap-width:calc(203px * var(--nav-map-scale));
-    --nav-map-wrap-height:calc(230px * var(--nav-map-scale));
     --nav-device-arrow-size:36px;
     padding-block:28px 10px;
     row-gap:10px;
@@ -370,9 +365,7 @@ html[data-site] body .nav-panel {gap:8px}
   .nav-card #screen-picker {margin-bottom:8px}
   .nav-card .nav-description {padding-bottom:8px}
   html[data-site] body .nav-card h1 {margin-bottom:5px}
-  @media(max-width:1100px){
-    html[data-site] body .nav-stage {--nav-map-scale:.86}
-  }
+
   .nav-card .nav-card__divider {margin-bottom:8px}
 }
 @media (width <= 920px) {
@@ -381,7 +374,6 @@ html[data-site] body .nav-panel {gap:8px}
   html[data-site] body .nav-card {padding:14px 16px}
 }
 
-html[data-site] .nav-map__lines line {stroke:var(--sr-muted); stroke-width:2; stroke-opacity:.85}
 html[data-site] .howto-connector path {stroke:var(--sr-blue); stroke-linejoin:round; stroke-linecap:round}
 
 html[data-site] .sr-show-battery .battery {

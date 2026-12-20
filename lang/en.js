@@ -5,7 +5,7 @@ window.registerNvsEditorFixture({
   "state": {
     "format": "smartrosary-language-v1",
     "language": "en",
-    "version": "1.47",
+    "version": "1.54",
     "partitionSize": 20480,
     "nvsVersion": 2,
     "namespaceOrder": [
@@ -490,6 +490,293 @@ window.registerNvsEditorFixture({
         "encoding": "utf-8"
       },
       {
+        "namespace": "lang",
+        "key": "l069",
+        "value": "Set up the SD card? Existing files will be kept.",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l070",
+        "value": "Set up",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l071",
+        "value": "Format",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l072",
+        "value": "Later",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l073",
+        "value": "All data on this SD card will be erased. Press and hold to confirm.",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l074",
+        "value": "Erase all",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l075",
+        "value": "Cancel",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l076",
+        "value": "Do not remove the card.",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l077",
+        "value": "SD card ready.",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l078",
+        "value": "Check the SD card.",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l079",
+        "value": "SD card without FAT32. Format to set it up.",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l080",
+        "value": "SD card",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l081",
+        "value": "Used",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l082",
+        "value": "Free",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l083",
+        "value": "Total",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l084",
+        "value": "Card info",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l085",
+        "value": "Erase",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l086",
+        "value": "Configure",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l087",
+        "value": "Scan media again? All files will be kept.",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l088",
+        "value": "Power off when\nUSB is unplugged",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l089",
+        "value": "Open Wi-Fi",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l090",
+        "value": "Wi-Fi error",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l091",
+        "value": "Connected to the app",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l092",
+        "value": "Joyful\nMon / Sat\nAnnunciation\nVisitation\nNativity\nPresentation\nFinding in the Temple",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l093",
+        "value": "Luminous\nThu\nBaptism\nWedding at Cana\nKingdom of God\nTransfiguration\nEucharist",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l094",
+        "value": "Sorrowful\nTue / Fri\nAgony in the Garden\nScourging\nCrowning with Thorns\nCarrying the Cross\nCrucifixion",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l095",
+        "value": "Glorious\nWed / Sun\nResurrection\nAscension\nPentecost\nAssumption\nCoronation of Mary",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l096",
+        "value": "Chaplet of Divine Mercy",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l097",
+        "value": "Peace Chaplet",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l098",
+        "value": "No mystery",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l099",
+        "value": "From the start",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l100",
+        "value": "Pray",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l101",
+        "value": "More prayers",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l102",
+        "value": "Menu\nHistory\nSettings\nWi-Fi\nSD card\nSound\nVibration\nDevice info",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l103",
+        "value": "Display\nSound & voice\nStart & power\nDate & time\nDevice info",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l104",
+        "value": "Prayer history\nAverages\nTotal times\nMysteries\nDecades I–V",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l105",
+        "value": "Screen\nWallpaper\nOrientation\nTones\nVoice\nPlayback\nStartup\nPower off\nUnplug USB\nOn\nOff\nNever\nIntentions\nAuto\nPray\nBack\nResume\nPreset\nNew\nOff\nOn",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l106",
+        "value": "Calibrate touch\nStart\nReset\nCancel\nSave\nRetry\nCheck",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l107",
+        "value": "Tap the centre of each target in turn.\nSave calibration?\nReset calibration?\nInaccurate taps.\nCould not save.",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l108",
+        "value": "Diagnostics",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l109",
+        "value": "Sound theme\nPreview\nMuted\nAudio busy\nReopen",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
         "namespace": "mysteries",
         "key": "mS",
         "value": "-\nJoyful (Mon. | Sat.)\nLuminous (Thu.)\nSorrowful (Tue. | Fri.)\nGlorious (Wed. | Sun.)\nChaplet\nChaplet of Peace\nIntention",
@@ -717,146 +1004,6 @@ window.registerNvsEditorFixture({
         "namespace": "mysteries",
         "key": "m54",
         "value": "V. The Coronation of the Blessed Virgin Mary as Queen of Heaven and Earth   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m11i",
-        "value": "You created us, O God, in Your image and likeness. We must cultivate this likeness throughout our entire life.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m21i",
-        "value": "You, Lord, desire that we help one another, living together as loving members of one great family.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m31i",
-        "value": "We should rejoice at the birth of every child in every family, giving them their rightful place in our hearts.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m41i",
-        "value": "Everything good that we have comes from You, O God. With gratitude we accept these gifts and want to be ready to return them all if You so require.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m51i",
-        "value": "You have created us, Lord, for Yourself, and our hearts are restless until they rest in You. Remind us of Your love, for without You nothing and no one can give us true happiness.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m12i",
-        "value": "Jesus receives baptism in the Jordan, and the Heavenly Father proclaims Him as His beloved Son... Let us ask God that we may always live in accordance with the grace of holy baptism.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m22i",
-        "value": "At Mary's request, Jesus transforms water into wine... that we may trust Jesus and do whatever He tells us.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m32i",
-        "value": "Jesus proclaims the Kingdom of God and calls to conversion. Let us pray for hearts open to His Word and ready for transformation of life.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m42i",
-        "value": "Jesus reveals His glory on Mount Tabor, strengthening the faith of His disciples... Let us pray for the light of faith to perceive God's presence in our lives.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m52i",
-        "value": "During the Last Supper, Jesus gives us His Body and Blood as food for eternal life. Let us give thanks for the gift of the Eucharist and ask for the grace to receive it worthily.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m13i",
-        "value": "When a dark night falls upon the soul, when fear of the approaching future overwhelms us... Let us seek help and consolation from God through the Angel of Consolation.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m23i",
-        "value": "Even today we often scourge Christ in His Mystical Body through social indifference. And Jesus waits for our repentance.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m33i",
-        "value": "People mocked the kingly dignity of Christ the Lord... Let us remember to care for our brothers and sisters in Christ, especially those who are mistreated.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m43i",
-        "value": "Carrying the cross to Calvary reveals countless ways to participate in Christ's Passion... Let us ask for the Light so that we may see and utilize it while it is still day.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m53i",
-        "value": "We must draw near and stand right beneath the cross so that the saving gaze of Jesus, full of love, embraces our brothers and sisters as He loved the suffering.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m14i",
-        "value": "Christ has risen, and He also gives us a share in His spiritual victory... Let us ask for this gift so that we may draw from this source both for ourselves and for the entire Church.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m24i",
-        "value": "Heaven, the Father's home, is the goal of our pilgrimage on earth. If we love Jesus, our hearts will run forth with great longing for Him to heaven.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m34i",
-        "value": "We must tune our spiritual sensitivity even to the faintest whisper of God... For life in the Holy Spirit is the source of the purest joy.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m44i",
-        "value": "The grace of God, fully realized by Mary, reached its fullness in her soul... Let us ask her to draw us after her and to show herself to us as Mother of Mercy.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m54i",
-        "value": "We praise You, O God, for crowning Your beloved Mother in heaven... Let us ask her to help all people in God's plan of salvation to attain salvation.   -",
         "storageType": "blob",
         "encoding": "utf-8"
       }

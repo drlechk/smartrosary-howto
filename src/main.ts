@@ -4,7 +4,7 @@ import './connectors';
 import { stepCards } from './step-cards';
 import { enableTheme } from './theme';
 import { muteHint, language, preferredLanguage, powerKeyHint, words } from './manual-text';
-import { manual } from './manual';
+import { manual, deviceMenuHelp } from './manual';
 
 const pages = [
   ['010_onoff.html','power'], ['011_charging.html','charge'],
@@ -127,20 +127,6 @@ function setupNavigation() {
   document.addEventListener('modelchange',render);
   window.addEventListener('load',render,{once:true});
   render();
-  if(mobile){
-    const map=document.getElementById('nav-map')!;
-    const sync=()=>{
-      mobile.replaceChildren();
-      map.querySelectorAll<HTMLButtonElement>('.nav-map__item').forEach((item,index)=>{
-        const title=item.getAttribute('aria-label') ?? '';
-        item.title=title;
-        mobile.add(new Option(title,String(index),false,item.hasAttribute('aria-current')));
-      });
-    };
-    sync();
-    new MutationObserver(sync).observe(map,{childList:true});
-    mobile.onchange=()=>map.querySelectorAll<HTMLButtonElement>('.nav-map__item')[mobile.selectedIndex]?.click();
-  }
   document.addEventListener('keydown',e=>{
     if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement)return;
     const direction=({ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'} as Record<string,string>)[e.key];
@@ -177,8 +163,58 @@ if(document.querySelector('.howto-stage,.nav-stage')){
     return {device:t('device'),round:t('round'),portrait:t('portrait'),landscape:t('landscape')};
   });
   const model=currentModel();
-  Object.assign(window,{soundLabels, stepCards, profileCopy(key:string,lang:string){
+  function showPrayerTiles(lang:string, lesson?:string) {
+    const folder=model.shape==='round'?(model.audio?'amoled175/':''):model.shape+'/';
+    const shots:Record<string,string>={};
+    for(const key of ['mysteries','mystery','more','menu','menuStats','menuSettings','menuDisplay','menuPower',
+                      'intentions','parts1','parts2','parts3','parts4','confirm5','confirm6','confirm0','scheduledIntention',
+                      'settings1','settings5','settings6','settings7','settingsUsb','datetime','touch','touchPoint','touchCheck','touchSave'])shots[key]=key;
+    if(model.shape!=='round'){
+      for(const key of ['wifiOff','wifi','wifiApp','sd','sdInfo','sdDelete','sdReload'])shots[key]=key;
+    }
+    if(model.audio){
+      shots.diag='diag';
+      shots.menuSound='menuSound';
+      shots.theme='theme';
+      if(lesson){shots.audio='audio'; shots.auto='auto'; shots.audioOn='audioOn';}
+    }else shots.settings2='settings2';
+    if(document.querySelector('.nav-stage')){
+      shots['intentions-list']='intentionsList';
+      for(const key of ['Durations','Totals','Sets','Parts'])shots['stats-'+key.toLowerCase()]='stats'+key;
+    }
+    for(const panel of document.querySelectorAll<HTMLElement>('.screen-panel[data-screen]')){
+      const key=shots[panel.dataset.screen!];
+      if(!key)continue;
+      const shot=panel.querySelector<HTMLImageElement>('.sr-picker-shot') ?? new Image();
+      shot.alt='';
+      shot.className='sr-picker-shot';
+      shot.src='screens/'+language(lang)+'/'+folder+key+'.webp';
+      if(!shot.parentNode)panel.append(shot);
+    }
+  }
+  // Animate only the two endpoints. Unrelated tiles can occupy the same
+  // position in different menu branches and must never cross the display.
+  function slideScreens(panels:HTMLElement[],view:string,x:number,y:number){
+    const from=panels.find(p=>p.classList.contains('screen-panel--active'));
+    const to=panels.find(p=>p.dataset.screen===view);
+    if(!to)return;
+    for(const panel of panels){
+      panel.getAnimations().forEach(animation=>animation.cancel());
+      panel.style.transition='none';
+      panel.style.transform='none';
+      panel.style.visibility=panel===to?'visible':'hidden';
+      panel.classList.toggle('screen-panel--active',panel===to);
+      panel.setAttribute('aria-hidden',String(panel!==to));
+    }
+    if(!from||from===to||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const slide={duration:230,easing:'ease-out'};
+    const move=(sign:number)=>'translate3d('+x*100*sign+'%,'+y*100*sign+'%,0)';
+    from.animate([{visibility:'visible',transform:'none'},{visibility:'visible',transform:move(-1)}],slide);
+    to.animate([{transform:move(1)},{transform:'none'}],slide);
+  }
+  Object.assign(window,{slideScreens,showPrayerTiles, soundLabels, stepCards, profileCopy(key:string,lang:string){
     const t=words(language(lang));
+    if(key==='menu')return {body:deviceMenuHelp(model,language(lang))};
     if(key==='scheduledIntention')return {body:t('scheduledIntention')};
     if(key==='powerKey')return {body:powerKeyHint(model.shape,t)};
     if(key==='settingsUsb')return {body:t('usbOff')+' '+t('usbAvailability')};
@@ -204,6 +240,10 @@ if(document.querySelector('.howto-stage,.nav-stage')){
       if(key==='prayer6')return {body:t('nextBead')};
       if(key==='prayer9')return {body:t('finishPrayer')};
     }
+    if(key==='mysteries'||key==='prayer1')return {body:t('tiles')};
+    if(key==='mystery'||key==='prayer2')return {body:t(model.shape==='round'?'startAtRound':'startAt')};
+    if(key==='prayer3')return {title:t('prayNow'),body:t('returnPrayer')};
+    if(key==='prayer10')return {body:t(model.shape==='round'?'chapletTiles':'chapletSwipe')};
     if(model.shape!=='round'){
       if(key==='startSpeech')return {title:t('voiceStart'),body:t('voicePress')};
       if(key==='mute')return {title:t('muteTitle'),body:muteHint(model.shape,t)};

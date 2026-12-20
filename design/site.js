@@ -288,6 +288,36 @@
   // src/manual-text.ts
   var languages = ["en", "de", "pl", "fr", "es", "pt", "it", "la"];
   var messages = {
+    sdGuide: [
+      "Wi-Fi and SD card",
+      "WLAN und SD-Karte",
+      "Wi-Fi i karta SD",
+      "Wi-Fi et carte SD",
+      "Wi-Fi y tarjeta SD",
+      "Wi-Fi e cart\xE3o SD",
+      "Wi-Fi e scheda SD",
+      "Wi-Fi et memoria SD"
+    ],
+    sdFiles: [
+      "SD card \xB7 File Manager",
+      "SD-Karte \xB7 File Manager",
+      "Karta SD \xB7 File Manager",
+      "Carte SD \xB7 File Manager",
+      "Tarjeta SD \xB7 File Manager",
+      "Cart\xE3o SD \xB7 File Manager",
+      "Scheda SD \xB7 File Manager",
+      "Charta SD \xB7 File Manager"
+    ],
+    sdFilesHelp: [
+      "In Dashboard settings, open the file browser on a ready SD card. Search enabled files and select an image, voice or theme. For uploads, archiving and deletion, connect the same Rosary by USB and select its port in File Manager.",
+      "\xD6ffne bei betriebsbereiter SD-Karte unter \u201EEinstellungen\u201C im Dashboard den Dateibrowser. Durchsuche die aktivierten Dateien und w\xE4hle ein Bild, eine Stimme oder ein Klangthema. F\xFCr Uploads, Archiv und L\xF6schen verbindest du denselben Rosary zus\xE4tzlich per USB und w\xE4hlst im File Manager seinen Anschluss.",
+      "Gdy karta SD jest gotowa, otw\xF3rz przegl\u0105dark\u0119 plik\xF3w w ustawieniach panelu. Wyszukaj w\u0142\u0105czone pliki i wybierz tapet\u0119, g\u0142os lub motyw. Aby przesy\u0142a\u0107, archiwizowa\u0107 lub usuwa\u0107, pod\u0142\u0105cz ten sam r\xF3\u017Caniec r\xF3wnie\u017C przez USB i wybierz jego port w mened\u017Cerze plik\xF3w.",
+      "Quand la carte SD est pr\xEAte, ouvrez l\u2019explorateur de fichiers dans les r\xE9glages du tableau de bord. Recherchez les fichiers activ\xE9s et choisissez une image, une voix ou un th\xE8me. Pour transf\xE9rer, archiver et supprimer, branchez aussi le m\xEAme chapelet par USB et choisissez son port dans le gestionnaire.",
+      "Con la tarjeta SD lista, abre el explorador de archivos en los ajustes del panel. Busca los archivos activos y elige una imagen, voz o tema. Para enviar, archivar o eliminar, conecta tambi\xE9n el mismo rosario por USB y elige su puerto en el gestor de archivos.",
+      "Com o cart\xE3o SD pronto, abre o explorador de ficheiros nas defini\xE7\xF5es do painel. Pesquisa os ficheiros ativos e escolhe uma imagem, voz ou tema. Para enviar, arquivar ou eliminar, liga tamb\xE9m o mesmo ter\xE7o por USB e escolhe a porta no gestor de ficheiros.",
+      "Con la scheda SD pronta, apri il browser dei file nelle impostazioni del pannello. Cerca tra i file attivi e scegli un\u2019immagine, una voce o un tema. Per inviare, archiviare ed eliminare collega anche lo stesso rosario via USB e seleziona la porta nel gestore dei file.",
+      "Memoria SD parata, in optionibus tabulae aperi indicem documentorum. Quaere inter activa et elige imaginem, vocem aut sonum. Ut mittas, recondas vel deleas, idem rosarium etiam per USB coniunge et portum eius elige."
+    ],
     fileAssignment: [
       "In the dialog, choose Assign a prayer for a whole group, a chaplet or an individual mystery (I\u2013V). Delete asks for confirmation. Under Settings \u2192 Prayer wallpapers you can restore the defaults or keep one image. If a read fails, choose Read again.",
       "W\xE4hle im Bilddialog \u201EGebet zuordnen\u201C f\xFCr eine ganze Geheimnisgruppe, eine Krone oder ein einzelnes Geheimnis (I\u2013V). Zum L\xF6schen musst du die R\xFCckfrage best\xE4tigen. Unter \u201EEinstellungen \u2192 Gebetshintergr\xFCnde\u201C kannst du die Werkseinstellung wiederherstellen oder ein festes Bild behalten. Bei Verbindungsproblemen tippe auf \u201EErneut lesen\u201C.",
@@ -310,14 +340,24 @@
     ],
     unplugTitle: ["Unplug the cable", "USB-Kabel abziehen", "Od\u0142\u0105cz kabel USB", "D\xE9brancher le c\xE2ble USB", "Desconecta el cable USB", "Retira o cabo USB", "Scollega il cavo USB", "Funem USB detrahe"],
     usbAvailability: [
-      "Available on the device with the SD-Karte development firmware. With v1.84, use the Dashboard on the rectangular model.",
-      "Die Ger\xE4teseite gibt es in der Entwicklungsversion \u201ESD-Karte\u201C. Mit v1.84 findest du den Schalter beim rechteckigen Modell im Dashboard.",
-      "Ta strona jest dost\u0119pna na urz\u0105dzeniu w wersji rozwojowej \u201ESD-Karte\u201D. W wersji 1.84 dla modelu prostok\u0105tnego u\u017Cyj prze\u0142\u0105cznika w panelu.",
-      "Cette page est disponible sur l\u2019appareil avec la version de d\xE9veloppement \xAB SD-Karte \xBB. En v1.84, utilisez le tableau de bord pour le mod\xE8le rectangulaire.",
-      "Esta p\xE1gina est\xE1 disponible en el dispositivo con la versi\xF3n de desarrollo \xABSD-Karte\xBB. En la v1.84, usa el panel para el modelo rectangular.",
-      "Esta p\xE1gina est\xE1 dispon\xEDvel no dispositivo com a vers\xE3o de desenvolvimento \xABSD-Karte\xBB. Na v1.84, usa o painel para o modelo retangular.",
-      "Questa pagina \xE8 disponibile sul dispositivo con la versione di sviluppo \xABSD-Karte\xBB. Con la v1.84 usa il pannello per il modello rettangolare.",
-      "Haec pagina in instrumento praesto est cum versione experimentali \xABSD-Karte\xBB. In versione 1.84 ad exemplar rectangulum regendum tabula utere."
+      "In firmware 2.0, open Settings and choose Power on the device.",
+      "Ab Firmware 2.0 findest du die Option auf dem Ger\xE4t unter \u201EEinstellungen\u201C im Bereich Energie.",
+      "Od wersji 2.0 opcja jest dost\u0119pna na urz\u0105dzeniu w ustawieniach zasilania.",
+      "Depuis la version 2.0, cette option se trouve dans les r\xE9glages d\u2019alimentation du chapelet.",
+      "Desde la versi\xF3n 2.0, encontrar\xE1s la opci\xF3n en los ajustes de energ\xEDa del rosario.",
+      "Desde a vers\xE3o 2.0, a op\xE7\xE3o est\xE1 nas defini\xE7\xF5es de energia do ros\xE1rio.",
+      "Dalla versione 2.0 trovi questa opzione nelle impostazioni di alimentazione del rosario.",
+      "Inde a versione 2.0 hanc optionem in instrumenti optionibus de energia invenies."
+    ],
+    cardStart: [
+      "Back up the card. Switch off the Rosary, unplug USB and insert the microSD into its slot without forcing it. Switch on and open the menu, then SD card. Choose setup and follow the prompts. Formatting erases every file on the card. Check the free space in Card info before adding wallpapers, voices or sounds.",
+      "Sichere deine Daten. Schalte den Rosary aus, ziehe das USB-Kabel ab und setze die microSD-Karte ohne Druck in den Kartenschacht ein. Schalte den Rosary ein und \xF6ffne im Men\xFC \u201ESD-Karte\u201C. W\xE4hle \u201EEinrichten\u201C und folge den Hinweisen. Eine Formatierung l\xF6scht alle Dateien auf der Karte. Pr\xFCfe unter \u201EKarteninfo\u201C den freien Platz f\xFCr Hintergrundbilder, Stimmen und Hinweist\xF6ne.",
+      "Zr\xF3b kopi\u0119 zapasow\u0105. Wy\u0142\u0105cz r\xF3\u017Caniec, od\u0142\u0105cz USB i delikatnie wsu\u0144 kart\u0119 microSD do gniazda. W\u0142\u0105cz urz\u0105dzenie, otw\xF3rz w menu kart\u0119 SD i rozpocznij konfiguracj\u0119. Post\u0119puj zgodnie z instrukcjami. Formatowanie usuwa wszystkie pliki z karty. Sprawd\u017A wolne miejsce na tapety, g\u0142osy i d\u017Awi\u0119ki w informacjach o karcie.",
+      "Sauvegardez vos fichiers. \xC9teignez le chapelet, d\xE9branchez le c\xE2ble USB et ins\xE9rez la carte microSD sans forcer. Rallumez le chapelet, ouvrez Carte SD dans le menu et lancez la configuration. Suivez les indications. Le formatage efface tous les fichiers de la carte. V\xE9rifiez l\u2019espace disponible avant d\u2019ajouter des fonds, des voix ou des sons.",
+      "Haz una copia de seguridad. Apaga el rosario, desconecta el USB e inserta la microSD en su ranura sin forzarla. Enciende el rosario, abre Tarjeta SD en el men\xFA e inicia la configuraci\xF3n. Sigue las instrucciones. El formateo borra todos los archivos de la tarjeta. Comprueba el espacio libre para fondos, voces y sonidos.",
+      "Faz uma c\xF3pia de seguran\xE7a. Desliga o ros\xE1rio, retira o cabo USB e insere o cart\xE3o microSD sem for\xE7ar. Liga o ros\xE1rio, abre Cart\xE3o SD no menu e inicia a configura\xE7\xE3o. Segue as instru\xE7\xF5es. A formata\xE7\xE3o apaga todos os ficheiros do cart\xE3o. Verifica o espa\xE7o livre para fundos, vozes e sons.",
+      "Fai una copia di sicurezza. Spegni il rosario, scollega il cavo USB e inserisci la microSD senza forzarla. Riaccendi il rosario, apri Scheda SD nel menu e avvia la configurazione. Segui le istruzioni. La formattazione cancella tutti i file sulla scheda. Controlla lo spazio libero per sfondi, voci e suoni.",
+      "Exemplum documentorum serva. Rosarium exstingue, funem USB detrahe et schedulam microSD leniter insere. Rosarium accende, in indice schedulam SD elige et para. Monita sequere. Formatio omnia documenta schedulae delet. Quantum spatii imaginibus, vocibus et sonis supersit inspice."
     ],
     usbSwitch: [
       "Unplugging the USB cable always stops charging. The switch on the page after the shutdown timer controls what happens next.\n\nOn (default) \u2014 The rosary turns off when you unplug it.\n\nOff \u2014 The rosary stays on and runs on battery. You can continue praying immediately. The setting is saved. The inactivity timer still applies.",
@@ -417,14 +457,14 @@
       "Recitatio etiam tacita pergit. Post initium novum silentium, gradus soni et electiones servantur."
     ],
     voiceRoute: [
-      "With a voice installed, swipe right twice from the beads, then up once. Enable speech and set the volume.",
-      "Mit installiertem Stimmpaket wischst du vom Gebetsbildschirm zweimal nach rechts und einmal nach oben. Schalte \u201ESprache aktivieren\u201C ein und stelle die Lautst\xE4rke ein.",
-      "Po zainstalowaniu g\u0142osu przesu\u0144 ekran r\xF3\u017Ca\u0144ca dwa razy w prawo i raz w g\xF3r\u0119. W\u0142\u0105cz g\u0142os i ustaw g\u0142o\u015Bno\u015B\u0107.",
-      "Avec une voix install\xE9e, balayez les grains deux fois vers la droite puis une fois vers le haut. Activez la voix et r\xE9glez le volume.",
-      "Con una voz instalada, desliza dos veces a la derecha desde las cuentas y una vez hacia arriba. Activa la voz y ajusta el volumen.",
-      "Com uma voz instalada, deslize duas vezes para a direita a partir das contas e uma vez para cima. Ative a voz e regule o volume.",
-      "Con una voce installata, scorri due volte a destra dai grani e una volta in alto. Attiva la voce e regola il volume.",
-      "Voce instituta, a granis bis dextrorsum, deinde semel sursum trahe. Vocem activa et sonum tempera."
+      "Menu \u2192 Settings \u2192 Sound & voice \u2192 Voice. Install a voice pack, enable speech and set the volume.",
+      "Men\xFC \u2192 Einstellungen \u2192 Ton & Vorlesen \u2192 Vorlesen. Installiere ein Stimmpaket, schalte die Sprachausgabe ein und stelle die Lautst\xE4rke ein.",
+      "Menu \u2192 Ustawienia \u2192 D\u017Awi\u0119k i g\u0142os \u2192 Czytanie. Zainstaluj pakiet g\u0142osowy, w\u0142\u0105cz czytanie i ustaw g\u0142o\u015Bno\u015B\u0107.",
+      "Menu \u2192 R\xE9glages \u2192 Son et voix \u2192 Voix. Installez une voix, activez la lecture \xE0 haute voix et r\xE9glez le volume.",
+      "Men\xFA \u2192 Ajustes \u2192 Sonido y voz \u2192 Voz. Instala una voz, activa la lectura y ajusta el volumen.",
+      "Menu \u2192 Defini\xE7\xF5es \u2192 Som e voz \u2192 Voz. Instala uma voz, ativa a leitura em voz alta e regula o volume.",
+      "Menu \u2192 Impostazioni \u2192 Suoni e voce \u2192 Voce. Installa una voce, attiva la lettura e regola il volume.",
+      "Index \u2192 Optiones \u2192 Sonus et vox \u2192 Vox. Vocem institue, lectionem activa et sonum tempera."
     ],
     voiceStart: [
       "Start listening",
@@ -456,7 +496,7 @@
       "Nella Corona della Pace avanza a mano.",
       "In corona pacis manu procede."
     ],
-    soundDefaults: ["With fresh settings in firmware v1.76, speech is off and the bell volume is 25%.", "Bei einer Neueinrichtung mit Firmware v1.76 ist die Sprachausgabe aus und der Signalton steht auf 25 %.", "Po pierwszej konfiguracji z wersj\u0105 v1.76 g\u0142os jest wy\u0142\u0105czony, a g\u0142o\u015Bno\u015B\u0107 dzwonka wynosi 25%.", "\xC0 la premi\xE8re configuration de la version v1.76, la voix est d\xE9sactiv\xE9e et le volume de la cloche est \xE0 25 %.", "Al configurar el firmware v1.76 desde cero, la voz est\xE1 desactivada y el volumen del timbre es del 25 %.", "Na configura\xE7\xE3o inicial do firmware v1.76, a voz est\xE1 desativada e o volume do sino \xE9 de 25%.", "Alla prima configurazione con il firmware v1.76, la voce \xE8 disattivata e il volume del campanello \xE8 al 25%.", "In versione 1.76 initio vox exstincta est et sonus campanae ad 25% constituitur."],
+    soundDefaults: ["Speech starts off and the alert volume is set to 70% on a new device.", "Bei einer Neueinrichtung ist die Sprachausgabe aus. Hinweist\xF6ne stehen auf 70 %.", "Po pierwszej konfiguracji g\u0142os jest wy\u0142\u0105czony, a g\u0142o\u015Bno\u015B\u0107 sygna\u0142\xF3w wynosi 70%.", "\xC0 la premi\xE8re configuration, la voix est d\xE9sactiv\xE9e et les sons sont r\xE9gl\xE9s \xE0 70 %.", "En la configuraci\xF3n inicial, la voz est\xE1 desactivada y el volumen de los avisos est\xE1 al 70 %.", "Na configura\xE7\xE3o inicial, a voz est\xE1 desativada e o volume dos avisos est\xE1 nos 70%.", "Alla prima configurazione la voce \xE8 disattivata e il volume dei segnali \xE8 al 70%.", "Initio vox exstincta est et sonorum vis ad 70 % constituta est."],
     quickStart: ["Quick Start", "Quick Start", "Szybki start", "D\xE9marrage rapide", "Inicio r\xE1pido", "In\xEDcio r\xE1pido", "Avvio rapido", "Initium breve"],
     appGuide: ["Mobile app guide", "App-Anleitung", "Instrukcja aplikacji", "Guide de l\u2019application", "Gu\xEDa de la app", "Guia da aplica\xE7\xE3o", "Guida dell\u2019app", "De applicatione"],
     appNote: ["Choose a topic or search for a menu item. Tap a screenshot to enlarge it. All data shown are examples.", "W\xE4hle ein Thema oder suche nach einem Men\xFCpunkt. Tippe auf ein Bild, um es zu vergr\xF6\xDFern. Alle gezeigten Daten sind Beispiele.", "Wybierz temat lub wyszukaj pozycj\u0119 menu. Dotknij zrzutu ekranu, aby go powi\u0119kszy\u0107. Dane s\u0105 przyk\u0142adowe.", "Choisissez un sujet ou recherchez une commande. Touchez une capture pour l\u2019agrandir. Les donn\xE9es sont fictives.", "Elige un tema o busca una opci\xF3n del men\xFA. Toca una captura para ampliarla. Los datos son de ejemplo.", "Escolha um tema ou pesquise uma op\xE7\xE3o do menu. Toque numa imagem para a ampliar. Os dados s\xE3o ilustrativos.", "Scegli un argomento o cerca una voce del menu. Tocca una schermata per ingrandirla. I dati sono di esempio.", "Elige argumentum aut quaere vocabulum. Tange imaginem ut dilatetur. Exempla ficta sunt. Imagines et nomina in applicatione Anglice ostenduntur."],
@@ -511,14 +551,14 @@
       "Preme \xABOK\xBB. Si vis electrica nimis exigua est, horologium consistere potest. Postquam instrumentum repletum est, ante orationem diem et horam examina. Coniunge applicationem Companion per Bluetooth et permitte accessum. Applicatio horologium cum telephono componere conatur."
     ],
     clockSet: [
-      "From the rosary swipe up to Settings, then continue to Date and time (4/8). Set the date and local time with the rollers and check the result. Use this method if app sync is unavailable.",
-      "Wische vom Rosenkranz nach oben zu den Einstellungen und weiter bis \u201EDatum und Uhrzeit\u201C (4/8). Stelle Datum und Ortszeit mit den Rollen ein und pr\xFCfe das Ergebnis. So kannst du die Uhr auch ohne App stellen.",
-      "Na ekranie r\xF3\u017Ca\u0144ca przesu\u0144 palcem w g\xF3r\u0119 do ustawie\u0144, a potem do daty i godziny (4/8). Ustaw dat\u0119 i czas lokalny za pomoc\u0105 rolek. Sprawd\u017A wynik. Mo\u017Cesz to zrobi\u0107 bez aplikacji.",
-      "Depuis le chapelet, balayez vers le haut jusqu\u2019aux r\xE9glages, puis jusqu\u2019\xE0 la date et l\u2019heure (4/8). R\xE9glez la date et l\u2019heure locale avec les rouleaux et v\xE9rifiez le r\xE9sultat. Cette m\xE9thode fonctionne sans l\u2019application.",
-      "Desde el rosario, desliza hacia arriba hasta los ajustes y luego hasta la fecha y hora (4/8). Ajusta la fecha y la hora local con los rodillos y compru\xE9balas. Puedes hacerlo sin la aplicaci\xF3n.",
-      "No ros\xE1rio deslize para cima at\xE9 \xE0s defini\xE7\xF5es e depois at\xE9 \xE0 data e hora (4/8). Ajuste a data e a hora local nos seletores e confirme. Tamb\xE9m o pode fazer sem a aplica\xE7\xE3o.",
-      "Dal rosario scorri verso l\u2019alto fino alle impostazioni, poi fino a data e ora (4/8). Regola data e ora locale con i selettori e verifica il risultato. Puoi farlo anche senza l\u2019app.",
-      "Ab ostensorio Rosarii digitum sursum trahe ad optiones, deinde ad diem et horam (4/8). Rotulis diem et horam loci dispone et examina. Hoc etiam sine applicatione facere potes."
+      "Menu \u2192 Settings \u2192 Date & time. Set the local date and time with the rollers and check the result.",
+      "Men\xFC \u2192 Einstellungen \u2192 Datum & Uhrzeit. Stelle Datum und Ortszeit mit den Rollen ein und pr\xFCfe das Ergebnis.",
+      "Menu \u2192 Ustawienia \u2192 Data i czas. Ustaw na rolkach dat\u0119 i czas lokalny. Sprawd\u017A ustawienia.",
+      "Menu \u2192 R\xE9glages \u2192 Date et heure. R\xE9glez la date et l\u2019heure locale avec les rouleaux et v\xE9rifiez le r\xE9sultat.",
+      "Men\xFA \u2192 Ajustes \u2192 Fecha y hora. Ajusta la fecha y la hora local con los selectores y comprueba el resultado.",
+      "Menu \u2192 Defini\xE7\xF5es \u2192 Data e hora. Acerta a data e a hora local nos seletores e verifica o resultado.",
+      "Menu \u2192 Impostazioni \u2192 Data e ora. Imposta la data e l\u2019ora locale con i selettori e controlla il risultato.",
+      "Index \u2192 Optiones \u2192 Dies et hora. Rotulis diem et horam loci dispone atque recognosce."
     ],
     clockHistory: [
       "An incorrect clock can leave prayers undated or recorded at the wrong time. Setting it does not repair earlier entries. Save a backup, correct the affected records in the history editor, verify and transfer the corrected history.",
@@ -1051,24 +1091,124 @@
       "Filum USB-C insere et signum accumulatoris observa. Si instrumento detracto filo exstincto opus est, globulum lateralem preme ut iterum accendatur."
     ],
     directions: [
-      "Move your finger right to reveal the mysteries on the left. Swipe right again for the part number. From the rosary, swipe left for intentions, up for settings or down to cycle wallpapers.",
-      "Wische nach rechts, um die Geheimnisse links vom Rosenkranz zu \xF6ffnen. Noch einmal nach rechts f\xFChrt zur Nummer des Geheimnisses. Vom Rosenkranz aus f\xFChrt Wischen nach links zu den Anliegen, nach oben zu den Einstellungen und nach unten zum n\xE4chsten Hintergrundbild.",
-      "Przesu\u0144 palcem w prawo do tajemnic po lewej, a nast\u0119pnie ponownie w prawo do numeru tajemnicy. Z r\xF3\u017Ca\u0144ca przesu\u0144 w lewo do intencji, w g\xF3r\u0119 do ustawie\u0144 lub w d\xF3\u0142 do nast\u0119pnego t\u0142a.",
-      "Glissez vers la droite pour voir les myst\xE8res \xE0 gauche, puis encore \xE0 droite pour le num\xE9ro. Depuis le rosaire, glissez \xE0 gauche pour les intentions, vers le haut pour les r\xE9glages ou vers le bas pour changer le fond.",
-      "Desliza a la derecha para ver los misterios y otra vez para elegir el n\xFAmero. Desde el rosario, desliza a la izquierda para las intenciones, arriba para los ajustes y abajo para cambiar el fondo.",
-      "Deslize para a direita para ver os mist\xE9rios e novamente para escolher o n\xFAmero. No ros\xE1rio, deslize para a esquerda para ver inten\xE7\xF5es, para cima para as defini\xE7\xF5es ou para baixo para mudar o fundo.",
-      "Scorri verso destra per i misteri e di nuovo verso destra per il numero. Dal rosario scorri a sinistra per le intenzioni, in alto per le impostazioni o in basso per cambiare lo sfondo.",
-      "Dextrorsum trahe ut mysteria aperias. Iterum dextrorsum trahe ut numerum mysterii eligas. A Rosarii pagina sinistrorsum trahe ad intentiones, sursum ad optiones, deorsum ad sequentem imaginem fundi."
+      "Swipe up from the prayer screen to open the menu. Swipe right for mysteries, left for installed intentions and down for the next wallpaper.",
+      "Wische im Gebetsbildschirm nach oben zum Men\xFC, nach rechts zu den Geheimnissen, nach links zu den installierten Anliegen und nach unten zum n\xE4chsten Hintergrund.",
+      "Na ekranie modlitwy przesu\u0144 palcem w g\xF3r\u0119, aby otworzy\u0107 menu, w prawo do tajemnic, w lewo do zapisanych intencji lub w d\xF3\u0142 do nast\u0119pnej tapety.",
+      "Sur l\u2019\xE9cran de pri\xE8re, balayez vers le haut pour le menu, \xE0 droite pour les myst\xE8res, \xE0 gauche pour les intentions enregistr\xE9es ou vers le bas pour le fond suivant.",
+      "En la pantalla de oraci\xF3n, desliza hacia arriba para abrir el men\xFA, a la derecha para los misterios, a la izquierda para las intenciones guardadas y hacia abajo para el siguiente fondo.",
+      "No ecr\xE3 de ora\xE7\xE3o, desliza para cima para abrir o menu, para a direita para os mist\xE9rios, para a esquerda para as inten\xE7\xF5es guardadas ou para baixo para o fundo seguinte.",
+      "Nella schermata di preghiera scorri in alto per il menu, a destra per i misteri, a sinistra per le intenzioni salvate o in basso per lo sfondo successivo.",
+      "In imagine Rosarii sursum trahe ad indicem, dextrorsum ad mysteria, sinistrorsum ad intentiones servatas, deorsum ad proximam imaginem."
     ],
     scheduledIntention: [
-      "Choose \u201CIntention (Auto)\u201D to let the rosary select the intention, mystery and decade from your schedule.",
-      "W\xE4hle \u201EAnliegen (Auto)\u201C, damit der Rosenkranz das Anliegen, das Geheimnis und das Ges\xE4tz nach deinem Zeitplan ausw\xE4hlt.",
-      "Wybierz \u201EIntencja (Auto)\u201D, aby r\xF3\u017Caniec dobra\u0142 intencj\u0119, tajemnic\u0119 i dziesi\u0105tk\u0119 zgodnie z harmonogramem.",
-      "Choisissez \xAB Intention (Auto) \xBB pour que le rosaire s\xE9lectionne l\u2019intention, le myst\xE8re et la dizaine selon le calendrier.",
-      "Elige \xABIntenci\xF3n (Auto)\xBB para que el rosario seleccione la intenci\xF3n, el misterio y la decena seg\xFAn tu programaci\xF3n.",
-      "Escolhe \xABInten\xE7\xE3o (Auto)\xBB para que o ros\xE1rio selecione a inten\xE7\xE3o, o mist\xE9rio e a dezena segundo o teu calend\xE1rio.",
-      "Scegli \xABIntenzione (Auto)\xBB per selezionare automaticamente l\u2019intenzione, il mistero e la decina secondo il calendario.",
-      "Elige \xABIntentio (Auto)\xBB ut Rosarium intentionem, mysterium et decadem secundum tempora statuta eligat."
+      "Under \u201CMore prayers\u201D, tap \u201CIntention (Auto)\u201D to see the scheduled intention and its mystery before you start. The coloured symbol identifies the group. The decade number appears next to it, with a short description below.",
+      "Tippe unter \u201EWeitere Gebete\u201C auf \u201EAnliegen (Auto)\u201C. Vor dem Start siehst du das geplante Anliegen und das zugeh\xF6rige Geheimnis. Das farbige Symbol zeigt die Gruppe an. Daneben steht die Nummer des Ges\xE4tzes, darunter die Kurzbeschreibung.",
+      "W sekcji \u201EInne modlitwy\u201D dotknij \u201EIntencja (Auto)\u201D, aby przed rozpocz\u0119ciem modlitwy zobaczy\u0107 intencj\u0119 z harmonogramu i przypisan\u0105 jej tajemnic\u0119. Kolorowy symbol wskazuje cz\u0119\u015B\u0107 r\xF3\u017Ca\u0144ca. Obok wida\u0107 numer tajemnicy, a poni\u017Cej jej kr\xF3tki opis.",
+      "Dans \xAB Autres pri\xE8res \xBB, touchez \xAB Intention (Auto) \xBB pour voir l\u2019intention pr\xE9vue et le myst\xE8re associ\xE9 avant de commencer. Le symbole color\xE9 indique la s\xE9rie de myst\xE8res. Le num\xE9ro de la dizaine figure \xE0 c\xF4t\xE9, avec une br\xE8ve description en dessous.",
+      "En \xABM\xE1s oraciones\xBB, toca \xABIntenci\xF3n (Auto)\xBB para ver la intenci\xF3n programada y el misterio correspondiente antes de empezar. El s\xEDmbolo de color identifica el grupo. Al lado figura el n\xFAmero de la decena y debajo, una descripci\xF3n breve.",
+      "Em \xABMais ora\xE7\xF5es\xBB, toca em \xABInten\xE7\xE3o (Auto)\xBB para veres a inten\xE7\xE3o agendada e o mist\xE9rio associado antes de come\xE7ares. O s\xEDmbolo colorido indica o grupo de mist\xE9rios. Ao lado aparece o n\xFAmero da dezena e por baixo uma breve descri\xE7\xE3o.",
+      "In \xABAltre preghiere\xBB, tocca \xABIntenzione (Auto)\xBB per vedere l\u2019intenzione programmata e il mistero associato prima di iniziare. Il simbolo colorato indica il gruppo di misteri. Accanto appare il numero della decina e sotto una breve descrizione.",
+      "Sub \xABAliae preces\xBB tange \xABIntentio (Auto)\xBB ut, antequam ores, intentionem ad hoc tempus statutam et mysterium ei assignatum videas. Signum coloratum partem Rosarii indicat. Iuxta signum numerus decadis, infra brevis descriptio apparet."
+    ],
+    autoHeading: [
+      "Intention (Auto)",
+      "Anliegen (Auto)",
+      "Intencja (Auto)",
+      "Intention (Auto)",
+      "Intenci\xF3n (Auto)",
+      "Inten\xE7\xE3o (Auto)",
+      "Intenzione (Auto)",
+      "Intentio (Auto)"
+    ],
+    intentionPreview: [
+      "Check the title and decade. Your prayer stays where you left it until you tap \u201CPray\u201D. If the schedule changes in the meantime, check the new preview and tap \u201CPray\u201D again.",
+      "Pr\xFCfe den Titel und das Ges\xE4tz. Dein Gebetsstand bleibt erhalten, bis du auf \u201EBeten\u201C tippst. Hat der Zeitplan inzwischen gewechselt, pr\xFCfe die neue Vorschau und tippe erneut auf \u201EBeten\u201C.",
+      "Sprawd\u017A tytu\u0142 i dziesi\u0105tk\u0119. Miejsce w modlitwie zmieni si\u0119 dopiero po dotkni\u0119ciu \u201EM\xF3dl si\u0119\u201D. Je\u015Bli w mi\u0119dzyczasie zmieni si\u0119 wyb\xF3r z harmonogramu, sprawd\u017A nowy podgl\u0105d i ponownie dotknij \u201EM\xF3dl si\u0119\u201D.",
+      "V\xE9rifiez le titre et la dizaine. Vous gardez votre place jusqu\u2019\xE0 ce que vous touchiez \xAB Prier \xBB. Si la s\xE9lection a chang\xE9 entre-temps, v\xE9rifiez le nouvel aper\xE7u et touchez \xE0 nouveau \xAB Prier \xBB.",
+      "Comprueba el t\xEDtulo y la decena. Conservas tu lugar hasta que toques \xABRezar\xBB. Si la selecci\xF3n ha cambiado mientras tanto, revisa la nueva vista previa y vuelve a tocar \xABRezar\xBB.",
+      "Confirma o t\xEDtulo e a dezena. Mant\xE9ns o teu lugar at\xE9 tocares em \xABRezar\xBB. Se a sele\xE7\xE3o tiver mudado entretanto, verifica a nova pr\xE9-visualiza\xE7\xE3o e toca novamente em \xABRezar\xBB.",
+      "Controlla il titolo e la decina. Mantieni il segno fino a quando tocchi \xABPrega\xBB. Se nel frattempo \xE8 cambiata la selezione, controlla la nuova anteprima e tocca di nuovo \xABPrega\xBB.",
+      "Inspice titulum et decadem. Locus tuus in precibus servatur donec \xABOra\xBB tangas. Si interea mutata est intentio statuta, inspice quae nunc ostenduntur et iterum tange \xABOra\xBB."
+    ],
+    tiles: [
+      "Swipe right from the rosary and tap a group. Swipe up over the tiles to see the chaplets and available intentions. Scrolling keeps your place in the prayer.",
+      "Wische vom Rosenkranz nach rechts und tippe auf eine Gruppe. Wische \xFCber die Kacheln nach oben, um die Kronen und verf\xFCgbare Anliegen zu sehen. Beim Scrollen bleibt dein Gebetsstand erhalten.",
+      "Przesu\u0144 palcem w prawo na ekranie r\xF3\u017Ca\u0144ca i dotknij wybranej cz\u0119\u015Bci. Przesu\u0144 kafelki w g\xF3r\u0119, aby zobaczy\u0107 koronki i dost\u0119pne intencje. Przewijanie nie zmienia miejsca w modlitwie.",
+      "Balayez vers la droite depuis le chapelet et touchez un groupe. Faites d\xE9filer les vignettes vers le haut pour voir les autres chapelets et les intentions disponibles. Vous gardez votre place dans la pri\xE8re.",
+      "Desliza el dedo a la derecha desde el rosario y toca un grupo. Desliza las tarjetas hacia arriba para ver las coronillas y las intenciones disponibles. Al desplazarte conservas tu lugar en la oraci\xF3n.",
+      "Deslize o dedo para a direita a partir do ter\xE7o e toque num grupo. Deslize os cart\xF5es para cima para ver as outras ora\xE7\xF5es e as inten\xE7\xF5es dispon\xEDveis. Ao percorrer a lista mant\xE9m o ponto da ora\xE7\xE3o.",
+      "Scorri verso destra dal rosario e tocca un gruppo. Scorri le tessere verso l\u2019alto per vedere le coroncine e le intenzioni disponibili. Lo scorrimento conserva il punto della preghiera.",
+      "Ab imagine Rosarii dextrorsum trahe et ordinem mysteriorum tange. Tabellas sursum trahe ut coronas et intentiones videas. Locus in precatione servatur."
+    ],
+    startAt: [
+      "Keep \u201CFrom the start\u201D or tap I\u2013V. Tap \u201CPray\u201D or swipe left twice to return to the rosary and start at your chosen point. On the way back you can choose a different prayer.",
+      "Lass \u201EVon Anfang an\u201C ausgew\xE4hlt oder tippe auf I\u2013V. Tippe auf \u201EBeten\u201C oder wische zweimal nach links zum Rosenkranz. Beides \xFCbernimmt deine Auswahl. In der \xDCbersicht kannst du vorher noch ein anderes Gebet w\xE4hlen.",
+      "Pozostaw \u201EOd pocz\u0105tku\u201D lub wybierz I\u2013V. Dotknij \u201EM\xF3dl si\u0119\u201D albo przesu\u0144 palcem dwa razy w lewo, aby wr\xF3ci\u0107 do r\xF3\u017Ca\u0144ca i rozpocz\u0105\u0107 od wybranego miejsca. Po pierwszym przesuni\u0119ciu mo\u017Cesz jeszcze wybra\u0107 inn\u0105 modlitw\u0119.",
+      "Gardez \xAB Depuis le d\xE9but \xBB ou touchez I\u2013V. Touchez \xAB Prier \xBB ou balayez deux fois vers la gauche pour revenir au chapelet et commencer au point choisi. Apr\xE8s le premier geste, vous pouvez encore choisir une autre pri\xE8re.",
+      "Deja \xABDesde el inicio\xBB o toca I\u2013V. Toca \xABRezar\xBB o desliza dos veces a la izquierda para volver al rosario y empezar en el punto elegido. Tras el primer gesto puedes elegir otra oraci\xF3n.",
+      "Mant\xE9m \xABDesde o in\xEDcio\xBB ou toca em I\u2013V. Toca em \xABRezar\xBB ou desliza duas vezes para a esquerda para voltar ao ter\xE7o e come\xE7ar no ponto escolhido. Depois do primeiro gesto podes escolher outra ora\xE7\xE3o.",
+      "Lascia \xABDall\u2019inizio\xBB o tocca I\u2013V. Tocca \xABPrega\xBB o scorri due volte verso sinistra per tornare al rosario e iniziare dal punto scelto. Dopo il primo gesto puoi ancora scegliere un\u2019altra preghiera.",
+      "Serva \xABAb initio\xBB vel tange I\u2013V. Tange \xABOra\xBB vel bis ad sinistram trahe ut ad Rosarium redeas et a loco electo incipias. Post primum motum aliam precationem eligere potes."
+    ],
+    intentionSwipe: [
+      "Check the title and decade. Tap \u201CPray\u201D or swipe left twice to start. If the schedule changes while you swipe, your current prayer continues. Open the preview again to check the new intention.",
+      "Pr\xFCfe den Titel und das Ges\xE4tz. Tippe auf \u201EBeten\u201C oder wische zweimal nach links. \xC4ndert sich beim Wischen das geplante Anliegen, bleibt dein bisheriges Gebet aktiv. \xD6ffne die Vorschau erneut, um das neue Anliegen zu pr\xFCfen.",
+      "Sprawd\u017A tytu\u0142 i dziesi\u0105tk\u0119. Dotknij \u201EM\xF3dl si\u0119\u201D lub przesu\u0144 palcem dwa razy w lewo. Je\u015Bli w tym czasie zmieni si\u0119 zaplanowana intencja, bie\u017C\u0105ca modlitwa pozostanie bez zmian. Otw\xF3rz ponownie podgl\u0105d, aby sprawdzi\u0107 now\u0105 intencj\u0119.",
+      "V\xE9rifiez le titre et la dizaine. Touchez \xAB Prier \xBB ou balayez deux fois vers la gauche. Si l\u2019intention pr\xE9vue change pendant le balayage, la pri\xE8re en cours est conserv\xE9e. Rouvrez l\u2019aper\xE7u pour v\xE9rifier la nouvelle intention.",
+      "Comprueba el t\xEDtulo y la decena. Toca \xABRezar\xBB o desliza dos veces a la izquierda. Si la intenci\xF3n prevista cambia mientras deslizas, se conserva la oraci\xF3n actual. Vuelve a abrir la vista previa para comprobar la nueva intenci\xF3n.",
+      "Confirma o t\xEDtulo e a dezena. Toca em \xABRezar\xBB ou desliza duas vezes para a esquerda. Se a inten\xE7\xE3o prevista mudar durante o gesto, a ora\xE7\xE3o atual mant\xE9m-se. Volta a abrir a pr\xE9-visualiza\xE7\xE3o para confirmar a nova inten\xE7\xE3o.",
+      "Controlla il titolo e la decina. Tocca \xABPrega\xBB o scorri due volte verso sinistra. Se durante il gesto cambia l\u2019intenzione prevista, la preghiera in corso rimane attiva. Riapri l\u2019anteprima per verificare la nuova intenzione.",
+      "Inspice titulum et decadem. Tange \xABOra\xBB vel bis ad sinistram trahe. Si interea mutatur intentio statuta, precatio prior manet. Aperi iterum imaginem ut novam intentionem inspicias."
+    ],
+    startAtRound: [
+      "Choose I\u2013V or keep \u201CFrom the start\u201D. On the small display the selected title appears above the numbers. Swipe left to go back. Only \u201CPray\u201D confirms your choice.",
+      "W\xE4hle I\u2013V oder lass \u201EVon Anfang an\u201C ausgew\xE4hlt. Auf dem kleinen Display steht der gew\xE4hlte Titel \xFCber den Zahlen. Wische nach links, um zur\xFCckzugehen. Erst \u201EBeten\u201C \xFCbernimmt die Auswahl.",
+      "Wybierz I\u2013V lub pozostaw \u201EOd pocz\u0105tku\u201D. Na ma\u0142ym ekranie tytu\u0142 wybranej tajemnicy pojawia si\u0119 nad cyframi. Przesu\u0144 palcem w lewo, aby wr\xF3ci\u0107. Wyb\xF3r zatwierdzasz przyciskiem \u201EM\xF3dl si\u0119\u201D.",
+      "Choisissez I \xE0 V ou gardez \xAB Depuis le d\xE9but \xBB. Sur le petit \xE9cran, le titre choisi appara\xEEt au-dessus des chiffres. Balayez vers la gauche pour revenir. Seul \xAB Prier \xBB confirme le choix.",
+      "Elige I\u2013V o deja \xABDesde el inicio\xBB. En la pantalla peque\xF1a, el t\xEDtulo elegido aparece sobre los n\xFAmeros. Desliza hacia la izquierda para volver. Solo \xABRezar\xBB confirma tu elecci\xF3n.",
+      "Escolhe I\u2013V ou mant\xE9m \xABDesde o in\xEDcio\xBB. No ecr\xE3 pequeno, o t\xEDtulo escolhido aparece acima dos n\xFAmeros. Desliza para a esquerda para voltar. S\xF3 \xABRezar\xBB confirma a escolha.",
+      "Scegli I\u2013V o lascia \xABDall\u2019inizio\xBB. Sullo schermo piccolo il titolo scelto compare sopra i numeri. Scorri a sinistra per tornare indietro. Solo \xABPrega\xBB conferma la scelta.",
+      "Elige I\u2013V aut serva \xABAb initio\xBB. In minore ostensorio titulus electus supra numeros apparet. Ad sinistram trahe ut redeas. Solo \xABOra\xBB electio confirmatur."
+    ],
+    chapletSwipe: [
+      "Swipe up and choose a chaplet. Tap \u201CPray\u201D or swipe left twice to return to the rosary. Chaplets have no I\u2013V selection.",
+      "Wische nach oben und w\xE4hle eine Krone. Tippe auf \u201EBeten\u201C oder wische zweimal nach links zum Rosenkranz. Bei den Kronen entf\xE4llt die Auswahl I\u2013V.",
+      "Przesu\u0144 kafelki w g\xF3r\u0119 i wybierz koronk\u0119. Dotknij \u201EM\xF3dl si\u0119\u201D albo przesu\u0144 palcem dwa razy w lewo, aby wr\xF3ci\u0107 do r\xF3\u017Ca\u0144ca. Przy koronkach nie wybiera si\u0119 tajemnicy I\u2013V.",
+      "Balayez vers le haut et choisissez un chapelet. Touchez \xAB Prier \xBB ou balayez deux fois vers la gauche pour revenir au chapelet. Le choix I \xE0 V ne s\u2019applique pas.",
+      "Desliza hacia arriba y elige una coronilla. Toca \xABRezar\xBB o desliza dos veces a la izquierda para volver al rosario. Las coronillas no requieren elegir I\u2013V.",
+      "Desliza para cima e escolhe o ter\xE7o. Toca em \xABRezar\xBB ou desliza duas vezes para a esquerda para voltar ao ecr\xE3 do ter\xE7o. N\xE3o \xE9 preciso escolher I\u2013V.",
+      "Scorri verso l\u2019alto e scegli una coroncina. Tocca \xABPrega\xBB o scorri due volte verso sinistra per tornare al rosario. Le coroncine non richiedono la scelta I\u2013V.",
+      "Sursum trahe et coronam elige. Tange \xABOra\xBB vel bis ad sinistram trahe ut ad Rosarium redeas. In coronis numerus I\u2013V non eligitur."
+    ],
+    chapletTiles: [
+      "Swipe up to find the chaplets. Tap one and confirm with \u201CPray\u201D. Chaplets skip the I\u2013V selection. At the end of the list, swipe up again to open statistics.",
+      "Wische nach oben zu den Kronen. Tippe auf eine Krone und best\xE4tige mit \u201EBeten\u201C. Die Auswahl I\u2013V entf\xE4llt. Am Listenende f\xFChrt ein weiteres Wischen nach oben zur Statistik.",
+      "Przesu\u0144 kafelki w g\xF3r\u0119, wybierz koronk\u0119 i potwierd\u017A przyciskiem \u201EM\xF3dl si\u0119\u201D. Koronki nie wymagaj\u0105 wyboru tajemnicy I\u2013V. Na ko\u0144cu listy przesu\u0144 palcem jeszcze raz w g\xF3r\u0119, aby otworzy\u0107 statystyki.",
+      "Faites d\xE9filer vers le haut, choisissez un chapelet et confirmez avec \xAB Prier \xBB. Le choix I \xE0 V est ignor\xE9. En fin de liste, balayez encore vers le haut pour ouvrir les statistiques.",
+      "Desliza hacia arriba, elige una coronilla y confirma con \xABRezar\xBB. Se omite la selecci\xF3n I\u2013V. Al final de la lista, desliza hacia arriba otra vez para ver las estad\xEDsticas.",
+      "Deslize para cima, escolha o ter\xE7o e confirme com \xABRezar\xBB. N\xE3o h\xE1 sele\xE7\xE3o I\u2013V. No fim da lista, deslize novamente para cima para ver as estat\xEDsticas.",
+      "Scorri verso l\u2019alto, scegli una coroncina e conferma con \xABPrega\xBB. Si salta la scelta I\u2013V. Alla fine dell\u2019elenco scorri ancora verso l\u2019alto per le statistiche.",
+      "Sursum trahe, coronam elige et \xABOra\xBB tange. In coronis numerus I\u2013V non eligitur. In fine indicis iterum sursum trahe ut rationes videas."
+    ],
+    prayNow: [
+      "Begin praying",
+      "Gebet beginnen",
+      "Rozpocznij modlitw\u0119",
+      "Commencer \xE0 prier",
+      "Empezar a rezar",
+      "Come\xE7ar a rezar",
+      "Inizia a pregare",
+      "Incipe orare"
+    ],
+    returnPrayer: [
+      "After confirmation the rosary opens at your chosen starting point.",
+      "Nach dem Best\xE4tigen zeigt der Rosenkranz deinen gew\xE4hlten Startpunkt.",
+      "Po zatwierdzeniu r\xF3\u017Caniec pokazuje wybrany punkt pocz\u0105tkowy.",
+      "Apr\xE8s confirmation, le chapelet affiche le point de d\xE9part choisi.",
+      "Al confirmar, el rosario muestra el punto de inicio elegido.",
+      "Depois de confirmar, o ter\xE7o mostra o ponto de in\xEDcio escolhido.",
+      "Dopo la conferma il rosario mostra il punto di partenza scelto.",
+      "Electione confirmata, Rosarium locum electum ostendit."
     ],
     wheel: [
       "Scroll the list to center a choice. Swipe back to the rosary to see the selected title. A dash means no mystery is selected.",
@@ -1101,14 +1241,14 @@
       "In Intentions aperi editorem infra calendarium. Adde intentionem vel elige exemplum. Muta titulum et verba, elige Suggest line breaks et inspice imaginem instrumenti. Serva exemplum JSON. Ante transmissionem serva mutationes calendarii. Transmissio totum indicem substituit. Dies locis suis in indice manent."
     ],
     chart: [
-      "Swipe up from the mystery list. The chart needs a running clock. Each completed chaplet counts as one.",
-      "Wische in der Geheimnisliste nach oben. F\xFCr den Verlauf muss die Uhr laufen. Jede vollst\xE4ndig gebetete Krone z\xE4hlt als eins.",
-      "Przesu\u0144 list\u0119 tajemnic w g\xF3r\u0119. Historia wymaga dzia\u0142aj\u0105cego zegara. Ka\u017Cda odm\xF3wiona w ca\u0142o\u015Bci koronka liczy si\u0119 jako jedna.",
-      "Balaye vers le haut depuis la liste des myst\xE8res. L\u2019horloge doit fonctionner. Chaque chapelet termin\xE9 compte pour un.",
-      "Desliza hacia arriba en la lista de misterios. El reloj debe funcionar. Cada coronilla completa cuenta como una unidad.",
-      "Desliza para cima na lista de mist\xE9rios. O rel\xF3gio tem de funcionar. Cada coroa completa conta como uma unidade.",
-      "Scorri verso l\u2019alto dalla lista dei misteri. L\u2019orologio deve funzionare. Ogni coroncina completa vale uno.",
-      "In indice mysteriorum sursum trahe. Horologium ad historiam requiritur. Quaelibet corona perfecta pro una numeratur."
+      "Menu \u2192 History \u2192 Prayer history. The clock must be running to show the history. Each completed chaplet counts as one.",
+      "Men\xFC \u2192 Verlauf \u2192 Gebetsverlauf. F\xFCr den Gebetsverlauf muss die Uhr laufen. Jede vollst\xE4ndig gebetete Krone z\xE4hlt als eins.",
+      "Menu \u2192 Historia \u2192 Historia modlitw. Historia modlitw wymaga dzia\u0142aj\u0105cego zegara. Ka\u017Cda uko\u0144czona koronka liczy si\u0119 jako jedna.",
+      "Menu \u2192 Historique \u2192 Pri\xE8res. L\u2019horloge doit fonctionner pour afficher l\u2019historique. Chaque chapelet complet compte pour un.",
+      "Men\xFA \u2192 Historial \u2192 Oraciones. El reloj debe estar en marcha para mostrar el historial. Cada coronilla completa cuenta como una.",
+      "Menu \u2192 Hist\xF3rico \u2192 Ora\xE7\xF5es. O rel\xF3gio tem de funcionar para mostrar o hist\xF3rico. Cada coroa completa conta como uma.",
+      "Menu \u2192 Cronologia \u2192 Preghiere. Per la cronologia deve funzionare l\u2019orologio. Ogni coroncina completa conta come una.",
+      "Index \u2192 Historia \u2192 Preces. Ad historiam ostendendam horologium currere debet. Quaeque corona perfecta pro una numeratur."
     ],
     time: [
       "Set day, month, year and local time using the rollers. Check them before praying. Entries recorded without a clock remain undated until edited.",
@@ -1656,7 +1796,7 @@
   var audioTiles = {
     audio: { title: "l059", label: "l060", volume: 90 },
     auto: { title: "l061", label: "l062", response: "l063" },
-    settings2: { title: "l005", label: "l064", volume: 25 }
+    settings2: { title: "l005", label: "l064", volume: 70 }
   };
   function buildAudioPanel(panel, key) {
     const tile = audioTiles[key];
@@ -1828,14 +1968,14 @@
       ["Device Settings", "Rosarium coniunge. Elige utrum orationem pergas an a mysterio definito incipias. Effectum inspice.\n\nLucem imaginis et lucem totius scrinii separatim tempera. Tempus ante exstinctionem elige. Deorsum trahe ut valores relegas.\n\nIn novis rosariis rectangulis a versione 1.81 claritas veli et imaginis initio est 50 %. Cum programma renovatur, optiones servatae manent. Lineola indicat valorem deesse. Rosarium iterum coniunge et data denuo lege. Etiam 0 % valet."]
     ],
     "installed": [
-      ["Installed wallpapers", "Dashed circles mark free slots. Tap a thumbnail to open an image. An arrow marks an unknown file. Details shows file names. Deletion requires confirmation and at least one internal file must remain.\n\nWith compatible firmware, switch individual or all wallpapers on or off in internal storage and on microSD. Before disabling assigned images, check the prayers and individual mysteries listed. Keep assigned images active or confirm deactivation. Assignments are saved for when you switch the images back on. Public firmware 1.84 does not yet support these switches."],
-      ["Installierte Hintergrundbilder", "Gestrichelte Kreise markieren freie Pl\xE4tze. Tippe auf eine Vorschau, um ein Bild zu \xF6ffnen. Ein Pfeil kennzeichnet unbekannte Dateien. Unter \u201EDetails\u201C findest du die Dateinamen. Das L\xF6schen best\xE4tigst du separat. Eine interne Datei muss bleiben.\n\nMit passender Firmware kannst du einzelne oder alle Bilder im internen Speicher und auf der SD-Karte ein- oder ausschalten. Vor dem Deaktivieren siehst du die betroffenen Gebete und einzelnen Geheimnisse. Mit \u201EZugeordnete aktiv lassen\u201C sch\xFCtzt du diese Bilder. Best\xE4tigst du das Deaktivieren, bleiben die Zuordnungen f\xFCr sp\xE4ter gespeichert. Die \xF6ffentliche Firmware 1.84 unterst\xFCtzt diese Schalter noch nicht."],
-      ["Zainstalowane tapety", "Przerywane k\xF3\u0142ka oznaczaj\u0105 wolne miejsca. Dotknij miniatury, aby otworzy\u0107 obraz. Strza\u0142ka oznacza nieznany plik. Nazwy plik\xF3w znajdziesz w szczeg\xF3\u0142ach. Usuwanie wymaga potwierdzenia. W pami\u0119ci wewn\u0119trznej musi pozosta\u0107 jeden plik.\n\nZe zgodnym oprogramowaniem mo\u017Cesz w\u0142\u0105czy\u0107 lub wy\u0142\u0105czy\u0107 jedn\u0105 lub wszystkie tapety w pami\u0119ci wewn\u0119trznej i na karcie SD. Przed wy\u0142\u0105czeniem sprawd\u017A list\u0119 modlitw i poszczeg\xF3lnych tajemnic. Pozostaw przypisane obrazy aktywne lub potwierd\u017A wy\u0142\u0105czenie. Przypisania pozostan\u0105 zapisane. Publiczna wersja 1.84 jeszcze nie obs\u0142uguje tych prze\u0142\u0105cznik\xF3w."],
-      ["Fonds install\xE9s", "Les cercles en pointill\xE9s indiquent les places libres. Touchez une miniature pour ouvrir une image. Une fl\xE8che signale un fichier inconnu. Les noms figurent dans les d\xE9tails. Confirmez la suppression et gardez au moins un fichier interne.\n\nAvec un micrologiciel compatible, activez ou d\xE9sactivez une image ou toutes les images en m\xE9moire interne et sur carte SD. V\xE9rifiez les pri\xE8res et les myst\xE8res concern\xE9s. Gardez les images associ\xE9es actives ou confirmez leur d\xE9sactivation. Les associations restent enregistr\xE9es. La version publique 1.84 ne propose pas encore ces commandes."],
-      ["Fondos instalados", "Los c\xEDrculos discontinuos indican espacios libres. Toca una miniatura para abrir la imagen. Una flecha indica un archivo desconocido. En los detalles ver\xE1s los nombres. Confirma la eliminaci\xF3n y conserva al menos un archivo interno.\n\nCon firmware compatible, activa o desactiva uno o todos los fondos de la memoria interna y la tarjeta SD. Revisa las oraciones y los misterios afectados. Mant\xE9n activas las im\xE1genes asignadas o confirma la desactivaci\xF3n. Las asignaciones se conservan. La versi\xF3n p\xFAblica 1.84 a\xFAn no admite estos controles."],
-      ["Fundos instalados", "Os c\xEDrculos tracejados indicam lugares livres. Toca numa miniatura para abrir a imagem. Uma seta indica um ficheiro desconhecido. Os nomes aparecem nos detalhes. Confirma a elimina\xE7\xE3o e mant\xE9m pelo menos um ficheiro interno.\n\nCom firmware compat\xEDvel, ativa ou desativa um ou todos os fundos na mem\xF3ria interna e no cart\xE3o SD. Verifica as ora\xE7\xF5es e os mist\xE9rios indicados. Mant\xE9m as imagens atribu\xEDdas ativas ou confirma a desativa\xE7\xE3o. As associa\xE7\xF5es ficam guardadas. A vers\xE3o p\xFAblica 1.84 ainda n\xE3o inclui estes controlos."],
-      ["Sfondi installati", "I cerchi tratteggiati indicano gli spazi liberi. Tocca una miniatura per aprire l\u2019immagine. Una freccia indica un file sconosciuto. Nei dettagli trovi i nomi. Conferma l\u2019eliminazione e conserva almeno un file interno.\n\nCon un firmware compatibile, attiva o disattiva uno o tutti gli sfondi della memoria interna e della scheda SD. Controlla le preghiere e i singoli misteri interessati. Mantieni attive le immagini assegnate o conferma la disattivazione. Le assegnazioni restano salvate. La versione pubblica 1.84 non supporta ancora questi comandi."],
-      ["Imagines in Rosario", "Circuli interrupti loca vacua indicant. Tange imaginem parvam ut eam aperias. Sagitta fasciculum ignotum indicat. Nomina in singulis reperies. Deletionem confirma et saltem unum fasciculum in memoria interna serva.\n\nSi programma id permittit, unam imaginem vel omnes in memoria interna et in scheda SD activa vel inactiva redde. Prius inspice preces et singula mysteria quibus imagines assignatae sunt. Imagines assignatas activas serva vel mutationem confirma. Assignationes servantur. Versio publica 1.84 haec nondum permittit."]
+      ["Installed wallpapers", "Dashed circles mark free slots. Tap a thumbnail to open an image. An arrow marks an unknown file. Details shows file names. Deletion requires confirmation and at least one internal file must remain.\n\nWith compatible firmware, switch individual or all wallpapers on or off in internal storage and on microSD. Before disabling assigned images, check the prayers and individual mysteries listed. Keep assigned images active or confirm deactivation. Assignments are saved for when you switch the images back on."],
+      ["Installierte Hintergrundbilder", "Gestrichelte Kreise markieren freie Pl\xE4tze. Tippe auf eine Vorschau, um ein Bild zu \xF6ffnen. Ein Pfeil kennzeichnet unbekannte Dateien. Unter \u201EDetails\u201C findest du die Dateinamen. Das L\xF6schen best\xE4tigst du separat. Eine interne Datei muss bleiben.\n\nMit passender Firmware kannst du einzelne oder alle Bilder im internen Speicher und auf der SD-Karte ein- oder ausschalten. Vor dem Deaktivieren siehst du die betroffenen Gebete und einzelnen Geheimnisse. Mit \u201EZugeordnete aktiv lassen\u201C sch\xFCtzt du diese Bilder. Best\xE4tigst du das Deaktivieren, bleiben die Zuordnungen f\xFCr sp\xE4ter gespeichert."],
+      ["Zainstalowane tapety", "Przerywane k\xF3\u0142ka oznaczaj\u0105 wolne miejsca. Dotknij miniatury, aby otworzy\u0107 obraz. Strza\u0142ka oznacza nieznany plik. Nazwy plik\xF3w znajdziesz w szczeg\xF3\u0142ach. Usuwanie wymaga potwierdzenia. W pami\u0119ci wewn\u0119trznej musi pozosta\u0107 jeden plik.\n\nZe zgodnym oprogramowaniem mo\u017Cesz w\u0142\u0105czy\u0107 lub wy\u0142\u0105czy\u0107 jedn\u0105 lub wszystkie tapety w pami\u0119ci wewn\u0119trznej i na karcie SD. Przed wy\u0142\u0105czeniem sprawd\u017A list\u0119 modlitw i poszczeg\xF3lnych tajemnic. Pozostaw przypisane obrazy aktywne lub potwierd\u017A wy\u0142\u0105czenie. Przypisania pozostan\u0105 zapisane."],
+      ["Fonds install\xE9s", "Les cercles en pointill\xE9s indiquent les places libres. Touchez une miniature pour ouvrir une image. Une fl\xE8che signale un fichier inconnu. Les noms figurent dans les d\xE9tails. Confirmez la suppression et gardez au moins un fichier interne.\n\nAvec un micrologiciel compatible, activez ou d\xE9sactivez une image ou toutes les images en m\xE9moire interne et sur carte SD. V\xE9rifiez les pri\xE8res et les myst\xE8res concern\xE9s. Gardez les images associ\xE9es actives ou confirmez leur d\xE9sactivation. Les associations restent enregistr\xE9es."],
+      ["Fondos instalados", "Los c\xEDrculos discontinuos indican espacios libres. Toca una miniatura para abrir la imagen. Una flecha indica un archivo desconocido. En los detalles ver\xE1s los nombres. Confirma la eliminaci\xF3n y conserva al menos un archivo interno.\n\nCon firmware compatible, activa o desactiva uno o todos los fondos de la memoria interna y la tarjeta SD. Revisa las oraciones y los misterios afectados. Mant\xE9n activas las im\xE1genes asignadas o confirma la desactivaci\xF3n. Las asignaciones se conservan."],
+      ["Fundos instalados", "Os c\xEDrculos tracejados indicam lugares livres. Toca numa miniatura para abrir a imagem. Uma seta indica um ficheiro desconhecido. Os nomes aparecem nos detalhes. Confirma a elimina\xE7\xE3o e mant\xE9m pelo menos um ficheiro interno.\n\nCom firmware compat\xEDvel, ativa ou desativa um ou todos os fundos na mem\xF3ria interna e no cart\xE3o SD. Verifica as ora\xE7\xF5es e os mist\xE9rios indicados. Mant\xE9m as imagens atribu\xEDdas ativas ou confirma a desativa\xE7\xE3o. As associa\xE7\xF5es ficam guardadas."],
+      ["Sfondi installati", "I cerchi tratteggiati indicano gli spazi liberi. Tocca una miniatura per aprire l\u2019immagine. Una freccia indica un file sconosciuto. Nei dettagli trovi i nomi. Conferma l\u2019eliminazione e conserva almeno un file interno.\n\nCon un firmware compatibile, attiva o disattiva uno o tutti gli sfondi della memoria interna e della scheda SD. Controlla le preghiere e i singoli misteri interessati. Mantieni attive le immagini assegnate o conferma la disattivazione. Le assegnazioni restano salvate."],
+      ["Imagines in Rosario", "Circuli interrupti loca vacua indicant. Tange imaginem parvam ut eam aperias. Sagitta fasciculum ignotum indicat. Nomina in singulis reperies. Deletionem confirma et saltem unum fasciculum in memoria interna serva.\n\nSi programma id permittit, unam imaginem vel omnes in memoria interna et in scheda SD activa vel inactiva redde. Prius inspice preces et singula mysteria quibus imagines assignatae sunt. Imagines assignatas activas serva vel mutationem confirma. Assignationes servantur."]
     ],
     "wallpaper": [
       ["Wallpaper", "Choose internal storage or microSD, then a category from the drop-down. On compatible devices use Wi-Fi for multiple images, or Bluetooth for microSD. Tap the checklist, then the circle at the upper right of each image. Review the thumbnails and the count of additional images before sending.\n\nEnter a name, place or motif in the search field. Try Kolbe or Fatima. Accents are optional. The category counts reflect your search and style choices. Apostles also appear under Saints. Look for your country under Patron saints. Angels includes Michael, Gabriel and Raphael.\n\nUse the Painted and Graphic checkboxes to show either style or both. Under Saints you can choose between the original portrait of St. Maximilian Kolbe and the Auschwitz memorial image.\n\nIn the wallpaper gallery, open Saints or Mysteries and choose a painted or graphic picture. Preview it, upload it and then assign the installed image in Settings under Prayer wallpapers if your firmware supports it.\n\nChoose a preset or open a photo from the camera or gallery. Drag and pinch to fit the preview. Check the orientation and upload while connected.\n\nWait for confirmation, then tap the filename to show it. If storage is full, remove a picture you no longer need before retrying.\n\nInstall complete wallpaper sets by USB only. This replaces all wallpapers, including personal pictures."],
@@ -2173,7 +2313,7 @@
       image,
       title: t(title),
       body: t(body),
-      link: ["backupOptions", "dashboard-start", "dashboard-sync", "dashboard-browsers"].includes(image) ? dashboard + "#overviewTitle" : image === "entryOptions" || image === "history-editor" ? dashboard + "#historyEditorTitle" : image === "wallpaper-search" ? dashboard + "#wpTitle" : image === "prayer-wallpapers" ? dashboard + "#settingsTitle" : image === "intentions-editor" ? dashboard + "#intentionsEditorTitle" : image.endsWith("Title") ? dashboard + "#" + image : "https://drlechk.github.io/smartrosary-" + (image === "listen" ? "audio" : image) + "/"
+      link: ["backupOptions", "dashboard-start", "dashboard-sync", "dashboard-browsers"].includes(image) ? dashboard + "#overviewTitle" : image === "entryOptions" || image === "history-editor" ? dashboard + "#historyEditorTitle" : image === "wallpaper-search" ? dashboard + "#wpTitle" : image.startsWith("sd-browser") || image === "prayer-wallpapers" ? dashboard + "#settingsTitle" : image === "intentions-editor" ? dashboard + "#intentionsEditorTitle" : image.endsWith("Title") ? dashboard + "#" + image : "https://drlechk.github.io/smartrosary-" + (image === "listen" ? "audio" : image) + "/"
     });
   }
   function dashboardChapters(lang) {
@@ -2201,19 +2341,27 @@
       ] },
       { id: "wpTitle", items: [page("wallpaper-search", "searchImages", "searchImagesHelp"), { ...page("wpTitle", "images", "wall"), body: t("wall") + "\n\n" + t("wallFiles") + "\n\n" + t("fileAssignment") }] },
       { id: "rcTitle", items: [page("rcTitle", "remote", "remoteHelp")] },
-      { id: "settingsTitle", items: [{ ...page("settingsTitle", "controls", "options"), body: [t("options"), t("config"), t("idleTimer"), t("usbOff") + " " + t("usbAvailability"), t("masterMute")].join("\n\n") }, { ...page("prayer-wallpapers", "wallpaperRules", "wallpaperRulesHelp"), body: t("wallpaperRulesHelp") + "\n\n" + t("prayerDefaults") }] }
+      { id: "settingsTitle", items: [page("sd-browser-light", "sdFiles", "sdFilesHelp"), { ...page("settingsTitle", "controls", "options"), body: [t("options"), t("config"), t("idleTimer"), t("usbOff") + " " + t("usbAvailability"), t("masterMute")].join("\n\n") }, { ...page("prayer-wallpapers", "wallpaperRules", "wallpaperRulesHelp"), body: t("wallpaperRulesHelp") + "\n\n" + t("prayerDefaults") }] }
     ];
+  }
+  function deviceMenuHelp(model, lang) {
+    const copy = window.SmartRosaryHowtoI18n.dictionaries[lang].tutorials.nav.points;
+    const extra = model.shape !== "round" ? "rectShortcuts" : model.audio ? "soundShortcuts" : "hapticShortcuts";
+    return copy.menu.body + " " + copy[extra].body;
   }
   function chapters(model, lang) {
     const t = words(lang);
     const copy = window.SmartRosaryHowtoI18n.dictionaries[lang].tutorials;
     const point = (image, body) => {
       const source = copy.nav.points[image];
-      return { image, title: model.shape === "round" ? source.title : source.title.replace("/8", "/10"), body: body ?? source.body };
+      return { image, title: source.title, body: body ?? source.body };
     };
     const page = webPage(lang);
     const prayer = (start, end) => copy.praying.steps.slice(start, end).map((step, i) => {
       const index = start + i;
+      if (index === 2) return { image: "praying2", title: step.title, body: t(model.shape === "round" ? "startAtRound" : "startAt") };
+      if (index === 3) return { image: "praying3", title: t("prayNow"), body: t("returnPrayer") };
+      if (index === 10) return { image: "praying10", title: step.title, body: t(model.shape === "round" ? "chapletTiles" : "chapletSwipe") + " " + step.body };
       const body = model.audio && index === 6 ? t("nextBead") : model.audio && index === 9 ? t("finishPrayer") : step.body;
       return { image: "praying" + index, title: step.title, body };
     });
@@ -2253,23 +2401,39 @@
     add(
       "nav",
       point("rosary", t("directions")),
-      point("mysteries", t("wheel") + " " + t("scheduledIntention")),
-      point("mystery"),
+      point("menu", deviceMenuHelp(model, lang)),
+      ...model.shape === "round" ? [] : [point("wifiOff"), point("sd")],
+      point("mysteries", t("tiles") + " " + t("scheduledIntention")),
+      point("mystery", t(model.shape === "round" ? "startAtRound" : "startAt")),
       { image: "wallpaper", title: copy.nav.points.wallpaper.title, body: t("wall") }
+    );
+    if (model.shape !== "round") add(
+      "sdGuide",
+      point("sd", t("cardStart")),
+      point("sdSetup"),
+      point("sdInfo"),
+      point("sdReload"),
+      point("sdDelete"),
+      point("sdProgress"),
+      point("wifi"),
+      point("wifiApp"),
+      page("sd-browser-light", "sdFiles", "sdFilesHelp")
     );
     add("rosary", { image: "praying0", title: t("rosary"), body: t("turn") }, ...prayer(2, 10));
     add("mercy", { image: "mercy", title: t("mercy"), body: t("mercySteps") });
     add("peace", ...prayer(10, 15));
     add(
       "intent",
-      point("intentions"),
       point("intentionsList"),
+      point("intentions"),
+      { image: "scheduledIntention", title: t("autoHeading"), body: t("scheduledIntention") + " " + t(model.shape === "round" ? "intentionPreview" : "intentionSwipe") },
       page("intentions-editor", "intent", "plan"),
       page("intentionsTitle", "intent", "transfer")
     );
     const withLegend = (text) => text + "\n\n" + copy.nav.legendHint;
     add(
       "stats",
+      point("menuStats"),
       point("statsHistory", withLegend(t("chart") + " " + copy.nav.historyHint)),
       point("statsDurations"),
       point("statsTotals"),
@@ -2279,15 +2443,21 @@
     );
     add(
       "settings",
+      point("menuSettings"),
+      point("menuDisplay"),
+      point("settings5", [model.shape === "round" ? copy.nav.points.settings5.body : t("orientation"), model.audio ? t("lastRotation") : ""].filter(Boolean).join(" ")),
+      ...model.audio ? [point("menuSound"), point("theme"), { image: "bell", title: t("bell"), body: t("soundDefaults") + " " + t("bellHelp") }] : [point("settings2")],
+      point("menuPower"),
       point("settings1"),
-      model.audio ? { image: "bell", title: t("bell"), body: t("soundDefaults") + " " + t("bellHelp") } : point("settings2"),
       point("settings6"),
       point("settingsUsb", t("usbSwitch") + "\n\n" + t("usbAvailability")),
       point("datetime", t("time")),
-      point("settings3"),
-      point("settings4"),
-      point("settings5", [model.shape === "round" ? copy.nav.points.settings5.body : t("orientation"), model.audio ? t("lastRotation") : ""].filter(Boolean).join(" ")),
-      point("settings7")
+      point("touch"),
+      point("touchPoint"),
+      point("touchCheck"),
+      point("touchSave"),
+      point("settings7"),
+      ...model.audio ? [point("diag")] : []
     );
     if (model.audio && install.voice) add(
       "voice",
@@ -2318,6 +2488,9 @@
       "maintenance",
       page("overviewTitle", "backup", "backupHelp"),
       page("backupOptions", "components", "componentsHelp"),
+      point("reboot"),
+      ...["restored", "updated"].map((image) => ({ ...point("reboot"), image })),
+      point("failed"),
       page("historyTitle", "stats", "review"),
       page("history-editor", "editor", "editHelp"),
       page("entryOptions", "entry", "entryHelp")
@@ -2332,7 +2505,7 @@
       return "../bg/" + folder2 + "splash.png";
     }
     const hardwareDependent = !row.link || row.image.endsWith("Title") || ["intentions-editor", "history-editor", "web-installer", "prayer-wallpapers", "wallpaper-search"].includes(row.image);
-    const amoled = model.shape === "round" && model.audio && (["overviewTitle", "settingsTitle", "wpTitle", "avgTitle", "historyTitle", "intentionsTitle", "rcTitle", "prayer-wallpapers", "wallpaper-search", "history-editor", "intentions-editor", "consent"].includes(row.image) || ["charging1", "rosary", "wallpaper", "mercy", "audio", "bell"].includes(row.image) || /^praying(0|[3-9]|1[1-4])$/.test(row.image));
+    const amoled = model.shape === "round" && model.audio && (["overviewTitle", "settingsTitle", "wpTitle", "avgTitle", "historyTitle", "intentionsTitle", "rcTitle", "prayer-wallpapers", "wallpaper-search", "history-editor", "intentions-editor", "consent"].includes(row.image) || row.image.startsWith("menu") || row.image.startsWith("stats") || row.image.startsWith("touch") || ["theme", "restored", "updated", "failed", "reboot", "diag", "intentionsList", "intentions", "settings1", "settings5", "settings6", "settingsUsb", "datetime", "settings7"].includes(row.image) || ["charging1", "rosary", "wallpaper", "mercy", "audio", "auto", "bell", "mysteries", "mystery", "praying2", "praying10", "scheduledIntention"].includes(row.image) || /^praying(0|[3-9]|1[1-4])$/.test(row.image));
     const folder = amoled ? "amoled175/" : model.shape !== "round" && hardwareDependent ? model.shape + "/" : "";
     return "screens/" + lang + "/" + folder + row.image + ".webp";
   }
@@ -2486,6 +2659,9 @@
             pic.height = 1143;
             pic.dataset.view = row.image;
             pic.src = appImage(row.image, lang, document.documentElement.dataset.srTheme);
+          } else if (row.image === "sd-browser-light") {
+            pic.dataset.sdShot = "true";
+            pic.src = cardBrowserImage();
           } else pic.src = screenshot(row, lang, model);
           pic.alt = row.title;
           pic.className = app ? "app-shot" : web ? "web-shot" : "display-shot " + model.shape;
@@ -2498,6 +2674,8 @@
             frameShot(enlarged, photo, web ? void 0 : model.shape);
             photo.className = pic.className;
             if (app) photo.dataset.view = row.image;
+            if (pic.dataset.sdShot) photo.dataset.sdShot = "true";
+            else delete photo.dataset.sdShot;
             photo.src = pic.src;
             photo.alt = pic.alt;
             caption.textContent = row.title;
@@ -2579,6 +2757,13 @@
       }
       mark();
     }
+    function cardBrowserImage() {
+      const mode = document.documentElement.dataset.srTheme === "dark" ? "dark" : "light";
+      return "screens/" + lang + "/sd-browser-" + mode + ".webp";
+    }
+    document.addEventListener("sr-theme", () => {
+      for (const pic of root.querySelectorAll("img[data-sd-shot]")) pic.src = cardBrowserImage();
+    });
     if (app) document.addEventListener("sr-theme", () => {
       for (const pic of root.querySelectorAll("img[data-view]")) {
         pic.src = appImage(pic.dataset.view, lang, document.documentElement.dataset.srTheme);
@@ -2729,20 +2914,6 @@
     document.addEventListener("modelchange", render);
     window.addEventListener("load", render, { once: true });
     render();
-    if (mobile) {
-      const map = document.getElementById("nav-map");
-      const sync = () => {
-        mobile.replaceChildren();
-        map.querySelectorAll(".nav-map__item").forEach((item, index) => {
-          const title = item.getAttribute("aria-label") ?? "";
-          item.title = title;
-          mobile.add(new Option(title, String(index), false, item.hasAttribute("aria-current")));
-        });
-      };
-      sync();
-      new MutationObserver(sync).observe(map, { childList: true });
-      mobile.onchange = () => map.querySelectorAll(".nav-map__item")[mobile.selectedIndex]?.click();
-    }
     document.addEventListener("keydown", (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target instanceof HTMLSelectElement || e.target instanceof HTMLInputElement) return;
       const direction = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" }[e.key];
@@ -2772,13 +2943,91 @@
     }, { once: true });
   });
   if (document.querySelector(".howto-stage,.nav-stage")) {
+    let showPrayerTiles = function(lang, lesson) {
+      const folder = model.shape === "round" ? model.audio ? "amoled175/" : "" : model.shape + "/";
+      const shots = {};
+      for (const key of [
+        "mysteries",
+        "mystery",
+        "more",
+        "menu",
+        "menuStats",
+        "menuSettings",
+        "menuDisplay",
+        "menuPower",
+        "intentions",
+        "parts1",
+        "parts2",
+        "parts3",
+        "parts4",
+        "confirm5",
+        "confirm6",
+        "confirm0",
+        "scheduledIntention",
+        "settings1",
+        "settings5",
+        "settings6",
+        "settings7",
+        "settingsUsb",
+        "datetime",
+        "touch",
+        "touchPoint",
+        "touchCheck",
+        "touchSave"
+      ]) shots[key] = key;
+      if (model.shape !== "round") {
+        for (const key of ["wifiOff", "wifi", "wifiApp", "sd", "sdInfo", "sdDelete", "sdReload"]) shots[key] = key;
+      }
+      if (model.audio) {
+        shots.diag = "diag";
+        shots.menuSound = "menuSound";
+        shots.theme = "theme";
+        if (lesson) {
+          shots.audio = "audio";
+          shots.auto = "auto";
+          shots.audioOn = "audioOn";
+        }
+      } else shots.settings2 = "settings2";
+      if (document.querySelector(".nav-stage")) {
+        shots["intentions-list"] = "intentionsList";
+        for (const key of ["Durations", "Totals", "Sets", "Parts"]) shots["stats-" + key.toLowerCase()] = "stats" + key;
+      }
+      for (const panel of document.querySelectorAll(".screen-panel[data-screen]")) {
+        const key = shots[panel.dataset.screen];
+        if (!key) continue;
+        const shot = panel.querySelector(".sr-picker-shot") ?? new Image();
+        shot.alt = "";
+        shot.className = "sr-picker-shot";
+        shot.src = "screens/" + language(lang) + "/" + folder + key + ".webp";
+        if (!shot.parentNode) panel.append(shot);
+      }
+    }, slideScreens = function(panels, view, x, y) {
+      const from = panels.find((p) => p.classList.contains("screen-panel--active"));
+      const to = panels.find((p) => p.dataset.screen === view);
+      if (!to) return;
+      for (const panel of panels) {
+        panel.getAnimations().forEach((animation) => animation.cancel());
+        panel.style.transition = "none";
+        panel.style.transform = "none";
+        panel.style.visibility = panel === to ? "visible" : "hidden";
+        panel.classList.toggle("screen-panel--active", panel === to);
+        panel.setAttribute("aria-hidden", String(panel !== to));
+      }
+      if (!from || from === to || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const slide = { duration: 230, easing: "ease-out" };
+      const move = (sign) => "translate3d(" + x * 100 * sign + "%," + y * 100 * sign + "%,0)";
+      from.animate([{ visibility: "visible", transform: "none" }, { visibility: "visible", transform: move(-1) }], slide);
+      to.animate([{ transform: move(1) }, { transform: "none" }], slide);
+    };
+    showPrayerTiles2 = showPrayerTiles, slideScreens2 = slideScreens;
     preview((lang) => {
       const t = words(language(lang));
       return { device: t("device"), round: t("round"), portrait: t("portrait"), landscape: t("landscape") };
     });
     const model = currentModel();
-    Object.assign(window, { soundLabels, stepCards, profileCopy(key, lang) {
+    Object.assign(window, { slideScreens, showPrayerTiles, soundLabels, stepCards, profileCopy(key, lang) {
       const t = words(language(lang));
+      if (key === "menu") return { body: deviceMenuHelp(model, language(lang)) };
       if (key === "scheduledIntention") return { body: t("scheduledIntention") };
       if (key === "powerKey") return { body: powerKeyHint(model.shape, t) };
       if (key === "settingsUsb") return { body: t("usbOff") + " " + t("usbAvailability") };
@@ -2804,6 +3053,10 @@
         if (key === "prayer6") return { body: t("nextBead") };
         if (key === "prayer9") return { body: t("finishPrayer") };
       }
+      if (key === "mysteries" || key === "prayer1") return { body: t("tiles") };
+      if (key === "mystery" || key === "prayer2") return { body: t(model.shape === "round" ? "startAtRound" : "startAt") };
+      if (key === "prayer3") return { title: t("prayNow"), body: t("returnPrayer") };
+      if (key === "prayer10") return { body: t(model.shape === "round" ? "chapletTiles" : "chapletSwipe") };
       if (model.shape !== "round") {
         if (key === "startSpeech") return { title: t("voiceStart"), body: t("voicePress") };
         if (key === "mute") return { title: t("muteTitle"), body: muteHint(model.shape, t) };
@@ -2813,4 +3066,6 @@
       return void 0;
     } });
   }
+  var showPrayerTiles2;
+  var slideScreens2;
 })();

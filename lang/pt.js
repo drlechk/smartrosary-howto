@@ -5,7 +5,7 @@ window.registerNvsEditorFixture({
   "state": {
     "format": "smartrosary-language-v1",
     "language": "pt",
-    "version": "1.47",
+    "version": "1.54",
     "partitionSize": 20480,
     "nvsVersion": 2,
     "namespaceOrder": [
@@ -490,6 +490,293 @@ window.registerNvsEditorFixture({
         "encoding": "utf-8"
       },
       {
+        "namespace": "lang",
+        "key": "l069",
+        "value": "Configurar o cartão SD? Os ficheiros serão mantidos.",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l070",
+        "value": "Configurar",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l071",
+        "value": "Formatar",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l072",
+        "value": "Mais tarde",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l073",
+        "value": "Todos os dados deste cartão SD serão apagados. Mantenha premido para confirmar.",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l074",
+        "value": "Apagar tudo",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l075",
+        "value": "Cancelar",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l076",
+        "value": "Não retire o cartão.",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l077",
+        "value": "Cartão SD pronto.",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l078",
+        "value": "Verifique o cartão SD.",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l079",
+        "value": "Cartão SD sem FAT32. Formate-o para o configurar.",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l080",
+        "value": "Cartão SD",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l081",
+        "value": "Usado",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l082",
+        "value": "Livre",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l083",
+        "value": "Total",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l084",
+        "value": "Informações",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l085",
+        "value": "Apagar",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l086",
+        "value": "Configurar",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l087",
+        "value": "Ler os ficheiros novamente? Todos serão mantidos.",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l088",
+        "value": "Desligar ao retirar\no cabo USB",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l089",
+        "value": "Wi-Fi aberto",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l090",
+        "value": "Erro de Wi-Fi",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l091",
+        "value": "Ligado à aplicação",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l092",
+        "value": "Gozosos\nSeg / Sáb\nAnunciação\nVisitação\nNascimento\nApresentação\nJesus no templo",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l093",
+        "value": "Luminosos\nQui\nBatismo\nBodas de Caná\nReino de Deus\nTransfiguração\nEucaristia",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l094",
+        "value": "Dolorosos\nTer / Sex\nAgonia no horto\nFlagelação\nCoroa de espinhos\nCaminho do Calvário\nCrucificação",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l095",
+        "value": "Gloriosos\nQua / Dom\nRessurreição\nAscensão\nPentecostes\nAssunção\nCoroação de Maria",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l096",
+        "value": "Terço da Divina Misericórdia",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l097",
+        "value": "Terço da Paz",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l098",
+        "value": "Sem mistério",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l099",
+        "value": "Desde o início",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l100",
+        "value": "Rezar",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l101",
+        "value": "Mais orações",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l102",
+        "value": "Menu\nHistórico\nDefinições\nWi-Fi\nCartão SD\nSom\nVibração\nInformações",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l103",
+        "value": "Ecrã\nSom e voz\nInício e energia\nData e hora\nInformações",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l104",
+        "value": "Orações\nMédias\nTempos totais\nMistérios\nDezenas I–V",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l105",
+        "value": "Ecrã\nFundo\nOrientação\nSons\nVoz\nReprodução\nAo iniciar\nDesligar\nRetirar USB\nSim\nNão\nNunca\nIntenções\nAuto\nRezar\nVoltar\nRetomar\nOpção\nInício\nDesliga\nLigado",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l106",
+        "value": "Calibrar toque\nIniciar\nRepor\nCancelar\nGuardar\nRepetir\nTeste",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l107",
+        "value": "Toca no centro de cada ponto por ordem.\nGuardar calibração?\nApagar calibração?\nMedição imprecisa.\nErro ao guardar.",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l108",
+        "value": "Diagnóstico",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l109",
+        "value": "Tema sonoro\nOuvir\nSem som\nÁudio ocupado\nReabrir",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
         "namespace": "mysteries",
         "key": "mS",
         "value": "-\nGozosos (seg. | sáb.)\nLuminosos (qui.)\nDolorosos (ter. | sex.)\nGloriosos (qua. | dom.)\nTerço da Misericórdia\nTerço da Paz\nIntenção",
@@ -717,146 +1004,6 @@ window.registerNvsEditorFixture({
         "namespace": "mysteries",
         "key": "m54",
         "value": "V. A Coroação da Bem-aventurada Virgem Maria como Rainha do Céu e da Terra   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m11i",
-        "value": "Criaste-nos, ó Deus, à Tua imagem e semelhança. Devemos cultivar essa semelhança ao longo de toda a nossa vida.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m21i",
-        "value": "Tu, Senhor, desejas que nos ajudemos uns aos outros, vivendo juntos como membros amorosos de uma grande família.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m31i",
-        "value": "Devemos alegrar-nos com o nascimento de cada criança em cada família, dando-lhes o lugar que lhes pertence nos nossos corações.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m41i",
-        "value": "Tudo o que temos de bom vem de Ti, ó Deus. Com gratidão recebemos estes dons e queremos estar prontos para os devolver, se assim o pedires.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m51i",
-        "value": "Criaste-nos, Senhor, para Ti, e o nosso coração permanece inquieto até descansar em Ti. Recorda-nos o Teu amor, porque sem Ti nada nem ninguém nos pode dar a verdadeira felicidade.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m12i",
-        "value": "Jesus recebe o batismo no Jordão, e o Pai celeste proclama-O como Seu Filho amado... Peçamos a Deus que vivamos sempre segundo a graça do santo batismo.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m22i",
-        "value": "A pedido de Maria, Jesus transforma a água em vinho... para que confiemos em Jesus e façamos tudo o que Ele nos disser.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m32i",
-        "value": "Jesus proclama o Reino de Deus e chama à conversão. Rezemos por corações abertos à Sua Palavra e prontos para a transformação da vida.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m42i",
-        "value": "Jesus revela a Sua glória no monte Tabor, fortalecendo a fé dos Seus discípulos... Rezemos pela luz da fé para reconhecer a presença de Deus na nossa vida.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m52i",
-        "value": "Durante a Última Ceia, Jesus dá-nos o Seu Corpo e o Seu Sangue como alimento para a vida eterna. Demos graças pelo dom da Eucaristia e peçamos a graça de a receber dignamente.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m13i",
-        "value": "Quando uma noite escura cai sobre a alma, quando o medo do futuro que se aproxima nos domina... Procuremos ajuda e consolação em Deus por meio do Anjo da Consolação.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m23i",
-        "value": "Ainda hoje flagelamos frequentemente Cristo no Seu Corpo Místico por meio da indiferença social. E Jesus espera o nosso arrependimento.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m33i",
-        "value": "Os homens zombaram da dignidade real de Cristo Senhor... Lembremo-nos de cuidar dos nossos irmãos e irmãs em Cristo, especialmente daqueles que são maltratados.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m43i",
-        "value": "Levar a cruz para o Calvário revela inúmeras formas de participar na Paixão de Cristo... Peçamos a Luz para a ver e aproveitá-la enquanto ainda é dia.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m53i",
-        "value": "Devemos aproximar-nos e permanecer mesmo junto da cruz, para que o olhar salvador de Jesus, cheio de amor, abrace os nossos irmãos e irmãs como Ele amou os que sofrem.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m14i",
-        "value": "Cristo ressuscitou, e também nos dá parte na Sua vitória espiritual... Peçamos este dom para bebermos desta fonte tanto para nós como para toda a Igreja.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m24i",
-        "value": "O Céu, a casa do Pai, é o fim da nossa peregrinação na terra. Se amarmos Jesus, os nossos corações correrão para Ele com grande saudade do Céu.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m34i",
-        "value": "Devemos afinar a nossa sensibilidade espiritual até ao mais ténue sussurro de Deus... Porque a vida no Espírito Santo é a fonte da alegria mais pura.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m44i",
-        "value": "A graça de Deus, plenamente acolhida por Maria, atingiu a sua plenitude na sua alma... Peçamos-lhe que nos atraia para a seguir e que se mostre a nós como Mãe de Misericórdia.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m54i",
-        "value": "Nós Te louvamos, ó Deus, por coroares no Céu a Tua amada Mãe... Peçamos-lhe que ajude todos os povos, dentro do plano de salvação de Deus, a alcançar a salvação.   -",
         "storageType": "blob",
         "encoding": "utf-8"
       }

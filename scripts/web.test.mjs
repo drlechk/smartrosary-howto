@@ -98,6 +98,8 @@ test('a shared language takes priority over a saved choice and browser defaults'
 test('all supported models have translated steps and screenshots', async () => {
   const bundle = await build({entryPoints:['src/manual.ts'],bundle:true,write:false,format:'iife',globalName:'manual'});
   const ctx = {window:{}};
+  const textBundle = await build({entryPoints:['src/manual-text.ts'],bundle:true,write:false,format:'iife',globalName:'manualText'});
+  runInNewContext(textBundle.outputFiles[0].text,ctx);
   runInNewContext(readFileSync('howto/howto-i18n.js','utf8'),ctx);
   runInNewContext(bundle.outputFiles[0].text,ctx);
   for (const lang of ['pl','en','de','fr','pt','it','es','la']) {
@@ -128,6 +130,29 @@ test('all supported models have translated steps and screenshots', async () => {
       const chapters = ctx.manual.chapters(model,lang);
       const roller=chapters.find(c=>c.id==='nav').items.find(row=>row.image==='mysteries');
       assert.ok(roller.body.includes(deviceLabel('mS').split('\n').at(-1)+' (Auto)'),lang+' '+model.id);
+      const first = chapters.find(c=>c.id==='rosary').items.find(row=>row.image==='praying2');
+      const detail = chapters.find(c=>c.id==='nav').items.find(row=>row.image==='mystery');
+      assert.equal(first.body,detail.body,lang+' '+model.id);
+      assert.match(detail.body,/I.*V/);
+      if(lang==='de' && model.shape!=='round'){
+        assert.match(detail.body,/zweimal nach links/);
+        assert.doesNotMatch(detail.body,/Pfeil/);
+      }
+      const preview=chapters.find(c=>c.id==='intent').items.find(row=>row.image==='scheduledIntention');
+      assert.equal(preview.title,deviceLabel('mS').split('\n').at(-1)+' (Auto)');
+      const text=ctx.manualText.words(lang);
+      const round=model.shape==='round';
+      assert.equal(detail.body,text(round?'startAtRound':'startAt'));
+      assert.ok(preview.body.includes(text(round?'intentionPreview':'intentionSwipe')));
+      const chaplet=chapters.find(c=>c.id==='peace').items.find(row=>row.image==='praying10');
+      assert.ok(chaplet.body.includes(text(round?'chapletTiles':'chapletSwipe')));
+      assert.ok(preview.body.includes(deviceLabel('l100')) && preview.body.includes(deviceLabel('l101')));
+      for(const image of ['touch','reboot','consent','mysteries','mystery','praying2','praying10','scheduledIntention','statsHistory','statsDurations','statsTotals','statsSets','statsParts','menu','menuStats','menuStatsEnd','menuSettings','menuSettingsEnd','menuDisplay','menuPower','intentions','intentionsList']){
+        const folder=model.shape==='round'?(model.audio?'amoled175/':''):model.shape+'/';
+        const path=ctx.manual.screenshot({image},lang,model);
+        assert.equal(path,'screens/'+lang+'/'+folder+image+'.webp');
+        assert.ok(existsSync('dist/howto/'+path));
+      }
       const intro=chapters.find(c=>c.id==='intro');
       assert.deepEqual(Array.from(intro.items,row=>row.image),['power-off','splash','charging1']);
       assert.equal(intro.tutorial.href,'010_onoff.html?lang='+lang+'&device='+model.id);
@@ -141,16 +166,31 @@ test('all supported models have translated steps and screenshots', async () => {
       const muted=chapters.flatMap(c=>c.items).find(row=>row.image==='muted');
       assert.equal(Boolean(muted),model.shape!=='round');
       if(muted) assert.notEqual(ctx.manual.screenshot(muted,lang,model),ctx.manual.screenshot({image:'rosary'},lang,model));
-      for(const image of ['rosary','mercy','charging1','wallpaper','praying0','praying14','audio','bell']){
+      for(const image of ['rosary','mercy','charging1','wallpaper','praying0','praying14','audio','auto','bell']){
         const path=ctx.manual.screenshot({image},lang,model);
         assert.equal(path.includes('/amoled175/'),model.audio && model.shape==='round');
       }
       const settings=chapters.find(c=>c.id==='settings').items;
-      assert.equal(settings.slice(2,5).map(row=>row.image).join(','),'settings6,settingsUsb,datetime');
-      assert.ok(settings[3].title.includes(model.shape==='round'?'4/8':'4/10'));
-      assert.ok(settings[3].body.includes('USB'));
-      assert.ok(existsSync('dist/howto/'+ctx.manual.screenshot(settings[3],lang,model)));
-      const feedback=settings[1];
+      const images=Array.from(settings,row=>row.image);
+      assert.deepEqual(images.slice(0,2),['menuSettings','menuDisplay']);
+      assert.equal(images.includes('diag'),model.audio);
+      const navImages=chapters.find(c=>c.id==='nav').items.map(row=>row.image);
+      for(const image of ['wifiOff','sd'])assert.equal(navImages.includes(image),!round);
+      for(const image of ['diag','wifiOff','sd']){
+        if(images.includes(image)||navImages.includes(image))assert.ok(existsSync('dist/howto/'+ctx.manual.screenshot({image},lang,model)));
+      }
+      assert.deepEqual(images.filter(key=>key!=='diag').slice(-10),['menuPower','settings1','settings6','settingsUsb','datetime','touch','touchPoint','touchCheck','touchSave','settings7']);
+      assert.equal(images.includes('menuSound'),model.audio);
+      assert.equal(images.includes('theme'),model.audio);
+      assert.equal(chapters.some(c=>c.id==='sdGuide'),!round);
+      for(const mode of ['light','dark'])assert.ok(existsSync('dist/howto/screens/'+lang+'/sd-browser-'+mode+'.webp'));
+      assert.ok(settings.every(row=>!/[0-9]+\/(8|10)/.test(row.title)));
+      const usb=settings.find(row=>row.image==='settingsUsb');
+      assert.ok(usb.body.includes('USB'));
+      assert.ok(existsSync('dist/howto/'+ctx.manual.screenshot(usb,lang,model)));
+      const feedback=settings[images.indexOf('menuPower')-1];
+      assert.deepEqual(Array.from(chapters.find(c=>c.id==='intent').items.slice(0,2),r=>r.image),['intentionsList','intentions']);
+      assert.equal(chapters.find(c=>c.id==='stats').items[0].image,'menuStats');
       assert.equal(feedback.image,model.audio?'bell':'settings2');
       if(model.audio){
         const [speech,playback]=chapters.find(c=>c.id==='voice').items;
@@ -177,7 +217,7 @@ test('all supported models have translated steps and screenshots', async () => {
         if(lang==='de') assert.match(voice.body,/Deutsch.*Latein/);
       }
       assert.equal(setup.body.includes('1.8-EN'),model.shape!=='round');
-      assert.ok(chapters.find(c=>c.id==='clock').items[1].body.includes('4/8'));
+      assert.ok(chapters.find(c=>c.id==='clock').items[1].body.includes(deviceLabel('l103').split('\n')[3]));
       assert.equal(new Set(chapters.map(c=>c.id)).size,chapters.length);
       const legend = ctx.window.SmartRosaryHowtoI18n.dictionaries[lang].tutorials.nav.legendHint;
       assert.match(legend,/\b1\b.*\b2\b/);

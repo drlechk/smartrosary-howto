@@ -5,7 +5,7 @@ window.registerNvsEditorFixture({
   "state": {
     "format": "smartrosary-language-v1",
     "language": "la",
-    "version": "1.47",
+    "version": "1.54",
     "partitionSize": 20480,
     "nvsVersion": 2,
     "namespaceOrder": [
@@ -490,6 +490,293 @@ window.registerNvsEditorFixture({
         "encoding": "utf-8"
       },
       {
+        "namespace": "lang",
+        "key": "l069",
+        "value": "Visne chartam SD parare? Documenta servabuntur.",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l070",
+        "value": "Para",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l071",
+        "value": "Forma",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l072",
+        "value": "Postea",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l073",
+        "value": "Omnia data huius chartae SD delebuntur. Preme et tene ad confirmandum.",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l074",
+        "value": "Omnia dele",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l075",
+        "value": "Revoca",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l076",
+        "value": "Chartam ne extrahas.",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l077",
+        "value": "Charta SD parata est.",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l078",
+        "value": "Chartam SD inspice.",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l079",
+        "value": "Charta SD sine FAT32. Forma ut paretur.",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l080",
+        "value": "Charta SD",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l081",
+        "value": "Occupatum",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l082",
+        "value": "Liberum",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l083",
+        "value": "Totum",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l084",
+        "value": "De charta",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l085",
+        "value": "Dele",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l086",
+        "value": "Configura",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l087",
+        "value": "Instrumenta iterum legantur? Omnia servabuntur.",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l088",
+        "value": "Exstingue remoto\nfune USB",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l089",
+        "value": "Wi-Fi apertum",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l090",
+        "value": "Error Wi-Fi",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l091",
+        "value": "Cum applicatione coniunctum",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l092",
+        "value": "Gaudiosa\nF. II / Sabb.\nAnnuntiatio\nVisitatio\nNativitas\nPraesentatio\nInventio in templo",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l093",
+        "value": "Luminosa\nF. V\nBaptismus Iesu\nNuptiae Canae\nRegnum Dei\nTransfiguratio\nEucharistia",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l094",
+        "value": "Dolorosa\nF. III / VI\nAgonia in horto\nFlagellatio\nCorona spinea\nVia Crucis\nCrucifixio",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l095",
+        "value": "Gloriosa\nF. IV / Dom.\nResurrectio\nAscensio\nPentecostes\nAssumptio\nCoronatio Mariae",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l096",
+        "value": "Corona Divinae Misericordiae",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l097",
+        "value": "Corona Pacis",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l098",
+        "value": "Sine mysterio",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l099",
+        "value": "Ab initio",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l100",
+        "value": "Ora",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l101",
+        "value": "Aliae preces",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l102",
+        "value": "Index\nHistoria\nOptiones\nWi-Fi\nCharta SD\nSonus\nVibratio\nDe instrumento",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l103",
+        "value": "Ecranum\nSonus et vox\nInitium et vis\nDies et hora\nDe instrumento",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l104",
+        "value": "Preces\nMedia tempora\nTempora tota\nMysteria\nDecades I–V",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l105",
+        "value": "Ecranum\nImago\nConversio\nSoni\nVox\nLectio\nInitium\nExstinctio\nUSB amota\nIta\nNon\nNumquam\nIntentiones\nAuto\nOra\nRedi\nPerge\nElectio\nInitium\nExstingue\nMane",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l106",
+        "value": "Tactum aptare\nIncipe\nRestitue\nRevoca\nServa\nItera\nProba",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l107",
+        "value": "Medium cuiusque puncti ordine tange.\nVisne servare?\nVisne ad prima redire?\nMensura incerta.\nServari non potuit.",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l108",
+        "value": "Diagnostica",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l109",
+        "value": "Sonus\nAudi\nMutum\nOccupatum\nAperi iterum",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
         "namespace": "mysteries",
         "key": "mS",
         "value": "-\ngaudiosa (lun.|sab.)\nluminosa (iov.)\ndolorosa (mar.|ven.)\ngloriosa (mer.|dom.)\nCoronula\nCoronula Pacis\nIntentio",
@@ -717,146 +1004,6 @@ window.registerNvsEditorFixture({
         "namespace": "mysteries",
         "key": "m54",
         "value": "V. Coronatio Matris Dei in Reginam caeli et terrae   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m11i",
-        "value": "Creasti nos, Deus, ad imaginem et similitudinem tuam. Hanc similitudinem per totam vitam nostram augere debemus.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m21i",
-        "value": "Tu, Domine, vis ut invicem nos adiuvemus, viventes inter nos sicut membra amantia unius magnae familiae.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m31i",
-        "value": "Gaudere debemus de nativitate cuiusque infantis in omni familia, ei locum debitum in corde nostro tribuentes.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m41i",
-        "value": "Omne bonum quod habemus a Te, Deus, provenit. Gratias agentes id accipimus et eo utimur, sed parati quoque esse volumus omnia Tibi reddere, si id postulaveris.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m51i",
-        "value": "Creasti nos, Domine, ad Te, et inquietum est cor nostrum donec requiescat in Te. Te per totam vitam quaerimus; sine Te autem nihil neque quisquam veram felicitatem nobis dare potest.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m12i",
-        "value": "Iesus baptismum in Iordane accipit, et Pater caelestis eum Filium suum dilectum proclamat. Oremus Deum ut semper secundum gratiam sancti baptismi vivamus.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m22i",
-        "value": "Iesus, rogante Maria, aquam in vinum convertit, gloriam suam manifestans. Oremus ut Iesu confidamus et faciamus omnia quae nobis dixerit.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m32i",
-        "value": "Iesus Regnum Dei praedicat et ad conversionem vocat. Oremus pro cordibus apertis Verbo eius et paratis ad vitae mutationem.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m42i",
-        "value": "Iesus gloriam suam in monte Tabor manifestat, fidem discipulorum confirmans. Oremus pro lumine fidei, ut praesentiam Dei in vita nostra percipiamus.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m52i",
-        "value": "Iesus in Ultima Cena Corpus et Sanguinem suum nobis dat tamquam cibum ad vitam aeternam. Gratias agamus pro dono Eucharistiae et oremus ut eam digne accipiamus.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m13i",
-        "value": "Cum nox obscura in anima dominatur, cum timor futurae rei appropinquantis sudorem frigidum nobis exprimit, tunc auxilium et consolationem apud Deum quaerimus per Angelum Consolationis.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m23i",
-        "value": "Etiam nunc saepe Christum in Corpore eius Mystico flagellamus: cogitatione, verbo, atque interdum etiam factis concretis iniustitiae socialis. Iesus autem nostram resipiscentiam exspectat.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m33i",
-        "value": "Homines regiam dignitatem Christi Domini deriserunt; sed quam aliter Deus Pater Filium suum afflictum spectabat. Discendum est nobis fratres nostros in Christo, praesertim humiliatos, ex Dei prospectu videre.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m43i",
-        "value": "Portatio crucis ad Calvariam nobis innumeras possibilitates aperit actuose adiuvandi membra patientia Corporis Mystici Christi. Tantum velle debemus videre et Lumine uti, dum adhuc dies est.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m53i",
-        "value": "Accedere oportet et sub ipsa cruce stare, ut salutaris intuitus Iesu, amore et venia plenus, ad intimam cordis nostri profunditatem loquatur: \"Tu saltem ama Me et fratres meos, sicut Ego patientes amavi\".   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m14i",
-        "value": "Christus resurrexit, sed nobis quoque spiritualem participationem Resurrectionis suae dat per participationem in Sacrificio Missae Sanctae. Iesus vult ut quam uberrime ex hoc fonte hauriamus, tam pro nobis quam pro tota Ecclesia.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m24i",
-        "value": "Caelum, domus Patris, finis est peregrinationis nostrae in terra. Si Iesum, Salvatorem nostrum, toto corde diligimus, etiam cogitatio nostra magna desiderii vi ad eum in caelum praeibit.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m34i",
-        "value": "Oportet receptaculum spirituale nostrum sensibile etiam ad tacitissima verba Spiritus Sancti aptare, ut eius postulata audiamus et intellegamus, deinde libenter in vitam inducamus. Vita enim in Spiritu Sancto fons est purissimae laetitiae.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m44i",
-        "value": "Gratia Dei, a Maria plenissime adhibita, in anima eius ad summum florem pervenit; ideo post mortem anima et corpore in caelum assumpta est. Maria, trahe et nos post te et ostende te nobis Matrem Misericordiae.   -",
-        "storageType": "blob",
-        "encoding": "utf-8"
-      },
-      {
-        "namespace": "mysteries",
-        "key": "m54i",
-        "value": "Te, Deus, laudamus propter coronationem in caelo dilectae Matris Salvatoris nostri, Iesu Christi. Fac et nos humiles servos humillimae Reginae caeli et terrae. Omnibus omnia fieri debemus, ut in magno consilio salutis Tuae omnibus hominibus ad salutem adiuvandam prosimus.   -",
         "storageType": "blob",
         "encoding": "utf-8"
       }

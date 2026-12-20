@@ -108,7 +108,7 @@ export function preview(labels:(lang:string)=>Record<'device'|'round'|'portrait'
 export const audioTiles = {
   audio: { title:'l059', label:'l060', volume:90 },
   auto: { title:'l061', label:'l062', response:'l063' },
-  settings2: { title:'l005', label:'l064', volume:25 },
+  settings2: { title:'l005', label:'l064', volume:70 },
 } as const;
 
 function buildAudioPanel(panel:HTMLElement,key:keyof typeof audioTiles) {
