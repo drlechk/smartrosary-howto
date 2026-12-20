@@ -237,7 +237,7 @@
           touchSave: { short: "Speichern", title: "Speichern", body: "Kalibrierung speichern?" },
           failed: { short: "Firmware", title: "Firmware", body: "Starte die Übertragung erneut. Eine unvollständig übertragene Firmware wird nicht aktiviert." },
           wifiOff: { short: "WLAN", title: "WLAN", body: "Schalte das WLAN hier ein. Der QR-Code und die PIN erscheinen erst dann." },
-          sd: { short: "SD-Karte", title: "SD-Karte", body: "Prüfe den freien Speicher oder lies die Medien neu ein. Beim Formatieren werden alle Daten auf der Karte gelöscht." },
+          sd: { short: "SD-Karte", title: "SD-Karte", body: "Verwende eine microSDHC-Karte mit maximal 32 GB und FAT32. Prüfe den freien Speicher oder lies die Medien neu ein. Beim Formatieren werden alle Daten auf der Karte gelöscht." },
           menuStats: { short: "Verlauf", title: "Verlauf", body: "Wische in der Liste nach oben, um weitere Einträge zu sehen. Tippe auf ein Diagramm. Mit einem Wisch nach unten kommst du zurück. Im Gebetsverlauf wechselst du mit einem seitlichen Wisch den Zeitraum." },
           menuDisplay: { short: "Anzeige", title: "Anzeige", body: "Regle die Helligkeit von Display und Hintergrund getrennt. Tippe auf Ausrichtung, um die Drehung einzustellen." },
           menuPower: { short: "Start & Energie", title: "Start & Energie", body: "Wähle das Startverhalten, den Ausschalttimer und das Verhalten beim Abziehen des USB-Kabels." },

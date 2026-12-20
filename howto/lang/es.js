@@ -237,7 +237,7 @@
           touchSave: { short: "Guardar", title: "Guardar", body: "¿Guardar calibración?" },
           failed: { short: "Firmware", title: "Firmware", body: "Repite la transferencia. El firmware incompleto no se activa." },
           wifiOff: { short: "Wi-Fi", title: "Wi-Fi", body: "Activa el Wi-Fi para ver el código QR y el PIN." },
-          sd: { short: "Tarjeta SD", title: "Tarjeta SD", body: "Comprueba el espacio libre o vuelve a cargar los archivos. El formateo borra todos los datos de la tarjeta." },
+          sd: { short: "Tarjeta SD", title: "Tarjeta SD", body: "Usa una tarjeta microSDHC de hasta 32 GB con FAT32. Comprueba el espacio libre o vuelve a cargar los archivos. El formateo borra todos los datos de la tarjeta." },
           menuStats: { short: "Historial", title: "Historial", body: "Desliza la lista hacia arriba para ver más opciones. Toca un gráfico. Desliza hacia abajo para volver. En el historial, desliza a los lados para cambiar el período." },
           menuDisplay: { short: "Pantalla", title: "Pantalla", body: "Ajusta por separado el brillo de la pantalla y del fondo. Toca Orientación para elegir el giro." },
           menuPower: { short: "Inicio y energía", title: "Inicio y energía", body: "Elige el modo de inicio, el tiempo de apagado y qué ocurre al desconectar el cable USB." },

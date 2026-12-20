@@ -237,7 +237,7 @@
           touchSave: { short: "Enregistrer", title: "Enregistrer", body: "Enregistrer ce réglage ?" },
           failed: { short: "Firmware", title: "Firmware", body: "Relancez le transfert. Le micrologiciel incomplet ne sera pas activé." },
           wifiOff: { short: "Wi-Fi", title: "Wi-Fi", body: "Active le Wi-Fi pour afficher le code QR et le code PIN." },
-          sd: { short: "Carte SD", title: "Carte SD", body: "Vérifie l’espace libre ou recharge les médias. Le formatage efface toutes les données de la carte." },
+          sd: { short: "Carte SD", title: "Carte SD", body: "Utilisez une carte microSDHC de 32 Go maximum au format FAT32. Vérifie l’espace libre ou recharge les médias. Le formatage efface toutes les données de la carte." },
           menuStats: { short: "Historique", title: "Historique", body: "Fais glisser la liste vers le haut pour voir la suite. Touchez un graphique. Balayez vers le bas pour revenir. Dans l’historique, un balayage latéral change la période." },
           menuDisplay: { short: "Affichage", title: "Affichage", body: "Réglez séparément la luminosité de l’écran et du fond. Touchez Orientation pour choisir la rotation." },
           menuPower: { short: "Alimentation", title: "Alimentation", body: "Choisissez le mode de démarrage, le délai d’extinction et le comportement au retrait du câble USB." },

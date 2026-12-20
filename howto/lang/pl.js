@@ -237,7 +237,7 @@
           touchSave: { short: "Zapisz", title: "Zapisz", body: "Zapisać kalibrację?" },
           failed: { short: "Firmware", title: "Firmware", body: "Ponów przesyłanie. Niekompletne oprogramowanie nie zostanie uruchomione." },
           wifiOff: { short: "Wi-Fi", title: "Wi-Fi", body: "Włącz Wi-Fi, aby wyświetlić kod QR i PIN." },
-          sd: { short: "Karta SD", title: "Karta SD", body: "Sprawdź wolne miejsce lub wczytaj multimedia ponownie. Formatowanie usuwa wszystkie dane z karty." },
+          sd: { short: "Karta SD", title: "Karta SD", body: "Użyj karty microSDHC o pojemności do 32 GB z systemem FAT32. Sprawdź wolne miejsce lub wczytaj multimedia ponownie. Formatowanie usuwa wszystkie dane z karty." },
           menuStats: { short: "Historia", title: "Historia", body: "Przesuń listę w górę, aby zobaczyć kolejne pozycje. Dotknij wykresu. Przesuń palcem w dół, aby wrócić. W historii modlitw przesuwaj palcem w bok, aby zmienić okres." },
           menuDisplay: { short: "Ekran", title: "Ekran", body: "Ustaw osobno jasność ekranu i tapety. Dotknij pozycji Orientacja, aby wybrać obrót." },
           menuPower: { short: "Start i zasilanie", title: "Start i zasilanie", body: "Wybierz sposób uruchamiania, czas wyłączenia i zachowanie po odłączeniu przewodu USB." },

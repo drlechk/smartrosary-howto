@@ -237,7 +237,7 @@
           touchSave: { short: "Serva", title: "Serva", body: "Visne servare?" },
           failed: { short: "Firmware", title: "Firmware", body: "Iterum mitte. Programma imperfectum non incipiet." },
           wifiOff: { short: "Wi-Fi", title: "Wi-Fi", body: "Wi-Fi activa ut codicem QR et numerum PIN videas." },
-          sd: { short: "Charta SD", title: "Charta SD", body: "Spatium liberum inspice aut documenta iterum lege. Si chartam formas, omnia eius data delentur." },
+          sd: { short: "Charta SD", title: "Charta SD", body: "Utere schedula microSDHC forma FAT32 usque ad 32 GB. Spatium liberum inspice aut documenta iterum lege. Si chartam formas, omnia eius data delentur." },
           menuStats: { short: "Historia", title: "Historia", body: "Indicem sursum trahe ut cetera videas. Figuram tange. Deorsum trahe ut redeas. In historia ad dextram vel sinistram trahe ut tempus mutes." },
           menuDisplay: { short: "Ecranum", title: "Ecranum", body: "Lucem ostensorii et imaginis separatim tempera. Conversionem tange ut situm eligas." },
           menuPower: { short: "Initium et vis", title: "Initium et vis", body: "Elige quomodo instrumentum incipiat, quando exstinguatur et quid fiat remoto fune USB." },

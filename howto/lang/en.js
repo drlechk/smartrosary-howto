@@ -237,7 +237,7 @@
           touchSave: { short: "Save", title: "Save", body: "Save calibration?" },
           failed: { short: "Firmware", title: "Firmware", body: "Try the transfer again. An incomplete firmware update is not activated." },
           wifiOff: { short: "Wi-Fi", title: "Wi-Fi", body: "Switch on Wi-Fi here to see the QR code and PIN." },
-          sd: { short: "SD card", title: "SD card", body: "Check free space or reload the media. Formatting erases all data on the card." },
+          sd: { short: "SD card", title: "SD card", body: "Use a microSDHC card up to 32 GB, formatted as FAT32. Check free space or reload the media. Formatting erases all data on the card." },
           menuStats: { short: "History", title: "History", body: "Swipe up in the list to see more entries. Open a chart to see its details. Swipe down to return. In the prayer history, horizontal swipes change the time period." },
           menuDisplay: { short: "Display", title: "Display", body: "Adjust the screen and wallpaper with separate sliders. Tap Orientation for the available rotations." },
           menuPower: { short: "Start & power", title: "Start & power", body: "Choose how to start, set the shutdown timer or choose what happens when you unplug USB." },
