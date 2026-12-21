@@ -3,6 +3,66 @@ export const languages = ['en','de','pl','fr','es','pt','it','la'] as const;
 export type Language = typeof languages[number];
 type Row = readonly [string,string,string,string,string,string,string,string];
 const messages = {
+  sdBackupProgressTitle: [
+    "Backup progress",
+    "Fortschritt der Sicherung",
+    "Postęp tworzenia kopii",
+    "Progression de la sauvegarde",
+    "Progreso de la copia",
+    "Progresso da cópia",
+    "Avanzamento del backup",
+    "Progressus copiae"
+  ],
+  sdBackupProgressHelp: [
+    "After you confirm on the Rosary, the bar shows the progress of writing and checking the backup. Leave the card in place until the Rosary confirms that it has finished.",
+    "Nach deiner Bestätigung am Rosary zeigt der Balken, wie weit das Speichern und Prüfen der Sicherung fortgeschritten ist. Lass die Karte im Gerät, bis der Rosary den Abschluss bestätigt.",
+    "Po potwierdzeniu na różańcu pasek pokazuje postęp zapisu i sprawdzania kopii. Pozostaw kartę w urządzeniu, aż różaniec potwierdzi zakończenie.",
+    "Après confirmation sur le chapelet, la barre indique la progression de l’écriture et de la vérification de la sauvegarde. Attends la confirmation de fin avant de retirer la carte.",
+    "Tras confirmar en el rosario, la barra muestra el progreso de la escritura y la comprobación de la copia. Deja la tarjeta dentro hasta que el rosario confirme que ha terminado.",
+    "Depois de confirmares no rosário, a barra mostra o progresso da gravação e da verificação da cópia. Deixa o cartão no dispositivo até o rosário confirmar a conclusão.",
+    "Dopo la conferma sul rosario, la barra indica l’avanzamento della scrittura e della verifica del backup. Lascia la scheda nel dispositivo finché il rosario non conferma il completamento.",
+    "Post confirmationem in rosario, linea indicat quantum copiae scriptum et probatum sit. Chartam ne eximas antequam rosarium opus confectum esse indicaverit."
+  ],
+  sdBackupTitle: [
+    "Backup on the microSD card",
+    "Sicherung auf der microSD-Karte",
+    "Kopia na karcie microSD",
+    "Sauvegarde sur carte microSD",
+    "Copia de seguridad en la tarjeta microSD",
+    "Cópia de segurança no cartão microSD",
+    "Backup sulla scheda microSD",
+    "Copia in charta microSD"
+  ],
+  sdBackupHelp: [
+    "On supported firmware, open SD card → Backup on the Rosary or choose SD backups in Companion or the file browser. Confirm on the Rosary. Settings, intentions and schedules, history, statistics and personal pictures from internal storage are saved unencrypted in Rosary/Backups. Gallery images are omitted. Keep the card safe. To restore, choose one of the 12 most recent backups for the same display orientation and hold the confirmation button on the Rosary. The Rosary saves the current state before replacing the data.",
+    "Öffne auf einem unterstützten Gerät SD-Karte → Backup oder wähle in Companion oder im Dateibrowser „SD-Sicherungen“. Bestätige am Rosary. Die Sicherung enthält Einstellungen, Anliegen mit Zeitplan, Verlauf, Statistik und eigene Bilder aus dem internen Speicher. Galerievorlagen bleiben außen vor. Bewahre die Karte sicher auf, denn die Dateien unter Rosary/Backups sind unverschlüsselt. Wähle zum Wiederherstellen eine der zwölf jüngsten Sicherungen für dieselbe Displayausrichtung aus. Halte die Bestätigung am Rosary gedrückt. Bevor er die Daten ersetzt, sichert er den aktuellen Stand.",
+    "Na obsługiwanym urządzeniu otwórz menu karty SD i wybierz kopię zapasową. Możesz też zacząć w aplikacji Companion lub w menedżerze plików. Potwierdź na różańcu. Kopia zawiera ustawienia, intencje z harmonogramem, historię, statystyki i własne zdjęcia z pamięci wewnętrznej. Pomija obrazy z galerii. Chroń kartę, bo pliki w Rosary/Backups nie są szyfrowane. Aby przywrócić dane, wybierz jedną z 12 ostatnich kopii dla tej samej orientacji ekranu i przytrzymaj przycisk potwierdzenia na różańcu. Najpierw zostanie zapisany obecny stan.",
+    "Si votre appareil le permet, ouvrez le menu de la carte SD puis les sauvegardes, ou passez par Companion ou le gestionnaire de fichiers. Confirmez sur le chapelet. Les réglages, intentions et horaires, l’historique, les statistiques et les photos personnelles de la mémoire interne sont enregistrés sans chiffrement dans Rosary/Backups. Les modèles de la galerie sont exclus. Gardez la carte en lieu sûr. Pour restaurer, choisissez parmi les 12 dernières sauvegardes celle qui correspond à l’orientation de votre écran et maintenez la confirmation sur le chapelet. Il sauvegarde d’abord les données actuelles.",
+    "En un dispositivo compatible, abre las copias de seguridad de la tarjeta SD en el rosario, en Companion o en el gestor de archivos. Confirma en el rosario. Los ajustes, las intenciones y su programación, el historial, las estadísticas y las fotos propias de la memoria interna se guardan sin cifrar en Rosary/Backups. Se omiten las imágenes de la galería. Guarda la tarjeta en un lugar seguro. Para restaurar, elige una de las 12 copias más recientes con la misma orientación de pantalla y mantén pulsado el botón de confirmación en el rosario. Antes de reemplazar los datos se guarda el estado actual.",
+    "Num dispositivo compatível, abre as cópias de segurança do cartão SD no rosário, no Companion ou no gestor de ficheiros. Confirma no rosário. As definições, as intenções e os seus horários, o histórico, as estatísticas e as fotos pessoais da memória interna são guardados sem encriptação em Rosary/Backups. As imagens da galeria ficam de fora. Guarda o cartão em segurança. Para restaurar, escolhe uma das 12 cópias mais recentes com a mesma orientação do ecrã e mantém premida a confirmação no rosário. O estado atual é guardado antes da substituição.",
+    "Sui dispositivi compatibili apri i backup della scheda SD sul rosario, in Companion o nel gestore dei file. Conferma sul rosario. Le impostazioni, le intenzioni con il calendario, la cronologia, le statistiche e le foto personali della memoria interna vengono salvate senza cifratura in Rosary/Backups. Le immagini della galleria sono escluse. Custodisci la scheda in un luogo sicuro. Per ripristinare, scegli uno dei 12 backup più recenti con lo stesso orientamento dello schermo e tieni premuta la conferma sul rosario. Prima della sostituzione viene salvato lo stato attuale.",
+    "Si instrumentum id sinit, elige copias in tabula chartae SD, in Companion vel in indice documentorum. Confirma in rosario. In Rosary/Backups servantur optiones, intentiones cum temporibus, historia, numeri precum et imagines propriae ex memoria interna. Imagines ex pinacotheca omittuntur. Chartam diligenter custodi, quia data non sunt occultata. Ad restituendum elige unam ex duodecim copiis recentissimis eodem situ scrinii factam et preme diutius bullam confirmationis in rosario. Prius status praesens servatur."
+  ],
+  diagHelp: [
+    "The blue bars show free memory. Green shows battery and USB readings. The limit in mA is the configured charging limit. The pink panel shows acceleration on the three axes of the motion sensor.\n\nThe cycle count is an estimate. Charging twice from 20% to 70% adds one full cycle. Only increases observed while the device is on count from the first use of this firmware. A restart preserves the count. Erasing settings storage clears it.",
+    "Die blauen Balken zeigen den freien Arbeitsspeicher. Im grünen Feld stehen die Akku- und USB-Werte. „Limit“ ist die eingestellte Ladestromgrenze in mA. Unten siehst du die Beschleunigung auf den drei Achsen des Bewegungssensors.\n\nDie Ladezyklen sind geschätzt. Zweimal von 20 auf 70 % aufladen ergibt einen vollen Zyklus. Gezählt wird ab dieser Firmware, während der Rosary eingeschaltet ist. Der Wert bleibt bei einem Neustart erhalten. Beim Löschen der Einstellungspartition geht er verloren.",
+    "Niebieskie paski pokazują wolną pamięć. Zielone pole zawiera odczyty akumulatora i USB. Limit w mA oznacza ustawioną granicę prądu ładowania. Na dole widać przyspieszenie w trzech osiach czujnika ruchu.\n\nLiczba cykli jest szacunkowa. Dwa ładowania od 20 do 70% dają jeden pełny cykl. Zliczanie rozpoczyna się od tej wersji oprogramowania i działa tylko przy włączonym różańcu. Ponowne uruchomienie zachowuje wynik. Wymazanie partycji ustawień zeruje go.",
+    "Les barres bleues indiquent la mémoire disponible. Le cadre vert affiche les valeurs de la batterie et du port USB. La limite en mA correspond au courant de charge maximal réglé. En bas figurent les accélérations sur les trois axes du capteur.\n\nLe nombre de cycles est estimé. Deux charges de 20 à 70 % représentent un cycle complet. Le comptage commence avec cette version du micrologiciel, lorsque le chapelet est allumé. Il est conservé après un redémarrage et remis à zéro si la partition des réglages est effacée.",
+    "Las barras azules indican la memoria libre. En verde se muestran los valores de la batería y del USB. El límite en mA es el tope de corriente de carga configurado. Abajo verás la aceleración en los tres ejes del sensor de movimiento.\n\nLos ciclos de carga son una estimación. Dos cargas del 20 al 70 % equivalen a un ciclo completo. El recuento empieza con esta versión del firmware y solo avanza con el rosario encendido. Se conserva al reiniciar y se pierde al borrar la partición de ajustes.",
+    "As barras azuis mostram a memória livre. A verde surgem os valores da bateria e da ligação USB. O limite em mA é a corrente máxima de carregamento configurada. Em baixo vês a aceleração nos três eixos do sensor de movimento.\n\nO número de ciclos é uma estimativa. Dois carregamentos de 20 a 70 % equivalem a um ciclo completo. A contagem começa com esta versão do firmware e só avança com o rosário ligado. Mantém-se ao reiniciar e perde-se ao apagar a partição das definições.",
+    "Le barre blu mostrano la memoria libera. Il riquadro verde riporta i valori della batteria e della porta USB. Il limite in mA indica la corrente di carica massima impostata. In basso trovi le accelerazioni sui tre assi del sensore di movimento.\n\nI cicli di carica sono stimati. Due ricariche dal 20 al 70% equivalgono a un ciclo completo. Il conteggio parte da questa versione del firmware e prosegue solo a rosario acceso. Rimane dopo il riavvio e si azzera cancellando la partizione delle impostazioni.",
+    "Lineae caeruleae memoriam liberam indicant. In campo viridi apparent mensurae altilis et nexus USB. Limes in mA maximam vim currentis ad alendum constitutam indicat. Infra monstratur acceleratio secundum tres axes.\n\nNumerus cyclorum aestimatur. Si bis ab 20 ad 70 % oneratur altilis, unus cyclus completur. Computatio ab hac versione incipit et tantum in rosario accenso procedit. Numerus post novum initium manet, sed deletur si memoria optionum tota deletur."
+  ],
+  readerHelp: [
+    "Check the preview for your display. The title can wrap. The icon, mystery and part number follow the schedule. A thin scroll bar indicates more text. If you leave the mystery unset, its icon and number are hidden in the preview.",
+    "Prüfe den Umbruch in der Vorschau für dein Display. Der Titel darf mehrere Zeilen belegen. Symbol, Geheimnis und Teilnummer richten sich nach dem Zeitplan. Eine schmale Leiste zeigt an, wenn du im Text scrollen kannst. Wenn du kein Geheimnis auswählst, bleiben Symbol und Teilnummer in der Vorschau ausgeblendet.",
+    "Sprawdź podział wierszy w podglądzie swojego ekranu. Tytuł może zająć kilka wierszy. Ikona, tajemnica i numer części odpowiadają harmonogramowi. Wąski pasek wskazuje, że tekst można przewijać. Jeśli nie wybierzesz tajemnicy, w podglądzie nie pojawią się jej ikona ani numer części.",
+    "Vérifiez les retours à la ligne dans l’aperçu de votre écran. Le titre peut occuper plusieurs lignes. L’icône, le mystère et le numéro suivent le calendrier. Une fine barre indique que le texte défile. Sans mystère sélectionné, l’aperçu masque son icône et le numéro de la partie.",
+    "Comprueba los saltos de línea en la vista previa de tu pantalla. El título puede ocupar varias líneas. El icono, el misterio y el número de parte reflejan la programación. Una barra fina indica que puedes desplazar el texto. Si no eliges un misterio, la vista previa oculta el icono y el número de la parte.",
+    "Verifica as quebras de linha na pré-visualização do teu ecrã. O título pode ocupar várias linhas. O ícone, o mistério e o número da parte seguem o horário. Uma barra fina indica que podes deslocar o texto. Se não escolheres um mistério, a pré-visualização oculta o ícone e o número da parte.",
+    "Controlla le interruzioni di riga nell’anteprima del tuo schermo. Il titolo può occupare più righe. Icona, mistero e numero della parte seguono il calendario. Una barra sottile indica che puoi scorrere il testo. Se non scegli un mistero, l’anteprima nasconde l’icona e il numero della parte.",
+    "In imagine praevia inspice ubi versus finiantur. Titulus plures versus habere potest. Signum, mysterium et numerus partis ordinem statutum sequuntur. Linea tenuis ostendit textum moveri posse. Si mysterium non eligis, in exemplo nec imago nec numerus partis apparet."
+  ],
   filesTitle: [
     "File browser",
     "Dateibrowser",

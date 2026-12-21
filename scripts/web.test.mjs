@@ -183,6 +183,14 @@ test('all supported models have translated steps and screenshots', async () => {
       assert.equal(images.includes('menuSound'),model.audio);
       assert.equal(images.includes('theme'),model.audio);
       assert.equal(chapters.some(c=>c.id==='sdGuide'),!round);
+      const cardBackup=chapters.find(c=>c.id==='sdGuide')?.items.find(i=>i.image==='sdBackup');
+      assert.equal(!!cardBackup,!round);
+      const backupProgress=chapters.find(c=>c.id==='sdGuide')?.items.find(i=>i.image==='sdBackupProgress');
+      assert.equal(!!backupProgress,!round);
+      if(backupProgress)assert.ok(existsSync('dist/howto/'+ctx.manual.screenshot(backupProgress,lang,model)));
+      for(const mode of ['light','dark'])assert.ok(existsSync('dist/howto/screens/'+lang+'/sd-browser-backups-'+mode+'.webp'));
+      if(cardBackup)assert.match(cardBackup.body,/Rosary\/Backups/);
+      if(model.audio)assert.match(settings.find(i=>i.image==='diag').body,/20.*70/);
       for(const mode of ['light','dark'])assert.ok(existsSync('dist/howto/screens/'+lang+'/sd-browser-'+mode+'.webp'));
       assert.ok(settings.every(row=>!/[0-9]+\/(8|10)/.test(row.title)));
       const usb=settings.find(row=>row.image==='settingsUsb');

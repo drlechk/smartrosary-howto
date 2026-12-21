@@ -40,7 +40,8 @@ const dashboard = 'https://drlechk.github.io/smartrosary-dashboard/';
 function webPage(lang:Language) {
   const t = words(lang);
   return (image:string,title:Message,body:Message):Item => ({
-    image, title:t(title), body:t(body),
+    image, title:t(title), body:[t(body), image==='intentions-editor' ? t('readerHelp') :
+      image==='sd-browser-backups-light' ? t('sdBackupProgressHelp') : ''].filter(Boolean).join('\n\n'),
     link:['backupOptions','dashboard-start','dashboard-sync','dashboard-browsers'].includes(image) ? dashboard+'#overviewTitle' :
       image==='entryOptions' || image==='history-editor' ? dashboard+'#historyEditorTitle' :
       image==='wallpaper-search' ? dashboard+'#wpTitle' :
@@ -76,7 +77,10 @@ export function dashboardChapters(lang:Language):Chapter[] {
       page('intentions-editor','write','plan')
     ]},
     {id:'wpTitle',items:[page('wallpaper-search','searchImages','searchImagesHelp'),{...page('wpTitle','images','wall'),body:t('wall')+'\n\n'+t('wallFiles')+'\n\n'+t('fileAssignment')}]},
-    {id:'filesTitle',items:[page('sd-browser-light','sdFiles','sdFilesHelp')]},
+    {id:'filesTitle',items:[
+      page('sd-browser-light','sdFiles','sdFilesHelp'),
+      page('sd-browser-backups-light','sdBackupTitle','sdBackupHelp')
+    ]},
     {id:'rcTitle',items:[page('rcTitle','remote','remoteHelp')]},
     {id:'settingsTitle',items:[{...page('settingsTitle','controls','options'),body:[t('options'),t('config'),t('idleTimer'),t('usbOff')+' '+t('usbAvailability'),t('masterMute')].join('\n\n')},{...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:t('wallpaperRulesHelp')+'\n\n'+t('prayerDefaults')}]}
   ];
@@ -146,7 +150,9 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     point('mystery',t(model.shape==='round'?'startAtRound':'startAt')),
     {image:'wallpaper',title:copy.nav.points.wallpaper!.title,body:t('wall')});
   if(model.shape!=='round') add('sdGuide',point('sd',t('cardStart')),point('sdSetup'),
-    point('sdInfo'),point('sdReload'),point('sdDelete'),point('sdProgress'),point('wifi'),point('wifiApp'),
+    point('sdInfo'),{image:'sdBackup',title:t('sdBackupTitle'),body:t('sdBackupHelp')},
+    {image:'sdBackupProgress',title:t('sdBackupProgressTitle'),body:t('sdBackupProgressHelp')},
+    point('sdReload'),point('sdDelete'),point('sdProgress'),point('wifi'),point('wifiApp'),
     page('sd-browser-light','sdFiles','sdFilesHelp'));
   add('rosary',{image:'praying0',title:t('rosary'),body:t('turn')},...prayer(2,10));
   add('mercy',{image:'mercy',title:t('mercy'),body:t('mercySteps')});
@@ -165,7 +171,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     ...(model.audio ? [point('menuSound'),point('theme'),{image:'bell',title:t('bell'),body:t('soundDefaults')+' '+t('bellHelp')}] : [point('settings2')]),
     point('menuPower'),point('settings1'),point('settings6'),
     point('settingsUsb',t('usbSwitch')+'\n\n'+t('usbAvailability')),point('datetime',t('time')),point('touch'),point('touchPoint'),point('touchCheck'),point('touchSave'),point('settings7'),
-    ...(model.audio ? [point('diag')] : []));
+    ...(model.audio ? [point('diag',t('diagHelp'))] : []));
   if(model.audio && install.voice) add('voice',{
     image:'audio',title:t('speech'),action:voiceAction,
     body:[t('soundDefaults'),t('voiceRoute'),t('voicePress'),install.voice.example,install.voice.update].join('\n\n')
@@ -363,7 +369,7 @@ export function manual(root:HTMLElement) {
           pic.height=1143;
           pic.dataset.view=row.image;
           pic.src=appImage(row.image,lang,document.documentElement.dataset.srTheme);
-        } else if(row.image==='sd-browser-light' || row.image==='tone-update-light'){
+        } else if(row.image.startsWith('sd-browser-') || row.image==='tone-update-light'){
           pic.dataset.sdShot=row.image;
           pic.src=cardBrowserImage(pic.dataset.sdShot);
         } else pic.src=screenshot(row,lang,model);
@@ -459,9 +465,9 @@ export function manual(root:HTMLElement) {
     }
     mark();
   }
-  function cardBrowserImage(image?:string){
+  function cardBrowserImage(image='sd-browser-light'){
     const mode=document.documentElement.dataset.srTheme==='dark'?'dark':'light';
-    return 'screens/'+lang+(image==='tone-update-light'?'/tone-update-':'/sd-browser-')+mode+'.webp';
+    return 'screens/'+lang+'/'+image.replace(/-light$/, '-'+mode)+'.webp';
   }
   document.addEventListener('sr-theme',()=>{
     for(const pic of root.querySelectorAll<HTMLImageElement>('img[data-sd-shot]'))pic.src=cardBrowserImage(pic.dataset.sdShot);
