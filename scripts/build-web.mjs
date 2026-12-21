@@ -1,4 +1,5 @@
 import { mkdir, readFile, writeFile, cp, mkdtemp, rename, rm } from 'node:fs/promises';
+import { publishManuals } from './search.mjs';
 import { join } from 'node:path';
 
 const pages = ["howto/010_onoff.html", "howto/011_charging.html", "howto/020_nav.html", "howto/030_praying.html", "howto/guide.html", "howto/dashboard.html", "howto/companion.html"];
@@ -18,6 +19,7 @@ try {
     if (!html.includes('design/site.js')) throw new Error('Missing entry in '+file);
     await writeFile(file,html);
   }
+  await publishManuals(out);
   await writeFile(join(out,'.nojekyll'), '');
   // Publish only after every asset has been generated successfully.
   await rm('dist',{recursive:true,force:true});

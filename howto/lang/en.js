@@ -231,7 +231,7 @@
           sdSetup: { short: "Set up", title: "Set up", body: "Set up the SD card? Existing files will be kept. SD card without FAT32. Format to set it up." },
           sdReload: { short: "Configure", title: "Configure", body: "On a FAT32 card, setup keeps existing files. Configure scans the media again. Wait until the card is ready before removing it." },
           sdDelete: { short: "Erase", title: "Erase", body: "Formatting erases every file on the card. Back it up first. Hold the confirmation button only if you intend to erase it." },
-          sdProgress: { short: "SD card", title: "SD card", body: "Do not remove the card." },
+          sdProgress: { short: "SD card", title: "SD card", body: "To confirm formatting, hold down the erase button until the bar fills. Follow the stages and elapsed time. Leave the card inserted and the Rosary powered until it reports success or an error. Read the cause before trying again. Do not remove the card." },
           touchPoint: { short: "Calibrate touch", title: "Calibrate touch", body: "Tap the centre of each target in turn." },
           touchCheck: { short: "Check", title: "Check", body: "Tap the centre of each target in turn." },
           touchSave: { short: "Save", title: "Save", body: "Save calibration?" },
@@ -265,7 +265,7 @@
           intentions: {
             short: "Read the intention",
             title: "Read the intention",
-            body: "Scroll through the text. The icon and Roman numeral identify the mystery group and decade. Tap Pray to start or swipe right to return to the list.",
+            body: "From 2.05 a thin bar on the right shows when more text is available. Swipe up to read on. The icon and Roman numeral identify the mystery group and decade. Tap Pray to start or swipe right to return to the list.",
           },
           statsHistory: {
             short: "History",

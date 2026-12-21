@@ -231,7 +231,7 @@
           sdSetup: { short: "Preparar", title: "Preparar", body: "¿Preparar la tarjeta SD? Se conservarán los archivos. Tarjeta SD sin FAT32. Para prepararla, formatea la tarjeta." },
           sdReload: { short: "Configurar", title: "Configurar", body: "Preparar la tarjeta FAT32 conserva los archivos. Configurar vuelve a leer los medios. Espera al final para extraer la tarjeta." },
           sdDelete: { short: "Borrar", title: "Borrar", body: "Formatear borra todos los archivos de la tarjeta. Haz una copia antes. Mantén pulsada la confirmación solo si quieres borrarlo todo." },
-          sdProgress: { short: "Tarjeta SD", title: "Tarjeta SD", body: "No retires la tarjeta." },
+          sdProgress: { short: "Tarjeta SD", title: "Tarjeta SD", body: "Para formatear mantén pulsado el botón de borrado hasta llenar la barra. Sigue las etapas y el tiempo. Deja la tarjeta dentro y el rosario encendido hasta ver el resultado. Revisa la causa del error antes de reintentar. No retires la tarjeta." },
           touchPoint: { short: "Calibrar pantalla", title: "Calibrar pantalla", body: "Toca el centro de cada punto por orden." },
           touchCheck: { short: "Prueba", title: "Prueba", body: "Toca el centro de cada punto por orden." },
           touchSave: { short: "Guardar", title: "Guardar", body: "¿Guardar calibración?" },
@@ -265,7 +265,7 @@
           intentions: {
             short: "Leer la intención",
             title: "Leer la intención",
-            body: "Desplaza el texto para leerlo. El icono y el número romano indican el grupo y la decena. Toca «Rezar» para empezar o desliza a la derecha para volver.",
+            body: "Desde la versión 2.05, una fina barra a la derecha indica que hay más texto. Desliza hacia arriba para seguir leyendo. El icono y el número romano indican el grupo y la decena. Toca «Rezar» para empezar o desliza a la derecha para volver.",
           },
           statsHistory: {
             short: "Historial",

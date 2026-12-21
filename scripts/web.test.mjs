@@ -114,7 +114,7 @@ test('all supported models have translated steps and screenshots', async () => {
     assert.equal(ctx.manual.models.length,4);
     for(const model of ctx.manual.models){
       const help = ctx.manual.dashboardChapters(lang);
-      assert.equal(help.map(c=>c.id).join(','),'overviewTitle,historyTitle,avgTitle,intentionsTitle,wpTitle,rcTitle,settingsTitle');
+      assert.equal(help.map(c=>c.id).join(','),'overviewTitle,historyTitle,avgTitle,intentionsTitle,wpTitle,filesTitle,rcTitle,settingsTitle');
       for(const row of help.flatMap(c=>c.items)){
         assert.ok(row.title && row.body,lang+' '+row.image);
         if(row.image==='consent'){
@@ -207,6 +207,12 @@ test('all supported models have translated steps and screenshots', async () => {
       }
       assert.equal(setup.body.includes('OmniVoice'),model.audio);
       assert.equal(!!setup.action,model.audio);
+      const tones=chapters.flatMap(c=>c.items).find(row=>row.image==='tone-update-light');
+      assert.equal(!!tones,model.audio);
+      if(tones) {
+        assert.match(tones.body,/2\.04/);
+        assert.ok(existsSync('dist/howto/screens/'+lang+'/tone-update-dark.webp'));
+      }
       assert.equal(!!setup.battery,model.shape!=='round');
       if(setup.battery) assert.match(setup.battery.href,/QyjqcGFo9sU$/);
       if(model.audio){
@@ -397,7 +403,8 @@ test('the app guide includes localized instructions and both themes for every sc
     const chapters=ctx.guide.companionChapters(lang);
     assert.equal(new Set(chapters.map(c=>c.id)).size,10);
     const rows=chapters.flatMap(c=>c.items);
-    assert.equal(rows.length,21);
+    assert.equal(rows.length,22);
+    assert.ok(rows.some(row=>row.image==='files'));
     assert.match(rows.find(row=>row.image==='mystery-pack').body,/2\.01/);
     assert.doesNotMatch(rows.find(row=>row.image==='connection').body,/PIN/);
     assert.match(rows.find(row=>row.image==='card').body,/SD/);
@@ -444,4 +451,23 @@ test('lessons and the wallpaper slider agree on the preview brightness', () => {
   const nav = readFileSync('dist/howto/020_nav.html', 'utf8');
   assert.match(nav, /--wallpaper-opacity: 0\.6"/);
   assert.match(nav, /id="nav-settings4-value">60%/);
+});
+
+test('all manuals have static text, a canonical URL and reciprocal language links',()=>{
+  const sitemap=readFileSync('dist/sitemap.xml','utf8');
+  const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
+  assert.equal(new Set(urls).size,31);
+  for(const url of urls){
+    const file=url.split('/').pop();
+    const html=readFileSync('dist/howto/'+file,'utf8');
+    assert.match(html,/<title>[^<]+<\/title>/);
+    assert.match(html,/<meta name="description" content="[^"]+">/);
+    assert.ok(html.includes('rel="canonical" href="'+url+'"'));
+    if(!/^\d/.test(file)){
+      assert.ok(html.includes('<article class="manual-static">'));
+      assert.ok((html.match(/<h3>/g)||[]).length>10);
+      assert.equal((html.match(/hreflang=/g)||[]).length,9);
+      for(const [,link] of html.matchAll(/hreflang="[^"]+" href="([^"]+)"/g))assert.ok(urls.includes(link));
+    }
+  }
 });

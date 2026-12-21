@@ -231,7 +231,7 @@
           sdSetup: { short: "Para", title: "Para", body: "Visne chartam SD parare? Documenta servabuntur. Charta SD sine FAT32. Forma ut paretur." },
           sdReload: { short: "Configura", title: "Configura", body: "Praeparatio memoriae FAT32 documenta servat. Configuratio ea iterum legit. Exspecta finem antequam memoriam extrahas." },
           sdDelete: { short: "Dele", title: "Dele", body: "Formatio omnia documenta delet. Prius exemplum serva. Confirmationem preme et tene tantum si omnia delere vis." },
-          sdProgress: { short: "Charta SD", title: "Charta SD", body: "Chartam ne extrahas." },
+          sdProgress: { short: "Charta SD", title: "Charta SD", body: "Ad formam confirmandam preme clavem delendi donec linea plena sit. Gradus et tempus observa. Ne extrahas chartam neve exstinguas Rosarium ante exitum. Si error est, causam lege antequam iterum coneris. Chartam ne extrahas." },
           touchPoint: { short: "Tactum aptare", title: "Tactum aptare", body: "Medium cuiusque puncti ordine tange." },
           touchCheck: { short: "Proba", title: "Proba", body: "Medium cuiusque puncti ordine tange." },
           touchSave: { short: "Serva", title: "Serva", body: "Visne servare?" },
@@ -265,7 +265,7 @@
           intentions: {
             short: "Lege intentionem",
             title: "Lege intentionem",
-            body: "Textum percurre. Signum et numerus Romanus ordinem mysteriorum et decadem indicant. Tange «Ora» ut incipias vel dextrorsum trahe ut redeas.",
+            body: "A versione 2.05 linea tenuis dextra indicat textum pergere. Trahe sursum ut legere pergas. Signum et numerus Romanus ordinem mysteriorum et decadem indicant. Tange «Ora» ut incipias vel dextrorsum trahe ut redeas.",
           },
           statsHistory: {
             short: "Historia",

@@ -19,7 +19,7 @@ if(languagePicker){
   let saved: string | null = null;
   try { saved=localStorage.getItem(key); } catch { /* Storage is optional. */ }
   const requested=new URLSearchParams(location.search).get('lang');
-  document.documentElement.lang=languagePicker.value=preferredLanguage(requested,saved,navigator.language);
+  document.documentElement.lang=languagePicker.value=preferredLanguage(requested,document.documentElement.dataset.locale ?? null,saved,navigator.language);
   languagePicker.addEventListener('change',()=>{
     try { localStorage.setItem(key,languagePicker.value); } catch { /* The URL still carries the choice. */ }
   });
@@ -33,7 +33,7 @@ function setupNavigation() {
   const select=document.querySelector<HTMLSelectElement>('#howto-selector')!;
   const book=document.querySelector<HTMLAnchorElement>('#manual-link')!;
   const mobile=document.querySelector<HTMLSelectElement>('#screen-picker');
-  const current=location.pathname.split('/').pop();
+  const current=location.pathname.split('/').pop()?.replace(/-[a-z]{2}\.html$/,'.html');
   const handbook=document.querySelector<HTMLElement>('#manual[data-dashboard],#manual[data-companion]');
   const quick = document.createElement('details');
   quick.className='quick-start';
@@ -52,7 +52,9 @@ function setupNavigation() {
   });
   const urlFor=(file:string)=>{
     const url=new URL(file,location.href);
-    url.searchParams.set('lang',picker.value);
+    if (document.documentElement.dataset.locale && /^(guide|dashboard|companion)\.html$/.test(file)) {
+      url.pathname=url.pathname.replace(/\.html$/,'-'+picker.value+'.html');
+    } else url.searchParams.set('lang',picker.value);
     const device=document.querySelector<HTMLSelectElement>('#model')?.value ?? currentModel().id;
     if(file!=='companion.html' || location.search.includes('device='))url.searchParams.set('device',device);
     return url.href;

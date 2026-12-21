@@ -231,7 +231,7 @@
           sdSetup: { short: "Skonfiguruj", title: "Skonfiguruj", body: "Skonfigurować kartę SD? Pliki zostaną zachowane. Karta SD bez FAT32. Aby ją przygotować, sformatuj ją." },
           sdReload: { short: "Konfiguruj", title: "Konfiguruj", body: "Przygotowanie karty FAT32 zachowuje pliki. Konfiguracja ponownie wczytuje multimedia. Nie wyjmuj karty do zakończenia operacji." },
           sdDelete: { short: "Wymaż", title: "Wymaż", body: "Formatowanie usuwa wszystkie pliki z karty. Najpierw wykonaj kopię. Przytrzymaj przycisk potwierdzenia tylko wtedy, gdy chcesz usunąć całą zawartość." },
-          sdProgress: { short: "Karta SD", title: "Karta SD", body: "Nie wyjmuj karty." },
+          sdProgress: { short: "Karta SD", title: "Karta SD", body: "Aby potwierdzić formatowanie, przytrzymaj przycisk kasowania do wypełnienia paska. Obserwuj etapy i czas. Nie wyjmuj karty ani nie wyłączaj różańca, dopóki nie pojawi się wynik. Przed kolejną próbą sprawdź przyczynę błędu. Nie wyjmuj karty." },
           touchPoint: { short: "Kalibracja dotyku", title: "Kalibracja dotyku", body: "Dotknij kolejno środka każdego punktu." },
           touchCheck: { short: "Test", title: "Test", body: "Dotknij kolejno środka każdego punktu." },
           touchSave: { short: "Zapisz", title: "Zapisz", body: "Zapisać kalibrację?" },
@@ -265,7 +265,7 @@
           intentions: {
             short: "Czytaj intencję",
             title: "Czytaj intencję",
-            body: "Przewijaj tekst. Symbol i liczba rzymska wskazują część różańca i dziesiątkę. Dotknij „Módl się”, aby rozpocząć, lub przesuń palcem w prawo, aby wrócić do listy.",
+            body: "Od wersji 2.05 cienki pasek po prawej wskazuje dalszy tekst. Przesuń palcem w górę, aby czytać dalej. Symbol i liczba rzymska wskazują część różańca i dziesiątkę. Dotknij „Módl się”, aby rozpocząć, lub przesuń palcem w prawo, aby wrócić do listy.",
           },
           statsHistory: {
             short: "Historia",

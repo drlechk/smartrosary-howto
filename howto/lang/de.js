@@ -231,7 +231,7 @@
           sdSetup: { short: "Einrichten", title: "Einrichten", body: "SD-Karte einrichten? Vorhandene Dateien bleiben erhalten. SD-Karte ohne FAT32. Zum Einrichten ist eine Formatierung nötig." },
           sdReload: { short: "Konfigurieren", title: "Konfigurieren", body: "„Einrichten“ erhält vorhandene Dateien auf der FAT32-Karte. Mit „Konfigurieren“ liest du die Medien neu ein. Entferne die Karte erst, wenn der Vorgang abgeschlossen ist." },
           sdDelete: { short: "Löschen", title: "Löschen", body: "Formatieren löscht alle Dateien auf der Karte. Sichere sie vorher. Halte „Alles löschen“ nur gedrückt, wenn du die Karte wirklich leeren möchtest." },
-          sdProgress: { short: "SD-Karte", title: "SD-Karte", body: "Karte nicht entfernen." },
+          sdProgress: { short: "SD-Karte", title: "SD-Karte", body: "Halte zum Formatieren die Löschtaste gedrückt, bis der Balken voll ist. Danach siehst du die einzelnen Schritte und die verstrichene Zeit. Lass die Karte eingesteckt und den Rosary eingeschaltet, bis Erfolg oder Fehler gemeldet wird. Prüfe bei einem Fehler zuerst die angezeigte Ursache. Karte nicht entfernen." },
           touchPoint: { short: "Touch kalibrieren", title: "Touch kalibrieren", body: "Tippe nacheinander auf die Mitte der Punkte." },
           touchCheck: { short: "Prüfen", title: "Prüfen", body: "Tippe nacheinander auf die Mitte der Punkte." },
           touchSave: { short: "Speichern", title: "Speichern", body: "Kalibrierung speichern?" },
@@ -265,7 +265,7 @@
           intentions: {
             short: "Anliegen lesen",
             title: "Anliegen lesen",
-            body: "Scrolle durch den Text. Symbol und römische Zahl zeigen die Geheimnisgruppe und das Gesätz. Mit „Beten“ beginnst du. Wische nach rechts, um zur Liste zurückzukehren.",
+            body: "Ab 2.05 zeigt ein feiner Balken rechts, dass noch Text folgt. Wische nach oben, um weiterzulesen. Symbol und römische Zahl zeigen die Geheimnisgruppe und das Gesätz. Mit „Beten“ beginnst du. Wische nach rechts, um zur Liste zurückzukehren.",
           },
           statsHistory: {
             short: "Verlauf",

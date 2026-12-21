@@ -231,7 +231,7 @@
           sdSetup: { short: "Configura", title: "Configura", body: "Configurare la scheda SD? I file saranno conservati. Scheda SD senza FAT32. Formattala per configurarla." },
           sdReload: { short: "Configura", title: "Configura", body: "La preparazione della scheda FAT32 conserva i file. Configura rilegge i contenuti. Attendi la fine prima di estrarre la scheda." },
           sdDelete: { short: "Cancella", title: "Cancella", body: "La formattazione cancella tutti i file. Prima crea una copia. Tieni premuto il pulsante di conferma solo per cancellare tutto." },
-          sdProgress: { short: "Scheda SD", title: "Scheda SD", body: "Non rimuovere la scheda." },
+          sdProgress: { short: "Scheda SD", title: "Scheda SD", body: "Per formattare tieni premuto il pulsante di cancellazione fino al riempimento della barra. Segui le fasi e il tempo trascorso. Lascia la scheda inserita e il rosario acceso fino al risultato. Controlla la causa di eventuali errori prima di riprovare. Non rimuovere la scheda." },
           touchPoint: { short: "Calibra tocco", title: "Calibra tocco", body: "Tocca il centro di ogni punto in sequenza." },
           touchCheck: { short: "Verifica", title: "Verifica", body: "Tocca il centro di ogni punto in sequenza." },
           touchSave: { short: "Salva", title: "Salva", body: "Salvare la calibrazione?" },
@@ -265,7 +265,7 @@
           intentions: {
             short: "Leggi l’intenzione",
             title: "Leggi l’intenzione",
-            body: "Scorri il testo. Il simbolo e il numero romano indicano il gruppo e la decina. Tocca «Prega» per iniziare o scorri a destra per tornare all’elenco.",
+            body: "Dalla versione 2.05 una barra sottile a destra indica che il testo continua. Scorri verso l’alto per proseguire. Il simbolo e il numero romano indicano il gruppo e la decina. Tocca «Prega» per iniziare o scorri a destra per tornare all’elenco.",
           },
           statsHistory: {
             short: "Cronologia",

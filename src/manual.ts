@@ -44,7 +44,8 @@ function webPage(lang:Language) {
     link:['backupOptions','dashboard-start','dashboard-sync','dashboard-browsers'].includes(image) ? dashboard+'#overviewTitle' :
       image==='entryOptions' || image==='history-editor' ? dashboard+'#historyEditorTitle' :
       image==='wallpaper-search' ? dashboard+'#wpTitle' :
-      image.startsWith('sd-browser') || image==='prayer-wallpapers' ? dashboard+'#settingsTitle' :
+      image.startsWith('sd-browser') ? dashboard+'#filesTitle' :
+      image==='prayer-wallpapers' ? dashboard+'#settingsTitle' :
       image==='intentions-editor' ? dashboard+'#intentionsEditorTitle' :
       image.endsWith('Title') ? dashboard+'#'+image :
       'https://drlechk.github.io/smartrosary-'+(image==='listen'?'audio':image)+'/'
@@ -75,8 +76,9 @@ export function dashboardChapters(lang:Language):Chapter[] {
       page('intentions-editor','write','plan')
     ]},
     {id:'wpTitle',items:[page('wallpaper-search','searchImages','searchImagesHelp'),{...page('wpTitle','images','wall'),body:t('wall')+'\n\n'+t('wallFiles')+'\n\n'+t('fileAssignment')}]},
+    {id:'filesTitle',items:[page('sd-browser-light','sdFiles','sdFilesHelp')]},
     {id:'rcTitle',items:[page('rcTitle','remote','remoteHelp')]},
-    {id:'settingsTitle',items:[page('sd-browser-light','sdFiles','sdFilesHelp'),{...page('settingsTitle','controls','options'),body:[t('options'),t('config'),t('idleTimer'),t('usbOff')+' '+t('usbAvailability'),t('masterMute')].join('\n\n')},{...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:t('wallpaperRulesHelp')+'\n\n'+t('prayerDefaults')}]}
+    {id:'settingsTitle',items:[{...page('settingsTitle','controls','options'),body:[t('options'),t('config'),t('idleTimer'),t('usbOff')+' '+t('usbAvailability'),t('masterMute')].join('\n\n')},{...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:t('wallpaperRulesHelp')+'\n\n'+t('prayerDefaults')}]}
   ];
 }
 
@@ -128,8 +130,13 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     href:setup.link!.replace('#installation','#otaAudioBox'),label:install.voice.action
   } : undefined;
   setup.action=voiceAction;
-  if(install.voice) setup.body+='\n\n'+install.voice.update;
+  if(install.voice) setup.body+='\n\n'+install.voice.update.split('\n\n')[0];
   add('installation',setup);
+  if(install.voice) {
+    const toneStep:Item={image:'tone-update-light',title:t('soundChoice'),body:install.voice.update.split('\n\n').at(-1)!,
+      link:'https://drlechk.github.io/smartrosary-web-installer/?setup=existing#separateSounds'};
+    guide[guide.length-1]!.items.push(toneStep);
+  }
   add('clock',{image:'warning',title:t('warning'),body:t('clockSync')},
     point('datetime',t('clockSet')),
     {...page('history-editor','editor','editHelp'),body:t('clockHistory')});
@@ -215,7 +222,10 @@ export function manual(root:HTMLElement) {
   selector.value=lang;
   selector.addEventListener('change',()=>{
     const url=new URL(location.href);
-    url.searchParams.set('lang',selector.value);
+    if(document.documentElement.dataset.locale) {
+      url.pathname=url.pathname.replace(/-[a-z]{2}\.html$/,'-'+selector.value+'.html');
+      url.searchParams.delete('lang');
+    } else url.searchParams.set('lang',selector.value);
     location.assign(url);
   });
   const dashboardOnly=root.hasAttribute('data-dashboard');
@@ -279,13 +289,14 @@ export function manual(root:HTMLElement) {
     enlarged.scrollTo(0,0);
     zoom.scrollTo(0,0);
   }
-  root.append(hero,controls,layout,empty,zoom);
+  root.replaceChildren(hero,controls,layout,empty,zoom);
 
   let model:Model=currentModel();
   choice.value=model.id;
   const urlFor=(chapter:string)=>{
     const url=new URL(location.href);
-    url.searchParams.set('lang',lang);
+    if(document.documentElement.dataset.locale===lang) url.searchParams.delete('lang');
+    else url.searchParams.set('lang',lang);
     if(!app)url.searchParams.set('device',model.id);
     url.hash=chapter;
     return url;
@@ -313,11 +324,12 @@ export function manual(root:HTMLElement) {
     menu.replaceChildren();
     content.replaceChildren();
     jump.replaceChildren();
-    const url=new URL('dashboard.html',location.href);
+    const suffix=document.documentElement.dataset.locale ? '-'+lang+'.html' : '.html';
+    const url=new URL('dashboard'+suffix,location.href);
     url.search=urlFor('').search;
     help.href=url.href;
-    const appUrl=new URL(app?'https://drlechk.github.io/smartrosary/app.html':'companion.html',location.href);
-    appUrl.searchParams.set('lang',app && (lang==='la'||lang==='it')?'en':lang);
+    const appUrl=new URL(app?'https://drlechk.github.io/smartrosary/app.html':'companion'+suffix,location.href);
+    if(app || suffix==='.html')appUrl.searchParams.set('lang',app && (lang==='la'||lang==='it')?'en':lang);
     if(!app)appUrl.searchParams.set('device',model.id);
     appLink.href=appUrl.href;
     const sections=app?companionChapters(lang):dashboardOnly?dashboardChapters(lang):chapters(model,lang);
@@ -351,9 +363,9 @@ export function manual(root:HTMLElement) {
           pic.height=1143;
           pic.dataset.view=row.image;
           pic.src=appImage(row.image,lang,document.documentElement.dataset.srTheme);
-        } else if(row.image==='sd-browser-light'){
-          pic.dataset.sdShot='true';
-          pic.src=cardBrowserImage();
+        } else if(row.image==='sd-browser-light' || row.image==='tone-update-light'){
+          pic.dataset.sdShot=row.image;
+          pic.src=cardBrowserImage(pic.dataset.sdShot);
         } else pic.src=screenshot(row,lang,model);
         pic.alt=row.title;
         pic.className=app?'app-shot':web?'web-shot':'display-shot '+model.shape;
@@ -366,7 +378,7 @@ export function manual(root:HTMLElement) {
           frameShot(enlarged,photo,web?undefined:model.shape);
           photo.className=pic.className;
           if(app)photo.dataset.view=row.image;
-          if(pic.dataset.sdShot)photo.dataset.sdShot='true';
+          if(pic.dataset.sdShot)photo.dataset.sdShot=pic.dataset.sdShot;
           else delete photo.dataset.sdShot;
           photo.src=pic.src;
           photo.alt=pic.alt;
@@ -447,12 +459,12 @@ export function manual(root:HTMLElement) {
     }
     mark();
   }
-  function cardBrowserImage(){
+  function cardBrowserImage(image?:string){
     const mode=document.documentElement.dataset.srTheme==='dark'?'dark':'light';
-    return 'screens/'+lang+'/sd-browser-'+mode+'.webp';
+    return 'screens/'+lang+(image==='tone-update-light'?'/tone-update-':'/sd-browser-')+mode+'.webp';
   }
   document.addEventListener('sr-theme',()=>{
-    for(const pic of root.querySelectorAll<HTMLImageElement>('img[data-sd-shot]'))pic.src=cardBrowserImage();
+    for(const pic of root.querySelectorAll<HTMLImageElement>('img[data-sd-shot]'))pic.src=cardBrowserImage(pic.dataset.sdShot);
   });
   if(app)document.addEventListener('sr-theme',()=>{
     for(const pic of root.querySelectorAll<HTMLImageElement>('img[data-view]')){

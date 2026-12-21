@@ -231,7 +231,7 @@
           sdSetup: { short: "Configurer", title: "Configurer", body: "Configurer la carte SD ? Les fichiers seront conservés. Carte SD sans FAT32. Formatez-la pour la configurer." },
           sdReload: { short: "Configurer", title: "Configurer", body: "La préparation de la carte FAT32 conserve les fichiers. La configuration relit les médias. Attendez la fin avant de retirer la carte." },
           sdDelete: { short: "Effacer", title: "Effacer", body: "Le formatage efface tous les fichiers. Sauvegardez-les avant de maintenir le bouton de confirmation pour tout effacer." },
-          sdProgress: { short: "Carte SD", title: "Carte SD", body: "Ne retirez pas la carte." },
+          sdProgress: { short: "Carte SD", title: "Carte SD", body: "Pour confirmer le formatage, maintenez le bouton d’effacement jusqu’au remplissage de la barre. Suivez les étapes et le temps écoulé. Ne retirez pas la carte et laissez le chapelet allumé jusqu’au résultat. Vérifiez la cause d’une erreur avant de réessayer. Ne retirez pas la carte." },
           touchPoint: { short: "Calibrage tactile", title: "Calibrage tactile", body: "Touchez le centre de chaque point à tour de rôle." },
           touchCheck: { short: "Test", title: "Test", body: "Touchez le centre de chaque point à tour de rôle." },
           touchSave: { short: "Enregistrer", title: "Enregistrer", body: "Enregistrer ce réglage ?" },
@@ -265,7 +265,7 @@
           intentions: {
             short: "Lire l’intention",
             title: "Lire l’intention",
-            body: "Faites défiler le texte. Le symbole et le chiffre romain indiquent la série et la dizaine. Touchez « Prier » pour commencer ou balayez à droite pour revenir à la liste.",
+            body: "Dès la version 2.05, une fine barre à droite indique que le texte continue. Balayez vers le haut pour poursuivre la lecture. Le symbole et le chiffre romain indiquent la série et la dizaine. Touchez « Prier » pour commencer ou balayez à droite pour revenir à la liste.",
           },
           statsHistory: {
             short: "Historique",

@@ -231,7 +231,7 @@
           sdSetup: { short: "Configurar", title: "Configurar", body: "Configurar o cartão SD? Os ficheiros serão mantidos. Cartão SD sem FAT32. Formate-o para o configurar." },
           sdReload: { short: "Configurar", title: "Configurar", body: "A preparação do cartão FAT32 mantém os ficheiros. Configurar volta a ler os conteúdos. Espera até terminar antes de retirar o cartão." },
           sdDelete: { short: "Apagar", title: "Apagar", body: "Formatar apaga todos os ficheiros do cartão. Faz uma cópia antes. Mantém a confirmação premida apenas se quiseres apagar tudo." },
-          sdProgress: { short: "Cartão SD", title: "Cartão SD", body: "Não retire o cartão." },
+          sdProgress: { short: "Cartão SD", title: "Cartão SD", body: "Para formatar, mantenha premido o botão de apagar até encher a barra. Acompanhe os passos e o tempo. Não retire o cartão nem desligue o rosário até ver o resultado. Verifique a causa do erro antes de repetir. Não retire o cartão." },
           touchPoint: { short: "Calibrar toque", title: "Calibrar toque", body: "Toca no centro de cada ponto por ordem." },
           touchCheck: { short: "Teste", title: "Teste", body: "Toca no centro de cada ponto por ordem." },
           touchSave: { short: "Guardar", title: "Guardar", body: "Guardar calibração?" },
@@ -265,7 +265,7 @@
           intentions: {
             short: "Ler a intenção",
             title: "Ler a intenção",
-            body: "Percorre o texto. O símbolo e o número romano indicam o grupo e a dezena. Toca em «Rezar» para começar ou desliza para a direita para voltar à lista.",
+            body: "Desde a versão 2.05, uma barra fina à direita indica que há mais texto. Deslize para cima para continuar a ler. O símbolo e o número romano indicam o grupo e a dezena. Toca em «Rezar» para começar ou desliza para a direita para voltar à lista.",
           },
           statsHistory: {
             short: "Histórico",
