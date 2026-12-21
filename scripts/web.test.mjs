@@ -143,7 +143,7 @@ test('all supported models have translated steps and screenshots', async () => {
       const text=ctx.manualText.words(lang);
       const round=model.shape==='round';
       assert.equal(detail.body,text(round?'startAtRound':'startAt'));
-      assert.ok(preview.body.includes(text(round?'intentionPreview':'intentionSwipe')));
+      assert.ok(preview.body.includes(text('intentionPreview')));
       const chaplet=chapters.find(c=>c.id==='peace').items.find(row=>row.image==='praying10');
       assert.ok(chaplet.body.includes(text(round?'chapletTiles':'chapletSwipe')));
       assert.ok(preview.body.includes(deviceLabel('l100')) && preview.body.includes(deviceLabel('l101')));
@@ -222,7 +222,9 @@ test('all supported models have translated steps and screenshots', async () => {
         assert.ok(voice.action.label && voice.body.includes('Bluetooth'));
         if(lang==='de') assert.match(voice.body,/Deutsch.*Latein/);
       }
-      assert.equal(setup.body.includes('1.8-EN'),model.shape!=='round');
+      assert.ok(!setup.body.includes('1.8-EN'));
+      if (model.shape!=='round') assert.match(setup.body,/V2/);
+      if(tones)assert.match(tones.body,/OK →/);
       assert.ok(chapters.find(c=>c.id==='clock').items[1].body.includes(deviceLabel('l103').split('\n')[3]));
       assert.equal(new Set(chapters.map(c=>c.id)).size,chapters.length);
       const legend = ctx.window.SmartRosaryHowtoI18n.dictionaries[lang].tutorials.nav.legendHint;

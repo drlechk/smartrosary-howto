@@ -152,7 +152,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
   add('mercy',{image:'mercy',title:t('mercy'),body:t('mercySteps')});
   add('peace',...prayer(10,15));
   add('intent',point('intentionsList'),point('intentions'),
-    {image:'scheduledIntention',title:t('autoHeading'),body:t('scheduledIntention')+' '+t(model.shape==='round'?'intentionPreview':'intentionSwipe')},
+    {image:'scheduledIntention',title:t('autoHeading'),body:t('scheduledIntention')+' '+t('intentionPreview')},
     page('intentions-editor','intent','plan'),
     page('intentionsTitle','intent','transfer'));
   const withLegend = (text:string) => text+'\n\n'+copy.nav.legendHint;
