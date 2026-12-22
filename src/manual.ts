@@ -41,6 +41,7 @@ function webPage(lang:Language) {
   const t = words(lang);
   return (image:string,title:Message,body:Message):Item => ({
     image, title:t(title), body:[t(body), image==='intentions-editor' ? t('readerHelp') :
+      image==='intentionsTitle' ? t('schedulePicture') :
       image==='sd-browser-backups-light' ? t('sdBackupProgressHelp') : ''].filter(Boolean).join('\n\n'),
     link:['backupOptions','dashboard-start','dashboard-sync','dashboard-browsers'].includes(image) ? dashboard+'#overviewTitle' :
       image==='entryOptions' || image==='history-editor' ? dashboard+'#historyEditorTitle' :
@@ -157,7 +158,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
   add('rosary',{image:'praying0',title:t('rosary'),body:t('turn')},...prayer(2,10));
   add('mercy',{image:'mercy',title:t('mercy'),body:t('mercySteps')});
   add('peace',...prayer(10,15));
-  add('intent',point('intentionsList'),point('intentions'),
+  add('intent',point('intentionsList',copy.nav.points.intentionsList!.body+' '+t('listScroll')),point('intentions'),
     {image:'scheduledIntention',title:t('autoHeading'),body:t('scheduledIntention')+' '+t('intentionPreview')},
     page('intentions-editor','intent','plan'),
     page('intentionsTitle','intent','transfer'));

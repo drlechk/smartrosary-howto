@@ -413,7 +413,8 @@ test('the app guide includes localized instructions and both themes for every sc
     const chapters=ctx.guide.companionChapters(lang);
     assert.equal(new Set(chapters.map(c=>c.id)).size,10);
     const rows=chapters.flatMap(c=>c.items);
-    assert.equal(rows.length,22);
+    assert.equal(rows.length,23);
+    assert.ok(rows.some(row=>row.image==='intention-schedule' && row.body.includes('2.09')));
     assert.ok(rows.some(row=>row.image==='files'));
     assert.match(rows.find(row=>row.image==='mystery-pack').body,/2\.01/);
     assert.doesNotMatch(rows.find(row=>row.image==='connection').body,/PIN/);

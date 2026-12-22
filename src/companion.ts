@@ -7,6 +7,16 @@ type Screen = readonly [title:string, body:string];
 type Translations = readonly [Screen,Screen,Screen,Screen,Screen,Screen,Screen,Screen];
 
 const screens = {
+  'intention-schedule': [
+    ["Intention wallpapers", words('en')('schedulePicture')],
+    ["Bilder im Anliegen-Planer", words('de')('schedulePicture')],
+    ["Obrazy intencji", words('pl')('schedulePicture')],
+    ["Images des intentions", words('fr')('schedulePicture')],
+    ["Imágenes de las intenciones", words('es')('schedulePicture')],
+    ["Imagens das intenções", words('pt')('schedulePicture')],
+    ["Immagini delle intenzioni", words('it')('schedulePicture')],
+    ["Imagines intentionum", words('la')('schedulePicture')]
+  ],
   'files': [
     [
       "File browser",
@@ -313,7 +323,7 @@ export function companionChapters(lang:Language):Chapter[] {
     {id:'personalize', items:[item('settings'), item('prayer-wallpapers'), item('installed'), item('files'), item('card'), item('mystery-pack'), item('wallpaper'), item('photo')]},
     {id:'activity', items:[item('history'), item('statistics'), item('sources'), item('combined')]},
     {id:'corrections', items:[item('history-editor')]},
-    {id:'schedule', items:[item('intentions-editor')]},
+    {id:'schedule', items:[item('intentions-editor'), item('intention-schedule')]},
     {id:'safekeeping', items:[item('backup')]},
     {id:'packages', items:[item('updates')]},
   ];
