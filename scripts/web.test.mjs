@@ -416,6 +416,8 @@ test('the app guide includes localized instructions and both themes for every sc
     assert.equal(rows.length,23);
     assert.ok(rows.some(row=>row.image==='intention-schedule' && row.body.includes('2.09')));
     assert.ok(rows.some(row=>row.image==='files'));
+    const updates=rows.find(row=>row.image==='updates').body;
+    for(const text of ['2.04','SD',lang==='de'?'WLAN':'Wi-Fi'])assert.ok(updates.includes(text),lang+' '+text);
     assert.match(rows.find(row=>row.image==='mystery-pack').body,/2\.01/);
     assert.doesNotMatch(rows.find(row=>row.image==='connection').body,/PIN/);
     assert.match(rows.find(row=>row.image==='card').body,/SD/);
