@@ -13,7 +13,7 @@ const modified = {
   companion: '2026-12-23',
   onoff: '2026-12-20',
   charging: '2026-12-20',
-  nav: '2026-12-21',
+  nav: '2026-12-23',
   praying: '2026-12-20'
 };
 const file=(book,lang)=>book+(lang?'-'+lang:'')+'.html';
