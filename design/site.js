@@ -625,14 +625,14 @@
       "Preme \xABOK\xBB. Si vis electrica nimis exigua est, horologium consistere potest. Postquam instrumentum repletum est, ante orationem diem et horam examina. Coniunge applicationem Companion per Bluetooth et permitte accessum. Applicatio horologium cum telephono componere conatur."
     ],
     clockSet: [
-      "Menu \u2192 Settings \u2192 Date & time. Set the local date and time with the rollers and check the result. Tap the labels below the rollers to choose 12 or 24 hours and DD.MM.YYYY or MM/DD/YYYY. The Rosary saves both choices. You can also change them in Dashboard and Companion.",
-      "Men\xFC \u2192 Einstellungen \u2192 Datum & Uhrzeit. Stelle Datum und Ortszeit mit den Rollen ein und pr\xFCfe das Ergebnis. Tippe unter den Rollen auf die Beschriftungen. W\xE4hle 12 oder 24 Stunden und TT.MM.JJJJ oder MM/TT/JJJJ. Der Rosary speichert beides. Die Formate kannst du auch im Dashboard und in Companion \xE4ndern.",
-      "Menu \u2192 Ustawienia \u2192 Data i czas. Ustaw na rolkach dat\u0119 i czas lokalny. Sprawd\u017A ustawienia. Dotknij podpis\xF3w pod rolkami, aby wybra\u0107 zegar 12- lub 24-godzinny i dat\u0119 DD.MM.RRRR lub MM/DD/RRRR. R\xF3\u017Caniec zapisuje oba ustawienia. Mo\u017Cesz je te\u017C zmieni\u0107 w panelu i w aplikacji Companion.",
-      "Menu \u2192 R\xE9glages \u2192 Date et heure. R\xE9glez la date et l\u2019heure locale avec les rouleaux et v\xE9rifiez le r\xE9sultat. Touchez les libell\xE9s sous les rouleaux pour choisir le format 12 ou 24 h et JJ.MM.AAAA ou MM/JJ/AAAA. Le chapelet m\xE9morise ces choix. Vous pouvez aussi les modifier dans le tableau de bord et dans Companion.",
-      "Men\xFA \u2192 Ajustes \u2192 Fecha y hora. Ajusta la fecha y la hora local con los selectores y comprueba el resultado. Toca los r\xF3tulos bajo los selectores para elegir 12 o 24 horas y DD.MM.AAAA o MM/DD/AAAA. El rosario guarda ambos ajustes. Tambi\xE9n puedes cambiarlos en el panel y en Companion.",
-      "Menu \u2192 Defini\xE7\xF5es \u2192 Data e hora. Acerta a data e a hora local nos seletores e verifica o resultado. Toca nas legendas sob os seletores para escolher 12 ou 24 horas e DD.MM.AAAA ou MM/DD/AAAA. O ros\xE1rio guarda as duas op\xE7\xF5es. Tamb\xE9m podes alter\xE1-las no painel e no Companion.",
-      "Menu \u2192 Impostazioni \u2192 Data e ora. Imposta la data e l\u2019ora locale con i selettori e controlla il risultato. Tocca le etichette sotto i selettori per scegliere 12 o 24 ore e GG.MM.AAAA o MM/GG/AAAA. Il rosario salva entrambe le scelte. Puoi cambiarle anche nel pannello e in Companion.",
-      "Index \u2192 Optiones \u2192 Dies et hora. Rotulis diem et horam loci dispone atque recognosce. Tange titulos sub rotulis ut eligas horas XII vel XXIV et diem DD.MM.AAAA vel MM/DD/AAAA. Rosarium utramque electionem servat. Mutari etiam possunt in Dashboard et Companion."
+      "Menu \u2192 Settings \u2192 Date & time. Set the local date and time with the rollers and check the result.",
+      "Men\xFC \u2192 Einstellungen \u2192 Datum & Uhrzeit. Stelle Datum und Ortszeit mit den Rollen ein und pr\xFCfe das Ergebnis.",
+      "Menu \u2192 Ustawienia \u2192 Data i czas. Ustaw na rolkach dat\u0119 i czas lokalny. Sprawd\u017A ustawienia.",
+      "Menu \u2192 R\xE9glages \u2192 Date et heure. R\xE9glez la date et l\u2019heure locale avec les rouleaux et v\xE9rifiez le r\xE9sultat.",
+      "Men\xFA \u2192 Ajustes \u2192 Fecha y hora. Ajusta la fecha y la hora local con los selectores y comprueba el resultado.",
+      "Menu \u2192 Defini\xE7\xF5es \u2192 Data e hora. Acerta a data e a hora local nos seletores e verifica o resultado.",
+      "Menu \u2192 Impostazioni \u2192 Data e ora. Imposta la data e l\u2019ora locale con i selettori e controlla il risultato.",
+      "Index \u2192 Optiones \u2192 Dies et hora. Rotulis diem et horam loci dispone atque recognosce."
     ],
     clockHistory: [
       "An incorrect clock can leave prayers undated or recorded at the wrong time. Setting it does not repair earlier entries. Save a backup, correct the affected records in the history editor, verify and transfer the corrected history.",
@@ -1315,14 +1315,14 @@
       "Index \u2192 Historia \u2192 Preces. Ad historiam ostendendam horologium currere debet. Quaeque corona perfecta pro una numeratur. In axe temporis notantur quaeque sexta hora, dies hebdomadis, dies mensis 1, 7, 14, 21 et 28 vel menses alterni. Trahe in latus ad tempus mutandum. Sagitta sursum te reducit."
     ],
     time: [
-      "Set day, month, year and local time using the rollers. Check them before praying. Entries recorded without a clock remain undated until edited. Tap the labels below the rollers to choose 12 or 24 hours and DD.MM.YYYY or MM/DD/YYYY. The Rosary saves both choices. You can also change them in Dashboard and Companion.",
-      "Stelle Tag, Monat, Jahr und Ortszeit mit den Rollen ein. Pr\xFCfe sie vor dem Gebet. Eintr\xE4ge ohne g\xFCltige Uhrzeit bleiben undatiert, bis du sie bearbeitest. Tippe unter den Rollen auf die Beschriftungen. W\xE4hle 12 oder 24 Stunden und TT.MM.JJJJ oder MM/TT/JJJJ. Der Rosary speichert beides. Die Formate kannst du auch im Dashboard und in Companion \xE4ndern.",
-      "Ustaw dat\u0119 i godzin\u0119 lokaln\u0105 rolkami. Sprawd\u017A je przed modlitw\u0105. Wpisy bez daty wymagaj\u0105 r\u0119cznej korekty. Dotknij podpis\xF3w pod rolkami, aby wybra\u0107 zegar 12- lub 24-godzinny i dat\u0119 DD.MM.RRRR lub MM/DD/RRRR. R\xF3\u017Caniec zapisuje oba ustawienia. Mo\u017Cesz je te\u017C zmieni\u0107 w panelu i w aplikacji Companion.",
-      "R\xE9glez la date et l\u2019heure locale avec les rouleaux. V\xE9rifiez-les avant la pri\xE8re. Corrigez manuellement les entr\xE9es sans date. Touchez les libell\xE9s sous les rouleaux pour choisir le format 12 ou 24 h et JJ.MM.AAAA ou MM/JJ/AAAA. Le chapelet m\xE9morise ces choix. Vous pouvez aussi les modifier dans le tableau de bord et dans Companion.",
-      "Ajusta la fecha y hora local con los selectores y compru\xE9balas antes de rezar. Corrige manualmente las entradas sin fecha. Toca los r\xF3tulos bajo los selectores para elegir 12 o 24 horas y DD.MM.AAAA o MM/DD/AAAA. El rosario guarda ambos ajustes. Tambi\xE9n puedes cambiarlos en el panel y en Companion.",
-      "Acerte a data e hora local com os seletores antes de rezar. Corrija manualmente os registos sem data. Toca nas legendas sob os seletores para escolher 12 ou 24 horas e DD.MM.AAAA ou MM/DD/AAAA. O ros\xE1rio guarda as duas op\xE7\xF5es. Tamb\xE9m podes alter\xE1-las no painel e no Companion.",
-      "Regola data e ora locale con i selettori prima di pregare. Correggi manualmente le voci senza data. Tocca le etichette sotto i selettori per scegliere 12 o 24 ore e GG.MM.AAAA o MM/GG/AAAA. Il rosario salva entrambe le scelte. Puoi cambiarle anche nel pannello e in Companion.",
-      "Rotulis constitue diem, mensem, annum et horam localem. Ante orationem inspice. Orationes sine tempore valido sine die manent donec corrigantur. Tange titulos sub rotulis ut eligas horas XII vel XXIV et diem DD.MM.AAAA vel MM/DD/AAAA. Rosarium utramque electionem servat. Mutari etiam possunt in Dashboard et Companion."
+      "Set day, month, year and local time using the rollers. Check them before praying. Entries recorded without a clock remain undated until edited.",
+      "Stelle Tag, Monat, Jahr und Ortszeit mit den Rollen ein. Pr\xFCfe sie vor dem Gebet. Eintr\xE4ge ohne g\xFCltige Uhrzeit bleiben undatiert, bis du sie bearbeitest.",
+      "Ustaw dat\u0119 i godzin\u0119 lokaln\u0105 rolkami. Sprawd\u017A je przed modlitw\u0105. Wpisy bez daty wymagaj\u0105 r\u0119cznej korekty.",
+      "R\xE9glez la date et l\u2019heure locale avec les rouleaux. V\xE9rifiez-les avant la pri\xE8re. Corrigez manuellement les entr\xE9es sans date.",
+      "Ajusta la fecha y hora local con los selectores y compru\xE9balas antes de rezar. Corrige manualmente las entradas sin fecha.",
+      "Acerte a data e hora local com os seletores antes de rezar. Corrija manualmente os registos sem data.",
+      "Regola data e ora locale con i selettori prima di pregare. Correggi manualmente le voci senza data.",
+      "Rotulis constitue diem, mensem, annum et horam localem. Ante orationem inspice. Orationes sine tempore valido sine die manent donec corrigantur."
     ],
     orientation: [
       "Automatic rotation stays within the orientation chosen for this firmware. Switching between portrait and landscape requires the matching firmware.",
@@ -2597,6 +2597,7 @@
       "clock",
       { image: "warning", title: t("warning"), body: t("clockSync") },
       point("datetime", t("clockSet")),
+      point("clockFormat"),
       { ...page("history-editor", "editor", "editHelp"), body: t("clockHistory") }
     );
     add(
@@ -2655,6 +2656,7 @@
       point("settings6"),
       point("settingsUsb", t("usbSwitch") + "\n\n" + t("usbAvailability")),
       point("datetime", t("time")),
+      point("clockFormat"),
       point("touch"),
       point("touchPoint"),
       point("touchCheck"),
@@ -2708,7 +2710,7 @@
       return "../bg/" + folder2 + "splash.png";
     }
     const hardwareDependent = !row.link || row.image.endsWith("Title") || ["intentions-editor", "history-editor", "web-installer", "prayer-wallpapers", "wallpaper-search"].includes(row.image);
-    const amoled = model.shape === "round" && model.audio && (["overviewTitle", "settingsTitle", "wpTitle", "avgTitle", "historyTitle", "intentionsTitle", "rcTitle", "prayer-wallpapers", "wallpaper-search", "history-editor", "intentions-editor", "consent"].includes(row.image) || row.image.startsWith("menu") || row.image.startsWith("stats") || row.image.startsWith("touch") || ["theme", "restored", "updated", "failed", "reboot", "diag", "intentionsList", "intentions", "settings1", "settings5", "settings6", "settingsUsb", "datetime", "settings7"].includes(row.image) || ["charging1", "rosary", "wallpaper", "mercy", "audio", "auto", "bell", "mysteries", "mystery", "praying2", "praying10", "scheduledIntention"].includes(row.image) || /^praying(0|[3-9]|1[1-4])$/.test(row.image));
+    const amoled = model.shape === "round" && model.audio && (["overviewTitle", "settingsTitle", "wpTitle", "avgTitle", "historyTitle", "intentionsTitle", "rcTitle", "prayer-wallpapers", "wallpaper-search", "history-editor", "intentions-editor", "consent"].includes(row.image) || row.image.startsWith("menu") || row.image.startsWith("clockFormat") || row.image.startsWith("stats") || row.image.startsWith("touch") || ["theme", "restored", "updated", "failed", "reboot", "diag", "intentionsList", "intentions", "settings1", "settings5", "settings6", "settingsUsb", "datetime", "settings7"].includes(row.image) || ["charging1", "rosary", "wallpaper", "mercy", "audio", "auto", "bell", "mysteries", "mystery", "praying2", "praying10", "scheduledIntention"].includes(row.image) || /^praying(0|[3-9]|1[1-4])$/.test(row.image));
     const folder = amoled ? "amoled175/" : model.shape !== "round" && hardwareDependent ? model.shape + "/" : "";
     return "screens/" + lang + "/" + folder + row.image + ".webp";
   }
@@ -3180,6 +3182,7 @@
         "settings7",
         "settingsUsb",
         "datetime",
+        "clockFormat",
         "touch",
         "touchPoint",
         "touchCheck",

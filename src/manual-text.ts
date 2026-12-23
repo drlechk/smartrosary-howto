@@ -342,14 +342,14 @@ const messages = {
     "Preme «OK». Si vis electrica nimis exigua est, horologium consistere potest. Postquam instrumentum repletum est, ante orationem diem et horam examina. Coniunge applicationem Companion per Bluetooth et permitte accessum. Applicatio horologium cum telephono componere conatur."
   ],
   clockSet: [
-    "Menu → Settings → Date & time. Set the local date and time with the rollers and check the result. Tap the labels below the rollers to choose 12 or 24 hours and DD.MM.YYYY or MM/DD/YYYY. The Rosary saves both choices. You can also change them in Dashboard and Companion.",
-    "Menü → Einstellungen → Datum & Uhrzeit. Stelle Datum und Ortszeit mit den Rollen ein und prüfe das Ergebnis. Tippe unter den Rollen auf die Beschriftungen. Wähle 12 oder 24 Stunden und TT.MM.JJJJ oder MM/TT/JJJJ. Der Rosary speichert beides. Die Formate kannst du auch im Dashboard und in Companion ändern.",
-    "Menu → Ustawienia → Data i czas. Ustaw na rolkach datę i czas lokalny. Sprawdź ustawienia. Dotknij podpisów pod rolkami, aby wybrać zegar 12- lub 24-godzinny i datę DD.MM.RRRR lub MM/DD/RRRR. Różaniec zapisuje oba ustawienia. Możesz je też zmienić w panelu i w aplikacji Companion.",
-    "Menu → Réglages → Date et heure. Réglez la date et l’heure locale avec les rouleaux et vérifiez le résultat. Touchez les libellés sous les rouleaux pour choisir le format 12 ou 24 h et JJ.MM.AAAA ou MM/JJ/AAAA. Le chapelet mémorise ces choix. Vous pouvez aussi les modifier dans le tableau de bord et dans Companion.",
-    "Menú → Ajustes → Fecha y hora. Ajusta la fecha y la hora local con los selectores y comprueba el resultado. Toca los rótulos bajo los selectores para elegir 12 o 24 horas y DD.MM.AAAA o MM/DD/AAAA. El rosario guarda ambos ajustes. También puedes cambiarlos en el panel y en Companion.",
-    "Menu → Definições → Data e hora. Acerta a data e a hora local nos seletores e verifica o resultado. Toca nas legendas sob os seletores para escolher 12 ou 24 horas e DD.MM.AAAA ou MM/DD/AAAA. O rosário guarda as duas opções. Também podes alterá-las no painel e no Companion.",
-    "Menu → Impostazioni → Data e ora. Imposta la data e l’ora locale con i selettori e controlla il risultato. Tocca le etichette sotto i selettori per scegliere 12 o 24 ore e GG.MM.AAAA o MM/GG/AAAA. Il rosario salva entrambe le scelte. Puoi cambiarle anche nel pannello e in Companion.",
-    "Index → Optiones → Dies et hora. Rotulis diem et horam loci dispone atque recognosce. Tange titulos sub rotulis ut eligas horas XII vel XXIV et diem DD.MM.AAAA vel MM/DD/AAAA. Rosarium utramque electionem servat. Mutari etiam possunt in Dashboard et Companion."
+    "Menu → Settings → Date & time. Set the local date and time with the rollers and check the result.",
+    "Menü → Einstellungen → Datum & Uhrzeit. Stelle Datum und Ortszeit mit den Rollen ein und prüfe das Ergebnis.",
+    "Menu → Ustawienia → Data i czas. Ustaw na rolkach datę i czas lokalny. Sprawdź ustawienia.",
+    "Menu → Réglages → Date et heure. Réglez la date et l’heure locale avec les rouleaux et vérifiez le résultat.",
+    "Menú → Ajustes → Fecha y hora. Ajusta la fecha y la hora local con los selectores y comprueba el resultado.",
+    "Menu → Definições → Data e hora. Acerta a data e a hora local nos seletores e verifica o resultado.",
+    "Menu → Impostazioni → Data e ora. Imposta la data e l’ora locale con i selettori e controlla il risultato.",
+    "Index → Optiones → Dies et hora. Rotulis diem et horam loci dispone atque recognosce."
   ],
   clockHistory: [
     "An incorrect clock can leave prayers undated or recorded at the wrong time. Setting it does not repair earlier entries. Save a backup, correct the affected records in the history editor, verify and transfer the corrected history.",
@@ -1033,14 +1033,14 @@ const messages = {
     "Index → Historia → Preces. Ad historiam ostendendam horologium currere debet. Quaeque corona perfecta pro una numeratur. In axe temporis notantur quaeque sexta hora, dies hebdomadis, dies mensis 1, 7, 14, 21 et 28 vel menses alterni. Trahe in latus ad tempus mutandum. Sagitta sursum te reducit."
   ],
   time: [
-    "Set day, month, year and local time using the rollers. Check them before praying. Entries recorded without a clock remain undated until edited. Tap the labels below the rollers to choose 12 or 24 hours and DD.MM.YYYY or MM/DD/YYYY. The Rosary saves both choices. You can also change them in Dashboard and Companion.",
-    "Stelle Tag, Monat, Jahr und Ortszeit mit den Rollen ein. Prüfe sie vor dem Gebet. Einträge ohne gültige Uhrzeit bleiben undatiert, bis du sie bearbeitest. Tippe unter den Rollen auf die Beschriftungen. Wähle 12 oder 24 Stunden und TT.MM.JJJJ oder MM/TT/JJJJ. Der Rosary speichert beides. Die Formate kannst du auch im Dashboard und in Companion ändern.",
-    "Ustaw datę i godzinę lokalną rolkami. Sprawdź je przed modlitwą. Wpisy bez daty wymagają ręcznej korekty. Dotknij podpisów pod rolkami, aby wybrać zegar 12- lub 24-godzinny i datę DD.MM.RRRR lub MM/DD/RRRR. Różaniec zapisuje oba ustawienia. Możesz je też zmienić w panelu i w aplikacji Companion.",
-    "Réglez la date et l’heure locale avec les rouleaux. Vérifiez-les avant la prière. Corrigez manuellement les entrées sans date. Touchez les libellés sous les rouleaux pour choisir le format 12 ou 24 h et JJ.MM.AAAA ou MM/JJ/AAAA. Le chapelet mémorise ces choix. Vous pouvez aussi les modifier dans le tableau de bord et dans Companion.",
-    "Ajusta la fecha y hora local con los selectores y compruébalas antes de rezar. Corrige manualmente las entradas sin fecha. Toca los rótulos bajo los selectores para elegir 12 o 24 horas y DD.MM.AAAA o MM/DD/AAAA. El rosario guarda ambos ajustes. También puedes cambiarlos en el panel y en Companion.",
-    "Acerte a data e hora local com os seletores antes de rezar. Corrija manualmente os registos sem data. Toca nas legendas sob os seletores para escolher 12 ou 24 horas e DD.MM.AAAA ou MM/DD/AAAA. O rosário guarda as duas opções. Também podes alterá-las no painel e no Companion.",
-    "Regola data e ora locale con i selettori prima di pregare. Correggi manualmente le voci senza data. Tocca le etichette sotto i selettori per scegliere 12 o 24 ore e GG.MM.AAAA o MM/GG/AAAA. Il rosario salva entrambe le scelte. Puoi cambiarle anche nel pannello e in Companion.",
-    "Rotulis constitue diem, mensem, annum et horam localem. Ante orationem inspice. Orationes sine tempore valido sine die manent donec corrigantur. Tange titulos sub rotulis ut eligas horas XII vel XXIV et diem DD.MM.AAAA vel MM/DD/AAAA. Rosarium utramque electionem servat. Mutari etiam possunt in Dashboard et Companion.",
+    "Set day, month, year and local time using the rollers. Check them before praying. Entries recorded without a clock remain undated until edited.",
+    "Stelle Tag, Monat, Jahr und Ortszeit mit den Rollen ein. Prüfe sie vor dem Gebet. Einträge ohne gültige Uhrzeit bleiben undatiert, bis du sie bearbeitest.",
+    "Ustaw datę i godzinę lokalną rolkami. Sprawdź je przed modlitwą. Wpisy bez daty wymagają ręcznej korekty.",
+    "Réglez la date et l’heure locale avec les rouleaux. Vérifiez-les avant la prière. Corrigez manuellement les entrées sans date.",
+    "Ajusta la fecha y hora local con los selectores y compruébalas antes de rezar. Corrige manualmente las entradas sin fecha.",
+    "Acerte a data e hora local com os seletores antes de rezar. Corrija manualmente os registos sem data.",
+    "Regola data e ora locale con i selettori prima di pregare. Correggi manualmente le voci senza data.",
+    "Rotulis constitue diem, mensem, annum et horam localem. Ante orationem inspice. Orationes sine tempore valido sine die manent donec corrigantur.",
   ],
   orientation: [
     "Automatic rotation stays within the orientation chosen for this firmware. Switching between portrait and landscape requires the matching firmware.",

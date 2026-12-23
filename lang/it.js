@@ -5,7 +5,7 @@ window.registerNvsEditorFixture({
   "state": {
     "format": "smartrosary-language-v1",
     "language": "it",
-    "version": "1.55",
+    "version": "1.56",
     "partitionSize": 20480,
     "nvsVersion": 2,
     "namespaceOrder": [
@@ -730,7 +730,7 @@ window.registerNvsEditorFixture({
       {
         "namespace": "lang",
         "key": "l103",
-        "value": "Schermo\nSuoni e voce\nAvvio ed energia\nData e ora\nInformazioni",
+        "value": "Schermo\nSuoni e voce\nAvvio ed energia\nData e ora\nInformazioni\nFormato data e ora",
         "storageType": "blob",
         "encoding": "utf-8"
       },

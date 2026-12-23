@@ -325,7 +325,12 @@
           datetime: {
             short: "Datum & Uhrzeit",
             title: "Datum und Uhrzeit",
-            body: "Tippe unter den Rollen auf die Beschriftungen. Wähle 12 oder 24 Stunden und TT.MM.JJJJ oder MM/TT/JJJJ. Der Rosary speichert beides. Die Formate kannst du auch im Dashboard und in Companion ändern.",
+            body: "Menü → Einstellungen → Datum & Uhrzeit. Stelle Datum und Ortszeit mit den Rollen ein und prüfe das Ergebnis.",
+          },
+          clockFormat: {
+            short: "Datums- & Zeitformat",
+            title: "Datums- & Zeitformat",
+            body: "Menü → Einstellungen → Datums- & Zeitformat. Ab Firmware 2.13 wählst du oben 24 h oder 12 h und darunter die Reihenfolge von Tag und Monat (31.12. oder 12/31). Die farbig ausgefüllten Tasten zeigen deine Auswahl. Sie wird sofort gespeichert. Datum und Uhrzeit bleiben unverändert. Du kannst die Formate auch im Dashboard oder in Companion ändern.",
           },
           settings4: {
             short: "Hintergrund",

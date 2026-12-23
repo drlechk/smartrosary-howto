@@ -325,7 +325,12 @@
           datetime: {
             short: "Date et heure",
             title: "date et heure",
-            body: "Touchez les libellés sous les rouleaux pour choisir le format 12 ou 24 h et JJ.MM.AAAA ou MM/JJ/AAAA. Le chapelet mémorise ces choix. Vous pouvez aussi les modifier dans le tableau de bord et dans Companion.",
+            body: "Menu → Réglages → Date et heure. Réglez la date et l’heure locale avec les rouleaux et vérifiez le résultat.",
+          },
+          clockFormat: {
+            short: "Formats date et heure",
+            title: "Formats date et heure",
+            body: "Menu → Réglages → Formats date et heure. À partir de la version 2.13, choisissez 24 h ou 12 h en haut, puis l’ordre du jour et du mois (31.12. ou 12/31) en bas. Les boutons colorés indiquent vos choix. Ils sont enregistrés immédiatement sans modifier la date ni l’heure. Ces réglages sont aussi disponibles dans le tableau de bord et dans Companion.",
           },
           settings4: {
             short: "Fond",

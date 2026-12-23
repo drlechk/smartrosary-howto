@@ -955,7 +955,7 @@
                 <svg class="settings__qr" id="nav-settings7-qr" viewBox="3 3 31 31" role="img" aria-label="">
                   <rect width="40" height="40" fill="#fff"></rect>
                 </svg>
-                <div class="settings__qr-more" id="nav-settings7-more">v2.10 · de v1.55</div>
+                <div class="settings__qr-more" id="nav-settings7-more">v2.13 · de v1.56</div>
               </div>
 
                 <div class="gesture-intro" id="gesture-intro" aria-hidden="true">
@@ -1093,6 +1093,7 @@
           const photo=screen.querySelector('[data-screen="mysteries"] .sr-picker-shot');
           if(photo)photo.src=photo.src.replace(/[^/]+$/,second?"more.webp":"mysteries.webp");
         }
+        detail("clockFormat","menuSettings");
         screenPositions.touch={x:1,y:10};
         navigationMap.touch={left:"menuSettings"};
         if (document.documentElement.dataset.shape !== "round") {
@@ -1781,7 +1782,7 @@
             menu: ["menuStats", "menuSettings", ...(card ? ["wifiOff", "sd"] : [])],
             menuStats: statsViews,
             menuSettings: ["menuDisplay", sound ? "menuSound" : "settings2", "menuPower",
-              "datetime", "touch", "settings7", ...(navigationMap.diag ? ["diag"] : [])],
+              "datetime", "clockFormat", "touch", "settings7", ...(navigationMap.diag ? ["diag"] : [])],
             menuDisplay: ["settings5"],
             menuPower: ["settings1", "settings6", "settingsUsb"],
             ...(sound ? {menuSound: ["settings2", "theme", "audio", "auto"]} : {}),
@@ -1910,7 +1911,7 @@
           document.getElementById("nav-settings6-title").textContent = getLangText("l005", "Settings");
           document.getElementById("nav-settings6-option-shutdown").textContent = getLangText("l021", "Auto shutdown\nafter inactivity");
           document.getElementById("nav-settings6-never").textContent = getLangText("l022", "Never");
-          document.getElementById("nav-settings7-more").textContent = `v2.10 · ${language} v1.55`;
+          document.getElementById("nav-settings7-more").textContent = `v2.13 · ${language} v1.56`;
           document.getElementById("nav-settings7-qr").setAttribute("aria-label", tutorial.deviceInfo.qrLabel);
           renderPrayerPreview();
           renderStatsPanels();
@@ -2153,10 +2154,13 @@
           const listView=currentView==="menuSettings" || currentView==="menuStats";
           const shot=listView && screen.querySelector(".screen-panel--active > .sr-picker-shot");
           const atEnd=shot && shot.src.endsWith("End.webp");
+          const atMid=shot && shot.src.endsWith("Mid.webp");
           if(shot && Math.abs(deltaY)>=32 && Math.abs(deltaY)>Math.abs(deltaX)){
             dismissGestureIntro();
-            const end=deltaY<0;
-            if(end!==atEnd)shot.src=shot.src.replace(/(?:End)?\.webp$/,end?"End.webp":".webp");
+            const stops=currentView==="menuSettings"?["","Mid","End"]:["","End"];
+            const position=atEnd?stops.length-1:atMid?1:0;
+            const next=stops[position+(deltaY<0?1:-1)];
+            if(next!==undefined)shot.src=shot.src.replace(/(?:Mid|End)?\.webp$/,next+".webp");
             return;
           }
           if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 32) {
@@ -2168,6 +2172,21 @@
             const scale=Math.min(bounds.width,bounds.height)/bounds.height;
             const top=(round?0.208:0.175)*scale;
             if(y<top || y>1-0.045*scale || x<.05 || x>.95)return;
+            if(currentView==="clockFormat"){
+              const image=screen.querySelector(".screen-panel--active > .sr-picker-shot");
+              if(!image?.naturalWidth)return;
+              const w=image.naturalWidth,h=image.naturalHeight;
+              const u=n=>Math.round(n*Math.min(w,h)/240);
+              const stride=round?u(74):Math.floor((h-u(48))/2);
+              const py=y*h-u(round?70:66);
+              const row=Math.floor(py/stride);
+              const dx=Math.abs(x-.5)*w;
+              if(row<0 || row>1 || py%stride>=stride-u(28) || dx<u(8)/2 || dx>w/2-u(round?33:14))return;
+              const value=Number(image.src.match(/clockFormat([123]?)\.webp$/)?.[1]||0);
+              const next=x>.5?value|(1<<row):value&~(1<<row);
+              image.src=image.src.replace(/clockFormat[123]?\.webp$/,"clockFormat"+(next||"")+".webp");
+              return;
+            }
             let target;
             if(currentView==="touch" && Math.abs(y-.5-73/240*scale)<17/240*scale && Math.abs(x-.5)<.3)
               target="menuSettings";
@@ -2201,15 +2220,13 @@
             if(currentView==="intentions-list" && y<top+.22*scale)target="intentions";
             if(currentView==="intentions" && y>1-.21*scale)target="rosary";
             if(listView){
-              const rows=currentView==="menuSettings"
-                ? ["menuDisplay",navigationMap.audio?"menuSound":"settings2","menuPower","datetime","touch","settings7",...(navigationMap.diag?["diag"]:[])]
-                : statsViews;
+              const rows=mapTree()[currentView];
               // Match DeviceMenu::options in the unscaled LVGL viewport.
               const height=shot?.naturalHeight || (round?240:bounds.width>bounds.height?368:448);
               const unit=n=>Math.round(n*Math.min(height,shot?.naturalWidth||368)/240);
               const gap=unit(5),start=unit(round?50:42),bottom=unit(round?30:10);
               const stride=round ? unit(47)+gap : Math.floor((height-start-bottom-unit(14))/(height===448?4:3));
-              const origin=atEnd ? height-bottom-unit(round?21:4)+gap-rows.length*stride : start;
+              const origin=atEnd ? height-bottom-unit(round?21:4)+gap-rows.length*stride : start-(atMid?2*stride:0);
               const py=y*height;
               if(py<start || py>=height-bottom || (py-origin)%stride>=stride-gap)return;
               if(round && (x<.1 || x>.9))return;

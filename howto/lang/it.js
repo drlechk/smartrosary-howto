@@ -325,7 +325,12 @@
           datetime: {
             short: "Data e ora",
             title: "data e ora",
-            body: "Tocca le etichette sotto i selettori per scegliere 12 o 24 ore e GG.MM.AAAA o MM/GG/AAAA. Il rosario salva entrambe le scelte. Puoi cambiarle anche nel pannello e in Companion.",
+            body: "Menu → Impostazioni → Data e ora. Imposta la data e l’ora locale con i selettori e controlla il risultato.",
+          },
+          clockFormat: {
+            short: "Formato data e ora",
+            title: "Formato data e ora",
+            body: "Menu → Impostazioni → Formato data e ora. Dalla versione 2.13, scegli in alto 24 h o 12 h e in basso l’ordine di giorno e mese (31.12. o 12/31). I pulsanti con lo sfondo colorato indicano la scelta. I formati vengono salvati subito senza cambiare la data o l’ora. Puoi modificarli anche nel pannello o in Companion.",
           },
           settings4: {
             short: "Sfondo",

@@ -325,7 +325,12 @@
           datetime: {
             short: "Dies et hora",
             title: "dies et tempus",
-            body: "Tange titulos sub rotulis ut eligas horas XII vel XXIV et diem DD.MM.AAAA vel MM/DD/AAAA. Rosarium utramque electionem servat. Mutari etiam possunt in Dashboard et Companion.",
+            body: "Index → Optiones → Dies et hora. Rotulis diem et horam loci dispone atque recognosce.",
+          },
+          clockFormat: {
+            short: "Forma diei et horae",
+            title: "Forma diei et horae",
+            body: "Index → Optiones → Forma diei et horae. A versione 2.13, supra elige 24 h vel 12 h, infra ordinem diei et mensis (31.12. vel 12/31). Colore plenae tesserae electionem indicant. Utraque forma statim servatur. Dies et hora manent. Formas etiam in Dashboard vel Companion mutare potes.",
           },
           settings4: {
             short: "Imago",

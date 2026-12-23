@@ -5,7 +5,7 @@ window.registerNvsEditorFixture({
   "state": {
     "format": "smartrosary-language-v1",
     "language": "la",
-    "version": "1.55",
+    "version": "1.56",
     "partitionSize": 20480,
     "nvsVersion": 2,
     "namespaceOrder": [
@@ -730,7 +730,7 @@ window.registerNvsEditorFixture({
       {
         "namespace": "lang",
         "key": "l103",
-        "value": "Ecranum\nSonus et vox\nInitium et vis\nDies et hora\nDe instrumento",
+        "value": "Ecranum\nSonus et vox\nInitium et vis\nDies et hora\nDe instrumento\nForma diei et horae",
         "storageType": "blob",
         "encoding": "utf-8"
       },

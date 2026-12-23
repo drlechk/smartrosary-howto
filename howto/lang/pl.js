@@ -325,7 +325,12 @@
           datetime: {
             short: "Data i czas",
             title: "data i czas",
-            body: "Dotknij podpisów pod rolkami, aby wybrać zegar 12- lub 24-godzinny i datę DD.MM.RRRR lub MM/DD/RRRR. Różaniec zapisuje oba ustawienia. Możesz je też zmienić w panelu i w aplikacji Companion.",
+            body: "Menu → Ustawienia → Data i czas. Ustaw na rolkach datę i czas lokalny. Sprawdź ustawienia.",
+          },
+          clockFormat: {
+            short: "Format daty i czasu",
+            title: "Format daty i czasu",
+            body: "Menu → Ustawienia → Format daty i czasu. Od wersji 2.13 wybierz u góry 24 h lub 12 h, a niżej kolejność dnia i miesiąca (31.12. lub 12/31). Wypełnione kolorem przyciski pokazują wybór. Urządzenie od razu zapisuje formaty bez zmiany daty i godziny. Możesz je też zmienić w panelu lub w aplikacji Companion.",
           },
           settings4: {
             short: "Tapeta",

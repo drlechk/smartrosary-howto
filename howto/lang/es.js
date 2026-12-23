@@ -325,7 +325,12 @@
           datetime: {
             short: "Fecha y hora",
             title: "fecha y hora",
-            body: "Toca los rótulos bajo los selectores para elegir 12 o 24 horas y DD.MM.AAAA o MM/DD/AAAA. El rosario guarda ambos ajustes. También puedes cambiarlos en el panel y en Companion.",
+            body: "Menú → Ajustes → Fecha y hora. Ajusta la fecha y la hora local con los selectores y comprueba el resultado.",
+          },
+          clockFormat: {
+            short: "Formato de fecha y hora",
+            title: "Formato de fecha y hora",
+            body: "Menú → Ajustes → Formato de fecha y hora. Desde la versión 2.13, elige arriba 24 h o 12 h y abajo el orden del día y del mes (31.12. o 12/31). Los botones con fondo de color indican tu selección. Los formatos se guardan al instante sin cambiar la fecha ni la hora. También puedes cambiarlos en el panel o en Companion.",
           },
           settings4: {
             short: "Fondo",

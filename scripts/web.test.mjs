@@ -147,7 +147,7 @@ test('all supported models have translated steps and screenshots', async () => {
       const chaplet=chapters.find(c=>c.id==='peace').items.find(row=>row.image==='praying10');
       assert.ok(chaplet.body.includes(text(round?'chapletTiles':'chapletSwipe')));
       assert.ok(preview.body.includes(deviceLabel('l100')) && preview.body.includes(deviceLabel('l101')));
-      for(const image of ['touch','reboot','consent','mysteries','mystery','praying2','praying10','scheduledIntention','statsHistory','statsDurations','statsTotals','statsSets','statsParts','menu','menuStats','menuStatsEnd','menuSettings','menuSettingsEnd','menuDisplay','menuPower','intentions','intentionsList']){
+      for(const image of ['touch','reboot','consent','mysteries','mystery','praying2','praying10','scheduledIntention','statsHistory','statsDurations','statsTotals','statsSets','statsParts','menu','menuStats','menuStatsEnd','menuSettings','menuSettingsMid','menuSettingsEnd','datetime','clockFormat','clockFormat1','clockFormat2','clockFormat3','menuDisplay','menuPower','intentions','intentionsList']){
         const folder=model.shape==='round'?(model.audio?'amoled175/':''):model.shape+'/';
         const path=ctx.manual.screenshot({image},lang,model);
         assert.equal(path,'screens/'+lang+'/'+folder+image+'.webp');
@@ -179,7 +179,7 @@ test('all supported models have translated steps and screenshots', async () => {
       for(const image of ['diag','wifiOff','sd']){
         if(images.includes(image)||navImages.includes(image))assert.ok(existsSync('dist/howto/'+ctx.manual.screenshot({image},lang,model)));
       }
-      assert.deepEqual(images.filter(key=>key!=='diag').slice(-10),['menuPower','settings1','settings6','settingsUsb','datetime','touch','touchPoint','touchCheck','touchSave','settings7']);
+      assert.deepEqual(images.filter(key=>key!=='diag').slice(-11),['menuPower','settings1','settings6','settingsUsb','datetime','clockFormat','touch','touchPoint','touchCheck','touchSave','settings7']);
       assert.equal(images.includes('menuSound'),model.audio);
       assert.equal(images.includes('theme'),model.audio);
       assert.equal(chapters.some(c=>c.id==='sdGuide'),!round);
@@ -233,7 +233,13 @@ test('all supported models have translated steps and screenshots', async () => {
       assert.ok(!setup.body.includes('1.8-EN'));
       if (model.shape!=='round') assert.match(setup.body,/V2/);
       if(tones)assert.match(tones.body,/OK →/);
-      assert.ok(chapters.find(c=>c.id==='clock').items[1].body.includes(deviceLabel('l103').split('\n')[3]));
+      const clock=chapters.find(c=>c.id==='clock').items;
+      const settingsLabels=deviceLabel('l103').split('\n');
+      assert.ok(clock[1].body.includes(settingsLabels[3]));
+      assert.equal(clock[2].image,'clockFormat');
+      assert.equal(clock[2].title,settingsLabels[5]);
+      assert.ok(clock[2].body.includes(settingsLabels[5]));
+      for(const choice of ['12 h','24 h','31.12.','12/31'])assert.ok(clock[2].body.includes(choice));
       assert.equal(new Set(chapters.map(c=>c.id)).size,chapters.length);
       const legend = ctx.window.SmartRosaryHowtoI18n.dictionaries[lang].tutorials.nav.legendHint;
       assert.match(legend,/\b1\b.*\b2\b/);

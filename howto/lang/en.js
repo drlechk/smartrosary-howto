@@ -325,7 +325,12 @@
           datetime: {
             short: "Date & time",
             title: "date and time",
-            body: "Tap the labels below the rollers to choose 12 or 24 hours and DD.MM.YYYY or MM/DD/YYYY. The Rosary saves both choices. You can also change them in Dashboard and Companion.",
+            body: "Menu → Settings → Date & time. Set the local date and time with the rollers and check the result.",
+          },
+          clockFormat: {
+            short: "Date & time format",
+            title: "Date & time format",
+            body: "Menu → Settings → Date & time format. From firmware 2.13, tap 24 h or 12 h at the top. Below, choose day first (31.12.) or month first (12/31). The filled buttons show your choices. Each tap saves the format immediately without changing the date or time. You can also use Dashboard or Companion.",
           },
           settings4: {
             short: "Wallpaper",

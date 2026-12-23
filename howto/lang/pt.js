@@ -325,7 +325,12 @@
           datetime: {
             short: "Data e hora",
             title: "data e hora",
-            body: "Toca nas legendas sob os seletores para escolher 12 ou 24 horas e DD.MM.AAAA ou MM/DD/AAAA. O rosário guarda as duas opções. Também podes alterá-las no painel e no Companion.",
+            body: "Menu → Definições → Data e hora. Acerta a data e a hora local nos seletores e verifica o resultado.",
+          },
+          clockFormat: {
+            short: "Formato de data e hora",
+            title: "Formato de data e hora",
+            body: "Menu → Definições → Formato de data e hora. A partir da versão 2.13, escolhe em cima 24 h ou 12 h e em baixo a ordem do dia e do mês (31.12. ou 12/31). Os botões com fundo colorido mostram a tua escolha. O dispositivo guarda os formatos de imediato sem alterar a data nem a hora. Também podes alterá-los no painel ou no Companion.",
           },
           settings4: {
             short: "Fundo",

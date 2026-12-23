@@ -143,7 +143,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     guide[guide.length-1]!.items.push(toneStep);
   }
   add('clock',{image:'warning',title:t('warning'),body:t('clockSync')},
-    point('datetime',t('clockSet')),
+    point('datetime',t('clockSet')),point('clockFormat'),
     {...page('history-editor','editor','editHelp'),body:t('clockHistory')});
   add('nav',point('rosary',t('directions')),point('menu',deviceMenuHelp(model,lang)),
     ...(model.shape==='round' ? [] : [point('wifiOff'),point('sd')]),
@@ -171,7 +171,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     point('settings5',[model.shape==='round'?copy.nav.points.settings5!.body:t('orientation'),model.audio?t('lastRotation'):''].filter(Boolean).join(' ')),
     ...(model.audio ? [point('menuSound'),point('theme'),{image:'bell',title:t('bell'),body:t('soundDefaults')+' '+t('bellHelp')}] : [point('settings2')]),
     point('menuPower'),point('settings1'),point('settings6'),
-    point('settingsUsb',t('usbSwitch')+'\n\n'+t('usbAvailability')),point('datetime',t('time')),point('touch'),point('touchPoint'),point('touchCheck'),point('touchSave'),point('settings7'),
+    point('settingsUsb',t('usbSwitch')+'\n\n'+t('usbAvailability')),point('datetime',t('time')),point('clockFormat'),point('touch'),point('touchPoint'),point('touchCheck'),point('touchSave'),point('settings7'),
     ...(model.audio ? [point('diag',t('diagHelp'))] : []));
   if(model.audio && install.voice) add('voice',{
     image:'audio',title:t('speech'),action:voiceAction,
@@ -208,7 +208,7 @@ export function screenshot(row:Item,lang:Language,model:Model) {
     ['intentions-editor','history-editor','web-installer','prayer-wallpapers','wallpaper-search'].includes(row.image);
   const amoled=model.shape==='round' && model.audio &&
     (['overviewTitle','settingsTitle','wpTitle','avgTitle','historyTitle','intentionsTitle','rcTitle','prayer-wallpapers','wallpaper-search','history-editor','intentions-editor','consent'].includes(row.image)
-      || row.image.startsWith('menu') || row.image.startsWith('stats') || row.image.startsWith('touch') || ['theme','restored','updated','failed','reboot','diag','intentionsList','intentions','settings1','settings5','settings6','settingsUsb','datetime','settings7'].includes(row.image)
+      || row.image.startsWith('menu') || row.image.startsWith('clockFormat') || row.image.startsWith('stats') || row.image.startsWith('touch') || ['theme','restored','updated','failed','reboot','diag','intentionsList','intentions','settings1','settings5','settings6','settingsUsb','datetime','settings7'].includes(row.image)
       || ['charging1','rosary','wallpaper','mercy','audio','auto','bell','mysteries','mystery','praying2','praying10','scheduledIntention'].includes(row.image)
       || /^praying(0|[3-9]|1[1-4])$/.test(row.image));
   const folder=amoled?'amoled175/':model.shape!=='round' && hardwareDependent ? model.shape+'/' : '';

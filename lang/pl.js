@@ -5,7 +5,7 @@ window.registerNvsEditorFixture({
   "state": {
     "format": "smartrosary-language-v1",
     "language": "pl",
-    "version": "1.55",
+    "version": "1.56",
     "partitionSize": 20480,
     "nvsVersion": 2,
     "namespaceOrder": [
@@ -730,7 +730,7 @@ window.registerNvsEditorFixture({
       {
         "namespace": "lang",
         "key": "l103",
-        "value": "Ekran\nDźwięk i głos\nStart i zasilanie\nData i czas\nInformacje",
+        "value": "Ekran\nDźwięk i głos\nStart i zasilanie\nData i czas\nInformacje\nFormat daty i czasu",
         "storageType": "blob",
         "encoding": "utf-8"
       },
