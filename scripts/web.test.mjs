@@ -468,6 +468,13 @@ test('all manuals have static text, a canonical URL and reciprocal language link
   const sitemap=readFileSync('dist/sitemap.xml','utf8');
   const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
   assert.equal(new Set(urls).size,31);
+  for (const [,entry] of sitemap.matchAll(/<url>(.*?)<\/url>/gs)) {
+    const dates = [...entry.matchAll(/<lastmod>(.*?)<\/lastmod>/g)];
+    assert.equal(dates.length, 1);
+    const date = dates[0][1];
+    assert.equal(new Date(date).toISOString().slice(0,10), date);
+    assert.ok(Date.parse(date) <= Date.now());
+  }
   for(const url of urls){
     const file=url.split('/').pop();
     const html=readFileSync('dist/howto/'+file,'utf8');

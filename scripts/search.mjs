@@ -6,6 +6,16 @@ import { join } from 'node:path';
 const base='https://drlechk.github.io/smartrosary-howto/howto/';
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const books=['guide','dashboard','companion'];
+// Keep the date of each manual or interactive lesson's last content release.
+const modified = {
+  guide: '2026-12-23',
+  dashboard: '2026-12-23',
+  companion: '2026-12-23',
+  onoff: '2026-12-20',
+  charging: '2026-12-20',
+  nav: '2026-12-21',
+  praying: '2026-12-20'
+};
 const file=(book,lang)=>book+(lang?'-'+lang:'')+'.html';
 const meta=(title,desc,url)=>[
   '<title>'+escape(title)+'</title>',
@@ -26,7 +36,9 @@ export async function publishManuals(out) {
   const dir=join(out,'howto');
   for(const name of ['howto-i18n',...languages.map(lang=>'lang/'+lang)])
     runInNewContext(await readFile(join(dir,name+'.js'),'utf8'),ctx);
-  const urls=[];
+  const entries=[];
+  const addPage=(name,id)=>entries.push(
+    '  <url><loc>'+base+name+'</loc><lastmod>'+modified[id]+'</lastmod></url>');
   for(const book of books) {
     const source=await readFile(join(dir,file(book)),'utf8');
     const versions=[...languages,null];
@@ -49,7 +61,7 @@ export async function publishManuals(out) {
         .replace(/<main id="manual"[^>]*>/,tag=>tag+'<article class="manual-static"><h1>'+escape(title)+
           '</h1><p>'+escape(desc)+'</p><nav>'+nav+'</nav>'+content+'</article>');
       await writeFile(join(dir,name),html);
-      urls.push(base+name);
+      addPage(name,book);
     }
   }
   for(const [lesson,id] of Object.entries({'010_onoff':'onoff','011_charging':'charging','020_nav':'nav','030_praying':'praying'})){
@@ -60,9 +72,9 @@ export async function publishManuals(out) {
       .replace('<body>','<body>\n    <noscript><h1>'+escape(tutorial.panelTitle)+'</h1><p>'+escape(tutorial.panelBody)+
         '</p><a href="guide-pl.html">'+escape(words('pl')('manual'))+'</a></noscript>');
     await writeFile(join(dir,name),html);
-    urls.push(base+name);
+    addPage(name,id);
   }
   await writeFile(join(out,'sitemap.xml'),['<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...urls.map(url=>'  <url><loc>'+url+'</loc></url>'),'</urlset>',''].join('\n'));
+    ...entries,'</urlset>',''].join('\n'));
 }
