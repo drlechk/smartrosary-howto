@@ -327,6 +327,7 @@
             title: "data e ora",
             body: "Menu → Impostazioni → Data e ora. Imposta la data e l’ora locale con i selettori e controlla il risultato.",
           },
+          menuSettingsExpiry: {"short": "Nascondi le intenzioni scadute", "title": "Nascondi le intenzioni scadute", "body": "Dalla versione 2.14, impostando una data di fine nel calendario o nell’editor si attiva il filtro. Disattivalo nelle impostazioni o nell’editor per rivedere tutte le intenzioni. Nessuna viene eliminata. L’intenzione scade alle 00:00 UTC di questa data. Senza una data di fine rimane visibile."},
           clockFormat: {
             short: "Formato data e ora",
             title: "Formato data e ora",

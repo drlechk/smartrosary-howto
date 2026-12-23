@@ -179,7 +179,7 @@ test('all supported models have translated steps and screenshots', async () => {
       for(const image of ['diag','wifiOff','sd']){
         if(images.includes(image)||navImages.includes(image))assert.ok(existsSync('dist/howto/'+ctx.manual.screenshot({image},lang,model)));
       }
-      assert.deepEqual(images.filter(key=>key!=='diag').slice(-11),['menuPower','settings1','settings6','settingsUsb','datetime','clockFormat','touch','touchPoint','touchCheck','touchSave','settings7']);
+      assert.deepEqual(images.filter(key=>key!=='diag').slice(-12),['menuPower','settings1','settings6','settingsUsb','datetime','clockFormat','menuSettingsExpiry','touch','touchPoint','touchCheck','touchSave','settings7']);
       assert.equal(images.includes('menuSound'),model.audio);
       assert.equal(images.includes('theme'),model.audio);
       assert.equal(chapters.some(c=>c.id==='sdGuide'),!round);

@@ -327,6 +327,7 @@
             title: "dies et tempus",
             body: "Index → Optiones → Dies et hora. Rotulis diem et horam loci dispone atque recognosce.",
           },
+          menuSettingsExpiry: {"short": "Intentiones exactas cela", "title": "Intentiones exactas cela", "body": "A versione 2.14, si diem finalem in calendario vel in editore statuis, intentiones exactae statim celantur. Hanc optionem in configuratione vel in editore averte ut omnes iterum videas. Nulla deletur. Intentio eo die hora 00:00 UTC exspirat. Sine fine semper apparet."},
           clockFormat: {
             short: "Forma diei et horae",
             title: "Forma diei et horae",

@@ -955,7 +955,7 @@
                 <svg class="settings__qr" id="nav-settings7-qr" viewBox="3 3 31 31" role="img" aria-label="">
                   <rect width="40" height="40" fill="#fff"></rect>
                 </svg>
-                <div class="settings__qr-more" id="nav-settings7-more">v2.13 · de v1.56</div>
+                <div class="settings__qr-more" id="nav-settings7-more">v2.14 · de v1.57</div>
               </div>
 
                 <div class="gesture-intro" id="gesture-intro" aria-hidden="true">
@@ -1094,6 +1094,14 @@
           if(photo)photo.src=photo.src.replace(/[^/]+$/,second?"more.webp":"mysteries.webp");
         }
         detail("clockFormat","menuSettings");
+        detail("menuSettingsExpiry","menuSettings");
+        let hideExpired=false;
+        function toggleExpiry(){
+          hideExpired=!hideExpired;
+          for(const image of screen.querySelectorAll(".sr-picker-shot")){
+            image.src=image.src.replace(/(menuSettings(?:Mid|Expiry|End))(?:On)?\.webp$/,"$1"+(hideExpired?"On":"")+".webp");
+          }
+        }
         screenPositions.touch={x:1,y:10};
         navigationMap.touch={left:"menuSettings"};
         if (document.documentElement.dataset.shape !== "round") {
@@ -1782,7 +1790,7 @@
             menu: ["menuStats", "menuSettings", ...(card ? ["wifiOff", "sd"] : [])],
             menuStats: statsViews,
             menuSettings: ["menuDisplay", sound ? "menuSound" : "settings2", "menuPower",
-              "datetime", "clockFormat", "touch", "settings7", ...(navigationMap.diag ? ["diag"] : [])],
+              "datetime", "clockFormat", "menuSettingsExpiry", "touch", "settings7", ...(navigationMap.diag ? ["diag"] : [])],
             menuDisplay: ["settings5"],
             menuPower: ["settings1", "settings6", "settingsUsb"],
             ...(sound ? {menuSound: ["settings2", "theme", "audio", "auto"]} : {}),
@@ -1911,7 +1919,7 @@
           document.getElementById("nav-settings6-title").textContent = getLangText("l005", "Settings");
           document.getElementById("nav-settings6-option-shutdown").textContent = getLangText("l021", "Auto shutdown\nafter inactivity");
           document.getElementById("nav-settings6-never").textContent = getLangText("l022", "Never");
-          document.getElementById("nav-settings7-more").textContent = `v2.13 · ${language} v1.56`;
+          document.getElementById("nav-settings7-more").textContent = `v2.14 · ${language} v1.57`;
           document.getElementById("nav-settings7-qr").setAttribute("aria-label", tutorial.deviceInfo.qrLabel);
           renderPrayerPreview();
           renderStatsPanels();
@@ -2151,16 +2159,17 @@
             if (!inStack && deltaX >= 32) activateMapItem("menuStats");
             return;
           }
-          const listView=currentView==="menuSettings" || currentView==="menuStats";
+          const listView=currentView==="menuSettingsExpiry" || currentView==="menuSettings" || currentView==="menuStats";
           const shot=listView && screen.querySelector(".screen-panel--active > .sr-picker-shot");
-          const atEnd=shot && shot.src.endsWith("End.webp");
-          const atMid=shot && shot.src.endsWith("Mid.webp");
-          if(shot && Math.abs(deltaY)>=32 && Math.abs(deltaY)>Math.abs(deltaX)){
+          const atEnd=shot && /End(?:On)?\.webp$/.test(shot.src);
+          const atMid=shot && /Mid(?:On)?\.webp$/.test(shot.src);
+          const atExpiry=shot && /Expiry(?:On)?\.webp$/.test(shot.src);
+          if(shot && currentView!=="menuSettingsExpiry" && Math.abs(deltaY)>=32 && Math.abs(deltaY)>Math.abs(deltaX)){
             dismissGestureIntro();
-            const stops=currentView==="menuSettings"?["","Mid","End"]:["","End"];
-            const position=atEnd?stops.length-1:atMid?1:0;
+            const stops=currentView==="menuSettings"?["","Mid","Expiry","End"]:["","End"];
+            const position=atEnd?stops.length-1:atExpiry?2:atMid?1:0;
             const next=stops[position+(deltaY<0?1:-1)];
-            if(next!==undefined)shot.src=shot.src.replace(/(?:Mid|End)?\.webp$/,next+".webp");
+            if(next!==undefined)shot.src=shot.src.replace(/(?:Mid|Expiry|End)?(?:On)?\.webp$/,next+(next && currentView==="menuSettings" && hideExpired?"On":"")+".webp");
             return;
           }
           if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 32) {
@@ -2220,17 +2229,18 @@
             if(currentView==="intentions-list" && y<top+.22*scale)target="intentions";
             if(currentView==="intentions" && y>1-.21*scale)target="rosary";
             if(listView){
-              const rows=mapTree()[currentView];
+              const rows=mapTree()[currentView==="menuSettingsExpiry"?"menuSettings":currentView];
               // Match DeviceMenu::options in the unscaled LVGL viewport.
               const height=shot?.naturalHeight || (round?240:bounds.width>bounds.height?368:448);
               const unit=n=>Math.round(n*Math.min(height,shot?.naturalWidth||368)/240);
               const gap=unit(5),start=unit(round?50:42),bottom=unit(round?30:10);
               const stride=round ? unit(47)+gap : Math.floor((height-start-bottom-unit(14))/(height===448?4:3));
-              const origin=atEnd ? height-bottom-unit(round?21:4)+gap-rows.length*stride : start-(atMid?2*stride:0);
+              const origin=atEnd ? height-bottom-unit(round?21:4)+gap-rows.length*stride : start-(atExpiry?3*stride:atMid?2*stride:0);
               const py=y*height;
               if(py<start || py>=height-bottom || (py-origin)%stride>=stride-gap)return;
               if(round && (x<.1 || x>.9))return;
               target=rows[Math.floor((py-origin)/stride)];
+              if(target==="menuSettingsExpiry"){toggleExpiry();return;}
             }
             const group={menuSound:["settings2","theme","audio","auto"],menuPower:["settings1","settings6","settingsUsb"],
               menuDisplay:[null,null,"settings5"]}[currentView];

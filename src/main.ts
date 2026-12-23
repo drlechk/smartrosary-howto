@@ -170,7 +170,7 @@ if(document.querySelector('.howto-stage,.nav-stage')){
     const shots:Record<string,string>={};
     for(const key of ['mysteries','mystery','more','menu','menuStats','menuSettings','menuDisplay','menuPower',
                       'intentions','parts1','parts2','parts3','parts4','confirm5','confirm6','confirm0','scheduledIntention',
-                      'settings1','settings5','settings6','settings7','settingsUsb','datetime','clockFormat','touch','touchPoint','touchCheck','touchSave'])shots[key]=key;
+                      'settings1','settings5','settings6','settings7','settingsUsb','datetime','clockFormat','menuSettingsExpiry','touch','touchPoint','touchCheck','touchSave'])shots[key]=key;
     if(model.shape!=='round'){
       for(const key of ['wifiOff','wifi','wifiApp','sd','sdInfo','sdDelete','sdReload'])shots[key]=key;
     }

@@ -327,6 +327,7 @@
             title: "data e hora",
             body: "Menu → Definições → Data e hora. Acerta a data e a hora local nos seletores e verifica o resultado.",
           },
+          menuSettingsExpiry: {"short": "Ocultar intenções expiradas", "title": "Ocultar intenções expiradas", "body": "A partir da versão 2.14, definir uma data de fim no agendador ou no editor ativa o filtro. Desative-o nas definições ou no editor para voltar a ver todas as intenções. Nenhuma é eliminada. A intenção expira nesse dia às 00:00 UTC. Sem data de fim, permanece visível."},
           clockFormat: {
             short: "Formato de data e hora",
             title: "Formato de data e hora",

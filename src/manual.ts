@@ -40,7 +40,7 @@ const dashboard = 'https://drlechk.github.io/smartrosary-dashboard/';
 function webPage(lang:Language) {
   const t = words(lang);
   return (image:string,title:Message,body:Message):Item => ({
-    image, title:t(title), body:[t(body), image==='intentions-editor' ? t('readerHelp') :
+    image, title:t(title), body:[t(body), image==='intentions-editor' ? t('readerHelp')+'\n\n'+t('intentionExpiry') :
       image==='intentionsTitle' ? t('schedulePicture') :
       image==='sd-browser-backups-light' ? t('sdBackupProgressHelp') : ''].filter(Boolean).join('\n\n'),
     link:['backupOptions','dashboard-start','dashboard-sync','dashboard-browsers'].includes(image) ? dashboard+'#overviewTitle' :
@@ -171,7 +171,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     point('settings5',[model.shape==='round'?copy.nav.points.settings5!.body:t('orientation'),model.audio?t('lastRotation'):''].filter(Boolean).join(' ')),
     ...(model.audio ? [point('menuSound'),point('theme'),{image:'bell',title:t('bell'),body:t('soundDefaults')+' '+t('bellHelp')}] : [point('settings2')]),
     point('menuPower'),point('settings1'),point('settings6'),
-    point('settingsUsb',t('usbSwitch')+'\n\n'+t('usbAvailability')),point('datetime',t('time')),point('clockFormat'),point('touch'),point('touchPoint'),point('touchCheck'),point('touchSave'),point('settings7'),
+    point('settingsUsb',t('usbSwitch')+'\n\n'+t('usbAvailability')),point('datetime',t('time')),point('clockFormat'),point('menuSettingsExpiry'),point('touch'),point('touchPoint'),point('touchCheck'),point('touchSave'),point('settings7'),
     ...(model.audio ? [point('diag',t('diagHelp'))] : []));
   if(model.audio && install.voice) add('voice',{
     image:'audio',title:t('speech'),action:voiceAction,

@@ -327,6 +327,7 @@
             title: "date and time",
             body: "Menu → Settings → Date & time. Set the local date and time with the rollers and check the result.",
           },
+          menuSettingsExpiry: {"short": "Hide expired intentions", "title": "Hide expired intentions", "body": "From firmware 2.14, set an end date in the scheduler or editor to enable the filter automatically. Turn it off in Settings or the editor to see all intentions again. No entries are deleted. An intention expires at 00:00 UTC on this date. Leave it blank to keep it visible."},
           clockFormat: {
             short: "Date & time format",
             title: "Date & time format",

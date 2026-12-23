@@ -327,6 +327,7 @@
             title: "fecha y hora",
             body: "Menú → Ajustes → Fecha y hora. Ajusta la fecha y la hora local con los selectores y comprueba el resultado.",
           },
+          menuSettingsExpiry: {"short": "Ocultar intenciones vencidas", "title": "Ocultar intenciones vencidas", "body": "Desde la versión 2.14, al fijar una fecha de fin en el planificador o el editor se activa el filtro. Desactívalo en Ajustes o en el editor para ver todas las intenciones. No se borra ninguna. La intención vence ese día a las 00:00 UTC. Sin fecha de fin seguirá visible."},
           clockFormat: {
             short: "Formato de fecha y hora",
             title: "Formato de fecha y hora",

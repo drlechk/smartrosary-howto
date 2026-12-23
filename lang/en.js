@@ -5,7 +5,7 @@ window.registerNvsEditorFixture({
   "state": {
     "format": "smartrosary-language-v1",
     "language": "en",
-    "version": "1.56",
+    "version": "1.57",
     "partitionSize": 20480,
     "nvsVersion": 2,
     "namespaceOrder": [
@@ -765,7 +765,7 @@ window.registerNvsEditorFixture({
       {
         "namespace": "lang",
         "key": "l108",
-        "value": "Diagnostics",
+        "value": "Diagnostics\nHide expired",
         "storageType": "blob",
         "encoding": "utf-8"
       },
