@@ -5,7 +5,7 @@ window.registerNvsEditorFixture({
   "state": {
     "format": "smartrosary-language-v1",
     "language": "es",
-    "version": "1.54",
+    "version": "1.55",
     "partitionSize": 20480,
     "nvsVersion": 2,
     "namespaceOrder": [
@@ -387,7 +387,7 @@ window.registerNvsEditorFixture({
       {
         "namespace": "lang",
         "key": "l054",
-        "value": "Aviso de fecha/hora\n\nEl reloj no está bien ajustado.\nConecta la app para sincronizar fecha y hora.",
+        "value": "Fecha y hora\n\nHora incorrecta.\nSincroniza con la app.",
         "storageType": "blob",
         "encoding": "utf-8"
       },
@@ -415,7 +415,7 @@ window.registerNvsEditorFixture({
       {
         "namespace": "lang",
         "key": "l058",
-        "value": "Actualización de firmware fallida\nPor favor, inténtalo de nuevo.",
+        "value": "Falló la actualización del firmware.\nInténtalo de nuevo.",
         "storageType": "blob",
         "encoding": "utf-8"
       },
@@ -773,6 +773,13 @@ window.registerNvsEditorFixture({
         "namespace": "lang",
         "key": "l109",
         "value": "Tema sonoro\nEscuchar\nSilenciado\nAudio ocupado\nReabrir",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l118",
+        "value": "Do\nLu\nMa\nMi\nJu\nVi\nSá\nEne\nFeb\nMar\nAbr\nMay\nJun\nJul\nAgo\nSep\nOct\nNov\nDic\nFormato de hora\nFormato de fecha",
         "storageType": "blob",
         "encoding": "utf-8"
       },

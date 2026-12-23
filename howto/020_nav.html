@@ -268,6 +268,7 @@
         --hint-inset: 22.5%;
         --hint-height: 12.083%;
       }
+      html[data-shape=round] .nav-stage [data-screen=stats-history][data-back] { --hint-inset: 26.667%; }
       html[data-shape=portrait] .nav-stage [data-back] { --hint-height: 7.19%; }
       html[data-shape=landscape] .nav-stage [data-back] { --hint-inset: 5.48%; --hint-size: 6.16%; }
       .nav-stage [data-back]::before, .nav-stage [data-forward]::after {
@@ -954,7 +955,7 @@
                 <svg class="settings__qr" id="nav-settings7-qr" viewBox="3 3 31 31" role="img" aria-label="">
                   <rect width="40" height="40" fill="#fff"></rect>
                 </svg>
-                <div class="settings__qr-more" id="nav-settings7-more">v2.0 · de v1.54</div>
+                <div class="settings__qr-more" id="nav-settings7-more">v2.10 · de v1.55</div>
               </div>
 
                 <div class="gesture-intro" id="gesture-intro" aria-hidden="true">
@@ -1193,7 +1194,7 @@
         function syncHeaderHints() {
           const panel = panels.find(p => p.dataset.screen === currentView);
           if (!panel?.matches(".stats-view, .sr-sound")) return;
-          panel.dataset.back = inStack ? "up" : "left";
+          panel.dataset.back = inStack || currentView === "stats-history" ? "up" : "left";
           const shot=panel.querySelector(".sr-picker-shot");
           if(shot)shot.src=shot.src.replace(/(grid)?stats(?=[A-Z])/,inStack?"gridstats":"stats");
           panel.toggleAttribute("data-forward", inStack && !!currentRoutes()?.down);
@@ -1359,7 +1360,7 @@
           );
         }
 
-        function createLegendItem(label, color, value) {
+        function createLegendItem(label, color, value, index) {
           const item = document.createElement("span");
           item.className = "stats-legend-item";
 
@@ -1369,7 +1370,7 @@
           swatch.style.boxShadow = `0 0 6px ${color}`;
 
           const whole = Math.floor(value / 5);
-          const remainder = value % 5;
+          const remainder = index < 5 ? value % 5 : 0;
 
           const text = document.createTextNode(`${label} ${whole}`);
           item.append(swatch, text);
@@ -1478,7 +1479,7 @@
             rowDiv.className = "stats__legend-row";
             rowIndices.forEach((index) => {
               const label = statsSetLabels[index];
-              rowDiv.appendChild(createLegendItem(label, statsSetColors[index], statsSetValues[index]));
+              rowDiv.appendChild(createLegendItem(label, statsSetColors[index], statsSetValues[index], index));
             });
             legend.appendChild(rowDiv);
           });
@@ -1515,10 +1516,11 @@
             endDate.setDate(endDate.getDate() + 7);
             endTs = endDate.getTime() / 1000;
 
-            const formatDate = (d) => `${d.getDate()}.${d.getMonth() + 1}.${String(d.getFullYear()).slice(-2)}`;
+            const dm = d => [d.getDate(),d.getMonth()+1].map(n=>String(n).padStart(2,'0')).join('.')+'.';
+         const formatDate = d => dm(d)+d.getFullYear();
             const endDateFormatted = new Date(endDate);
             endDateFormatted.setDate(endDateFormatted.getDate() - 1);
-            document.getElementById("nav-stats-history-label").textContent = `${formatDate(anchorDate)}-${formatDate(endDateFormatted)}`;
+            document.getElementById("nav-stats-history-label").textContent = dm(anchorDate)+" - "+formatDate(endDateFormatted);
 
             for (let i = 0; i < recordCount; i++) {
               const ts = view.getUint32(i * recordSize, true);
@@ -1550,9 +1552,17 @@
           const maxHistory = Math.max(...dayData.map(d => d.total), 0);
 
           if (maxHistory > 0) {
-            dayData.forEach((day) => {
+            dayData.forEach((day,i) => {
               const bar = document.createElement("div");
               bar.className = "stats__history-bar";
+            const labels = getLangText("l118").split("\n");
+            const tick = [
+              i % 3 === 0 ? i * 2 : null,
+              labels[i],
+              [1,7,14,21,28].includes(i+1) ? i+1 : null,
+              i % 2 === 0 ? labels[7+i] : null
+            ][1];
+            if (tick != null) bar.dataset.tick = String(tick);
               if (day.total > 0) {
                 bar.style.height = `${(day.total / maxHistory) * 100}%`;
 
@@ -1590,7 +1600,7 @@
             rowDiv.className = "stats__legend-row";
             rowIndices.forEach((index) => {
               const label = statsSetLabels[index];
-              rowDiv.appendChild(createLegendItem(label, statsSetColors[index], historyLegendValues[index]));
+              rowDiv.appendChild(createLegendItem(label, statsSetColors[index], historyLegendValues[index], index));
             });
             historyLegend.appendChild(rowDiv);
           });
@@ -1900,7 +1910,7 @@
           document.getElementById("nav-settings6-title").textContent = getLangText("l005", "Settings");
           document.getElementById("nav-settings6-option-shutdown").textContent = getLangText("l021", "Auto shutdown\nafter inactivity");
           document.getElementById("nav-settings6-never").textContent = getLangText("l022", "Never");
-          document.getElementById("nav-settings7-more").textContent = `v2.0 · ${language} v1.54`;
+          document.getElementById("nav-settings7-more").textContent = `v2.10 · ${language} v1.55`;
           document.getElementById("nav-settings7-qr").setAttribute("aria-label", tutorial.deviceInfo.qrLabel);
           renderPrayerPreview();
           renderStatsPanels();

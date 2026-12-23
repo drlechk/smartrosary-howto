@@ -270,7 +270,7 @@
           statsHistory: {
             short: "Historia",
             title: "Historia",
-            body: "Hic titulus historiam orationum tuarum pro tempore electo ostendit. Tabulam continet orationum completarum per gregem mysteriorum. Color albus Coronulam Pacis indicat, a Corona Divinae Misericordiae distinctam.",
+            body: "Hic titulus historiam orationum tuarum pro tempore electo ostendit. Tabulam continet orationum completarum per gregem mysteriorum. Color albus Coronulam Pacis indicat, a Corona Divinae Misericordiae distinctam. In axe temporis notantur quaeque sexta hora, dies hebdomadis, dies mensis 1, 7, 14, 21 et 28 vel menses alterni. Trahe in latus ad tempus mutandum. Sagitta sursum te reducit.",
           },
           intentionsList: {
             short: "Elige intentionem",
@@ -325,7 +325,7 @@
           datetime: {
             short: "Dies et hora",
             title: "dies et tempus",
-            body: "Diem et tempus praesens ostendit. Rotulae horologium cum navigatro in exemplo synchronizatum monstrant.",
+            body: "Tange titulos sub rotulis ut eligas horas XII vel XXIV et diem DD.MM.AAAA vel MM/DD/AAAA. Rosarium utramque electionem servat. Mutari etiam possunt in Dashboard et Companion.",
           },
           settings4: {
             short: "Imago",

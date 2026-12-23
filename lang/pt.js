@@ -5,7 +5,7 @@ window.registerNvsEditorFixture({
   "state": {
     "format": "smartrosary-language-v1",
     "language": "pt",
-    "version": "1.54",
+    "version": "1.55",
     "partitionSize": 20480,
     "nvsVersion": 2,
     "namespaceOrder": [
@@ -773,6 +773,13 @@ window.registerNvsEditorFixture({
         "namespace": "lang",
         "key": "l109",
         "value": "Tema sonoro\nOuvir\nSem som\nÁudio ocupado\nReabrir",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l118",
+        "value": "Dom\nSeg\nTer\nQua\nQui\nSex\nSáb\nJan\nFev\nMar\nAbr\nMai\nJun\nJul\nAgo\nSet\nOut\nNov\nDez\nFormato da hora\nFormato da data",
         "storageType": "blob",
         "encoding": "utf-8"
       },

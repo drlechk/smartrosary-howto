@@ -270,7 +270,7 @@
           statsHistory: {
             short: "Verlauf",
             title: "Verlauf",
-            body: "Diese Kachel zeigt deinen Gebetsverlauf für den ausgewählten Zeitraum. Die Wochenansicht beginnt am Sonntag und der Datumsbereich zeigt den eingeschlossenen letzten Tag der Woche. Weiß kennzeichnet die Friedenskrone, getrennt vom Barmherzigkeitsrosenkranz.",
+            body: "Diese Kachel zeigt deinen Gebetsverlauf für den ausgewählten Zeitraum. Die Wochenansicht beginnt am Sonntag und der Datumsbereich zeigt den eingeschlossenen letzten Tag der Woche. Weiß kennzeichnet die Friedenskrone, getrennt vom Barmherzigkeitsrosenkranz. Die Zeitachse zeigt alle sechs Stunden, die Wochentage, die Monatstage 1, 7, 14, 21 und 28 oder jeden zweiten Monat. Wische seitwärts zum Blättern. Der Pfeil nach oben führt zurück.",
           },
           intentionsList: {
             short: "Anliegen auswählen",
@@ -325,7 +325,7 @@
           datetime: {
             short: "Datum & Uhrzeit",
             title: "Datum und Uhrzeit",
-            body: "Zeigt das aktuelle Datum und die aktuelle Uhrzeit. Die Rollen verwenden die mit dem Browser synchronisierte Uhr der Vorschau.",
+            body: "Tippe unter den Rollen auf die Beschriftungen. Wähle 12 oder 24 Stunden und TT.MM.JJJJ oder MM/TT/JJJJ. Der Rosary speichert beides. Die Formate kannst du auch im Dashboard und in Companion ändern.",
           },
           settings4: {
             short: "Hintergrund",

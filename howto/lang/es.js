@@ -270,7 +270,7 @@
           statsHistory: {
             short: "Historial",
             title: "Historial",
-            body: "Este mosaico muestra tu historial de oraciones para el período seleccionado. La vista semanal empieza el domingo y el rango de fechas muestra el último día incluido de la semana. El blanco identifica la Coronilla de la Paz, separada de la Coronilla de la Divina Misericordia.",
+            body: "Este mosaico muestra tu historial de oraciones para el período seleccionado. La vista semanal empieza el domingo y el rango de fechas muestra el último día incluido de la semana. El blanco identifica la Coronilla de la Paz, separada de la Coronilla de la Divina Misericordia. El eje marca las horas de seis en seis, los días de la semana, los días 1, 7, 14, 21 y 28 o un mes de cada dos. Desliza hacia los lados para cambiar de período. La flecha hacia arriba permite volver.",
           },
           intentionsList: {
             short: "Elegir una intención",
@@ -325,7 +325,7 @@
           datetime: {
             short: "Fecha y hora",
             title: "fecha y hora",
-            body: "Muestra la fecha y hora actuales. Los selectores usan el reloj sincronizado con el navegador en la maqueta.",
+            body: "Toca los rótulos bajo los selectores para elegir 12 o 24 horas y DD.MM.AAAA o MM/DD/AAAA. El rosario guarda ambos ajustes. También puedes cambiarlos en el panel y en Companion.",
           },
           settings4: {
             short: "Fondo",

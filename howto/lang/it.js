@@ -270,7 +270,7 @@
           statsHistory: {
             short: "Cronologia",
             title: "Cronologia",
-            body: "Questo riquadro mostra la cronologia della preghiera per il periodo selezionato. La settimana inizia la domenica e l'intervallo date mostra l'ultimo giorno incluso. Il bianco indica la Coroncina della Pace, separata dalla Coroncina della Divina Misericordia.",
+            body: "Questo riquadro mostra la cronologia della preghiera per il periodo selezionato. La settimana inizia la domenica e l'intervallo date mostra l'ultimo giorno incluso. Il bianco indica la Coroncina della Pace, separata dalla Coroncina della Divina Misericordia. L’asse mostra le ore a intervalli di sei, i giorni della settimana, i giorni 1, 7, 14, 21 e 28 o i mesi alterni. Scorri di lato per cambiare periodo. La freccia in alto ti riporta indietro.",
           },
           intentionsList: {
             short: "Scegli un’intenzione",
@@ -325,7 +325,7 @@
           datetime: {
             short: "Data e ora",
             title: "data e ora",
-            body: "Visualizza data e ora correnti. I rulli mostrano l'orologio sincronizzato dal browser usato dal mockup.",
+            body: "Tocca le etichette sotto i selettori per scegliere 12 o 24 ore e GG.MM.AAAA o MM/GG/AAAA. Il rosario salva entrambe le scelte. Puoi cambiarle anche nel pannello e in Companion.",
           },
           settings4: {
             short: "Sfondo",

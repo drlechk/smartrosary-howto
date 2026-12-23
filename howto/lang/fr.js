@@ -270,7 +270,7 @@
           statsHistory: {
             short: "Historique",
             title: "Historique",
-            body: "Cette tuile affiche ton historique de prières pour la période sélectionnée. La vue semaine commence le dimanche et la plage de dates affiche le dernier jour inclus de la semaine. Le blanc indique le Chapelet de la Paix, séparément du Chapelet de la Divine Miséricorde.",
+            body: "Cette tuile affiche ton historique de prières pour la période sélectionnée. La vue semaine commence le dimanche et la plage de dates affiche le dernier jour inclus de la semaine. Le blanc indique le Chapelet de la Paix, séparément du Chapelet de la Divine Miséricorde. L’axe indique les heures par pas de six, les jours de la semaine, les jours 1, 7, 14, 21 et 28 ou un mois sur deux. Balayez de côté pour changer de période. La flèche vers le haut permet de revenir.",
           },
           intentionsList: {
             short: "Choisir une intention",
@@ -325,7 +325,7 @@
           datetime: {
             short: "Date et heure",
             title: "date et heure",
-            body: "Affiche la date et l’heure actuelles. Les rouleaux utilisent l’horloge synchronisée avec le navigateur dans la maquette.",
+            body: "Touchez les libellés sous les rouleaux pour choisir le format 12 ou 24 h et JJ.MM.AAAA ou MM/JJ/AAAA. Le chapelet mémorise ces choix. Vous pouvez aussi les modifier dans le tableau de bord et dans Companion.",
           },
           settings4: {
             short: "Fond",

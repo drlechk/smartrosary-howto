@@ -810,16 +810,16 @@ position: absolute;
 
 .stats__history-selector {
   position: absolute;
-  top: calc(var(--screen-size) * 47 / 240);
+  top: calc(var(--screen-size) * 45 / 240);
   left: 50%;
   transform: translateX(-50%);
-  width: calc(var(--screen-size) * 104 / 240);
-  height: calc(var(--screen-size) * 28 / 240);
+  width: calc(var(--screen-size) * 128 / 240);
+  height: calc(var(--screen-size) * 34 / 240);
   background-color: #101a2a;
   border: calc(var(--screen-size) * 1 / 240) solid #26364f;
   border-radius: calc(var(--screen-size) * 6 / 240);
   color: #ffffff;
-  font-size: calc(var(--screen-size) * 12 / 240);
+  font-size: calc(var(--screen-size) * 16 / 240);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -832,11 +832,11 @@ position: absolute;
 
 .stats__history-label {
   position: absolute;
-  top: calc(var(--screen-size) * 78 / 240);
+  top: calc(var(--screen-size) * 81 / 240);
   left: 50%;
   transform: translateX(-50%);
-  width: calc(var(--screen-size) * 156 / 240);
-  color: #999999;
+  width: calc(var(--screen-size) * 192 / 240);
+  color: #b8c8db;
   font-size: calc(var(--screen-size) * 12 / 240);
   text-align: center;
   line-height: 1;
@@ -850,7 +850,7 @@ position: absolute;
   top: calc(var(--screen-size) * 102 / 240);
   left: calc(var(--screen-size) * 28 / 240);
   width: calc(var(--screen-size) * 184 / 240);
-  height: calc(var(--screen-size) * 68 / 240);
+  height: calc(var(--screen-size) * 51 / 240);
   display: flex;
   align-items: flex-end;
   border-bottom: calc(var(--screen-size) * 2 / 240) solid #26364f;
@@ -878,7 +878,28 @@ position: absolute;
 }
 
 .stats__legend--history {
-  top: calc(var(--screen-size) * 180 / 240);
+  top: calc(var(--screen-size) * 174 / 240);
+}
+
+.stats__history-bar { position: relative; }
+.stats__history-bar[data-tick]::after {
+  content: attr(data-tick);
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #b8c8db;
+  padding-top: calc(var(--screen-size) * 4 / 240);
+  font-size: calc(var(--screen-size) * 10 / 240);
+  white-space: nowrap;
+}
+.stats__history-bar[data-tick]::before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  border-left: 1px solid #b8c8db;
+  height: calc(var(--screen-size) * 3 / 240);
 }
 
 .stats__donut {
@@ -910,7 +931,7 @@ position: absolute;
 }
 
 .stats__legend--sets {
-  top: calc(var(--screen-size) * 180 / 240);
+  top: calc(var(--screen-size) * 174 / 240);
 }
 
 .stats__legend-row {

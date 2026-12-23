@@ -5,7 +5,7 @@ window.registerNvsEditorFixture({
   "state": {
     "format": "smartrosary-language-v1",
     "language": "de",
-    "version": "1.54",
+    "version": "1.55",
     "partitionSize": 20480,
     "nvsVersion": 2,
     "namespaceOrder": [
@@ -373,7 +373,7 @@ window.registerNvsEditorFixture({
       {
         "namespace": "lang",
         "key": "l052",
-        "value": "Upload fehlgeschlagen. Erneut versuchen",
+        "value": "Upload fehlgeschlagen. Neu laden",
         "storageType": "blob",
         "encoding": "utf-8"
       },
@@ -387,7 +387,7 @@ window.registerNvsEditorFixture({
       {
         "namespace": "lang",
         "key": "l054",
-        "value": "Datum/Uhrzeit-Warnung\n\nDie Uhr ist nicht richtig eingestellt.\nMit App verbinden, um Datum/Uhrzeit zu synchronisieren.",
+        "value": "Datum/Uhrzeit\n\nDie Uhr geht falsch.\nMit der App synchronisieren.",
         "storageType": "blob",
         "encoding": "utf-8"
       },
@@ -773,6 +773,13 @@ window.registerNvsEditorFixture({
         "namespace": "lang",
         "key": "l109",
         "value": "Klangthema\nVorhören\nTon aus\nTon belegt\nNeu öffnen",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l118",
+        "value": "So\nMo\nDi\nMi\nDo\nFr\nSa\nJan\nFeb\nMär\nApr\nMai\nJun\nJul\nAug\nSep\nOkt\nNov\nDez\nZeitformat\nDatumsformat",
         "storageType": "blob",
         "encoding": "utf-8"
       },

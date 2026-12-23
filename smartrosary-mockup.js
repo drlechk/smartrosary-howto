@@ -264,7 +264,7 @@
           settings6Title: "Ustawienia",
           settings6OptionShutdown: "Auto wyłączenie",
           settings7Url: "rosary-A1B2D3E4",
-          settings7More: "v2.0 · pl v1.54",
+          settings7More: "v2.10 · pl v1.55",
           fwupdateTitle: "Aktualizacja systemu",
           fwupdateFile: "firmware.bin",
           fwupdatePercent: "20%",
@@ -298,7 +298,7 @@
           settings6Title: "Settings",
           settings6OptionShutdown: "Auto shutdown",
           settings7Url: "rosary-A1B2D3E4",
-          settings7More: "v2.0 · en v1.54",
+          settings7More: "v2.10 · en v1.55",
           fwupdateTitle: "System update",
           fwupdateFile: "firmware.bin",
           fwupdatePercent: "20%",
@@ -332,7 +332,7 @@
           settings6Title: "Einstellungen",
           settings6OptionShutdown: "Automatisches Herunterfahren",
           settings7Url: "rosary-A1B2D3E4",
-          settings7More: "v2.0 · de v1.54",
+          settings7More: "v2.10 · de v1.55",
           fwupdateTitle: "Systemaktualisierung",
           fwupdateFile: "firmware.bin",
           fwupdatePercent: "20%",
@@ -412,13 +412,14 @@
          const s = new Date(startTs * 1000);
          const e = new Date((endTs - 1) * 1000);
 
-         const fmt = (d) => `${d.getDate()}.${d.getMonth() + 1}.${String(d.getFullYear()).slice(-2).padStart(2, '0')}`;
+         const dm = d => [d.getDate(),d.getMonth()+1].map(n=>String(n).padStart(2,'0')).join('.')+'.';
+         const fmt = d => dm(d)+d.getFullYear();
          const fmtMY = (d) => `${d.getMonth() + 1}.${String(d.getFullYear()).slice(-2).padStart(2, '0')}`;
 
          if (bucketIndex === 0) {
             return fmt(s);
          } else if (bucketIndex === 1) {
-            return `${fmt(s)}-${fmt(e)}`;
+            return dm(s)+" - "+fmt(e);
          } else if (bucketIndex === 2) {
             return fmtMY(s);
          } else if (bucketIndex === 3) {
@@ -1219,9 +1220,9 @@ function renderRosaryMysteryScrollText() {
         statsTotalBeads.nextElementSibling.textContent = formatTotal(Number(dur.totalBeadMs));
         statsTotalChaplet.nextElementSibling.textContent = formatTotal(Number(dur.totalChapletMs));
 
-        function createLegendItem(label, color, valueInFifths) {
+        function createLegendItem(label, color, valueInFifths, index) {
           const whole = Math.floor(valueInFifths / 5);
-          const frac = valueInFifths % 5;
+          const frac = index < 5 ? valueInFifths % 5 : 0;
 
           const item = document.createElement("span");
           item.style.display = "inline-flex";
@@ -1278,7 +1279,7 @@ function renderRosaryMysteryScrollText() {
           rowDiv.className = "stats__legend-row";
           rowIndices.forEach((index) => {
             const label = statSetLabels[index];
-            rowDiv.appendChild(createLegendItem(label, statsSetColors[index], statsSetValues[index]));
+            rowDiv.appendChild(createLegendItem(label, statsSetColors[index], statsSetValues[index], index));
           });
           statsSetLegend.appendChild(rowDiv);
         });
@@ -1333,9 +1334,17 @@ function renderRosaryMysteryScrollText() {
         let legendValues = [0, 0, 0, 0, 0, 0];
 
         if (maxHistory > 0) {
-          currentDataset.forEach((dayData) => {
+          currentDataset.forEach((dayData,i) => {
             const bar = document.createElement("div");
             bar.className = "stats__history-bar";
+            const labels = getLangText("l118").split("\n");
+            const tick = [
+              i % 3 === 0 ? i * 2 : null,
+              labels[i],
+              [1,7,14,21,28].includes(i+1) ? i+1 : null,
+              i % 2 === 0 ? labels[7+i] : null
+            ][currentHistoryBucketIndex];
+            if (tick != null) bar.dataset.tick = String(tick);
             if (dayData.total > 0) {
               const h = (dayData.total / maxHistory) * 100;
               bar.style.height = `${h}%`;
@@ -1380,7 +1389,7 @@ function renderRosaryMysteryScrollText() {
           rowDiv.className = "stats__legend-row";
           rowIndices.forEach((index) => {
             const label = statSetLabels[index];
-            rowDiv.appendChild(createLegendItem(label, statsSetColors[index], legendValues[index]));
+            rowDiv.appendChild(createLegendItem(label, statsSetColors[index], legendValues[index], index));
           });
           statsHistoryLegend.appendChild(rowDiv);
         });

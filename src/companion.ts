@@ -311,7 +311,7 @@ export function companionChapters(lang:Language):Chapter[] {
     const [title,body]=screens[image][languages.indexOf(lang)]!;
     if(image==='backup') return {image,title,body:body+'\n\n'+words(lang)('sdBackupHelp')+'\n\n'+words(lang)('sdBackupProgressHelp')};
     if(image==='intentions-editor') return {image,title,body:body+'\n\n'+words(lang)('readerHelp')};
-    if(image==='settings') return {image,title,body:[body,words(lang)('masterMute'),words(lang)('idleTimer')].join('\n\n')};
+    if(image==='settings') return {image,title,body:[body,words(lang)('formatChoice'),words(lang)('masterMute'),words(lang)('idleTimer')].join('\n\n')};
     if(image==='prayer-wallpapers') return {image,title,body:body+'\n\n'+words(lang)('prayerDefaults')};
     return {image,title,body};
   };

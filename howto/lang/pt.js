@@ -270,7 +270,7 @@
           statsHistory: {
             short: "Histórico",
             title: "Histórico",
-            body: "Este quadro exibe o histórico de orações para o período selecionado. A vista semanal começa no domingo e o intervalo de datas mostra o último dia incluído da semana. O branco identifica o Terço da Paz, separado da Coroa da Divina Misericórdia.",
+            body: "Este quadro exibe o histórico de orações para o período selecionado. A vista semanal começa no domingo e o intervalo de datas mostra o último dia incluído da semana. O branco identifica o Terço da Paz, separado da Coroa da Divina Misericórdia. O eixo marca as horas de seis em seis, os dias da semana, os dias 1, 7, 14, 21 e 28 ou os meses alternados. Desliza para os lados para mudar de período. A seta para cima permite voltar.",
           },
           intentionsList: {
             short: "Escolher uma intenção",
@@ -325,7 +325,7 @@
           datetime: {
             short: "Data e hora",
             title: "data e hora",
-            body: "Mostra a data e a hora atuais. Os seletores usam o relógio sincronizado com o navegador na maquete.",
+            body: "Toca nas legendas sob os seletores para escolher 12 ou 24 horas e DD.MM.AAAA ou MM/DD/AAAA. O rosário guarda as duas opções. Também podes alterá-las no painel e no Companion.",
           },
           settings4: {
             short: "Fundo",

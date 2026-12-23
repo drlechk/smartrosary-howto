@@ -270,7 +270,7 @@
           statsHistory: {
             short: "Historia",
             title: "Historia",
-            body: "Ten kafelek wyświetla historię modlitw w wybranym okresie. Widok tygodnia zaczyna się w niedzielę, a zakres dat pokazuje włącznie ostatni dzień tygodnia. Biały kolor oznacza Koronkę Pokoju, osobno od Koronki do Miłosierdzia Bożego.",
+            body: "Ten kafelek wyświetla historię modlitw w wybranym okresie. Widok tygodnia zaczyna się w niedzielę, a zakres dat pokazuje włącznie ostatni dzień tygodnia. Biały kolor oznacza Koronkę Pokoju, osobno od Koronki do Miłosierdzia Bożego. Oś czasu pokazuje godziny co sześć godzin, dni tygodnia, dni miesiąca 1, 7, 14, 21 i 28 lub co drugi miesiąc. Przesuń w bok, aby zmienić okres. Strzałka w górę pozwala wrócić.",
           },
           intentionsList: {
             short: "Wybierz intencję",
@@ -325,7 +325,7 @@
           datetime: {
             short: "Data i czas",
             title: "data i czas",
-            body: "Sprawdź bieżącą datę i godzinę. Rolki pokazują zegar zsynchronizowany z przeglądarką w makiecie.",
+            body: "Dotknij podpisów pod rolkami, aby wybrać zegar 12- lub 24-godzinny i datę DD.MM.RRRR lub MM/DD/RRRR. Różaniec zapisuje oba ustawienia. Możesz je też zmienić w panelu i w aplikacji Companion.",
           },
           settings4: {
             short: "Tapeta",

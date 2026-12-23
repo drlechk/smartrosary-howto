@@ -270,7 +270,7 @@
           statsHistory: {
             short: "History",
             title: "History",
-            body: "This tile displays your prayer history for the selected time period. Week history starts on Sunday and the date range shows the inclusive last day of the week. White marks Chaplet of Peace, separately from Divine Mercy chaplets.",
+            body: "This tile displays your prayer history for the selected time period. Week history starts on Sunday and the date range shows the inclusive last day of the week. White marks Chaplet of Peace, separately from Divine Mercy chaplets. The time axis marks every six hours, weekdays, days 1, 7, 14, 21 and 28, or every other month. Swipe sideways to change periods. The up arrow takes you back.",
           },
           intentionsList: {
             short: "Select an intention",
@@ -325,7 +325,7 @@
           datetime: {
             short: "Date & time",
             title: "date and time",
-            body: "View the current date and time. The rollers show the browser-synced clock used by the mockup.",
+            body: "Tap the labels below the rollers to choose 12 or 24 hours and DD.MM.YYYY or MM/DD/YYYY. The Rosary saves both choices. You can also change them in Dashboard and Companion.",
           },
           settings4: {
             short: "Wallpaper",

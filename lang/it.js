@@ -5,7 +5,7 @@ window.registerNvsEditorFixture({
   "state": {
     "format": "smartrosary-language-v1",
     "language": "it",
-    "version": "1.54",
+    "version": "1.55",
     "partitionSize": 20480,
     "nvsVersion": 2,
     "namespaceOrder": [
@@ -387,7 +387,7 @@ window.registerNvsEditorFixture({
       {
         "namespace": "lang",
         "key": "l054",
-        "value": "Avviso data/ora\n\nOrologio non impostato correttamente.\nConnetti l'app per sincronizzare data e ora.",
+        "value": "Data e ora\n\nOra errata.\nSincronizza con l’app.",
         "storageType": "blob",
         "encoding": "utf-8"
       },
@@ -773,6 +773,13 @@ window.registerNvsEditorFixture({
         "namespace": "lang",
         "key": "l109",
         "value": "Tema sonoro\nAscolta\nSilenziato\nAudio occupato\nRiapri",
+        "storageType": "blob",
+        "encoding": "utf-8"
+      },
+      {
+        "namespace": "lang",
+        "key": "l118",
+        "value": "Do\nLu\nMa\nMe\nGi\nVe\nSa\nGen\nFeb\nMar\nApr\nMag\nGiu\nLug\nAgo\nSet\nOtt\nNov\nDic\nFormato ora\nFormato data",
         "storageType": "blob",
         "encoding": "utf-8"
       },
