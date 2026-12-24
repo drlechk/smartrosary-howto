@@ -218,7 +218,7 @@
         points: {
           rectShortcuts: { body: "In basso trovi Wi-Fi e Scheda SD. La rete si avvia solo quando la attivi nella schermata Wi-Fi." },
           soundShortcuts: { body: "In basso trovi Audio e Info." },
-          hapticShortcuts: { body: "In basso trovi Vibrazione e Info." },
+          hapticShortcuts: { body: "Dalla versione 2.17 attiva o disattiva la vibrazione nelle impostazioni o in basso a sinistra nel menu. In basso a destra trovi le informazioni sul dispositivo." },
           menu: { short: "Menu", title: "Menu", body: "Tocca un riquadro. Le frecce indicano dove si trova la pagina accanto. Scorri nel senso opposto. Con una freccia verso sinistra, scorri a destra per tornare. Scorri il titolo in alto per tornare al rosario." },
           menuSettings: { short: "Impostazioni", title: "Impostazioni", body: "Tocca una categoria. Scorrendo, la selezione resta invariata. Scorri la lista verso l’alto per vedere le altre voci." },
           touch: { short: "Tocco", title: "Calibra tocco", body: "Tocca «Inizia». Tocca il centro delle cinque croci dorate, poi delle due croci verdi di verifica. Solleva il dito dopo ogni tocco. Conferma con «Salva». Se annulli, cambia l’orientamento o trascorrono 60 secondi senza toccare lo schermo, resta valida la calibrazione precedente. Per rimuovere la correzione, tocca «Ripristina» e conferma." },
@@ -305,7 +305,7 @@
           settings2: {
             short: "Vibrazione",
             title: "aptica",
-            body: "Abilita o disabilita il feedback aptico. Conferma le interazioni con una breve vibrazione.",
+            body: "Dalla versione 2.17 attiva o disattiva la vibrazione nelle impostazioni o in basso a sinistra nel menu. In basso a destra trovi le informazioni sul dispositivo.",
           },
           settings6: {
             short: "Spegnimento",

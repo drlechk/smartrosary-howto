@@ -170,7 +170,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     page('avgTitle','stats','averages'));
   add('settings',point('menuSettings'),point('menuDisplay'),
     point('settings5',[model.shape==='round'?copy.nav.points.settings5!.body:t('orientation'),model.audio?t('lastRotation'):''].filter(Boolean).join(' ')),
-    ...(model.audio ? [point('menuSound'),point('theme'),{image:'bell',title:t('bell'),body:t('soundDefaults')+' '+t('bellHelp')}] : [point('settings2')]),
+    ...(model.audio ? [point('menuSound'),point('theme'),{image:'bell',title:t('bell'),body:t('soundDefaults')+' '+t('bellHelp')}] : [{...point('settings2'),image:'vibrationOff'}]),
     point('menuPower'),point('settings1'),point('settings6'),
     point('settingsUsb',t('usbSwitch')+'\n\n'+t('usbAvailability')),point('datetime',t('time')),point('clockFormat'),point('menuSettingsExpiry'),point('touch'),point('touchPoint'),point('touchCheck'),point('touchSave'),point('settings7'),
     ...(model.audio ? [point('diag',t('diagHelp'))] : []));

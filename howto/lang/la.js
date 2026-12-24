@@ -218,7 +218,7 @@
         points: {
           rectShortcuts: { body: "Infra invenies Wi-Fi et chartam SD. Rete tum demum incipit cum illud in pagina Wi-Fi excitas." },
           soundShortcuts: { body: "Infra sunt Sonus et De instrumento." },
-          hapticShortcuts: { body: "Infra sunt Vibratio et De instrumento." },
+          hapticShortcuts: { body: "A versione 2.17 vibrationem in optionibus vel in parte inferiore sinistra indicis accende aut exstingue. Infra ad dextram notitias de instrumento invenies." },
           menu: { short: "Index", title: "Index", body: "Tange tabellam. Sagittae locum paginae proximae indicant. Digitum in contrariam partem trahe. Si sagitta sinistrorsum spectat, trahe dextrorsum ut redeas. Titulum sursum trahe ut ad rosarium redeas." },
           menuSettings: { short: "Optiones", title: "Optiones", body: "Genus tange. Dum percurris, electio manet. Indicem sursum trahe ut cetera videas." },
           touch: { short: "Tactus", title: "Tactum aptare", body: "Tange «Incipe». Tange medium cuiusque ex quinque crucibus aureis, deinde ex duabus viridibus ad probandum. Post quemque tactum digitum leva. Confirma per «Serva». Si revocaveris, si situs mutatus erit aut si sexaginta secunda sine tactu transierint, aptatio prior manebit. Ad correctionem tollendam tange «Restitue» et confirma." },
@@ -305,7 +305,7 @@
           settings2: {
             short: "Vibratio",
             title: "tactus",
-            body: "Responsionem hapticam activa vel exstingue. Brevis vibratio actiones confirmat.",
+            body: "A versione 2.17 vibrationem in optionibus vel in parte inferiore sinistra indicis accende aut exstingue. Infra ad dextram notitias de instrumento invenies.",
           },
           settings6: {
             short: "Exstinctio",

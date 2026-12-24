@@ -218,7 +218,7 @@
         points: {
           rectShortcuts: { body: "Abajo encontrarás Wi-Fi y Tarjeta SD. La red se inicia cuando la activas en la pantalla Wi-Fi." },
           soundShortcuts: { body: "Abajo encontrarás Sonido e Información." },
-          hapticShortcuts: { body: "Abajo encontrarás Vibración e Información." },
+          hapticShortcuts: { body: "Desde la versión 2.17, activa o desactiva la vibración en Ajustes o en la casilla inferior izquierda del menú. Abajo a la derecha está la información del dispositivo." },
           menu: { short: "Menú", title: "Menú", body: "Toca una tarjeta. Las flechas muestran dónde está la página contigua. Desliza en sentido contrario. Si la flecha apunta a la izquierda, desliza a la derecha para volver. Desliza el título hacia arriba para volver al rosario." },
           menuSettings: { short: "Ajustes", title: "Ajustes", body: "Toca una categoría. Desplazarte por la lista mantiene tu selección. Desliza la lista hacia arriba para ver más opciones." },
           touch: { short: "Pantalla táctil", title: "Calibrar pantalla", body: "Toca «Iniciar». Toca el centro de las cinco cruces doradas y después el de las dos cruces verdes de comprobación. Levanta el dedo entre cada toque. Confirma con «Guardar». Si cancelas, cambia la orientación o pasan 60 segundos sin tocar la pantalla, se conserva la calibración anterior. Para quitar la corrección, toca «Restablecer» y confirma." },
@@ -305,7 +305,7 @@
           settings2: {
             short: "Vibración",
             title: "háptica",
-            body: "Activa o desactiva la respuesta háptica. Una vibración breve confirma las interacciones.",
+            body: "Desde la versión 2.17, activa o desactiva la vibración en Ajustes o en la casilla inferior izquierda del menú. Abajo a la derecha está la información del dispositivo.",
           },
           settings6: {
             short: "Apagado",

@@ -218,7 +218,7 @@
         points: {
           rectShortcuts: { body: "Les raccourcis du bas ouvrent le Wi-Fi et la carte SD. Le Wi-Fi démarre lorsque vous l’activez sur sa page." },
           soundShortcuts: { body: "En bas se trouvent Son et Appareil." },
-          hapticShortcuts: { body: "En bas se trouvent Vibration et Appareil." },
+          hapticShortcuts: { body: "À partir de la version 2.17, activez ou désactivez les vibrations dans les réglages ou en bas à gauche du menu. Les informations sur l’appareil sont en bas à droite." },
           menu: { short: "Menu", title: "Menu", body: "Touchez une tuile. Les flèches indiquent la position de la page voisine. Balayez en sens inverse. Pour une flèche vers la gauche, balayez vers la droite. Balayez le titre vers le haut pour revenir au chapelet." },
           menuSettings: { short: "Réglages", title: "Réglages", body: "Touche une catégorie. Le défilement conserve ton choix. Fais glisser la liste vers le haut pour voir la suite." },
           touch: { short: "Tactile", title: "Calibrage tactile", body: "Touchez « Démarrer ». Touchez le centre des cinq croix dorées, puis des deux croix vertes de contrôle. Levez le doigt entre chaque contact. Validez avec « Enregistrer ». En cas d’annulation, de changement d’orientation ou après 60 secondes sans action, le calibrage précédent est conservé. Pour effacer la correction, touchez « Réinitialiser » et confirmez." },
@@ -305,7 +305,7 @@
           settings2: {
             short: "Vibration",
             title: "retour haptique",
-            body: "Activez ou désactivez le retour haptique. Une courte vibration confirme les interactions.",
+            body: "À partir de la version 2.17, activez ou désactivez les vibrations dans les réglages ou en bas à gauche du menu. Les informations sur l’appareil sont en bas à droite.",
           },
           settings6: {
             short: "Extinction",

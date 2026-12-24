@@ -218,7 +218,7 @@
         points: {
           rectShortcuts: { body: "Dolne kafelki otwierają Wi-Fi i kartę SD. Sieć uruchomi się dopiero po włączeniu jej na ekranie Wi-Fi." },
           soundShortcuts: { body: "Na dole znajdziesz Dźwięk i Informacje." },
-          hapticShortcuts: { body: "Na dole znajdziesz Wibracje i Informacje." },
+          hapticShortcuts: { body: "Od wersji 2.17 włączysz lub wyłączysz wibracje bezpośrednio w ustawieniach lub lewym dolnym kafelkiem menu. Po prawej na dole znajdziesz informacje o urządzeniu." },
           menu: { short: "Menu", title: "Menu", body: "Dotknij kafelka. Strzałki wskazują położenie sąsiedniej strony. Przesuń palcem w przeciwnym kierunku. Gdy strzałka wskazuje w lewo, przesuń w prawo, aby wrócić. Przesuń tytuł w górę, aby wrócić do różańca." },
           menuSettings: { short: "Ustawienia", title: "Ustawienia", body: "Dotknij kategorii. Przewijanie nie zmienia wyboru. Przesuń listę w górę, aby zobaczyć kolejne pozycje." },
           touch: { short: "Dotyk", title: "Kalibracja dotyku", body: "Dotknij „Start”. Dotknij kolejno środka pięciu złotych krzyżyków, a następnie dwóch zielonych krzyżyków kontrolnych. Po każdym dotknięciu unieś palec. Potwierdź przyciskiem „Zapisz”. Po anulowaniu, zmianie orientacji lub 60 sekundach bezczynności poprzednie ustawienia pozostaną bez zmian. Aby usunąć korektę, wybierz „Wyzeruj” i potwierdź ponownie." },
@@ -305,7 +305,7 @@
           settings2: {
             short: "Wibracje",
             title: "haptyka",
-            body: "Włącz lub wyłącz informację haptyczną. Krótka wibracja potwierdza interakcje z urządzeniem.",
+            body: "Od wersji 2.17 włączysz lub wyłączysz wibracje bezpośrednio w ustawieniach lub lewym dolnym kafelkiem menu. Po prawej na dole znajdziesz informacje o urządzeniu.",
           },
           settings6: {
             short: "Wyłączanie",

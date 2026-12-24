@@ -218,7 +218,7 @@
         points: {
           rectShortcuts: { body: "Em baixo tens Wi-Fi e Cartão SD. A rede só arranca quando a ativas no ecrã Wi-Fi." },
           soundShortcuts: { body: "Em baixo tens Som e Informações." },
-          hapticShortcuts: { body: "Em baixo tens Vibração e Informações." },
+          hapticShortcuts: { body: "A partir da versão 2.17, liga ou desliga a vibração nas definições ou no canto inferior esquerdo do menu. No canto inferior direito encontras as informações do dispositivo." },
           menu: { short: "Menu", title: "Menu", body: "Toca num cartão. As setas indicam onde fica a página vizinha. Desliza no sentido contrário. Se a seta aponta à esquerda, desliza para a direita para voltar. Desliza o título para cima para regressar ao terço." },
           menuSettings: { short: "Definições", title: "Definições", body: "Toca numa categoria. Percorrer a lista mantém a tua escolha. Desliza a lista para cima para veres mais opções." },
           touch: { short: "Toque", title: "Calibrar toque", body: "Toca em «Iniciar». Toca no centro de cada uma das cinco cruzes douradas e depois nas duas cruzes verdes de verificação. Levanta o dedo entre toques. Confirma com «Guardar». Se cancelares, a orientação mudar ou passarem 60 segundos sem interação, a calibração anterior mantém-se. Para remover a correção, toca em «Repor» e confirma." },
@@ -305,7 +305,7 @@
           settings2: {
             short: "Vibração",
             title: "háptica",
-            body: "Ative ou desative o retorno háptico. Uma vibração breve confirma as interações.",
+            body: "A partir da versão 2.17, liga ou desliga a vibração nas definições ou no canto inferior esquerdo do menu. No canto inferior direito encontras as informações do dispositivo.",
           },
           settings6: {
             short: "Desligar",

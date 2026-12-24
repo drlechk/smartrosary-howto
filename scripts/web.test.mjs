@@ -199,7 +199,11 @@ test('all supported models have translated steps and screenshots', async () => {
       const feedback=settings[images.indexOf('menuPower')-1];
       assert.deepEqual(Array.from(chapters.find(c=>c.id==='intent').items.slice(0,2),r=>r.image),['intentionsList','intentions']);
       assert.equal(chapters.find(c=>c.id==='stats').items[0].image,'menuStats');
-      assert.equal(feedback.image,model.audio?'bell':'settings2');
+      assert.equal(feedback.image,model.audio?'bell':'vibrationOff');
+      if(!model.audio){
+        assert.match(feedback.body,/2\.17/);
+        for(const key of ['menuVibrationOff','vibrationOff'])assert.ok(existsSync('dist/howto/screens/'+lang+'/'+key+'.webp'));
+      }
       if(model.audio){
         const [speech,playback]=chapters.find(c=>c.id==='voice').items;
         assert.equal(speech.title,deviceLabel('l059'));
@@ -419,7 +423,8 @@ test('the app guide includes localized instructions and both themes for every sc
     const chapters=ctx.guide.companionChapters(lang);
     assert.equal(new Set(chapters.map(c=>c.id)).size,10);
     const rows=chapters.flatMap(c=>c.items);
-    assert.equal(rows.length,23);
+    assert.equal(rows.length,24);
+    assert.ok(rows.some(row=>row.image==='downloads' && row.body.length>100));
     assert.ok(rows.some(row=>row.image==='intention-schedule' && row.body.includes('2.09')));
     assert.ok(rows.some(row=>row.image==='files'));
     const updates=rows.find(row=>row.image==='updates').body;

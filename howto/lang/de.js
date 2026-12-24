@@ -218,7 +218,7 @@
         points: {
           rectShortcuts: { body: "Unten öffnest du direkt WLAN und SD-Karte. Das WLAN startet erst, wenn du es auf der WLAN-Seite einschaltest." },
           soundShortcuts: { body: "Unten erreichst du Ton und Geräteinfo." },
-          hapticShortcuts: { body: "Unten erreichst du Vibration und Geräteinfo." },
+          hapticShortcuts: { body: "Ab Firmware 2.17 schaltest du die Vibration direkt unten links im Menü oder in den Einstellungen ein und aus. Unten rechts findest du die Geräteinfo." },
           menu: { short: "Menü", title: "Menü", body: "Tippe auf eine Kachel. Die Pfeile zeigen, wo die nächste Seite liegt. Wische in die Gegenrichtung. Steht der Pfeil links, wischst du nach rechts zurück. Wische auf dem Titel nach oben, um direkt zum Rosenkranz zu gelangen." },
           menuSettings: { short: "Einstellungen", title: "Einstellungen", body: "Tippe auf eine Kategorie. Beim Scrollen bleibt deine Auswahl erhalten. Wische in der Liste nach oben, um weitere Einträge zu sehen." },
           touch: { short: "Touch", title: "Touch kalibrieren", body: "Tippe auf „Start“. Berühre nacheinander die Mitte der fünf goldenen Kreuze und der zwei grünen Prüfkreuze. Hebe nach jedem Tippen den Finger. Bestätige mit „Speichern“. Bei Abbruch, einem Wechsel der Ausrichtung oder 60 Sekunden ohne Eingabe bleiben die bisherigen Werte erhalten. Um die Korrektur zu entfernen, wähle „Zurücksetzen“ und bestätige erneut." },
@@ -305,7 +305,7 @@
           settings2: {
             short: "Vibration",
             title: "Haptik",
-            body: "Hier aktivierst oder deaktivierst du die haptische Rückmeldung. Sie bestätigt Eingaben mit einer kurzen Vibration.",
+            body: "Ab Firmware 2.17 schaltest du die Vibration direkt unten links im Menü oder in den Einstellungen ein und aus. Unten rechts findest du die Geräteinfo.",
           },
           settings6: {
             short: "Ausschalten",

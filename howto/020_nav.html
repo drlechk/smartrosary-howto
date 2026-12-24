@@ -955,7 +955,7 @@
                 <svg class="settings__qr" id="nav-settings7-qr" viewBox="3 3 31 31" role="img" aria-label="">
                   <rect width="40" height="40" fill="#fff"></rect>
                 </svg>
-                <div class="settings__qr-more" id="nav-settings7-more">v2.14 · de v1.57</div>
+                <div class="settings__qr-more" id="nav-settings7-more">v2.17 · de v1.57</div>
               </div>
 
                 <div class="gesture-intro" id="gesture-intro" aria-hidden="true">
@@ -1095,6 +1095,16 @@
         }
         detail("clockFormat","menuSettings");
         detail("menuSettingsExpiry","menuSettings");
+        let vibration=true;
+        function toggleVibration(){
+          vibration=!vibration;
+          for(const image of screen.querySelectorAll(".sr-picker-shot")){
+            if(/\/menu(?:VibrationOff)?\.webp$/.test(image.src))
+              image.src=image.src.replace(/[^/]+$/,vibration?"menu.webp":"menuVibrationOff.webp");
+            if(/\/(?:menuSettings|vibrationOff)\.webp$/.test(image.src))
+              image.src=image.src.replace(/[^/]+$/,vibration?"menuSettings.webp":"vibrationOff.webp");
+          }
+        }
         let hideExpired=false;
         function toggleExpiry(){
           hideExpired=!hideExpired;
@@ -1919,7 +1929,7 @@
           document.getElementById("nav-settings6-title").textContent = getLangText("l005", "Settings");
           document.getElementById("nav-settings6-option-shutdown").textContent = getLangText("l021", "Auto shutdown\nafter inactivity");
           document.getElementById("nav-settings6-never").textContent = getLangText("l022", "Never");
-          document.getElementById("nav-settings7-more").textContent = `v2.14 · ${language} v1.57`;
+          document.getElementById("nav-settings7-more").textContent = `v2.17 · ${language} v1.57`;
           document.getElementById("nav-settings7-qr").setAttribute("aria-label", tutorial.deviceInfo.qrLabel);
           renderPrayerPreview();
           renderStatsPanels();
@@ -2071,6 +2081,11 @@
         function activateMapItem(key, stack = false) {
           inStack = stack && Boolean(stackRoutes[key]);
           dismissGestureIntro();
+          if(key==="settings2" && !navigationMap.audio){
+            if(currentView==="menu" || currentView==="menuSettings") toggleVibration();
+            else renderView("menuSettings");
+            return;
+          }
           if (key === "wallpaper") cycleWallpaper();
           else renderView(key);
         }
@@ -2169,7 +2184,10 @@
             const stops=currentView==="menuSettings"?["","Mid","Expiry","End"]:["","End"];
             const position=atEnd?stops.length-1:atExpiry?2:atMid?1:0;
             const next=stops[position+(deltaY<0?1:-1)];
-            if(next!==undefined)shot.src=shot.src.replace(/(?:Mid|Expiry|End)?(?:On)?\.webp$/,next+(next && currentView==="menuSettings" && hideExpired?"On":"")+".webp");
+            if(next!==undefined){
+              const base=currentView==="menuSettings" && !next && !vibration?"vibrationOff":currentView;
+              shot.src=shot.src.replace(/[^/]+$/,base+next+(next && currentView==="menuSettings" && hideExpired?"On":"")+".webp");
+            }
             return;
           }
           if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 32) {

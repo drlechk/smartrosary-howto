@@ -179,7 +179,7 @@ if(document.querySelector('.howto-stage,.nav-stage')){
       shots.menuSound='menuSound';
       shots.theme='theme';
       if(lesson){shots.audio='audio'; shots.auto='auto'; shots.audioOn='audioOn';}
-    }else shots.settings2='settings2';
+    }else shots.settings2='vibrationOff';
     if(document.querySelector('.nav-stage')){
       shots['intentions-list']='intentionsList';
       for(const key of ['Durations','Totals','Sets','Parts'])shots['stats-'+key.toLowerCase()]='stats'+key;

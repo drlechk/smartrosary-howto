@@ -218,7 +218,7 @@
         points: {
           rectShortcuts: { body: "The lower tiles open Wi-Fi and SD card. Wi-Fi starts only when you switch it on there." },
           soundShortcuts: { body: "The lower tiles open Sound and Device info." },
-          hapticShortcuts: { body: "The lower tiles open Vibration and Device info." },
+          hapticShortcuts: { body: "From firmware 2.17, turn vibration on or off directly in Settings or on the lower left menu tile. Device info is at the lower right." },
           menu: { short: "Menu", title: "Menu", body: "Tap a tile. Header arrows show where the next page lies. Swipe in the opposite direction. For example, swipe right to return to a page on the left. Swipe up on the title to go straight to the rosary." },
           menuSettings: { short: "Settings", title: "Settings", body: "Tap a category. Scrolling keeps your selection. Swipe up in the list to see more entries." },
           touch: { short: "Touch", title: "Calibrate touch", body: "Tap “Start”. Touch the centre of each of the five gold crosses, then the two green check targets. Lift your finger between taps. Tap “Save” to confirm. If you cancel, the orientation changes or 60 seconds pass without input, the previous calibration stays in place. To remove the correction, tap “Reset” and confirm again." },
@@ -305,7 +305,7 @@
           settings2: {
             short: "Vibration",
             title: "haptics",
-            body: "Enable or disable haptic feedback. It confirms interactions with a short vibration.",
+            body: "From firmware 2.17, turn vibration on or off directly in Settings or on the lower left menu tile. Device info is at the lower right.",
           },
           settings6: {
             short: "Power off",
