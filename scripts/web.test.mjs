@@ -113,11 +113,11 @@ test('all supported models have translated steps and screenshots', async () => {
     const deviceLabel=key=>fixture.copy.find(entry=>entry.key===key).value;
     assert.equal(ctx.manual.models.length,4);
     for(const model of ctx.manual.models){
-      const help = ctx.manual.dashboardChapters(lang);
+      const help = ctx.manual.dashboardChapters(lang, model);
       assert.equal(help.map(c=>c.id).join(','),'overviewTitle,historyTitle,avgTitle,intentionsTitle,wpTitle,filesTitle,rcTitle,settingsTitle');
       for(const row of help.flatMap(c=>c.items)){
         assert.ok(row.title && row.body,lang+' '+row.image);
-        if(row.image==='consent'){
+        if(row.image==='consent' || row.image==='usbConsent'){
           assert.ok(row.body.includes(deviceLabel('l017')),lang);
           const data=readFileSync('dist/howto/'+ctx.manual.screenshot(row,lang,model));
           assert.equal(data.toString('ascii',12,16),'VP8L');
@@ -128,6 +128,14 @@ test('all supported models have translated steps and screenshots', async () => {
         assert.ok(existsSync('dist/howto/'+ctx.manual.screenshot(row,lang,model)),lang+' '+row.image);
       }
       const chapters = ctx.manual.chapters(model,lang);
+      for(const book of [help,chapters]){
+        const rows=book.flatMap(chapter=>chapter.items).filter(row=>row.image==='usbConsent');
+        assert.equal(rows.length,model.id==='esp32-c3-01'?0:1);
+        for(const row of rows){
+          assert.match(row.title,/USB/);
+          assert.ok(row.body.includes(deviceLabel('l017')));
+        }
+      }
       const roller=chapters.find(c=>c.id==='nav').items.find(row=>row.image==='mysteries');
       assert.ok(roller.body.includes(deviceLabel('mS').split('\n').at(-1)+' (Auto)'),lang+' '+model.id);
       const first = chapters.find(c=>c.id==='rosary').items.find(row=>row.image==='praying2');

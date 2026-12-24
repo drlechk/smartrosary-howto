@@ -55,7 +55,13 @@ function webPage(lang:Language) {
   });
 }
 
-export function dashboardChapters(lang:Language):Chapter[] {
+function usbConsent(model:Model, lang:Language):Item[] {
+  if(model.id==='esp32-c3-01') return [];
+  const t=words(lang);
+  return [{image:'usbConsent',title:t('connect').replace('Bluetooth','USB'),body:t('usbConnectHelp')}];
+}
+
+export function dashboardChapters(lang:Language, model:Model=models[0]):Chapter[] {
   const t = words(lang);
   const page = webPage(lang);
   return [
@@ -63,6 +69,7 @@ export function dashboardChapters(lang:Language):Chapter[] {
       page('dashboard-start','startDashboard','startDashboardHelp'),
       page('dashboard-browsers','mobileBrowser','browserHelp'),
       {image:'consent',title:t('connect'),body:t('connectHelp')+'\n\n'+t('fix')},
+      ...usbConsent(model,lang),
       page('dashboard-sync','syncTitle','syncHelp'),
       {...page('overviewTitle','live','liveHelp'),body:t('liveHelp')+' '+t('liveStatus')},
       page('overviewTitle','backup','backupHelp'),
@@ -184,6 +191,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
   add('web',page('dashboard-start','startDashboard','startDashboardHelp'),
     page('dashboard-browsers','mobileBrowser','browserHelp'),
     {image:'consent',title:t('connect'),body:t('connectHelp')},
+    ...usbConsent(model,lang),
     page('dashboard-sync','syncTitle','syncHelp'),
     {...page('overviewTitle','live','liveHelp'),body:t('liveHelp')+' '+t('liveStatus')},{...page('settingsTitle','settings','config'),body:[t('config'),t('idleTimer'),t('usbOff')+' '+t('usbAvailability'),...(model.audio?[t('masterMute')]:[])].join('\n\n')},
     {...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:t('wallpaperRulesHelp')+'\n\n'+t('prayerDefaults')+'\n\n'+t('mysteryOpenings')},
@@ -208,7 +216,7 @@ export function screenshot(row:Item,lang:Language,model:Model) {
   const hardwareDependent=!row.link || row.image.endsWith('Title') ||
     ['intentions-editor','history-editor','web-installer','prayer-wallpapers','wallpaper-search'].includes(row.image);
   const amoled=model.shape==='round' && model.audio &&
-    (['overviewTitle','settingsTitle','wpTitle','avgTitle','historyTitle','intentionsTitle','rcTitle','prayer-wallpapers','wallpaper-search','history-editor','intentions-editor','consent'].includes(row.image)
+    (['overviewTitle','settingsTitle','wpTitle','avgTitle','historyTitle','intentionsTitle','rcTitle','prayer-wallpapers','wallpaper-search','history-editor','intentions-editor','consent','usbConsent'].includes(row.image)
       || row.image.startsWith('menu') || row.image.startsWith('clockFormat') || row.image.startsWith('stats') || row.image.startsWith('touch') || ['theme','restored','updated','failed','reboot','diag','intentionsList','intentions','settings1','settings5','settings6','settingsUsb','datetime','settings7'].includes(row.image)
       || ['charging1','rosary','wallpaper','mercy','audio','auto','bell','mysteries','mystery','praying2','praying10','scheduledIntention'].includes(row.image)
       || /^praying(0|[3-9]|1[1-4])$/.test(row.image));
@@ -340,7 +348,7 @@ export function manual(root:HTMLElement) {
     if(app || suffix==='.html')appUrl.searchParams.set('lang',app && (lang==='la'||lang==='it')?'en':lang);
     if(!app)appUrl.searchParams.set('device',model.id);
     appLink.href=appUrl.href;
-    const sections=app?companionChapters(lang):dashboardOnly?dashboardChapters(lang):chapters(model,lang);
+    const sections=app?companionChapters(lang):dashboardOnly?dashboardChapters(lang,model):chapters(model,lang);
     for(const chapter of sections){
       const title=t(chapter.id);
       const items=chapter.items.filter(item=>fold([title,chapter.tutorial?.label,item.title,item.body].join(' ')).includes(filter));

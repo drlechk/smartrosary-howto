@@ -1540,6 +1540,16 @@
       "Connessione Bluetooth",
       "Per Bluetooth coniungere"
     ],
+    usbConnectHelp: [
+      "Select the USB port in the browser. When the dashboard shows the USB prompt, tap \u201CAllow\u201D on the left of the rosary display. Leave the cable connected during the transfer.",
+      "W\xE4hle im Browser den USB-Anschluss. Sobald das Dashboard die USB-Anfrage zeigt, tippe auf dem Rosary links auf \u201EErlauben\u201C. Lass das Kabel w\xE4hrend der \xDCbertragung angeschlossen.",
+      "Wybierz port USB w przegl\u0105darce. Gdy panel poka\u017Ce pro\u015Bb\u0119 o dost\u0119p przez USB, dotknij \u201EZezw\xF3l\u201D po lewej stronie ekranu r\xF3\u017Ca\u0144ca. Nie od\u0142\u0105czaj kabla podczas przesy\u0142ania danych.",
+      "S\xE9lectionnez le port USB dans le navigateur. Lorsque la demande USB appara\xEEt dans le tableau de bord, touchez \xAB Autoriser \xBB \xE0 gauche sur le chapelet. Laissez le c\xE2ble branch\xE9 pendant le transfert.",
+      "Elige el puerto USB en el navegador. Cuando aparezca la solicitud USB en el panel, toca \xABPermitir\xBB a la izquierda en la pantalla del rosario. Deja el cable conectado durante la transferencia.",
+      "Escolha a porta USB no navegador. Quando o painel mostrar o pedido de liga\xE7\xE3o USB, toque em \xABPermitir\xBB \xE0 esquerda no ecr\xE3 do ros\xE1rio. Deixe o cabo ligado durante a transfer\xEAncia.",
+      "Seleziona la porta USB nel browser. Quando compare la richiesta USB nella dashboard, tocca \xABConsenti\xBB a sinistra sul display del rosario. Lascia il cavo collegato durante il trasferimento.",
+      "Elige portum USB in navigatro. Cum in tabula petitio USB apparet, in Rosario tange \xABPermitte\xBB ad sinistram. Dum data transmittuntur, funem ne seiungas."
+    ],
     connectHelp: [
       "Tap the green \u201CAllow\u201D button on the left of the rosary display. Keep the device nearby until the transfer finishes.",
       "Tippe auf dem Rosenkranz links auf die gr\xFCne Schaltfl\xE4che \u201EErlauben\u201C. Lass das Ger\xE4t w\xE4hrend der \xDCbertragung in der N\xE4he.",
@@ -2529,7 +2539,12 @@
       link: ["backupOptions", "dashboard-start", "dashboard-sync", "dashboard-browsers"].includes(image) ? dashboard + "#overviewTitle" : image === "entryOptions" || image === "history-editor" ? dashboard + "#historyEditorTitle" : image === "wallpaper-search" ? dashboard + "#wpTitle" : image.startsWith("sd-browser") ? dashboard + "#filesTitle" : image === "prayer-wallpapers" ? dashboard + "#settingsTitle" : image === "intentions-editor" ? dashboard + "#intentionsEditorTitle" : image.endsWith("Title") ? dashboard + "#" + image : "https://drlechk.github.io/smartrosary-" + (image === "listen" ? "audio" : image) + "/"
     });
   }
-  function dashboardChapters(lang) {
+  function usbConsent(model, lang) {
+    if (model.id === "esp32-c3-01") return [];
+    const t = words(lang);
+    return [{ image: "usbConsent", title: t("connect").replace("Bluetooth", "USB"), body: t("usbConnectHelp") }];
+  }
+  function dashboardChapters(lang, model = models[0]) {
     const t = words(lang);
     const page = webPage(lang);
     return [
@@ -2537,6 +2552,7 @@
         page("dashboard-start", "startDashboard", "startDashboardHelp"),
         page("dashboard-browsers", "mobileBrowser", "browserHelp"),
         { image: "consent", title: t("connect"), body: t("connectHelp") + "\n\n" + t("fix") },
+        ...usbConsent(model, lang),
         page("dashboard-sync", "syncTitle", "syncHelp"),
         { ...page("overviewTitle", "live", "liveHelp"), body: t("liveHelp") + " " + t("liveStatus") },
         page("overviewTitle", "backup", "backupHelp"),
@@ -2707,6 +2723,7 @@
       page("dashboard-start", "startDashboard", "startDashboardHelp"),
       page("dashboard-browsers", "mobileBrowser", "browserHelp"),
       { image: "consent", title: t("connect"), body: t("connectHelp") },
+      ...usbConsent(model, lang),
       page("dashboard-sync", "syncTitle", "syncHelp"),
       { ...page("overviewTitle", "live", "liveHelp"), body: t("liveHelp") + " " + t("liveStatus") },
       { ...page("settingsTitle", "settings", "config"), body: [t("config"), t("idleTimer"), t("usbOff") + " " + t("usbAvailability"), ...model.audio ? [t("masterMute")] : []].join("\n\n") },
@@ -2736,7 +2753,7 @@
       return "../bg/" + folder2 + "splash.png";
     }
     const hardwareDependent = !row.link || row.image.endsWith("Title") || ["intentions-editor", "history-editor", "web-installer", "prayer-wallpapers", "wallpaper-search"].includes(row.image);
-    const amoled = model.shape === "round" && model.audio && (["overviewTitle", "settingsTitle", "wpTitle", "avgTitle", "historyTitle", "intentionsTitle", "rcTitle", "prayer-wallpapers", "wallpaper-search", "history-editor", "intentions-editor", "consent"].includes(row.image) || row.image.startsWith("menu") || row.image.startsWith("clockFormat") || row.image.startsWith("stats") || row.image.startsWith("touch") || ["theme", "restored", "updated", "failed", "reboot", "diag", "intentionsList", "intentions", "settings1", "settings5", "settings6", "settingsUsb", "datetime", "settings7"].includes(row.image) || ["charging1", "rosary", "wallpaper", "mercy", "audio", "auto", "bell", "mysteries", "mystery", "praying2", "praying10", "scheduledIntention"].includes(row.image) || /^praying(0|[3-9]|1[1-4])$/.test(row.image));
+    const amoled = model.shape === "round" && model.audio && (["overviewTitle", "settingsTitle", "wpTitle", "avgTitle", "historyTitle", "intentionsTitle", "rcTitle", "prayer-wallpapers", "wallpaper-search", "history-editor", "intentions-editor", "consent", "usbConsent"].includes(row.image) || row.image.startsWith("menu") || row.image.startsWith("clockFormat") || row.image.startsWith("stats") || row.image.startsWith("touch") || ["theme", "restored", "updated", "failed", "reboot", "diag", "intentionsList", "intentions", "settings1", "settings5", "settings6", "settingsUsb", "datetime", "settings7"].includes(row.image) || ["charging1", "rosary", "wallpaper", "mercy", "audio", "auto", "bell", "mysteries", "mystery", "praying2", "praying10", "scheduledIntention"].includes(row.image) || /^praying(0|[3-9]|1[1-4])$/.test(row.image));
     const folder = amoled ? "amoled175/" : model.shape !== "round" && hardwareDependent ? model.shape + "/" : "";
     return "screens/" + lang + "/" + folder + row.image + ".webp";
   }
@@ -2864,7 +2881,7 @@
       if (app || suffix === ".html") appUrl.searchParams.set("lang", app && (lang === "la" || lang === "it") ? "en" : lang);
       if (!app) appUrl.searchParams.set("device", model.id);
       appLink.href = appUrl.href;
-      const sections = app ? companionChapters(lang) : dashboardOnly ? dashboardChapters(lang) : chapters(model, lang);
+      const sections = app ? companionChapters(lang) : dashboardOnly ? dashboardChapters(lang, model) : chapters(model, lang);
       for (const chapter of sections) {
         const title = t(chapter.id);
         const items = chapter.items.filter((item) => fold([title, chapter.tutorial?.label, item.title, item.body].join(" ")).includes(filter));

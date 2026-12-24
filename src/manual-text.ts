@@ -1245,6 +1245,16 @@ const messages = {
     "Connessione Bluetooth",
     "Per Bluetooth coniungere",
   ],
+  usbConnectHelp: [
+    "Select the USB port in the browser. When the dashboard shows the USB prompt, tap “Allow” on the left of the rosary display. Leave the cable connected during the transfer.",
+    "Wähle im Browser den USB-Anschluss. Sobald das Dashboard die USB-Anfrage zeigt, tippe auf dem Rosary links auf „Erlauben“. Lass das Kabel während der Übertragung angeschlossen.",
+    "Wybierz port USB w przeglądarce. Gdy panel pokaże prośbę o dostęp przez USB, dotknij „Zezwól” po lewej stronie ekranu różańca. Nie odłączaj kabla podczas przesyłania danych.",
+    "Sélectionnez le port USB dans le navigateur. Lorsque la demande USB apparaît dans le tableau de bord, touchez « Autoriser » à gauche sur le chapelet. Laissez le câble branché pendant le transfert.",
+    "Elige el puerto USB en el navegador. Cuando aparezca la solicitud USB en el panel, toca «Permitir» a la izquierda en la pantalla del rosario. Deja el cable conectado durante la transferencia.",
+    "Escolha a porta USB no navegador. Quando o painel mostrar o pedido de ligação USB, toque em «Permitir» à esquerda no ecrã do rosário. Deixe o cabo ligado durante a transferência.",
+    "Seleziona la porta USB nel browser. Quando compare la richiesta USB nella dashboard, tocca «Consenti» a sinistra sul display del rosario. Lascia il cavo collegato durante il trasferimento.",
+    "Elige portum USB in navigatro. Cum in tabula petitio USB apparet, in Rosario tange «Permitte» ad sinistram. Dum data transmittuntur, funem ne seiungas.",
+  ],
   connectHelp: [
     "Tap the green “Allow” button on the left of the rosary display. Keep the device nearby until the transfer finishes.",
     "Tippe auf dem Rosenkranz links auf die grüne Schaltfläche „Erlauben“. Lass das Gerät während der Übertragung in der Nähe.",
