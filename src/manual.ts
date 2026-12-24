@@ -41,7 +41,8 @@ function webPage(lang:Language) {
   const t = words(lang);
   return (image:string,title:Message,body:Message):Item => ({
     image, title:t(title), body:[t(body), image==='intentions-editor' ? t('readerHelp')+'\n\n'+t('intentionExpiry') :
-      image==='intentionsTitle' ? t('schedulePicture') :
+      image==='intentionsTitle' ? t('intentionDuration')+'\n\n'+t('schedulePicture') :
+      image==='sd-browser-light' ? t('mysteryOpenings')+'\n\n'+t('mysteryZip') :
       image==='sd-browser-backups-light' ? t('sdBackupProgressHelp') : ''].filter(Boolean).join('\n\n'),
     link:['backupOptions','dashboard-start','dashboard-sync','dashboard-browsers'].includes(image) ? dashboard+'#overviewTitle' :
       image==='entryOptions' || image==='history-editor' ? dashboard+'#historyEditorTitle' :
@@ -83,7 +84,7 @@ export function dashboardChapters(lang:Language):Chapter[] {
       page('sd-browser-backups-light','sdBackupTitle','sdBackupHelp')
     ]},
     {id:'rcTitle',items:[page('rcTitle','remote','remoteHelp')]},
-    {id:'settingsTitle',items:[{...page('settingsTitle','controls','options'),body:[t('options'),t('config'),t('idleTimer'),t('usbOff')+' '+t('usbAvailability'),t('masterMute')].join('\n\n')},{...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:t('wallpaperRulesHelp')+'\n\n'+t('prayerDefaults')}]}
+    {id:'settingsTitle',items:[{...page('settingsTitle','controls','options'),body:[t('options'),t('config'),t('idleTimer'),t('usbOff')+' '+t('usbAvailability'),t('masterMute')].join('\n\n')},{...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:t('wallpaperRulesHelp')+'\n\n'+t('prayerDefaults')+'\n\n'+t('mysteryOpenings')}]}
   ];
 }
 
@@ -185,7 +186,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     {image:'consent',title:t('connect'),body:t('connectHelp')},
     page('dashboard-sync','syncTitle','syncHelp'),
     {...page('overviewTitle','live','liveHelp'),body:t('liveHelp')+' '+t('liveStatus')},{...page('settingsTitle','settings','config'),body:[t('config'),t('idleTimer'),t('usbOff')+' '+t('usbAvailability'),...(model.audio?[t('masterMute')]:[])].join('\n\n')},
-    {...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:t('wallpaperRulesHelp')+'\n\n'+t('prayerDefaults')},
+    {...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:t('wallpaperRulesHelp')+'\n\n'+t('prayerDefaults')+'\n\n'+t('mysteryOpenings')},
     page('rcTitle','remote','remoteHelp'),
     page('wallpaper-search','searchImages','searchImagesHelp'),
     {...page('wpTitle','screen','wall'),body:t('wall')+'\n\n'+t('wallFiles')+'\n\n'+t('fileAssignment')});
