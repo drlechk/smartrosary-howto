@@ -327,7 +327,7 @@
             title: "data e hora",
             body: "Menu → Definições → Data e hora. Acerta a data e a hora local nos seletores e verifica o resultado.",
           },
-          menuSettingsExpiry: {"short": "Ocultar intenções expiradas", "title": "Ocultar intenções expiradas", "body": "A partir da versão 2.14, definir uma data de fim no agendador ou no editor ativa o filtro. Desative-o nas definições ou no editor para voltar a ver todas as intenções. Nenhuma é eliminada. A intenção expira nesse dia às 00:00 UTC. Sem data de fim, permanece visível."},
+          menuSettingsExpiry: {"short": "Ocultar intenções expiradas", "title": "Ocultar intenções expiradas", "body": "A partir da versão 2.14, a data de fim ativa o filtro no rosário. Depois de guardar, as intenções expiradas ficam na aplicação, no painel e no editor com a indicação «Expirada». Apenas a lista de seleção do rosário as oculta. Desative o filtro nas definições para as ver de novo. A intenção fica visível até às 23:59:59 UTC do último dia. Sem data de fim, fica sempre visível."},
           clockFormat: {
             short: "Formato de data e hora",
             title: "Formato de data e hora",

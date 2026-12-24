@@ -327,7 +327,7 @@
             title: "date et heure",
             body: "Menu → Réglages → Date et heure. Réglez la date et l’heure locale avec les rouleaux et vérifiez le résultat.",
           },
-          menuSettingsExpiry: {"short": "Masquer les intentions expirées", "title": "Masquer les intentions expirées", "body": "À partir de la version 2.14, saisir une date de fin dans le calendrier ou l’éditeur active le filtre. Désactivez-le dans les réglages ou l’éditeur pour revoir toutes les intentions. Aucune n’est supprimée. L’intention expire ce jour à 00:00 UTC. Sans date de fin, elle reste visible."},
+          menuSettingsExpiry: {"short": "Masquer les intentions expirées", "title": "Masquer les intentions expirées", "body": "Dès la version 2.14, une date de fin active le filtre du chapelet. Une fois enregistrées, les intentions expirées restent dans l’application, le tableau de bord et l’éditeur avec la mention « Expirée ». Seule la liste de sélection du chapelet les masque. Désactivez le filtre dans les réglages pour les y retrouver. L’intention reste visible jusqu’à 23:59:59 UTC le dernier jour. Sans date de fin, elle reste toujours visible."},
           clockFormat: {
             short: "Formats date et heure",
             title: "Formats date et heure",

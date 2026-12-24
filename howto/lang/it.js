@@ -327,7 +327,7 @@
             title: "data e ora",
             body: "Menu → Impostazioni → Data e ora. Imposta la data e l’ora locale con i selettori e controlla il risultato.",
           },
-          menuSettingsExpiry: {"short": "Nascondi le intenzioni scadute", "title": "Nascondi le intenzioni scadute", "body": "Dalla versione 2.14, impostando una data di fine nel calendario o nell’editor si attiva il filtro. Disattivalo nelle impostazioni o nell’editor per rivedere tutte le intenzioni. Nessuna viene eliminata. L’intenzione scade alle 00:00 UTC di questa data. Senza una data di fine rimane visibile."},
+          menuSettingsExpiry: {"short": "Nascondi le intenzioni scadute", "title": "Nascondi le intenzioni scadute", "body": "Dalla versione 2.14, la data di fine attiva il filtro sul rosario. Dopo il salvataggio, le intenzioni scadute rimangono nell’app, nella dashboard e nell’editor con l’etichetta «Scaduta». Solo la lista di selezione del rosario le nasconde. Disattiva il filtro nelle impostazioni per rivederle anche lì. L’intenzione rimane visibile fino alle 23:59:59 UTC del giorno finale. Senza data di fine rimane sempre visibile."},
           clockFormat: {
             short: "Formato data e ora",
             title: "Formato data e ora",

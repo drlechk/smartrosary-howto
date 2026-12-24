@@ -327,7 +327,7 @@
             title: "data i czas",
             body: "Menu → Ustawienia → Data i czas. Ustaw na rolkach datę i czas lokalny. Sprawdź ustawienia.",
           },
-          menuSettingsExpiry: {"short": "Ukryj wygasłe intencje", "title": "Ukryj wygasłe intencje", "body": "Od wersji 2.14 ustawienie daty końcowej w harmonogramie lub edytorze automatycznie włącza filtr. Wyłącz go w ustawieniach lub w edytorze, aby znów zobaczyć wszystkie intencje. Żadna nie zostanie usunięta. Intencja wygasa tego dnia o 00:00 UTC. Bez daty końcowej pozostaje widoczna."},
+          menuSettingsExpiry: {"short": "Ukryj wygasłe intencje", "title": "Ukryj wygasłe intencje", "body": "Od wersji 2.14 data końcowa automatycznie włącza filtr w różańcu. Po zapisaniu wygasłe intencje pozostają w aplikacji, panelu i edytorze z etykietą „Wygasła”. Znikają tylko z listy wyboru na różańcu. Wyłącz filtr w ustawieniach, aby ponownie je tam zobaczyć. Intencja jest widoczna do 23:59:59 UTC w ostatnim dniu. Bez daty końcowej pozostaje zawsze widoczna."},
           clockFormat: {
             short: "Format daty i czasu",
             title: "Format daty i czasu",

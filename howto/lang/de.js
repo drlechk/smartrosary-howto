@@ -327,7 +327,7 @@
             title: "Datum und Uhrzeit",
             body: "Menü → Einstellungen → Datum & Uhrzeit. Stelle Datum und Ortszeit mit den Rollen ein und prüfe das Ergebnis.",
           },
-          menuSettingsExpiry: {"short": "Abgelaufene Anliegen ausblenden", "title": "Abgelaufene Anliegen ausblenden", "body": "Ab Firmware 2.14 kannst du im Anliegen-Planer oder im Editor ein Enddatum setzen. Damit schaltest du den Filter automatisch ein. Schalte ihn in den Einstellungen oder im Editor aus, um alle Anliegen wieder anzuzeigen. Gespeicherte Einträge bleiben erhalten. Ab diesem Tag (00:00 UTC) gilt das Anliegen als abgelaufen. Ohne Enddatum bleibt es sichtbar."},
+          menuSettingsExpiry: {"short": "Abgelaufene Anliegen ausblenden", "title": "Abgelaufene Anliegen ausblenden", "body": "Ein Enddatum aktiviert ab Firmware 2.14 automatisch den Filter auf dem Rosenkranz. Nach dem Speichern bleiben die Anliegen in App, Dashboard und Editor mit dem Hinweis „Abgelaufen“ sichtbar. Nur die Auswahl auf dem Rosenkranz blendet sie aus. Schalte den Filter in den Einstellungen aus, um sie auch dort zu sehen. Das Anliegen bleibt am Enddatum bis 23:59:59 UTC sichtbar. Ohne Enddatum bleibt es dauerhaft sichtbar."},
           clockFormat: {
             short: "Datums- & Zeitformat",
             title: "Datums- & Zeitformat",
