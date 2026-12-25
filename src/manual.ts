@@ -144,7 +144,16 @@ export function chapters(model:Model, lang:Language):Chapter[] {
   } : undefined;
   setup.action=voiceAction;
   if(install.voice) setup.body+='\n\n'+install.voice.update.split('\n\n')[0];
+  if (install.battery) {
+    setup.body=t('computerSetup')+'\n\n'+setup.body;
+  }
   add('installation',setup);
+  if (install.battery) {
+    guide[guide.length-1]!.items.push({
+      image:'setup-android',title:t('androidGuide'),body:t('androidSetup'),
+      link:'https://drlechk.github.io/smartrosary-web-installer/?setup=android&lang='+(lang==='la'?'en':lang)
+    });
+  }
   if(install.voice) {
     const toneStep:Item={image:'tone-update-light',title:t('soundChoice'),body:install.voice.update.split('\n\n').at(-1)!,
       link:'https://drlechk.github.io/smartrosary-web-installer/?setup=existing#separateSounds'};
@@ -153,7 +162,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
   add('clock',{image:'warning',title:t('warning'),body:t('clockSync')},
     point('datetime',t('clockSet')),point('clockFormat'),
     {...page('history-editor','editor','editHelp'),body:t('clockHistory')});
-  add('nav',point('rosary',t('directions')),point('menu',deviceMenuHelp(model,lang)),
+  add('nav',point('rosary',t('directions')+(model.shape==='round'?'':' '+t('hostStatus'))),point('menu',deviceMenuHelp(model,lang)),
     ...(model.shape==='round' ? [] : [point('wifiOff'),point('sd')]),
     point('mysteries',t('tiles')+' '+t('scheduledIntention')),
     point('mystery',t(model.shape==='round'?'startAtRound':'startAt')),
@@ -410,9 +419,19 @@ export function manual(root:HTMLElement) {
           video.rel='noopener noreferrer';
           description.append(video);
         }
-        for(const [index,paragraph] of row.body.split('\n\n').entries()){
+        if (row.battery && chapter.id==='installation') {
+          const android=el('a',t('androidGuide')+' ↗');
+          android.href='https://drlechk.github.io/smartrosary-web-installer/?setup=android&lang='+(lang==='la'?'en':lang);
+          description.append(el('br'),android);
+        }
+        for(const [position,paragraph] of row.body.split('\n\n').entries()){
+          if (position===0 && row.battery && chapter.id==='installation') {
+            description.append(el('h4',paragraph));
+            continue;
+          }
           description.append(el('p',paragraph));
-          if(chapter.id!=='installation' || app) continue;
+          if(chapter.id!=='installation' || app || !['web-installer','install175'].includes(row.image)) continue;
+          const index=position-(row.battery?1:0);
           const images = index===0 ? ['device-start','setup-routes'] :
             index===1 && model.shape!=='round' ? ['setup-model'] :
             index===3 && model.audio ? ['setup-tones','setup-audio'] :

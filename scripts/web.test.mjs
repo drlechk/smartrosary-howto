@@ -221,6 +221,12 @@ test('all supported models have translated steps and screenshots', async () => {
       for (const image of ['device-start','setup-routes','setup-tones','setup-audio','setup-wallpapers','setup-intentions','setup-intentions-c3','setup-model','setup-review','usb-erase']) {
         assert.ok(existsSync('dist/howto/screens/'+lang+'/'+image+'.webp'));
       }
+      const appRoute=chapters.find(c=>c.id==='installation').items.find(i=>i.image==='setup-android');
+      assert.equal(!!appRoute,!round);
+      if(appRoute) {
+        assert.match(appRoute.link,/setup=android/);
+        assert.match(appRoute.body,/OTG/);
+      }
       assert.ok(setup.link.includes('device='+model.id+'#installation'));
       for (const token of ['USB JTAG/serial debug unit','COM3','cu.usbmodem','/dev/ttyACM0','/dev/ttyUSB0']){
         assert.ok(setup.body.includes(token),lang+' '+token);
@@ -431,7 +437,10 @@ test('the app guide includes localized instructions and both themes for every sc
     const chapters=ctx.guide.companionChapters(lang);
     assert.equal(new Set(chapters.map(c=>c.id)).size,10);
     const rows=chapters.flatMap(c=>c.items);
-    assert.equal(rows.length,24);
+    assert.equal(rows.length,28);
+    for(const name of ['usb-connect','usb-switch','usb-board','usb-confirm']){
+      assert.match(rows.find(row=>row.image===name).title,/Android/);
+    }
     assert.ok(rows.some(row=>row.image==='downloads' && row.body.length>100));
     assert.ok(rows.some(row=>row.image==='intention-schedule' && row.body.includes('2.09')));
     assert.ok(rows.some(row=>row.image==='files'));

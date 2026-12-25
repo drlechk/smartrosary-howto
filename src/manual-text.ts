@@ -3,6 +3,46 @@ export const languages = ['en','de','pl','fr','es','pt','it','la'] as const;
 export type Language = typeof languages[number];
 type Row = readonly [string,string,string,string,string,string,string,string];
 const messages = {
+  hostStatus: [
+    "On the rectangular 1.8-inch model, USB next to Wi-Fi turns gold for a data connection and stays grey when unplugged or only charging. The microSD icon is white when the card is ready and grey otherwise.",
+    "Beim rechteckigen 1,8-Zoll-Modell leuchtet USB neben WLAN bei einer Datenverbindung goldgelb. Beim reinen Laden oder ohne Verbindung bleibt es grau. Das microSD-Symbol ist bei einsatzbereiter Karte weiß, sonst grau.",
+    "Na prostokątnym modelu 1,8″ ikona USB obok Wi-Fi jest złota przy połączeniu danych, a szara bez połączenia lub przy samym ładowaniu. Ikona microSD jest biała, gdy karta jest gotowa, a w pozostałych przypadkach szara.",
+    "Sur le modèle rectangulaire de 1,8″, l’icône USB à côté du Wi-Fi est dorée pendant une connexion de données et grise sans connexion ou en charge seule. L’icône microSD est blanche quand la carte est prête et grise sinon.",
+    "En el modelo rectangular de 1,8″, el icono USB junto a Wi-Fi se muestra dorado con una conexión de datos y gris sin conexión o si solo se carga. El icono microSD es blanco cuando la tarjeta está lista y gris en caso contrario.",
+    "No modelo retangular de 1,8″, o ícone USB junto ao Wi-Fi fica dourado com uma ligação de dados e cinzento sem ligação ou apenas em carga. O ícone microSD fica branco quando o cartão está pronto e cinzento nos restantes casos.",
+    "Sul modello rettangolare da 1,8″, l’icona USB accanto al Wi-Fi è dorata con una connessione dati e grigia senza connessione o durante la sola ricarica. L’icona microSD è bianca quando la scheda è pronta e grigia altrimenti.",
+    "In exemplari rectangulo 1,8″ signum USB iuxta Wi-Fi aureum est cum nexus ad data transferenda adest. Sine nexu vel dum sola pila oneratur, cinereum manet. Signum microSD album est si charta parata est, alioquin cinereum."
+  ],
+  androidGuide: [
+    "Install via USB on Android",
+    "Mit Android per USB installieren",
+    "Instalacja przez USB na Androidzie",
+    "Installer par USB sous Android",
+    "Instalar por USB en Android",
+    "Instalar por USB no Android",
+    "Installa via USB su Android",
+    "Per Android et USB"
+  ],
+  androidSetup: [
+    "Use the Companion app without a computer. Rectangular Waveshare 1.8 V2 only. 1. Install Smart Rosary Companion 1.0.59 or later. You need an Android phone with USB host (OTG), internet access and a USB data cable. 2. Open USB setup. Choose portrait or landscape, language and content. 3. Check the download size and download the files. Then connect the new Rosary and allow USB access on Android. 4. Initial setup erases all internal data. Confirm erasure only for a new device and leave it plugged in until setup finishes. Already set up? Under Connections, choose Use USB connection or Connect via USB.",
+    "Ohne Computer mit der Companion-App. Nur für den rechteckigen Waveshare 1.8 V2. 1. Installiere Smart Rosary Companion ab 1.0.59. Du brauchst ein Android-Handy mit USB-Host (OTG), Internet und ein USB-Datenkabel. 2. Öffne „USB-Einrichtung“. Wähle Hoch- oder Querformat, Sprache und Inhalte. 3. Prüfe die Downloadgröße und lade die Dateien. Schließe dann den neuen Rosary an und erlaube den USB-Zugriff auf Android. 4. Die Erstinstallation löscht alle internen Daten. Bestätige das Löschen nur beim neuen Gerät und lass das Kabel bis zum Abschluss angeschlossen. Schon eingerichtet? Wähle „Verbindungen“ und dann „USB-Verbindung nutzen“ oder „Per USB verbinden“.",
+    "W aplikacji Companion bez komputera. Tylko prostokątny Waveshare 1.8 V2. 1. Zainstaluj Smart Rosary Companion w wersji 1.0.59 lub nowszej. Potrzebujesz telefonu z Androidem i trybem hosta USB (OTG), internetu oraz kabla USB do transmisji danych. 2. Wybierz konfigurację USB, orientację pionową lub poziomą, język i zawartość. 3. Sprawdź rozmiar i pobierz pliki. Następnie podłącz nowy różaniec i zezwól na dostęp do USB w Androidzie. 4. Pierwsza instalacja usuwa wszystkie dane wewnętrzne. Potwierdź usunięcie tylko na nowym urządzeniu i nie odłączaj kabla do końca instalacji. Różaniec jest już skonfigurowany? W sekcji Połączenia wybierz połączenie przez USB.",
+    "Avec l’application Companion, sans ordinateur. Uniquement pour le Waveshare 1.8 V2 rectangulaire. 1. Installez Smart Rosary Companion 1.0.59 ou version ultérieure. Prévoyez un téléphone Android avec mode hôte USB (OTG), Internet et un câble USB de données. 2. Ouvrez la configuration USB. Choisissez le mode portrait ou paysage, la langue et le contenu. 3. Vérifiez la taille et téléchargez les fichiers. Branchez ensuite le nouveau chapelet et autorisez l’accès USB sous Android. 4. La première installation efface toutes les données internes. Confirmez uniquement sur un appareil neuf et laissez le câble branché jusqu’à la fin. Déjà configuré ? Choisissez la connexion USB dans Connexions.",
+    "Usa la aplicación Companion sin ordenador. Solo para el Waveshare 1.8 V2 rectangular. 1. Instala Smart Rosary Companion 1.0.59 o posterior. Necesitas un móvil Android con modo host USB (OTG), internet y un cable USB de datos. 2. Abre la configuración USB. Elige la orientación vertical u horizontal, el idioma y el contenido. 3. Revisa el tamaño y descarga los archivos. Conecta el rosario nuevo y permite el acceso USB en Android. 4. La primera instalación borra todos los datos internos. Confirma el borrado solo en un dispositivo nuevo y deja el cable conectado hasta el final. ¿Ya está configurado? En Conexiones, elige la conexión USB.",
+    "Usa a aplicação Companion sem computador. Apenas para o Waveshare 1.8 V2 retangular. 1. Instala o Smart Rosary Companion 1.0.59 ou posterior. Precisas de um telemóvel Android com modo anfitrião USB (OTG), internet e um cabo USB de dados. 2. Abre a configuração USB. Escolhe a orientação vertical ou horizontal, o idioma e o conteúdo. 3. Verifica o tamanho e descarrega os ficheiros. Liga o novo rosário e permite o acesso USB no Android. 4. A primeira instalação apaga todos os dados internos. Confirma apenas num dispositivo novo e deixa o cabo ligado até ao fim. Já está configurado? Em Ligações, escolhe a ligação USB.",
+    "Usa l’app Companion senza computer. Solo per Waveshare 1.8 V2 rettangolare. 1. Installa Smart Rosary Companion 1.0.59 o successiva. Servono un telefono Android con modalità host USB (OTG), Internet e un cavo dati USB. 2. Apri la configurazione USB. Scegli orientamento verticale o orizzontale, lingua e contenuti. 3. Controlla le dimensioni e scarica i file. Collega il nuovo rosario e consenti l’accesso USB su Android. 4. La prima installazione cancella tutti i dati interni. Conferma solo per un dispositivo nuovo e lascia il cavo collegato fino al termine. Già configurato? In Connessioni scegli la connessione USB.",
+    "Sine computatro per Companion, solum pro Waveshare 1.8 V2 rectangulo. 1. Installa Smart Rosary Companion 1.0.59 vel recentiorem. Opus est telephono Android cum USB Host (OTG), interreti et fune USB ad data transferenda. 2. Aperi USB setup. Elige situm verticalem vel horizontalem, linguam et materiam. 3. Vide magnitudinem et deprome fasciculos. Deinde novum Rosarium coniunge et aditum USB in Android permitte. 4. Prima institutio omnia data interna delet. Deletionem solum in novo instrumento confirma. Funem usque ad finem ne detrahas. Iam paratum? In Connections elige USB."
+  ],
+  computerSetup: [
+    "Install on a computer",
+    "Am Computer installieren",
+    "Instalacja na komputerze",
+    "Installer sur ordinateur",
+    "Instalar en un ordenador",
+    "Instalar no computador",
+    "Installa dal computer",
+    "Per computatrum"
+  ],
   intentionDuration: [
     "Choose “Duration from today” to fill both dates. “This week” ends on Sunday and “This month” on the last day of the month. “One week” covers seven days. “One month” from 24 December runs through 23 January. Check the dates, adjust them manually if needed and save. The last day ends at 23:59:59 UTC.",
     "„Dauer ab heute“ setzt beide Daten. „Diese Woche“ läuft bis Sonntag, „Diesen Monat“ bis zum Monatsende. „Eine Woche“ umfasst sieben Tage. „Einen Monat“ ab dem 24. Dezember reicht bis einschließlich 23. Januar. Prüfe die Daten, ändere sie bei Bedarf von Hand und speichere sie. Das Anliegen gilt bis 23:59:59 UTC am letzten Tag.",

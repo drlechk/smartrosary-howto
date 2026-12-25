@@ -8,9 +8,9 @@ const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"',
 const books=['guide','dashboard','companion'];
 // Keep the date of each manual or interactive lesson's last content release.
 const modified = {
-  guide: '2026-12-24',
+  guide: '2026-12-25',
   dashboard: '2026-12-24',
-  companion: '2026-12-24',
+  companion: '2026-12-25',
   onoff: '2026-12-20',
   charging: '2026-12-20',
   nav: '2026-12-24',

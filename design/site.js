@@ -289,6 +289,46 @@
   // src/manual-text.ts
   var languages = ["en", "de", "pl", "fr", "es", "pt", "it", "la"];
   var messages = {
+    hostStatus: [
+      "On the rectangular 1.8-inch model, USB next to Wi-Fi turns gold for a data connection and stays grey when unplugged or only charging. The microSD icon is white when the card is ready and grey otherwise.",
+      "Beim rechteckigen 1,8-Zoll-Modell leuchtet USB neben WLAN bei einer Datenverbindung goldgelb. Beim reinen Laden oder ohne Verbindung bleibt es grau. Das microSD-Symbol ist bei einsatzbereiter Karte wei\xDF, sonst grau.",
+      "Na prostok\u0105tnym modelu 1,8\u2033 ikona USB obok Wi-Fi jest z\u0142ota przy po\u0142\u0105czeniu danych, a szara bez po\u0142\u0105czenia lub przy samym \u0142adowaniu. Ikona microSD jest bia\u0142a, gdy karta jest gotowa, a w pozosta\u0142ych przypadkach szara.",
+      "Sur le mod\xE8le rectangulaire de 1,8\u2033, l\u2019ic\xF4ne USB \xE0 c\xF4t\xE9 du Wi-Fi est dor\xE9e pendant une connexion de donn\xE9es et grise sans connexion ou en charge seule. L\u2019ic\xF4ne microSD est blanche quand la carte est pr\xEAte et grise sinon.",
+      "En el modelo rectangular de 1,8\u2033, el icono USB junto a Wi-Fi se muestra dorado con una conexi\xF3n de datos y gris sin conexi\xF3n o si solo se carga. El icono microSD es blanco cuando la tarjeta est\xE1 lista y gris en caso contrario.",
+      "No modelo retangular de 1,8\u2033, o \xEDcone USB junto ao Wi-Fi fica dourado com uma liga\xE7\xE3o de dados e cinzento sem liga\xE7\xE3o ou apenas em carga. O \xEDcone microSD fica branco quando o cart\xE3o est\xE1 pronto e cinzento nos restantes casos.",
+      "Sul modello rettangolare da 1,8\u2033, l\u2019icona USB accanto al Wi-Fi \xE8 dorata con una connessione dati e grigia senza connessione o durante la sola ricarica. L\u2019icona microSD \xE8 bianca quando la scheda \xE8 pronta e grigia altrimenti.",
+      "In exemplari rectangulo 1,8\u2033 signum USB iuxta Wi-Fi aureum est cum nexus ad data transferenda adest. Sine nexu vel dum sola pila oneratur, cinereum manet. Signum microSD album est si charta parata est, alioquin cinereum."
+    ],
+    androidGuide: [
+      "Install via USB on Android",
+      "Mit Android per USB installieren",
+      "Instalacja przez USB na Androidzie",
+      "Installer par USB sous Android",
+      "Instalar por USB en Android",
+      "Instalar por USB no Android",
+      "Installa via USB su Android",
+      "Per Android et USB"
+    ],
+    androidSetup: [
+      "Use the Companion app without a computer. Rectangular Waveshare 1.8 V2 only. 1. Install Smart Rosary Companion 1.0.59 or later. You need an Android phone with USB host (OTG), internet access and a USB data cable. 2. Open USB setup. Choose portrait or landscape, language and content. 3. Check the download size and download the files. Then connect the new Rosary and allow USB access on Android. 4. Initial setup erases all internal data. Confirm erasure only for a new device and leave it plugged in until setup finishes. Already set up? Under Connections, choose Use USB connection or Connect via USB.",
+      "Ohne Computer mit der Companion-App. Nur f\xFCr den rechteckigen Waveshare 1.8 V2. 1. Installiere Smart Rosary Companion ab 1.0.59. Du brauchst ein Android-Handy mit USB-Host (OTG), Internet und ein USB-Datenkabel. 2. \xD6ffne \u201EUSB-Einrichtung\u201C. W\xE4hle Hoch- oder Querformat, Sprache und Inhalte. 3. Pr\xFCfe die Downloadgr\xF6\xDFe und lade die Dateien. Schlie\xDFe dann den neuen Rosary an und erlaube den USB-Zugriff auf Android. 4. Die Erstinstallation l\xF6scht alle internen Daten. Best\xE4tige das L\xF6schen nur beim neuen Ger\xE4t und lass das Kabel bis zum Abschluss angeschlossen. Schon eingerichtet? W\xE4hle \u201EVerbindungen\u201C und dann \u201EUSB-Verbindung nutzen\u201C oder \u201EPer USB verbinden\u201C.",
+      "W aplikacji Companion bez komputera. Tylko prostok\u0105tny Waveshare 1.8 V2. 1. Zainstaluj Smart Rosary Companion w wersji 1.0.59 lub nowszej. Potrzebujesz telefonu z Androidem i trybem hosta USB (OTG), internetu oraz kabla USB do transmisji danych. 2. Wybierz konfiguracj\u0119 USB, orientacj\u0119 pionow\u0105 lub poziom\u0105, j\u0119zyk i zawarto\u015B\u0107. 3. Sprawd\u017A rozmiar i pobierz pliki. Nast\u0119pnie pod\u0142\u0105cz nowy r\xF3\u017Caniec i zezw\xF3l na dost\u0119p do USB w Androidzie. 4. Pierwsza instalacja usuwa wszystkie dane wewn\u0119trzne. Potwierd\u017A usuni\u0119cie tylko na nowym urz\u0105dzeniu i nie od\u0142\u0105czaj kabla do ko\u0144ca instalacji. R\xF3\u017Caniec jest ju\u017C skonfigurowany? W sekcji Po\u0142\u0105czenia wybierz po\u0142\u0105czenie przez USB.",
+      "Avec l\u2019application Companion, sans ordinateur. Uniquement pour le Waveshare 1.8 V2 rectangulaire. 1. Installez Smart Rosary Companion 1.0.59 ou version ult\xE9rieure. Pr\xE9voyez un t\xE9l\xE9phone Android avec mode h\xF4te USB (OTG), Internet et un c\xE2ble USB de donn\xE9es. 2. Ouvrez la configuration USB. Choisissez le mode portrait ou paysage, la langue et le contenu. 3. V\xE9rifiez la taille et t\xE9l\xE9chargez les fichiers. Branchez ensuite le nouveau chapelet et autorisez l\u2019acc\xE8s USB sous Android. 4. La premi\xE8re installation efface toutes les donn\xE9es internes. Confirmez uniquement sur un appareil neuf et laissez le c\xE2ble branch\xE9 jusqu\u2019\xE0 la fin. D\xE9j\xE0 configur\xE9 ? Choisissez la connexion USB dans Connexions.",
+      "Usa la aplicaci\xF3n Companion sin ordenador. Solo para el Waveshare 1.8 V2 rectangular. 1. Instala Smart Rosary Companion 1.0.59 o posterior. Necesitas un m\xF3vil Android con modo host USB (OTG), internet y un cable USB de datos. 2. Abre la configuraci\xF3n USB. Elige la orientaci\xF3n vertical u horizontal, el idioma y el contenido. 3. Revisa el tama\xF1o y descarga los archivos. Conecta el rosario nuevo y permite el acceso USB en Android. 4. La primera instalaci\xF3n borra todos los datos internos. Confirma el borrado solo en un dispositivo nuevo y deja el cable conectado hasta el final. \xBFYa est\xE1 configurado? En Conexiones, elige la conexi\xF3n USB.",
+      "Usa a aplica\xE7\xE3o Companion sem computador. Apenas para o Waveshare 1.8 V2 retangular. 1. Instala o Smart Rosary Companion 1.0.59 ou posterior. Precisas de um telem\xF3vel Android com modo anfitri\xE3o USB (OTG), internet e um cabo USB de dados. 2. Abre a configura\xE7\xE3o USB. Escolhe a orienta\xE7\xE3o vertical ou horizontal, o idioma e o conte\xFAdo. 3. Verifica o tamanho e descarrega os ficheiros. Liga o novo ros\xE1rio e permite o acesso USB no Android. 4. A primeira instala\xE7\xE3o apaga todos os dados internos. Confirma apenas num dispositivo novo e deixa o cabo ligado at\xE9 ao fim. J\xE1 est\xE1 configurado? Em Liga\xE7\xF5es, escolhe a liga\xE7\xE3o USB.",
+      "Usa l\u2019app Companion senza computer. Solo per Waveshare 1.8 V2 rettangolare. 1. Installa Smart Rosary Companion 1.0.59 o successiva. Servono un telefono Android con modalit\xE0 host USB (OTG), Internet e un cavo dati USB. 2. Apri la configurazione USB. Scegli orientamento verticale o orizzontale, lingua e contenuti. 3. Controlla le dimensioni e scarica i file. Collega il nuovo rosario e consenti l\u2019accesso USB su Android. 4. La prima installazione cancella tutti i dati interni. Conferma solo per un dispositivo nuovo e lascia il cavo collegato fino al termine. Gi\xE0 configurato? In Connessioni scegli la connessione USB.",
+      "Sine computatro per Companion, solum pro Waveshare 1.8 V2 rectangulo. 1. Installa Smart Rosary Companion 1.0.59 vel recentiorem. Opus est telephono Android cum USB Host (OTG), interreti et fune USB ad data transferenda. 2. Aperi USB setup. Elige situm verticalem vel horizontalem, linguam et materiam. 3. Vide magnitudinem et deprome fasciculos. Deinde novum Rosarium coniunge et aditum USB in Android permitte. 4. Prima institutio omnia data interna delet. Deletionem solum in novo instrumento confirma. Funem usque ad finem ne detrahas. Iam paratum? In Connections elige USB."
+    ],
+    computerSetup: [
+      "Install on a computer",
+      "Am Computer installieren",
+      "Instalacja na komputerze",
+      "Installer sur ordinateur",
+      "Instalar en un ordenador",
+      "Instalar no computador",
+      "Installa dal computer",
+      "Per computatrum"
+    ],
     intentionDuration: [
       "Choose \u201CDuration from today\u201D to fill both dates. \u201CThis week\u201D ends on Sunday and \u201CThis month\u201D on the last day of the month. \u201COne week\u201D covers seven days. \u201COne month\u201D from 24 December runs through 23 January. Check the dates, adjust them manually if needed and save. The last day ends at 23:59:59 UTC.",
       "\u201EDauer ab heute\u201C setzt beide Daten. \u201EDiese Woche\u201C l\xE4uft bis Sonntag, \u201EDiesen Monat\u201C bis zum Monatsende. \u201EEine Woche\u201C umfasst sieben Tage. \u201EEinen Monat\u201C ab dem 24. Dezember reicht bis einschlie\xDFlich 23. Januar. Pr\xFCfe die Daten, \xE4ndere sie bei Bedarf von Hand und speichere sie. Das Anliegen gilt bis 23:59:59 UTC am letzten Tag.",
@@ -1974,6 +2014,46 @@
 
   // src/companion.ts
   var screens = {
+    "usb-connect": [
+      ["Android \xB7 Connect via USB", "Connect your configured Rosary with a data cable. Allow access on Android and approve it on the Rosary within 25 seconds. Requires USB host and firmware 2.03 or later. Use Bluetooth or Wi-Fi for firmware, device language, sounds and SD picture packs."],
+      ["Android \xB7 Per USB verbinden", "Schlie\xDFe den eingerichteten Rosary per Datenkabel an. Erlaube den Zugriff auf Android und best\xE4tige ihn innerhalb von 25 Sekunden am Rosary. Erfordert USB-Host und Firmware ab 2.03. F\xFCr Firmware, Ger\xE4tesprache, Klangpakete und Bildpakete auf der SD-Karte verwende Bluetooth oder WLAN."],
+      ["Android \xB7 Po\u0142\u0105cz przez USB", "Pod\u0142\u0105cz skonfigurowany r\xF3\u017Caniec kablem do transmisji danych. Zezw\xF3l na dost\u0119p w Androidzie i potwierd\u017A na r\xF3\u017Ca\u0144cu w ci\u0105gu 25 sekund. Wymagany tryb hosta USB i oprogramowanie od 2.03. Do aktualizacji oprogramowania, j\u0119zyka, d\u017Awi\u0119k\xF3w i pakiet\xF3w obraz\xF3w na karcie SD u\u017Cyj Bluetooth lub Wi-Fi."],
+      ["Android \xB7 Connexion USB", "Branchez le chapelet configur\xE9 avec un c\xE2ble de donn\xE9es. Autorisez l\u2019acc\xE8s sur Android et confirmez sur le chapelet dans les 25 secondes. Mode h\xF4te USB et firmware 2.03 ou ult\xE9rieur requis. Utilisez Bluetooth ou Wi-Fi pour le firmware, la langue, les sons et les packs d\u2019images sur carte SD."],
+      ["Android \xB7 Conectar por USB", "Conecta el rosario configurado con un cable de datos. Permite el acceso en Android y confirma en el rosario en 25 segundos. Requiere host USB y firmware 2.03 o posterior. Usa Bluetooth o Wi-Fi para el firmware, el idioma, los sonidos y los paquetes de im\xE1genes en la SD."],
+      ["Android \xB7 Ligar por USB", "Liga o ros\xE1rio configurado com um cabo de dados. Autoriza o acesso no Android e confirma no ros\xE1rio em 25 segundos. Requer modo anfitri\xE3o USB e firmware 2.03 ou posterior. Usa Bluetooth ou Wi-Fi para firmware, idioma, sons e pacotes de imagens no cart\xE3o SD."],
+      ["Android \xB7 Connetti via USB", "Collega il rosario configurato con un cavo dati. Consenti l\u2019accesso su Android e conferma sul rosario entro 25 secondi. Richiede host USB e firmware 2.03 o successivo. Usa Bluetooth o Wi-Fi per firmware, lingua, suoni e pacchetti di immagini sulla scheda SD."],
+      ["Android \xB7 Connect via USB", "Rosarium iam paratum fune USB ad telephonum coniunge. Da licentiam in Android et intra 25 secundas in rosario. Versio 2.03 vel recentior et USB host requiruntur. Programma, linguam, sonos et collectiones imaginum in charta SD per Bluetooth vel Wi-Fi institue."]
+    ],
+    "usb-switch": [
+      ["Android \xB7 Connections \u2192 Use USB connection", "Connect the cable and grant USB access. The app will disconnect its wireless link. Approve USB on the Rosary within 25 seconds. Use Bluetooth or Wi-Fi for firmware, device language, sounds and SD picture packs."],
+      ["Android \xB7 Verbindungen \u2192 USB-Verbindung nutzen", "Schlie\xDFe den Rosary an und erlaube den USB-Zugriff. Die App trennt dann ihre Funkverbindung. Best\xE4tige USB innerhalb von 25 Sekunden am Rosary. F\xFCr Firmware, Ger\xE4tesprache, Klangpakete und Bildpakete auf der SD-Karte verwende Bluetooth oder WLAN."],
+      ["Android \xB7 Po\u0142\u0105czenia \u2192 U\u017Cyj po\u0142\u0105czenia USB", "Pod\u0142\u0105cz kabel i zezw\xF3l na dost\u0119p USB. Aplikacja roz\u0142\u0105czy po\u0142\u0105czenie bezprzewodowe. Potwierd\u017A USB na r\xF3\u017Ca\u0144cu w ci\u0105gu 25 sekund. Do aktualizacji oprogramowania, j\u0119zyka, d\u017Awi\u0119k\xF3w i pakiet\xF3w obraz\xF3w na karcie SD u\u017Cyj Bluetooth lub Wi-Fi."],
+      ["Android \xB7 Connexions \u2192 Utiliser la connexion USB", "Branchez le c\xE2ble et autorisez l\u2019acc\xE8s USB. L\u2019application coupera sa liaison sans fil. Confirmez sur le chapelet dans les 25 secondes. Utilisez Bluetooth ou Wi-Fi pour le firmware, la langue, les sons et les packs d\u2019images sur carte SD."],
+      ["Android \xB7 Conexiones \u2192 Usar conexi\xF3n USB", "Conecta el cable y permite el acceso USB. La app cerrar\xE1 la conexi\xF3n inal\xE1mbrica. Confirma el acceso USB en el rosario en 25 segundos. Usa Bluetooth o Wi-Fi para el firmware, el idioma, los sonidos y los paquetes de im\xE1genes en la SD."],
+      ["Android \xB7 Liga\xE7\xF5es \u2192 Usar liga\xE7\xE3o USB", "Liga o cabo e autoriza o acesso USB. A aplica\xE7\xE3o fecha a liga\xE7\xE3o sem fios. Confirma no ros\xE1rio em 25 segundos. Usa Bluetooth ou Wi-Fi para firmware, idioma, sons e pacotes de imagens no cart\xE3o SD."],
+      ["Android \xB7 Connessioni \u2192 Usa la connessione USB", "Collega il cavo e consenti l\u2019accesso USB. L\u2019app chiuder\xE0 la connessione wireless. Conferma sul rosario entro 25 secondi. Usa Bluetooth o Wi-Fi per firmware, lingua, suoni e pacchetti di immagini sulla scheda SD."],
+      ["Android \xB7 Use USB connection", "Si Bluetooth iam connexum est, elige Use USB connection. Coniunge funem et aditum in Android permitte. Applicatio nexum sine filo solvit. Intra 25 secundas in Rosario confirma."]
+    ],
+    "usb-board": [
+      ["Android \xB7 USB setup", "Waveshare ESP32-S3 Touch AMOLED 1.8 V2. For a new device only. Choose the display orientation. Setup replaces all internal data. For an existing Rosary, use Updates & Data. Choose a device language, voice, sound theme and wallpaper style. You can add an intention package. Review the size before downloading."],
+      ["Android \xB7 USB-Einrichtung", "Waveshare ESP32-S3 Touch AMOLED 1.8 V2. Nur f\xFCr ein neues Ger\xE4t. W\xE4hle die Ausrichtung des Displays. Die Einrichtung ersetzt alle internen Daten. F\xFCr einen eingerichteten Rosary nutze \u201EUpdates & Daten\u201C. W\xE4hle Ger\xE4tesprache, Stimme, Klangthema und Bildstil. Auf Wunsch kannst du ein Anliegenpaket hinzuf\xFCgen. Pr\xFCfe vor dem Download die angezeigte Gr\xF6\xDFe."],
+      ["Android \xB7 Konfiguracja USB", "Waveshare ESP32-S3 Touch AMOLED 1.8 V2. Tylko dla nowego urz\u0105dzenia. Wybierz orientacj\u0119 ekranu. Instalacja zast\u0105pi wszystkie dane wewn\u0119trzne. Do aktualizacji u\u017Cyj sekcji aktualizacji i danych. Wybierz j\u0119zyk, g\u0142os, d\u017Awi\u0119k i styl obraz\xF3w. Mo\u017Cesz doda\u0107 pakiet intencji. Sprawd\u017A rozmiar przed pobraniem."],
+      ["Android \xB7 Configuration USB", "Waveshare ESP32-S3 Touch AMOLED 1.8 V2. Pour un appareil neuf. Choisissez l\u2019orientation. Toutes les donn\xE9es internes seront remplac\xE9es. Pour un chapelet d\xE9j\xE0 configur\xE9, utilisez les mises \xE0 jour. Choisissez la langue, la voix, les sons et les images. Vous pouvez ajouter des intentions. V\xE9rifiez la taille avant de t\xE9l\xE9charger."],
+      ["Android \xB7 Instalaci\xF3n USB", "Waveshare ESP32-S3 Touch AMOLED 1.8 V2. Solo para un dispositivo nuevo. Elige la orientaci\xF3n. Se sustituir\xE1n todos los datos internos. Para un rosario ya configurado, usa las actualizaciones. Elige idioma, voz, sonido y estilo de im\xE1genes. Puedes a\xF1adir un paquete de intenciones. Revisa el tama\xF1o antes de descargar."],
+      ["Android \xB7 Configura\xE7\xE3o USB", "Waveshare ESP32-S3 Touch AMOLED 1.8 V2. Apenas para um dispositivo novo. Escolha a orienta\xE7\xE3o. Todos os dados internos ser\xE3o substitu\xEDdos. Para um ros\xE1rio j\xE1 configurado, utilize as atualiza\xE7\xF5es. Escolhe o idioma, a voz, o som e o estilo das imagens. Podes adicionar um pacote de inten\xE7\xF5es. Confere o tamanho antes de transferir."],
+      ["Android \xB7 Configurazione USB", "Waveshare ESP32-S3 Touch AMOLED 1.8 V2. Solo per un dispositivo nuovo. Scegli l\u2019orientamento. Tutti i dati interni verranno sostituiti. Per un rosario gi\xE0 configurato usa gli aggiornamenti. Scegli lingua, voce, suono e stile delle immagini. Puoi aggiungere le intenzioni. Controlla la dimensione prima del download."],
+      ["Android \xB7 USB setup", "Solum pro novo rosario Waveshare ESP32-S3 Touch AMOLED 1.8 V2. Elige situm verticalem vel horizontalem, linguam, vocem, sonum et imagines. Intentiones addere potes. Inspice magnitudinem antequam fasciculos deprimas."]
+    ],
+    "usb-confirm": [
+      ["Android \xB7 Connect your Rosary", "Connect only the new Rosary using a USB data cable. Allow USB access when Android asks. Keep the app open and the cable connected. All internal data will be permanently erased, including history, intentions, pictures, pairings and settings. The microSD card will not be written to. Hold BOOT, briefly press RESET, then release BOOT and try again."],
+      ["Android \xB7 Rosary anschlie\xDFen", "Schlie\xDFe nur den neuen Rosary mit einem USB-Datenkabel an. Erlaube den USB-Zugriff, wenn Android danach fragt. Lass die App ge\xF6ffnet und das Kabel angeschlossen. Alle internen Daten werden unwiderruflich gel\xF6scht, auch Verlauf, Anliegen, Bilder, Kopplungen und Einstellungen. Die microSD-Karte wird nicht beschrieben. Halte BOOT gedr\xFCckt, dr\xFCcke kurz RESET, lasse BOOT los und versuche es erneut."],
+      ["Android \xB7 Pod\u0142\u0105cz r\xF3\u017Caniec", "Pod\u0142\u0105cz tylko nowy r\xF3\u017Caniec kablem USB do transmisji danych. Zezw\xF3l na dost\u0119p USB w Androidzie. Nie zamykaj aplikacji ani nie od\u0142\u0105czaj kabla. Wszystkie dane wewn\u0119trzne zostan\u0105 bezpowrotnie usuni\u0119te, w tym historia, intencje, obrazy, parowania i ustawienia. Karta microSD pozostanie bez zmian. Przytrzymaj BOOT, kr\xF3tko naci\u015Bnij RESET, pu\u015B\u0107 BOOT i spr\xF3buj ponownie."],
+      ["Android \xB7 Brancher le chapelet", "Branchez uniquement le nouveau chapelet avec un c\xE2ble USB de donn\xE9es. Autorisez l\u2019acc\xE8s USB dans Android. Gardez l\u2019application ouverte et le c\xE2ble branch\xE9. Toutes les donn\xE9es internes seront d\xE9finitivement effac\xE9es, y compris historique, intentions, images, jumelages et r\xE9glages. La carte microSD restera intacte. Maintenez BOOT, appuyez bri\xE8vement sur RESET, rel\xE2chez BOOT et r\xE9essayez."],
+      ["Android \xB7 Conecta el rosario", "Conecta solo el rosario nuevo con un cable USB de datos. Autoriza el acceso USB en Android. Mant\xE9n la aplicaci\xF3n abierta y el cable conectado. Se borrar\xE1n para siempre todos los datos internos, incluidos historial, intenciones, im\xE1genes, vinculaciones y ajustes. La tarjeta microSD no se modificar\xE1. Mant\xE9n pulsado BOOT, pulsa brevemente RESET, suelta BOOT y vuelve a intentarlo."],
+      ["Android \xB7 Ligar o ros\xE1rio", "Ligue apenas o ros\xE1rio novo com um cabo USB de dados. Autorize o acesso USB no Android. Mantenha a aplica\xE7\xE3o aberta e o cabo ligado. Todos os dados internos ser\xE3o apagados definitivamente, incluindo hist\xF3rico, inten\xE7\xF5es, imagens, emparelhamentos e defini\xE7\xF5es. O cart\xE3o microSD ficar\xE1 intacto. Mantenha BOOT premido, prima RESET brevemente, solte BOOT e tente novamente."],
+      ["Android \xB7 Collega il rosario", "Collega solo il nuovo rosario con un cavo dati USB. Autorizza l\u2019accesso USB in Android. Lascia aperta l\u2019app e non scollegare il cavo. Tutti i dati interni saranno eliminati definitivamente, inclusi cronologia, intenzioni, immagini, abbinamenti e impostazioni. La scheda microSD rester\xE0 invariata. Tieni premuto BOOT, premi brevemente RESET, rilascia BOOT e riprova."],
+      ["Android \xB7 USB", "Coniunge solum novum rosarium. Omnia in memoria interna delebuntur. Charta microSD integra manet. Da licentiam et exspecta finem probationis. Funem ne removeas."]
+    ],
     "intention-schedule": [
       ["Intention wallpapers", words("en")("schedulePicture")],
       ["Bilder im Anliegen-Planer", words("de")("schedulePicture")],
@@ -2293,7 +2373,7 @@
     };
     return [
       { id: "appStart", items: [item("app-settings"), item("downloads")] },
-      { id: "pairing", items: [item("connection"), item("paired")] },
+      { id: "pairing", items: [item("connection"), item("paired"), item("usb-connect"), item("usb-switch"), item("usb-board"), item("usb-confirm")] },
       { id: "appNavigation", items: [item("home")] },
       { id: "control", items: [item("device"), item("remote")] },
       { id: "personalize", items: [item("settings"), item("prayer-wallpapers"), item("installed"), item("files"), item("card"), item("mystery-pack"), item("wallpaper"), item("photo")] },
@@ -2634,7 +2714,18 @@
     } : void 0;
     setup.action = voiceAction;
     if (install.voice) setup.body += "\n\n" + install.voice.update.split("\n\n")[0];
+    if (install.battery) {
+      setup.body = t("computerSetup") + "\n\n" + setup.body;
+    }
     add("installation", setup);
+    if (install.battery) {
+      guide[guide.length - 1].items.push({
+        image: "setup-android",
+        title: t("androidGuide"),
+        body: t("androidSetup"),
+        link: "https://drlechk.github.io/smartrosary-web-installer/?setup=android&lang=" + (lang === "la" ? "en" : lang)
+      });
+    }
     if (install.voice) {
       const toneStep = {
         image: "tone-update-light",
@@ -2653,7 +2744,7 @@
     );
     add(
       "nav",
-      point("rosary", t("directions")),
+      point("rosary", t("directions") + (model.shape === "round" ? "" : " " + t("hostStatus"))),
       point("menu", deviceMenuHelp(model, lang)),
       ...model.shape === "round" ? [] : [point("wifiOff"), point("sd")],
       point("mysteries", t("tiles") + " " + t("scheduledIntention")),
@@ -2953,9 +3044,19 @@
             video.rel = "noopener noreferrer";
             description.append(video);
           }
-          for (const [index, paragraph] of row.body.split("\n\n").entries()) {
+          if (row.battery && chapter.id === "installation") {
+            const android = el("a", t("androidGuide") + " \u2197");
+            android.href = "https://drlechk.github.io/smartrosary-web-installer/?setup=android&lang=" + (lang === "la" ? "en" : lang);
+            description.append(el("br"), android);
+          }
+          for (const [position, paragraph] of row.body.split("\n\n").entries()) {
+            if (position === 0 && row.battery && chapter.id === "installation") {
+              description.append(el("h4", paragraph));
+              continue;
+            }
             description.append(el("p", paragraph));
-            if (chapter.id !== "installation" || app) continue;
+            if (chapter.id !== "installation" || app || !["web-installer", "install175"].includes(row.image)) continue;
+            const index = position - (row.battery ? 1 : 0);
             const images = index === 0 ? ["device-start", "setup-routes"] : index === 1 && model.shape !== "round" ? ["setup-model"] : index === 3 && model.audio ? ["setup-tones", "setup-audio"] : index === 4 && model.shape === "portrait" ? ["setup-wallpapers"] : index === 5 ? [model.audio ? "setup-intentions" : "setup-intentions-c3"] : index === 6 ? model.shape === "portrait" ? ["setup-review", "usb-erase"] : ["usb-erase"] : [];
             for (const image of images) {
               const detail = el("img");
