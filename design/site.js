@@ -299,6 +299,16 @@
       "Smart Rosary e IA con WebMCP",
       "Smart Rosary et intellegentia artificialis per WebMCP"
     ],
+    webmcpChrome: [
+      "Use a browser assistant that supports WebMCP. If the Dashboard says WebMCP is unavailable in Chrome, save your changes and paste {flag} into the address bar. If the experimental option appears, choose \u201CEnabled\u201D, restart Chrome and reopen the Dashboard. If WebMCP already works, skip this step.",
+      "Du brauchst einen Browser-Assistenten, der WebMCP unterst\xFCtzt. Zeigt das Dashboard in Chrome \u201EWebMCP ist in diesem Browser nicht verf\xFCgbar\u201C an? Speichere deine \xC4nderungen und kopiere {flag} in die Adressleiste. Falls die experimentelle Option erscheint, w\xE4hle \u201EEnabled\u201C, starte Chrome neu und \xF6ffne das Dashboard wieder. Wenn WebMCP schon funktioniert, \xFCberspringe diesen Schritt.",
+      "Potrzebujesz asystenta przegl\u0105darki obs\u0142uguj\u0105cego WebMCP. Je\u015Bli w Chrome panel zg\u0142asza brak WebMCP, zapisz zmiany i wklej {flag} w pasek adresu. Je\u015Bli pojawi si\u0119 opcja eksperymentalna, wybierz \u201EEnabled\u201D, uruchom Chrome ponownie i otw\xF3rz panel. Je\u017Celi WebMCP ju\u017C dzia\u0142a, pomi\u0144 ten krok.",
+      "Utilisez un assistant de navigateur compatible avec WebMCP. Si le tableau de bord indique que WebMCP est indisponible dans Chrome, enregistrez vos modifications et collez {flag} dans la barre d\u2019adresse. Si l\u2019option exp\xE9rimentale appara\xEEt, choisissez \xAB Enabled \xBB, relancez Chrome et rouvrez le tableau de bord. Si WebMCP fonctionne d\xE9j\xE0, passez cette \xE9tape.",
+      "Necesitas un asistente del navegador compatible con WebMCP. Si el panel indica que WebMCP no est\xE1 disponible en Chrome, guarda los cambios y pega {flag} en la barra de direcciones. Si aparece la opci\xF3n experimental, elige \xABEnabled\xBB, reinicia Chrome y vuelve a abrir el panel. Si WebMCP ya funciona, omite este paso.",
+      "Precisa de um assistente do navegador compat\xEDvel com WebMCP. Se o painel indicar que o WebMCP est\xE1 indispon\xEDvel no Chrome, guarde as altera\xE7\xF5es e cole {flag} na barra de endere\xE7os. Se a op\xE7\xE3o experimental aparecer, escolha \xABEnabled\xBB, reinicie o Chrome e volte a abrir o painel. Se o WebMCP j\xE1 funcionar, ignore este passo.",
+      "Serve un assistente del browser compatibile con WebMCP. Se la dashboard segnala che WebMCP non \xE8 disponibile in Chrome, salva le modifiche e incolla {flag} nella barra degli indirizzi. Se appare l\u2019opzione sperimentale, scegli \xABEnabled\xBB, riavvia Chrome e riapri la dashboard. Se WebMCP funziona gi\xE0, salta questo passaggio.",
+      "Utere adiutore navigatoris qui WebMCP sustinet. Si tabula in Chrome indicat WebMCP praesto non esse, mutationes serva et {flag} in campo inscriptionis insere. Si optio experimentalis apparet, elige \xABEnabled\xBB, Chrome denuo incipe et tabulam rursus aperi. Si WebMCP iam operatur, hunc gradum omitte."
+    ],
     webmcpHelp: [
       "1. Ask your browser assistant",
       "1. Frag deinen Browser-Assistenten",
@@ -2760,7 +2770,9 @@
     } else addCase(frame, shape);
   }
   var dashboard = "https://drlechk.github.io/smartrosary-dashboard/";
+  var chromeFlag = "chrome://flags/#enable-webmcp-testing";
   var aiGuide = [
+    ["p", "webmcpChrome"],
     ["h4", "webmcpHelp"],
     ["p", "webmcpConnect"],
     ["blockquote", "webmcpBattery"],
@@ -2780,7 +2792,7 @@
     return (image, title, body) => ({
       image,
       title: t(title),
-      body: image === "webmcp-light" ? aiGuide.map(([, key]) => t(key)).join("\n\n") : [t(body), image === "intentions-editor" ? t("readerHelp") + "\n\n" + t("intentionExpiry") : image === "intentionsTitle" ? t("intentionDuration") + "\n\n" + t("schedulePicture") : image === "sd-browser-light" ? t("mysteryOpenings") + "\n\n" + t("mysteryZip") : image === "sd-browser-backups-light" ? t("sdBackupProgressHelp") : ""].filter(Boolean).join("\n\n"),
+      body: image === "webmcp-light" ? aiGuide.map(([, key]) => t(key).replace("{flag}", chromeFlag)).join("\n\n") : [t(body), image === "intentions-editor" ? t("readerHelp") + "\n\n" + t("intentionExpiry") : image === "intentionsTitle" ? t("intentionDuration") + "\n\n" + t("schedulePicture") : image === "sd-browser-light" ? t("mysteryOpenings") + "\n\n" + t("mysteryZip") : image === "sd-browser-backups-light" ? t("sdBackupProgressHelp") : ""].filter(Boolean).join("\n\n"),
       link: ["backupOptions", "dashboard-start", "dashboard-sync", "dashboard-browsers"].includes(image) ? dashboard + "#overviewTitle" : image === "entryOptions" || image === "history-editor" ? dashboard + "#historyEditorTitle" : image === "wallpaper-search" ? dashboard + "#wpTitle" : image.startsWith("sd-browser") ? dashboard + "#filesTitle" : image === "prayer-wallpapers" || image === "webmcp-light" ? dashboard + "#settingsTitle" : image === "intentions-editor" ? dashboard + "#intentionsEditorTitle" : image.endsWith("Title") ? dashboard + "#" + image : "https://drlechk.github.io/smartrosary-" + (image === "listen" ? "audio" : image) + "/"
     });
   }
@@ -3216,6 +3228,13 @@
               continue;
             }
             const tag = row.image === "webmcp-light" ? aiGuide[position]?.[0] : void 0;
+            if (tag && paragraph.includes(chromeFlag)) {
+              const [before, after = ""] = paragraph.split(chromeFlag);
+              const note = el("p", before);
+              note.append(el("code", chromeFlag), after);
+              description.append(note);
+              continue;
+            }
             description.append(el(tag ?? "p", paragraph));
             if (chapter.id !== "installation" || app || !["web-installer", "install175"].includes(row.image)) continue;
             const index = position - (row.battery ? 1 : 0);

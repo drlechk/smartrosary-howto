@@ -13,6 +13,16 @@ const messages = {
     "Smart Rosary e IA con WebMCP",
     "Smart Rosary et intellegentia artificialis per WebMCP"
   ],
+  webmcpChrome: [
+    "Use a browser assistant that supports WebMCP. If the Dashboard says WebMCP is unavailable in Chrome, save your changes and paste {flag} into the address bar. If the experimental option appears, choose “Enabled”, restart Chrome and reopen the Dashboard. If WebMCP already works, skip this step.",
+    "Du brauchst einen Browser-Assistenten, der WebMCP unterstützt. Zeigt das Dashboard in Chrome „WebMCP ist in diesem Browser nicht verfügbar“ an? Speichere deine Änderungen und kopiere {flag} in die Adressleiste. Falls die experimentelle Option erscheint, wähle „Enabled“, starte Chrome neu und öffne das Dashboard wieder. Wenn WebMCP schon funktioniert, überspringe diesen Schritt.",
+    "Potrzebujesz asystenta przeglądarki obsługującego WebMCP. Jeśli w Chrome panel zgłasza brak WebMCP, zapisz zmiany i wklej {flag} w pasek adresu. Jeśli pojawi się opcja eksperymentalna, wybierz „Enabled”, uruchom Chrome ponownie i otwórz panel. Jeżeli WebMCP już działa, pomiń ten krok.",
+    "Utilisez un assistant de navigateur compatible avec WebMCP. Si le tableau de bord indique que WebMCP est indisponible dans Chrome, enregistrez vos modifications et collez {flag} dans la barre d’adresse. Si l’option expérimentale apparaît, choisissez « Enabled », relancez Chrome et rouvrez le tableau de bord. Si WebMCP fonctionne déjà, passez cette étape.",
+    "Necesitas un asistente del navegador compatible con WebMCP. Si el panel indica que WebMCP no está disponible en Chrome, guarda los cambios y pega {flag} en la barra de direcciones. Si aparece la opción experimental, elige «Enabled», reinicia Chrome y vuelve a abrir el panel. Si WebMCP ya funciona, omite este paso.",
+    "Precisa de um assistente do navegador compatível com WebMCP. Se o painel indicar que o WebMCP está indisponível no Chrome, guarde as alterações e cole {flag} na barra de endereços. Se a opção experimental aparecer, escolha «Enabled», reinicie o Chrome e volte a abrir o painel. Se o WebMCP já funcionar, ignore este passo.",
+    "Serve un assistente del browser compatibile con WebMCP. Se la dashboard segnala che WebMCP non è disponibile in Chrome, salva le modifiche e incolla {flag} nella barra degli indirizzi. Se appare l’opzione sperimentale, scegli «Enabled», riavvia Chrome e riapri la dashboard. Se WebMCP funziona già, salta questo passaggio.",
+    "Utere adiutore navigatoris qui WebMCP sustinet. Si tabula in Chrome indicat WebMCP praesto non esse, mutationes serva et {flag} in campo inscriptionis insere. Si optio experimentalis apparet, elige «Enabled», Chrome denuo incipe et tabulam rursus aperi. Si WebMCP iam operatur, hunc gradum omitte."
+  ],
   webmcpHelp: [
     "1. Ask your browser assistant",
     "1. Frag deinen Browser-Assistenten",

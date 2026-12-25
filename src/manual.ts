@@ -37,7 +37,9 @@ type Item = Step & { image:string; battery?:{label:string;href:string}; link?:st
 export type Chapter = { id:Message; items:Item[]; tutorial?:{href:string; label:string} };
 const dashboard = 'https://drlechk.github.io/smartrosary-dashboard/';
 
+const chromeFlag = 'chrome://flags/#enable-webmcp-testing';
 const aiGuide = [
+  ['p','webmcpChrome'],
   ['h4','webmcpHelp'], ['p','webmcpConnect'], ['blockquote','webmcpBattery'],
   ['blockquote','webmcpTotals'], ['blockquote','webmcpYear'], ['blockquote','webmcpPackage'],
   ['p','webmcpPrivacy'], ['h4','webmcpChat'],
@@ -48,7 +50,7 @@ const aiGuide = [
 function webPage(lang:Language) {
   const t = words(lang);
   return (image:string,title:Message,body:Message):Item => ({
-    image, title:t(title), body:image==='webmcp-light' ? aiGuide.map(([,key])=>t(key)).join('\n\n') : [t(body), image==='intentions-editor' ? t('readerHelp')+'\n\n'+t('intentionExpiry') :
+    image, title:t(title), body:image==='webmcp-light' ? aiGuide.map(([,key])=>t(key).replace('{flag}',chromeFlag)).join('\n\n') : [t(body), image==='intentions-editor' ? t('readerHelp')+'\n\n'+t('intentionExpiry') :
       image==='intentionsTitle' ? t('intentionDuration')+'\n\n'+t('schedulePicture') :
       image==='sd-browser-light' ? t('mysteryOpenings')+'\n\n'+t('mysteryZip') :
       image==='sd-browser-backups-light' ? t('sdBackupProgressHelp') : ''].filter(Boolean).join('\n\n'),
@@ -444,6 +446,13 @@ export function manual(root:HTMLElement) {
             continue;
           }
           const tag = row.image==='webmcp-light' ? aiGuide[position]?.[0] : undefined;
+          if (tag && paragraph.includes(chromeFlag)) {
+            const [before,after='']=paragraph.split(chromeFlag);
+            const note=el('p',before);
+            note.append(el('code',chromeFlag),after);
+            description.append(note);
+            continue;
+          }
           description.append(el(tag ?? 'p',paragraph));
           if(chapter.id!=='installation' || app || !['web-installer','install175'].includes(row.image)) continue;
           const index=position-(row.battery?1:0);
