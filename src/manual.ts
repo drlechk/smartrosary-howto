@@ -39,7 +39,8 @@ const dashboard = 'https://drlechk.github.io/smartrosary-dashboard/';
 
 const aiGuide = [
   ['h4','webmcpHelp'], ['p','webmcpConnect'], ['blockquote','webmcpBattery'],
-  ['blockquote','webmcpTotals'], ['p','webmcpPrivacy'], ['h4','webmcpChat'],
+  ['blockquote','webmcpTotals'], ['blockquote','webmcpYear'], ['blockquote','webmcpPackage'],
+  ['p','webmcpPrivacy'], ['h4','webmcpChat'],
   ['p','webmcpDraft'], ['blockquote','webmcpExample'], ['h4','webmcpSave'],
   ['p','webmcpUpload'], ['p','webmcpDates']
 ] as const;

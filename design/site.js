@@ -339,15 +339,35 @@
       "Secondo il pannello quanti rosari e decine ho pregato in totale?",
       "Quot rosaria et quot decades secundum tabulam omnino recitavi?"
     ],
+    webmcpYear: [
+      "Which mysteries have I prayed least this year? Compare all 20 using my recorded decades.",
+      "Welche Geheimnisse habe ich dieses Jahr bisher am seltensten gebetet? Vergleiche alle 20 anhand meiner aufgezeichneten Ges\xE4tze.",
+      "Kt\xF3re tajemnice zdarza\u0142o mi si\u0119 odmawia\u0107 najrzadziej w tym roku? Por\xF3wnaj wszystkie 20 na podstawie zapisanych dziesi\u0105tek.",
+      "Quels myst\xE8res ai-je le moins pri\xE9s depuis le d\xE9but de l\u2019ann\xE9e ? Compare les 20 myst\xE8res \xE0 partir des dizaines enregistr\xE9es.",
+      "\xBFQu\xE9 misterios he rezado menos en lo que va de a\xF1o? Compara los 20 seg\xFAn las decenas registradas.",
+      "Que mist\xE9rios rezei menos desde o in\xEDcio do ano? Compara os 20 com base nas dezenas registadas.",
+      "Quali misteri ho pregato meno da inizio anno? Confronta tutti e 20 in base alle decine registrate.",
+      "Quae mysteria hoc anno rarissime meditatus sum? Confer omnia 20 secundum decades in memoria servatas."
+    ],
+    webmcpPackage: [
+      "Which intention packages are available? If the Pope\u2019s official prayer intentions for 2027 are listed, ask me before installing that package.",
+      "Welche Anliegenpakete sind verf\xFCgbar? Wenn die offiziellen Gebetsanliegen des Papstes f\xFCr 2027 dabei sind, frag mich vor der Installation dieses Pakets.",
+      "Jakie pakiety intencji s\u0105 dost\u0119pne? Je\u015Bli s\u0105 w\u015Br\xF3d nich oficjalne papieskie intencje modlitewne na 2027 rok, popro\u015B o zgod\u0119 przed instalacj\u0105 tego pakietu.",
+      "Quels packs d\u2019intentions sont disponibles ? Si les intentions de pri\xE8re officielles du pape pour 2027 figurent au catalogue, demande-moi de confirmer avant d\u2019installer ce pack.",
+      "\xBFQu\xE9 paquetes de intenciones hay disponibles? Si figuran las intenciones de oraci\xF3n oficiales del papa para 2027, p\xEDdeme confirmaci\xF3n antes de instalar el paquete.",
+      "Que pacotes de inten\xE7\xF5es est\xE3o dispon\xEDveis? Se as inten\xE7\xF5es oficiais de ora\xE7\xE3o do Papa para 2027 constarem do cat\xE1logo, pede a minha confirma\xE7\xE3o antes de instalar o pacote.",
+      "Quali pacchetti di intenzioni sono disponibili? Se trovi le intenzioni di preghiera ufficiali del Papa per il 2027, chiedimi conferma prima di installare il pacchetto.",
+      "Quae collectiones intentionum praesto sunt? Si preces publicae Summi Pontificis pro anno 2027 in indice sunt, consensum meum pete antequam collectionem instituas."
+    ],
     webmcpPrivacy: [
-      "WebMCP can only read device status and prayer counts. It cannot read intentions or files or change the Rosary. Turn it off or disconnect to end access. If the switch is disabled or your assistant cannot find the tools, use the chat option below.",
-      "\xDCber WebMCP kann der Assistent nur Ger\xE4testatus und Gebetsz\xE4hler lesen. Er kann weder Anliegen noch Dateien abrufen oder etwas \xE4ndern. Schalte den Zugriff aus oder trenne die Verbindung. Ist der Schalter grau oder findet der Assistent die Werkzeuge nicht, kannst du trotzdem den folgenden Chat-Tipp nutzen.",
-      "WebMCP pozwala tylko odczyta\u0107 stan urz\u0105dzenia i liczniki modlitw. Nie udost\u0119pnia intencji ani plik\xF3w i nie pozwala na zmiany. Wy\u0142\u0105cz dost\u0119p lub roz\u0142\u0105cz urz\u0105dzenie. Je\u015Bli prze\u0142\u0105cznik jest nieaktywny lub asystent nie widzi narz\u0119dzi, skorzystaj z czatu.",
-      "WebMCP donne uniquement acc\xE8s \xE0 l\u2019\xE9tat de l\u2019appareil et aux compteurs de pri\xE8res. L\u2019assistant ne peut ni lire les intentions ou les fichiers ni faire de modifications. D\xE9sactivez l\u2019acc\xE8s ou d\xE9connectez le chapelet. Si le bouton est gris\xE9 ou les outils introuvables, essayez le chat ci-dessous.",
-      "WebMCP solo permite leer el estado del dispositivo y los contadores de oraciones. El asistente no puede leer intenciones ni archivos ni hacer cambios. Desactiva el acceso o desconecta el rosario. Si el interruptor est\xE1 inactivo o el asistente no encuentra las herramientas, prueba el chat.",
-      "O WebMCP s\xF3 permite ler o estado do dispositivo e os contadores de ora\xE7\xF5es. O assistente n\xE3o pode ler inten\xE7\xF5es ou ficheiros nem fazer altera\xE7\xF5es. Desative o acesso ou desligue o ter\xE7o. Se o interruptor estiver inativo ou o assistente n\xE3o encontrar as ferramentas, experimente a conversa abaixo.",
-      "WebMCP consente solo la lettura dello stato e dei contatori delle preghiere. L\u2019assistente non pu\xF2 leggere intenzioni o file n\xE9 modificare il rosario. Disattiva l\u2019accesso o scollega il dispositivo. Se il comando \xE8 disabilitato o gli strumenti non sono disponibili, prova la chat.",
-      "Per WebMCP adiutor tantum statum instrumenti et numeros precum legere potest. Nec intentiones nec fasciculos legere nec quidquam mutare potest. Claude aditum vel solve nexum. Si optio inactiva est aut adiutor instrumenta non invenit, colloquium infra descriptum adhibe."
+      "Only dated entries in the synced history count towards this year. The 2027 example works once the package is listed. Check the name, year and language before confirming. Upload replaces all intentions and restarts the Rosary. Dates stay with their positions. Reconnect and check the schedule. WebMCP cannot read your intention texts or files. Turn it off or disconnect to end access.",
+      "F\xFCr den Jahresvergleich z\xE4hlen nur datierte Eintr\xE4ge im geladenen Verlauf. Das Beispiel f\xFCr 2027 funktioniert, sobald das Paket im Katalog steht. Pr\xFCfe vor dem Best\xE4tigen Name, Jahr und Sprache. Die \xDCbertragung ersetzt alle Anliegen und startet den Rosenkranz neu. Die Termine bleiben an ihren Listenpositionen. Verbinde dich erneut und pr\xFCfe den Zeitplan. WebMCP kann deine Anliegentexte und Dateien nicht lesen. Schalte den Zugriff aus oder trenne die Verbindung.",
+      "Por\xF3wnanie roczne obejmuje tylko wpisy z dat\u0105 w pobranej historii. Przyk\u0142ad na rok 2027 zadzia\u0142a, gdy pakiet znajdzie si\u0119 w katalogu. Przed potwierdzeniem sprawd\u017A nazw\u0119, rok i j\u0119zyk. Wys\u0142anie zast\u0119puje wszystkie intencje i uruchamia r\xF3\u017Caniec ponownie. Daty pozostaj\u0105 przypisane do pozycji na li\u015Bcie. Po\u0142\u0105cz si\u0119 ponownie i sprawd\u017A harmonogram. WebMCP nie odczytuje tekst\xF3w Twoich intencji ani plik\xF3w. Wy\u0142\u0105cz dost\u0119p lub roz\u0142\u0105cz urz\u0105dzenie.",
+      "Seules les entr\xE9es dat\xE9es de l\u2019historique charg\xE9 comptent pour l\u2019ann\xE9e. L\u2019exemple de 2027 fonctionnera d\xE8s que le pack sera au catalogue. V\xE9rifiez le nom, l\u2019ann\xE9e et la langue avant de confirmer. L\u2019envoi remplace toutes les intentions et red\xE9marre le chapelet. Les dates restent associ\xE9es aux positions. Reconnectez-vous et v\xE9rifiez le calendrier. WebMCP ne lit ni vos textes d\u2019intentions ni vos fichiers. D\xE9sactivez l\u2019acc\xE8s ou d\xE9connectez le chapelet.",
+      "La comparaci\xF3n anual solo cuenta las entradas con fecha del historial cargado. El ejemplo de 2027 funcionar\xE1 cuando el paquete figure en el cat\xE1logo. Comprueba el nombre, el a\xF1o y el idioma antes de confirmar. El env\xEDo sustituye todas las intenciones y reinicia el rosario. Las fechas conservan su posici\xF3n. Vuelve a conectar y comprueba el calendario. WebMCP no lee los textos de tus intenciones ni tus archivos. Desactiva el acceso o desconecta el dispositivo.",
+      "A compara\xE7\xE3o anual inclui apenas registos com data no hist\xF3rico carregado. O exemplo de 2027 funcionar\xE1 quando o pacote estiver no cat\xE1logo. Verifique o nome, o ano e o idioma antes de confirmar. O envio substitui todas as inten\xE7\xF5es e reinicia o ter\xE7o. As datas mant\xEAm a posi\xE7\xE3o na lista. Volte a ligar e verifique o plano. O WebMCP n\xE3o l\xEA os textos das inten\xE7\xF5es nem os ficheiros. Desative o acesso ou desligue o dispositivo.",
+      "Il confronto annuale considera solo le voci datate della cronologia caricata. L\u2019esempio del 2027 funzioner\xE0 quando il pacchetto sar\xE0 nel catalogo. Controlla nome, anno e lingua prima di confermare. L\u2019invio sostituisce tutte le intenzioni e riavvia il rosario. Le date mantengono la posizione in elenco. Ricollega il dispositivo e verifica il calendario. WebMCP non legge i testi delle intenzioni n\xE9 i file. Disattiva l\u2019accesso o scollega il rosario.",
+      "In comparatione annua tantum decades cum die in historia recepta numerantur. Exemplum anni 2027 valebit ubi collectio in indice erit. Antequam confirmes, nomen, annum et linguam inspice. Missio omnes intentiones substituit et rosarium denuo incipit. Dies locis suis in indice manent. Rursus coniunge et calendarium inspice. WebMCP nec verba intentionum tuarum nec fasciculos legere potest. Claude aditum vel solve nexum."
     ],
     webmcpChat: [
       "2. Draft an intention with ChatGPT, Claude or Gemini",
@@ -2745,6 +2765,8 @@
     ["p", "webmcpConnect"],
     ["blockquote", "webmcpBattery"],
     ["blockquote", "webmcpTotals"],
+    ["blockquote", "webmcpYear"],
+    ["blockquote", "webmcpPackage"],
     ["p", "webmcpPrivacy"],
     ["h4", "webmcpChat"],
     ["p", "webmcpDraft"],

@@ -134,7 +134,7 @@ test('all supported models have translated steps and screenshots', async () => {
         assert.match(webmcp[0].link,/#settingsTitle$/);
         for(const term of ['WebMCP','ChatGPT','Claude','Gemini','SD','31','2027','II'])
           assert.ok(webmcp[0].body.includes(term),lang+' '+term);
-        assert.equal(webmcp[0].body.split('\n\n').length,11);
+        assert.equal(webmcp[0].body.split('\n\n').length,13);
         for(const theme of ['dark','light'])assert.ok(existsSync('dist/howto/screens/'+lang+'/webmcp-'+theme+'.webp'));
         const rows=book.flatMap(chapter=>chapter.items).filter(row=>row.image==='usbConsent');
         assert.equal(rows.length,model.id==='esp32-c3-01'?0:1);
