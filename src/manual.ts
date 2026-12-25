@@ -42,9 +42,12 @@ const aiGuide = [
   ['p','webmcpChrome'],
   ['h4','webmcpHelp'], ['p','webmcpConnect'], ['blockquote','webmcpBattery'],
   ['blockquote','webmcpTotals'], ['blockquote','webmcpYear'], ['blockquote','webmcpPackage'],
+  ['blockquote','webmcpSchedule'], ['p','webmcpReview'],
   ['p','webmcpPrivacy'], ['h4','webmcpChat'],
   ['p','webmcpDraft'], ['blockquote','webmcpExample'], ['h4','webmcpSave'],
-  ['p','webmcpUpload'], ['p','webmcpDates']
+  ['p','webmcpUpload'], ['p','webmcpDates'],
+  ['h4','webmcpSkill'], ['p','webmcpSkillInfo'], ['p','webmcpSkillChat'],
+  ['p','webmcpSkillClaude'], ['p','webmcpSkillCLI'], ['p','webmcpSkillCheck']
 ] as const;
 
 function webPage(lang:Language) {
@@ -344,7 +347,7 @@ export function manual(root:HTMLElement) {
   updateUrl(requestedChapter);
   const fold=(value:string)=>value.toLocaleLowerCase(lang).normalize('NFD').replace(/\p{Mark}/gu,'');
   function currentChapter() {
-    if(location.hash==='#webmcp') return content.querySelector('#webmcp')?.closest('section')?.id || first;
+    if(location.hash==='#webmcp' || location.hash==='#webmcp-skill') return content.querySelector('#webmcp')?.closest('section')?.id || first;
     return location.hash.slice(1) || first;
   }
   function mark() {
@@ -453,7 +456,39 @@ export function manual(root:HTMLElement) {
             description.append(note);
             continue;
           }
-          description.append(el(tag ?? 'p',paragraph));
+          const section=el(tag ?? 'p',paragraph);
+          description.append(section);
+          const topic=tag && aiGuide[position]?.[1];
+          if(topic==='webmcpSkill') section.id='webmcp-skill';
+          if(topic==='webmcpSkillInfo'){
+            const links=el('p');
+            const archive=el('a','↓ smartrosary-webmcp.zip');
+            archive.href='skills/smartrosary-webmcp.zip';
+            archive.download='smartrosary-webmcp.zip';
+            const view=el('a','SKILL.md ↗');
+            view.href='skills/smartrosary-webmcp/SKILL.md';
+            view.target='_blank';
+            view.rel='noopener noreferrer';
+            links.append(archive,' · ',view);
+            description.append(links);
+          }
+          if(topic==='webmcpSkillCheck'){
+            const sources=el('p');
+            for(const [name,url] of [
+              ['ChatGPT','https://help.openai.com/en/articles/20001066-skills-in-chatgpt'],
+              ['Claude','https://support.claude.com/en/articles/12512180-use-skills-in-claude'],
+              ['Codex','https://developers.openai.com/codex/skills/'],
+              ['Gemini CLI','https://geminicli.com/docs/cli/skills/']
+            ] as const){
+              const link=el('a',name+' ↗');
+              link.href=url;
+              link.target='_blank';
+              link.rel='noopener noreferrer';
+              if(sources.childNodes.length)sources.append(' · ');
+              sources.append(link);
+            }
+            description.append(sources);
+          }
           if(chapter.id!=='installation' || app || !['web-installer','install175'].includes(row.image)) continue;
           const index=position-(row.battery?1:0);
           const images = index===0 ? ['device-start','setup-routes'] :

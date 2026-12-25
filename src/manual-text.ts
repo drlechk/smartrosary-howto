@@ -13,6 +13,66 @@ const messages = {
     "Smart Rosary e IA con WebMCP",
     "Smart Rosary et intellegentia artificialis per WebMCP"
   ],
+  webmcpSkill: [
+    "4. Add Smart Rosary as a skill",
+    "4. Smart Rosary als Skill einrichten",
+    "4. Dodaj Smart Rosary jako umiejętność",
+    "4. Ajouter Smart Rosary comme compétence",
+    "4. Añadir Smart Rosary como habilidad",
+    "4. Adicionar o Smart Rosary como competência",
+    "4. Aggiungere Smart Rosary come competenza",
+    "4. Smart Rosary ut peritiam adde"
+  ],
+  webmcpSkillInfo: [
+    "The optional skill explains the five tools to your assistant. It contains only instructions. It cannot open the connection or grant permission. The Dashboard address is a web page. Leave the MCP server URL field empty. Download the ZIP, review SKILL.md and choose your client below.",
+    "Der optionale Skill erklärt deinem Assistenten die fünf Werkzeuge. Er enthält nur Anweisungen. Die Verbindung und die Freigabe bleiben im Browser. Trage die Dashboard-Adresse deshalb nicht als MCP-Server ein. Lade die ZIP-Datei herunter, prüfe die Datei SKILL.md und folge den Schritten für deinen Client.",
+    "Opcjonalna umiejętność opisuje asystentowi pięć narzędzi. Zawiera tylko instrukcje. Połączenie i zgoda pozostają w przeglądarce. Nie wpisuj adresu panelu jako serwera MCP. Pobierz ZIP, sprawdź plik SKILL.md i wybierz swoją aplikację.",
+    "Cette compétence facultative explique les cinq outils à votre assistant. Elle contient uniquement des instructions. La connexion et l’autorisation restent dans le navigateur. Ne saisissez pas l’adresse du tableau de bord comme serveur MCP. Téléchargez le ZIP, vérifiez SKILL.md et choisissez votre application.",
+    "La habilidad opcional explica las cinco herramientas al asistente. Solo contiene instrucciones. La conexión y el permiso se gestionan en el navegador. No uses la dirección del panel como servidor MCP. Descarga el ZIP, revisa SKILL.md y elige tu aplicación.",
+    "A competência opcional explica as cinco ferramentas ao assistente. Contém apenas instruções. A ligação e a autorização ficam no navegador. Não use o endereço do painel como servidor MCP. Descarregue o ZIP, verifique o ficheiro SKILL.md e escolha a aplicação.",
+    "Questa competenza facoltativa spiega i cinque strumenti all’assistente. Contiene solo istruzioni. La connessione e il consenso restano nel browser. Non inserire l’indirizzo del pannello come server MCP. Scarica lo ZIP, controlla SKILL.md e scegli il tuo client.",
+    "Haec peritia quinque instrumenta adiutori explicat. Praecepta tantum continet. Coniunctio et permissio in navigatro manent. Inscriptionem tabulae ne ponas pro servo MCP. Fasciculum ZIP deprome, SKILL.md inspice et programma tuum elige."
+  ],
+  webmcpSkillChat: [
+    "ChatGPT · If your workspace offers Skills, choose Add → Upload from your computer. Follow the file picker. If upload is unavailable, use SKILL.md as instructions in a chat.",
+    "ChatGPT · Falls dein Arbeitsbereich „Skills“ anbietet, öffne „Skills“ → „Hinzufügen“ → „Vom Computer hochladen“. Wähle das von deinem Client unterstützte Format. Fehlt der Upload, kannst du den Inhalt von SKILL.md als Anweisung in den Chat kopieren.",
+    "ChatGPT · Jeśli masz dostęp do Skills, wybierz Add → Upload from your computer i obsługiwany format. Gdy nie ma opcji importu, skopiuj treść SKILL.md do czatu jako instrukcję.",
+    "ChatGPT · Si votre espace propose Skills, sélectionnez Add → Upload from your computer et le format accepté. Sinon, copiez le contenu de SKILL.md dans la conversation comme instructions.",
+    "ChatGPT · Si tu espacio ofrece Skills, selecciona Add → Upload from your computer y el formato compatible. Si no puedes importar, pega el contenido de SKILL.md como instrucciones en el chat.",
+    "ChatGPT · Se tiver a opção Skills, escolha Add → Upload from your computer e o formato aceite. Sem opção de importação, copie o conteúdo de SKILL.md como instruções para a conversa.",
+    "ChatGPT · Se il tuo spazio offre Skills, scegli Add → Upload from your computer e il formato accettato. Se il caricamento manca, copia il contenuto di SKILL.md come istruzioni nella chat.",
+    "ChatGPT · Si Skills praesto est, elige Add → Upload from your computer et formam idoneam. Alioquin praecepta ex SKILL.md in colloquium transcribe."
+  ],
+  webmcpSkillClaude: [
+    "Claude · In Plugins → Add → Upload plugin, select the ZIP. In the older layout use Customize → Skills → + → Create skill → Upload a skill. Enable the skill.",
+    "Claude · Wähle unter „Plugins“ → „Add“ → „Upload plugin“ die ZIP-Datei. In der älteren Ansicht findest du den Import unter „Customize“ → „Skills“ → „+“ → „Create skill“ → „Upload a skill“. Aktiviere den Skill.",
+    "Claude · Wybierz ZIP w Plugins → Add → Upload plugin. W starszej wersji użyj Customize → Skills → + → Create skill → Upload a skill. Włącz umiejętność.",
+    "Claude · Sélectionnez le ZIP dans Plugins → Add → Upload plugin. Dans l’ancienne interface, utilisez Customize → Skills → + → Create skill → Upload a skill. Activez la compétence.",
+    "Claude · Selecciona el ZIP en Plugins → Add → Upload plugin. En la interfaz anterior usa Customize → Skills → + → Create skill → Upload a skill. Activa la habilidad.",
+    "Claude · Selecione o ZIP em Plugins → Add → Upload plugin. Na versão anterior use Customize → Skills → + → Create skill → Upload a skill. Ative a competência.",
+    "Claude · Scegli lo ZIP in Plugins → Add → Upload plugin. Nella versione precedente usa Customize → Skills → + → Create skill → Upload a skill. Attiva la competenza.",
+    "Claude · Elige ZIP in Plugins → Add → Upload plugin. In forma priore utere Customize → Skills → + → Create skill → Upload a skill. Peritiam activa."
+  ],
+  webmcpSkillCLI: [
+    "Codex CLI and Gemini CLI · Extract the smartrosary-webmcp folder into .agents/skills/ in a trusted project. Start a session there and check /skills. In Codex, select $smartrosary-webmcp.",
+    "Codex CLI und Gemini CLI · Entpacke den Ordner smartrosary-webmcp in einem vertrauenswürdigen Projekt unter .agents/skills/. Öffne dort eine Sitzung und prüfe mit /skills, ob der Skill erscheint. In Codex wählst du ihn mit $smartrosary-webmcp aus.",
+    "Codex CLI i Gemini CLI · Rozpakuj folder smartrosary-webmcp do .agents/skills/ w zaufanym projekcie. Uruchom tam sesję i sprawdź /skills. W Codex wybierz $smartrosary-webmcp.",
+    "Codex CLI et Gemini CLI · Extrayez le dossier smartrosary-webmcp dans .agents/skills/ dans un projet de confiance. Ouvrez une session et vérifiez /skills. Dans Codex, sélectionnez $smartrosary-webmcp.",
+    "Codex CLI y Gemini CLI · Extrae la carpeta smartrosary-webmcp en .agents/skills/ de un proyecto de confianza. Inicia una sesión allí y revisa /skills. En Codex, selecciona $smartrosary-webmcp.",
+    "Codex CLI e Gemini CLI · Extraia a pasta smartrosary-webmcp para .agents/skills/ num projeto de confiança. Inicie uma sessão e consulte /skills. No Codex, escolha $smartrosary-webmcp.",
+    "Codex CLI e Gemini CLI · Estrai la cartella smartrosary-webmcp in .agents/skills/ in un progetto attendibile. Apri una sessione e verifica con /skills. In Codex scegli $smartrosary-webmcp.",
+    "Codex CLI et Gemini CLI · In opere fideli pone indicem smartrosary-webmcp e fasciculo extractum in .agents/skills/. Ibi sessionem aperi et per /skills examina. In Codex elige $smartrosary-webmcp."
+  ],
+  webmcpSkillCheck: [
+    "Test it with the battery question above. A live answer requires an assistant with WebMCP access to the open tab. Otherwise ask the skill for a JSON request for one existing intention. Paste it into the WebMCP request field if available, review it and confirm. A draft alone changes nothing.",
+    "Teste den Skill mit der Akkufrage oben. Eine aktuelle Antwort setzt voraus, dass der Assistent über WebMCP auf den offenen Tab zugreifen kann. Andernfalls bitte ihn um den JSON-Auftrag für ein vorhandenes Anliegen. Füge ihn, falls verfügbar, im WebMCP-Feld ein, prüfe ihn und bestätige. Ein Entwurf allein ändert nichts am Gerät.",
+    "Zadaj powyższe pytanie o baterię. Aktualna odpowiedź wymaga dostępu asystenta przez WebMCP do otwartej karty. W przeciwnym razie poproś o polecenie JSON dla jednej istniejącej intencji. Wklej je do pola WebMCP, jeśli jest dostępne, sprawdź i zatwierdź. Sam szkic niczego nie zmienia.",
+    "Posez la question sur la batterie ci-dessus. La réponse en direct nécessite un assistant ayant accès à l’onglet ouvert via WebMCP. Sinon, demandez une requête JSON pour une intention existante. Collez-la dans le champ WebMCP si disponible, vérifiez et confirmez. Un brouillon seul ne change rien.",
+    "Prueba la pregunta anterior sobre la batería. Una respuesta actual requiere acceso del asistente a la pestaña abierta mediante WebMCP. Si no lo tiene, pide una solicitud JSON para una intención existente. Pégala en el campo WebMCP si aparece, revisa y confirma. El borrador por sí solo no cambia nada.",
+    "Faça a pergunta sobre a bateria indicada acima. Uma resposta em tempo real exige acesso do assistente ao separador aberto via WebMCP. Caso contrário, peça um pedido JSON para uma intenção existente. Cole-o no campo WebMCP se disponível, reveja e confirme. O rascunho por si só não altera nada.",
+    "Prova la domanda sulla batteria riportata sopra. Una risposta aggiornata richiede l’accesso dell’assistente tramite WebMCP alla scheda aperta. Altrimenti chiedi una richiesta JSON per una singola intenzione esistente. Incollala nel campo WebMCP se disponibile, controlla e conferma. La sola bozza non modifica nulla.",
+    "Interroga de statu pilae ut supra. Ad responsum praesens adiutor per WebMCP aditum ad paginam apertam habere debet. Alioquin pete mandatum JSON pro una intentione iam inscripta. Si campus WebMCP adest, ibi insere, inspice et confirma. Primum scriptum per se nihil mutat."
+  ],
   webmcpChrome: [
     "Use a browser assistant that supports WebMCP. If the Dashboard says WebMCP is unavailable in Chrome, save your changes and paste {flag} into the address bar. If the experimental option appears, choose “Enabled”, restart Chrome and reopen the Dashboard. If WebMCP already works, skip this step.",
     "Du brauchst einen Browser-Assistenten, der WebMCP unterstützt. Zeigt das Dashboard in Chrome „WebMCP ist in diesem Browser nicht verfügbar“ an? Speichere deine Änderungen und kopiere {flag} in die Adressleiste. Falls die experimentelle Option erscheint, wähle „Enabled“, starte Chrome neu und öffne das Dashboard wieder. Wenn WebMCP schon funktioniert, überspringe diesen Schritt.",
@@ -82,6 +142,26 @@ const messages = {
     "Que pacotes de intenções estão disponíveis? Se as intenções oficiais de oração do Papa para 2027 constarem do catálogo, pede a minha confirmação antes de instalar o pacote.",
     "Quali pacchetti di intenzioni sono disponibili? Se trovi le intenzioni di preghiera ufficiali del Papa per il 2027, chiedimi conferma prima di installare il pacchetto.",
     "Quae collectiones intentionum praesto sunt? Si preces publicae Summi Pontificis pro anno 2027 in indice sunt, consensum meum pete antequam collectionem instituas."
+  ],
+  webmcpSchedule: [
+    "For “Peace”, entry 2, set 1–31 December 2026 and the second Luminous Mystery.",
+    "Plane „Frieden“, Eintrag 2, vom 1. bis 31. Dezember 2026 für das zweite lichtreiche Geheimnis.",
+    "Dla intencji „Pokój”, numer 2, ustaw okres od 1 do 31 grudnia 2026 i drugą tajemnicę światła.",
+    "Pour « Paix », entrée 2, choisis la période du 1er au 31 décembre 2026 et le deuxième mystère lumineux.",
+    "Asigna a «Paz», entrada 2, el segundo misterio luminoso del 1 al 31 de diciembre de 2026.",
+    "Para «Paz», entrada 2, escolhe o segundo mistério luminoso de 1 a 31 de dezembro de 2026.",
+    "Per «Pace», voce 2, imposta il secondo mistero luminoso dal 1º al 31 dicembre 2026.",
+    "Pro intentione «Pax», numero 2, elige alterum mysterium luminosum a die 1 ad diem 31 Decembris 2026."
+  ],
+  webmcpReview: [
+    "Give the full title of an existing intention. If two titles match, include the number in the planner. Share only titles you trust your assistant with. Review the dates and mystery before confirming. Automatic selection and the other entries stay unchanged. If your browser offers the WebMCP request field, you can also paste a JSON request from your assistant and review it there.",
+    "Nenne den vollständigen Titel eines vorhandenen Anliegens. Gibt es ihn mehrfach, nenne auch die Nummer im Planer. Teile nur Titel, die du deinem Assistenten anvertrauen möchtest. Prüfe Zeitraum und Geheimnis vor dem Bestätigen. Die Automatik und alle anderen Einträge bleiben unverändert. Zeigt dein Browser ein WebMCP-Eingabefeld, kannst du dort auch einen JSON-Auftrag deines Assistenten einfügen und prüfen.",
+    "Podaj pełny tytuł istniejącej intencji. Jeśli tytuł się powtarza, dodaj numer z harmonogramu. Udostępniaj tylko tytuły, które chcesz powierzyć asystentowi. Przed potwierdzeniem sprawdź daty i tajemnicę. Automatyczny wybór i inne wpisy pozostaną bez zmian. Jeśli przeglądarka wyświetla pole WebMCP, możesz też wkleić i sprawdzić polecenie JSON od asystenta.",
+    "Indiquez le titre complet d’une intention existante. En cas de doublon, ajoutez son numéro dans le calendrier. Ne communiquez que les titres que vous souhaitez confier à l’assistant. Vérifiez les dates et le mystère avant de confirmer. La sélection automatique et les autres entrées restent inchangées. Si le navigateur affiche le champ WebMCP, vous pouvez aussi y coller et vérifier la demande JSON de l’assistant.",
+    "Indica el título completo de una intención existente. Si se repite, añade el número del calendario. Comparte solo títulos que quieras confiar al asistente. Revisa las fechas y el misterio antes de confirmar. La selección automática y las demás entradas no cambian. Si aparece el campo WebMCP, también puedes pegar y revisar la solicitud JSON del asistente.",
+    "Indique o título completo de uma intenção existente. Se o título se repetir, inclua o número no calendário. Partilhe apenas títulos que queira confiar ao assistente. Verifique as datas e o mistério antes de confirmar. A seleção automática e as outras entradas ficam inalteradas. Se o navegador mostrar o campo WebMCP, também pode colar e verificar o pedido JSON do assistente.",
+    "Indica il titolo completo di un’intenzione esistente. Se si ripete, aggiungi il numero nel calendario. Condividi solo titoli che vuoi affidare all’assistente. Controlla le date e il mistero prima di confermare. La selezione automatica e le altre voci restano invariate. Se compare il campo WebMCP, puoi anche incollare e verificare la richiesta JSON dell’assistente.",
+    "Titulum integrum intentionis iam inscriptae indica. Si plures eundem titulum habent, numerum quoque adde. Eos tantum titulos communica quos adiutori credere vis. Ante confirmationem dies et mysterium inspice. Electio automatica ceteraeque intentiones integrae manent. Si campus WebMCP apparet, mandatum JSON ab adiutore datum ibi inserere et recognoscere potes."
   ],
   webmcpPrivacy: [
     "Only dated entries in the synced history count towards this year. The Pope’s 2027 intentions come in seven languages, with one entry per month. Check the name, year and language before confirming. Packages are appended. Existing intentions and dates stay in place. For a monthly package, choose whether to use its month and year for each entry. Each period runs from the first day through 23:59 on the last day. Choose the mystery and decade and save. WebMCP cannot read your intention texts or files. Turn it off or disconnect to end access.",
