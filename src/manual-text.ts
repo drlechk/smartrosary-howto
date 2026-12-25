@@ -3,6 +3,126 @@ export const languages = ['en','de','pl','fr','es','pt','it','la'] as const;
 export type Language = typeof languages[number];
 type Row = readonly [string,string,string,string,string,string,string,string];
 const messages = {
+  webmcp: [
+    "Smart Rosary and AI with WebMCP",
+    "Smart Rosary und KI mit WebMCP",
+    "Smart Rosary i sztuczna inteligencja z WebMCP",
+    "Smart Rosary et l’IA avec WebMCP",
+    "Smart Rosary e IA con WebMCP",
+    "Smart Rosary e IA com WebMCP",
+    "Smart Rosary e IA con WebMCP",
+    "Smart Rosary et intellegentia artificialis per WebMCP"
+  ],
+  webmcpHelp: [
+    "1. Ask your browser assistant",
+    "1. Frag deinen Browser-Assistenten",
+    "1. Zapytaj asystenta przeglądarki",
+    "1. Interroger l’assistant du navigateur",
+    "1. Pregunta al asistente del navegador",
+    "1. Pergunte ao assistente do navegador",
+    "1. Chiedi all’assistente del browser",
+    "1. Interroga adiutorem navigatoris"
+  ],
+  webmcpConnect: [
+    "Connect your Rosary, approve the connection on the device and open Settings. Enable WebMCP only if you trust the assistant and its AI provider. Leave this tab open. Open the assistant in your browser and select the Dashboard tab if asked. No installation is needed. Try one of these questions.",
+    "Verbinde den Rosenkranz und bestätige die Verbindung am Gerät. Öffne im Dashboard die Einstellungen. Schalte WebMCP nur ein, wenn du dem Assistenten und seinem KI-Anbieter vertraust. Lass den Tab offen. Öffne den Assistenten im Browser und wähle auf Nachfrage den Dashboard-Tab aus. Du musst nichts installieren. Probier eine dieser Fragen aus.",
+    "Połącz różaniec i zatwierdź połączenie na urządzeniu. W ustawieniach panelu włącz WebMCP tylko wtedy, gdy ufasz asystentowi i dostawcy AI. Zostaw kartę otwartą. Otwórz asystenta w przeglądarce i w razie potrzeby wskaż kartę panelu. Niczego nie trzeba instalować. Wypróbuj jedno z pytań.",
+    "Connectez le chapelet et confirmez sur l’appareil. Dans les réglages du tableau de bord, activez WebMCP uniquement si vous faites confiance à l’assistant et à son fournisseur d’IA. Gardez cet onglet ouvert. Ouvrez l’assistant dans le navigateur et sélectionnez l’onglet du tableau de bord si nécessaire. Aucune installation requise. Essayez ces questions.",
+    "Conecta el rosario y confirma en el dispositivo. En los ajustes del panel, activa WebMCP solo si confías en el asistente y su proveedor de IA. Mantén abierta la pestaña. Abre el asistente del navegador y selecciona la pestaña del panel si te lo pide. No hace falta instalar nada. Prueba estas preguntas.",
+    "Ligue o terço e confirme no dispositivo. Nas definições do painel, ative o WebMCP apenas se confiar no assistente e no fornecedor de IA. Mantenha o separador aberto. Abra o assistente no navegador e selecione o separador do painel se lhe for pedido. Não precisa de instalar nada. Experimente estas perguntas.",
+    "Collega il rosario e conferma sul dispositivo. Nelle impostazioni del pannello attiva WebMCP solo se ti fidi dell’assistente e del suo fornitore di IA. Lascia aperta la scheda. Apri l’assistente del browser e scegli la scheda del pannello se richiesto. Non occorre installare nulla. Prova queste domande.",
+    "Coniunge rosarium et confirma nexum in instrumento. In optionibus tabulae WebMCP activa tantum si adiutori et praebitori intellegentiae artificialis confidis. Hanc paginam apertam relinque. Aperi adiutorem navigatoris et, si rogatus es, elige paginam tabulae. Nihil instituendum est. Haec quaere."
+  ],
+  webmcpBattery: [
+    "Check my Smart Rosary battery and tell me if the SD card is ready.",
+    "Wie voll ist der Akku meines Smart Rosary und ist die SD-Karte einsatzbereit?",
+    "Ile energii zostało w baterii Smart Rosary i czy karta SD jest gotowa do użycia?",
+    "Quel est le niveau de batterie de mon Smart Rosary et la carte SD est-elle prête ?",
+    "¿Cuánta batería tiene mi Smart Rosary y está lista la tarjeta SD?",
+    "Qual é a carga da bateria do meu Smart Rosary e o cartão SD está pronto a usar?",
+    "Quanta carica ha la batteria del mio Smart Rosary e la scheda SD è pronta?",
+    "Quantum energiae in pila Smart Rosary superest? Estne memoria SD parata?"
+  ],
+  webmcpTotals: [
+    "How many rosaries and decades have I prayed in total, according to the Dashboard?",
+    "Wie viele Rosenkränze und Gesätze habe ich laut Dashboard insgesamt gebetet?",
+    "Ile różańców i dziesiątek udało mi się odmówić łącznie według danych z panelu?",
+    "Combien de chapelets et de dizaines ai-je récités en tout selon le tableau de bord ?",
+    "Según el panel, ¿cuántos rosarios y decenas he rezado en total?",
+    "Segundo o painel, quantos terços e dezenas rezei no total?",
+    "Secondo il pannello quanti rosari e decine ho pregato in totale?",
+    "Quot rosaria et quot decades secundum tabulam omnino recitavi?"
+  ],
+  webmcpPrivacy: [
+    "WebMCP can only read device status and prayer counts. It cannot read intentions or files or change the Rosary. Turn it off or disconnect to end access. If the switch is disabled or your assistant cannot find the tools, use the chat option below.",
+    "Über WebMCP kann der Assistent nur Gerätestatus und Gebetszähler lesen. Er kann weder Anliegen noch Dateien abrufen oder etwas ändern. Schalte den Zugriff aus oder trenne die Verbindung. Ist der Schalter grau oder findet der Assistent die Werkzeuge nicht, kannst du trotzdem den folgenden Chat-Tipp nutzen.",
+    "WebMCP pozwala tylko odczytać stan urządzenia i liczniki modlitw. Nie udostępnia intencji ani plików i nie pozwala na zmiany. Wyłącz dostęp lub rozłącz urządzenie. Jeśli przełącznik jest nieaktywny lub asystent nie widzi narzędzi, skorzystaj z czatu.",
+    "WebMCP donne uniquement accès à l’état de l’appareil et aux compteurs de prières. L’assistant ne peut ni lire les intentions ou les fichiers ni faire de modifications. Désactivez l’accès ou déconnectez le chapelet. Si le bouton est grisé ou les outils introuvables, essayez le chat ci-dessous.",
+    "WebMCP solo permite leer el estado del dispositivo y los contadores de oraciones. El asistente no puede leer intenciones ni archivos ni hacer cambios. Desactiva el acceso o desconecta el rosario. Si el interruptor está inactivo o el asistente no encuentra las herramientas, prueba el chat.",
+    "O WebMCP só permite ler o estado do dispositivo e os contadores de orações. O assistente não pode ler intenções ou ficheiros nem fazer alterações. Desative o acesso ou desligue o terço. Se o interruptor estiver inativo ou o assistente não encontrar as ferramentas, experimente a conversa abaixo.",
+    "WebMCP consente solo la lettura dello stato e dei contatori delle preghiere. L’assistente non può leggere intenzioni o file né modificare il rosario. Disattiva l’accesso o scollega il dispositivo. Se il comando è disabilitato o gli strumenti non sono disponibili, prova la chat.",
+    "Per WebMCP adiutor tantum statum instrumenti et numeros precum legere potest. Nec intentiones nec fasciculos legere nec quidquam mutare potest. Claude aditum vel solve nexum. Si optio inactiva est aut adiutor instrumenta non invenit, colloquium infra descriptum adhibe."
+  ],
+  webmcpChat: [
+    "2. Draft an intention with ChatGPT, Claude or Gemini",
+    "2. Ein Anliegen mit ChatGPT, Claude oder Gemini formulieren",
+    "2. Przygotuj intencję w ChatGPT, Claude lub Gemini",
+    "2. Rédiger une intention avec ChatGPT, Claude ou Gemini",
+    "2. Redacta una intención con ChatGPT, Claude o Gemini",
+    "2. Escreva uma intenção com ChatGPT, Claude ou Gemini",
+    "2. Scrivi un’intenzione con ChatGPT, Claude o Gemini",
+    "2. Compone intentionem ope ChatGPT, Claude vel Gemini"
+  ],
+  webmcpDraft: [
+    "Open your usual chat. A chat by itself cannot connect to the Rosary through the Dashboard link. Leave WebMCP off for a draft. Copy this example and change the wording, mystery and dates. Leave out names and private details.",
+    "Öffne deinen gewohnten Chat. Über die Dashboard-Adresse allein kann er sich nicht mit dem Rosenkranz verbinden. Für einen Entwurf bleibt WebMCP aus. Kopiere das Beispiel und passe Text, Geheimnis und Zeitraum an. Lass Namen und private Details weg.",
+    "Otwórz zwykły czat. Sam adres panelu nie połączy go z różańcem. Do przygotowania tekstu nie włączaj WebMCP. Skopiuj przykład i zmień treść, tajemnicę i daty. Pomiń imiona i prywatne szczegóły.",
+    "Ouvrez votre discussion habituelle. Le lien du tableau de bord ne suffit pas pour connecter le chat au chapelet. Laissez WebMCP désactivé pour ce brouillon. Copiez le modèle et adaptez le texte, le mystère et les dates. Évitez les noms et les détails privés.",
+    "Abre tu chat habitual. La dirección del panel por sí sola no conecta el chat al rosario. Deja WebMCP desactivado para el borrador. Copia el ejemplo y cambia el texto, el misterio y las fechas. Omite nombres y datos privados.",
+    "Abra a sua conversa habitual. O endereço do painel por si só não liga a conversa ao terço. Deixe o WebMCP desativado para o rascunho. Copie o exemplo e altere o texto, o mistério e as datas. Omita nomes e dados privados.",
+    "Apri la solita chat. Il solo indirizzo del pannello non collega la chat al rosario. Per la bozza lascia WebMCP disattivato. Copia l’esempio e cambia testo, mistero e date. Ometti nomi e dettagli privati.",
+    "Aperi colloquium solitum. Sola inscriptio tabulae colloquium cum rosario non coniungit. WebMCP inactivum relinque. Exemplum exscribe et verba, mysterium et dies muta. Omitte nomina et res privatas."
+  ],
+  webmcpExample: [
+    "Write a short title and one sentence for the intention “May people who are alone find companionship.” Use the second Joyful Mystery, the Visitation, from 1 through 31 May 2027. List the mystery, part and dates separately.",
+    "Formuliere für das Anliegen „Schenke einsamen Menschen jemanden, der ihnen zuhört“ einen kurzen Titel und einen Satz. Ordne es dem zweiten freudenreichen Geheimnis zu, dem Besuch Marias bei Elisabet. Der Zeitraum ist vom 1. bis einschließlich 31. Mai 2027. Gib Geheimnis, Teil, Start- und Enddatum separat an.",
+    "Ułóż krótki tytuł i jedno zdanie do intencji „Niech osoby samotne znajdą kogoś, kto ich wysłucha”. Przypisz ją do drugiej tajemnicy radosnej, Nawiedzenia św. Elżbiety, od 1 do 31 maja 2027 włącznie. Podaj osobno tajemnicę, część oraz daty początku i końca.",
+    "Propose un titre court et une phrase pour cette intention « Que les personnes seules trouvent une oreille attentive ». Associe-la au deuxième mystère joyeux, la Visitation, du 1er au 31 mai 2027 inclus. Indique séparément le mystère, la partie et les dates de début et de fin.",
+    "Escribe un título corto y una frase para la intención «Que las personas solas encuentren a alguien que las escuche». Asígnala al segundo misterio gozoso, la Visitación, del 1 al 31 de mayo de 2027 inclusive. Indica por separado el misterio, la parte y las fechas de inicio y fin.",
+    "Escreve um título curto e uma frase para a intenção «Que as pessoas sós encontrem alguém que as escute». Associa-a ao segundo mistério gozoso, a Visitação, de 1 a 31 de maio de 2027 inclusive. Indica separadamente o mistério, a parte e as datas de início e fim.",
+    "Scrivi un titolo breve e una frase per l’intenzione «Chi è solo trovi qualcuno che lo ascolti». Associala al secondo mistero gaudioso, la Visitazione, dal 1 al 31 maggio 2027 compreso. Indica separatamente mistero, parte e date di inizio e fine.",
+    "Scribe titulum brevem et unam sententiam pro hac intentione «Ut soli inveniant qui eos audiat». Adscripta sit secundo mysterio gaudioso, Visitationi, a die 1 ad diem 31 mensis Maii anni 2027 inclusive. Mysterium, partem, diem initii et diem finis separatim indica."
+  ],
+  webmcpSave: [
+    "3. Save it on the Rosary",
+    "3. Das Anliegen auf dem Rosenkranz speichern",
+    "3. Zapisz intencję na różańcu",
+    "3. Enregistrer l’intention sur le chapelet",
+    "3. Guarda la intención en el rosario",
+    "3. Guarde a intenção no terço",
+    "3. Salva l’intenzione sul rosario",
+    "3. Serva intentionem in rosario"
+  ],
+  webmcpUpload: [
+    "In Intentions, keep the current device entries. Choose Add entry and paste the title and description. Upload replaces the entire list. Check every entry before choosing Upload to device.",
+    "Öffne „Anliegen“ und behalte die vorhandenen Geräteeinträge im Editor. Wähle „Eintrag hinzufügen“ und füge Titel und Beschreibung ein. Die Übertragung ersetzt die gesamte Liste. Prüfe deshalb alle Einträge, bevor du „Auf Gerät übertragen“ wählst.",
+    "W sekcji Intencje zachowaj bieżące wpisy urządzenia w edytorze. Wybierz „Dodaj wpis” i wklej tytuł oraz opis. Wysłanie zastępuje całą listę. Sprawdź wszystkie wpisy przed wybraniem „Wyślij na urządzenie”.",
+    "Dans Intentions, conservez les entrées de l’appareil. Choisissez « Ajouter une entrée » et collez le titre et la description. L’envoi remplace toute la liste. Vérifiez-la avant de choisir « Envoyer à l’appareil ».",
+    "En Intenciones, conserva las entradas del dispositivo en el editor. Elige «Añadir entrada» y pega el título y la descripción. El envío sustituye toda la lista. Revísala antes de elegir «Enviar al dispositivo».",
+    "Em Intenções, mantenha as entradas do dispositivo no editor. Escolha «Adicionar entrada» e cole o título e a descrição. O envio substitui a lista inteira. Verifique-a antes de escolher «Enviar para o dispositivo».",
+    "In Intenzioni mantieni le voci del dispositivo. Scegli Aggiungi voce e incolla titolo e descrizione. L’invio sostituisce tutto l’elenco. Verificalo prima di inviarlo al dispositivo.",
+    "In intentionibus serva quae iam in instrumento sunt. Adde novam intentionem et insere titulum et descriptionem. Missio totum indicem substituit. Ideo ante missionem omnia recognosce."
+  ],
+  webmcpDates: [
+    "Reconnect. In the scheduler, select Edit beside the new entry. Choose Joyful, part II, from 1 to 31 May 2027 and save. An end date requires a compatible device.",
+    "Verbinde den Rosenkranz erneut. Wähle im Anliegen-Planer beim neuen Eintrag „Bearbeiten“. Stelle „Freudenreiche“, Teil II, und den 1. bis 31. Mai 2027 ein. Wähle „Änderungen speichern“. Das Enddatum ist verfügbar, wenn dein Gerät es unterstützt.",
+    "Połącz różaniec ponownie. W harmonogramie edytuj nowy wpis. Wybierz „Radosne”, część II, od 1 do 31 maja 2027 i zapisz zmiany. Data końcowa jest dostępna na zgodnych urządzeniach.",
+    "Reconnectez le chapelet. Modifiez la nouvelle entrée dans le calendrier. Choisissez « Joyeux », partie II, du 1er au 31 mai 2027 et enregistrez. La date de fin dépend de la prise en charge par l’appareil.",
+    "Vuelve a conectar el rosario. Edita la nueva entrada en el calendario. Selecciona «Gozosos», parte II, del 1 al 31 de mayo de 2027 y guarda los cambios. La fecha final requiere un dispositivo compatible.",
+    "Volte a ligar o terço. Edite a nova entrada no plano. Selecione «Gozosos», parte II, de 1 a 31 de maio de 2027 e guarde as alterações. A data final requer um dispositivo compatível.",
+    "Ricollega il rosario. Modifica la nuova voce nel calendario. Seleziona i misteri gaudiosi, parte II, dal 1 al 31 maggio 2027 e salva. La data finale richiede un dispositivo compatibile.",
+    "Rursus coniunge rosarium. Novam intentionem in calendario recense. Elige mysteria gaudiosa, partem II, a die 1 ad diem 31 mensis Maii anni 2027 et serva. Dies finis tantum in instrumentis idoneis praesto est."
+  ],
   hostStatus: [
     "On the rectangular 1.8-inch model, USB next to Wi-Fi turns gold for a data connection and stays grey when unplugged or only charging. The microSD icon is white when the card is ready and grey otherwise.",
     "Beim rechteckigen 1,8-Zoll-Modell leuchtet USB neben WLAN bei einer Datenverbindung goldgelb. Beim reinen Laden oder ohne Verbindung bleibt es grau. Das microSD-Symbol ist bei einsatzbereiter Karte weiß, sonst grau.",

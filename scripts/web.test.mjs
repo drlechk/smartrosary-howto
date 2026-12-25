@@ -129,6 +129,13 @@ test('all supported models have translated steps and screenshots', async () => {
       }
       const chapters = ctx.manual.chapters(model,lang);
       for(const book of [help,chapters]){
+        const webmcp=book.flatMap(chapter=>chapter.items).filter(row=>row.image==='webmcp-light');
+        assert.equal(webmcp.length,1);
+        assert.match(webmcp[0].link,/#settingsTitle$/);
+        for(const term of ['WebMCP','ChatGPT','Claude','Gemini','SD','31','2027','II'])
+          assert.ok(webmcp[0].body.includes(term),lang+' '+term);
+        assert.equal(webmcp[0].body.split('\n\n').length,11);
+        for(const theme of ['dark','light'])assert.ok(existsSync('dist/howto/screens/'+lang+'/webmcp-'+theme+'.webp'));
         const rows=book.flatMap(chapter=>chapter.items).filter(row=>row.image==='usbConsent');
         assert.equal(rows.length,model.id==='esp32-c3-01'?0:1);
         for(const row of rows){

@@ -289,6 +289,126 @@
   // src/manual-text.ts
   var languages = ["en", "de", "pl", "fr", "es", "pt", "it", "la"];
   var messages = {
+    webmcp: [
+      "Smart Rosary and AI with WebMCP",
+      "Smart Rosary und KI mit WebMCP",
+      "Smart Rosary i sztuczna inteligencja z WebMCP",
+      "Smart Rosary et l\u2019IA avec WebMCP",
+      "Smart Rosary e IA con WebMCP",
+      "Smart Rosary e IA com WebMCP",
+      "Smart Rosary e IA con WebMCP",
+      "Smart Rosary et intellegentia artificialis per WebMCP"
+    ],
+    webmcpHelp: [
+      "1. Ask your browser assistant",
+      "1. Frag deinen Browser-Assistenten",
+      "1. Zapytaj asystenta przegl\u0105darki",
+      "1. Interroger l\u2019assistant du navigateur",
+      "1. Pregunta al asistente del navegador",
+      "1. Pergunte ao assistente do navegador",
+      "1. Chiedi all\u2019assistente del browser",
+      "1. Interroga adiutorem navigatoris"
+    ],
+    webmcpConnect: [
+      "Connect your Rosary, approve the connection on the device and open Settings. Enable WebMCP only if you trust the assistant and its AI provider. Leave this tab open. Open the assistant in your browser and select the Dashboard tab if asked. No installation is needed. Try one of these questions.",
+      "Verbinde den Rosenkranz und best\xE4tige die Verbindung am Ger\xE4t. \xD6ffne im Dashboard die Einstellungen. Schalte WebMCP nur ein, wenn du dem Assistenten und seinem KI-Anbieter vertraust. Lass den Tab offen. \xD6ffne den Assistenten im Browser und w\xE4hle auf Nachfrage den Dashboard-Tab aus. Du musst nichts installieren. Probier eine dieser Fragen aus.",
+      "Po\u0142\u0105cz r\xF3\u017Caniec i zatwierd\u017A po\u0142\u0105czenie na urz\u0105dzeniu. W ustawieniach panelu w\u0142\u0105cz WebMCP tylko wtedy, gdy ufasz asystentowi i dostawcy AI. Zostaw kart\u0119 otwart\u0105. Otw\xF3rz asystenta w przegl\u0105darce i w razie potrzeby wska\u017C kart\u0119 panelu. Niczego nie trzeba instalowa\u0107. Wypr\xF3buj jedno z pyta\u0144.",
+      "Connectez le chapelet et confirmez sur l\u2019appareil. Dans les r\xE9glages du tableau de bord, activez WebMCP uniquement si vous faites confiance \xE0 l\u2019assistant et \xE0 son fournisseur d\u2019IA. Gardez cet onglet ouvert. Ouvrez l\u2019assistant dans le navigateur et s\xE9lectionnez l\u2019onglet du tableau de bord si n\xE9cessaire. Aucune installation requise. Essayez ces questions.",
+      "Conecta el rosario y confirma en el dispositivo. En los ajustes del panel, activa WebMCP solo si conf\xEDas en el asistente y su proveedor de IA. Mant\xE9n abierta la pesta\xF1a. Abre el asistente del navegador y selecciona la pesta\xF1a del panel si te lo pide. No hace falta instalar nada. Prueba estas preguntas.",
+      "Ligue o ter\xE7o e confirme no dispositivo. Nas defini\xE7\xF5es do painel, ative o WebMCP apenas se confiar no assistente e no fornecedor de IA. Mantenha o separador aberto. Abra o assistente no navegador e selecione o separador do painel se lhe for pedido. N\xE3o precisa de instalar nada. Experimente estas perguntas.",
+      "Collega il rosario e conferma sul dispositivo. Nelle impostazioni del pannello attiva WebMCP solo se ti fidi dell\u2019assistente e del suo fornitore di IA. Lascia aperta la scheda. Apri l\u2019assistente del browser e scegli la scheda del pannello se richiesto. Non occorre installare nulla. Prova queste domande.",
+      "Coniunge rosarium et confirma nexum in instrumento. In optionibus tabulae WebMCP activa tantum si adiutori et praebitori intellegentiae artificialis confidis. Hanc paginam apertam relinque. Aperi adiutorem navigatoris et, si rogatus es, elige paginam tabulae. Nihil instituendum est. Haec quaere."
+    ],
+    webmcpBattery: [
+      "Check my Smart Rosary battery and tell me if the SD card is ready.",
+      "Wie voll ist der Akku meines Smart Rosary und ist die SD-Karte einsatzbereit?",
+      "Ile energii zosta\u0142o w baterii Smart Rosary i czy karta SD jest gotowa do u\u017Cycia?",
+      "Quel est le niveau de batterie de mon Smart Rosary et la carte SD est-elle pr\xEAte ?",
+      "\xBFCu\xE1nta bater\xEDa tiene mi Smart Rosary y est\xE1 lista la tarjeta SD?",
+      "Qual \xE9 a carga da bateria do meu Smart Rosary e o cart\xE3o SD est\xE1 pronto a usar?",
+      "Quanta carica ha la batteria del mio Smart Rosary e la scheda SD \xE8 pronta?",
+      "Quantum energiae in pila Smart Rosary superest? Estne memoria SD parata?"
+    ],
+    webmcpTotals: [
+      "How many rosaries and decades have I prayed in total, according to the Dashboard?",
+      "Wie viele Rosenkr\xE4nze und Ges\xE4tze habe ich laut Dashboard insgesamt gebetet?",
+      "Ile r\xF3\u017Ca\u0144c\xF3w i dziesi\u0105tek uda\u0142o mi si\u0119 odm\xF3wi\u0107 \u0142\u0105cznie wed\u0142ug danych z panelu?",
+      "Combien de chapelets et de dizaines ai-je r\xE9cit\xE9s en tout selon le tableau de bord ?",
+      "Seg\xFAn el panel, \xBFcu\xE1ntos rosarios y decenas he rezado en total?",
+      "Segundo o painel, quantos ter\xE7os e dezenas rezei no total?",
+      "Secondo il pannello quanti rosari e decine ho pregato in totale?",
+      "Quot rosaria et quot decades secundum tabulam omnino recitavi?"
+    ],
+    webmcpPrivacy: [
+      "WebMCP can only read device status and prayer counts. It cannot read intentions or files or change the Rosary. Turn it off or disconnect to end access. If the switch is disabled or your assistant cannot find the tools, use the chat option below.",
+      "\xDCber WebMCP kann der Assistent nur Ger\xE4testatus und Gebetsz\xE4hler lesen. Er kann weder Anliegen noch Dateien abrufen oder etwas \xE4ndern. Schalte den Zugriff aus oder trenne die Verbindung. Ist der Schalter grau oder findet der Assistent die Werkzeuge nicht, kannst du trotzdem den folgenden Chat-Tipp nutzen.",
+      "WebMCP pozwala tylko odczyta\u0107 stan urz\u0105dzenia i liczniki modlitw. Nie udost\u0119pnia intencji ani plik\xF3w i nie pozwala na zmiany. Wy\u0142\u0105cz dost\u0119p lub roz\u0142\u0105cz urz\u0105dzenie. Je\u015Bli prze\u0142\u0105cznik jest nieaktywny lub asystent nie widzi narz\u0119dzi, skorzystaj z czatu.",
+      "WebMCP donne uniquement acc\xE8s \xE0 l\u2019\xE9tat de l\u2019appareil et aux compteurs de pri\xE8res. L\u2019assistant ne peut ni lire les intentions ou les fichiers ni faire de modifications. D\xE9sactivez l\u2019acc\xE8s ou d\xE9connectez le chapelet. Si le bouton est gris\xE9 ou les outils introuvables, essayez le chat ci-dessous.",
+      "WebMCP solo permite leer el estado del dispositivo y los contadores de oraciones. El asistente no puede leer intenciones ni archivos ni hacer cambios. Desactiva el acceso o desconecta el rosario. Si el interruptor est\xE1 inactivo o el asistente no encuentra las herramientas, prueba el chat.",
+      "O WebMCP s\xF3 permite ler o estado do dispositivo e os contadores de ora\xE7\xF5es. O assistente n\xE3o pode ler inten\xE7\xF5es ou ficheiros nem fazer altera\xE7\xF5es. Desative o acesso ou desligue o ter\xE7o. Se o interruptor estiver inativo ou o assistente n\xE3o encontrar as ferramentas, experimente a conversa abaixo.",
+      "WebMCP consente solo la lettura dello stato e dei contatori delle preghiere. L\u2019assistente non pu\xF2 leggere intenzioni o file n\xE9 modificare il rosario. Disattiva l\u2019accesso o scollega il dispositivo. Se il comando \xE8 disabilitato o gli strumenti non sono disponibili, prova la chat.",
+      "Per WebMCP adiutor tantum statum instrumenti et numeros precum legere potest. Nec intentiones nec fasciculos legere nec quidquam mutare potest. Claude aditum vel solve nexum. Si optio inactiva est aut adiutor instrumenta non invenit, colloquium infra descriptum adhibe."
+    ],
+    webmcpChat: [
+      "2. Draft an intention with ChatGPT, Claude or Gemini",
+      "2. Ein Anliegen mit ChatGPT, Claude oder Gemini formulieren",
+      "2. Przygotuj intencj\u0119 w ChatGPT, Claude lub Gemini",
+      "2. R\xE9diger une intention avec ChatGPT, Claude ou Gemini",
+      "2. Redacta una intenci\xF3n con ChatGPT, Claude o Gemini",
+      "2. Escreva uma inten\xE7\xE3o com ChatGPT, Claude ou Gemini",
+      "2. Scrivi un\u2019intenzione con ChatGPT, Claude o Gemini",
+      "2. Compone intentionem ope ChatGPT, Claude vel Gemini"
+    ],
+    webmcpDraft: [
+      "Open your usual chat. A chat by itself cannot connect to the Rosary through the Dashboard link. Leave WebMCP off for a draft. Copy this example and change the wording, mystery and dates. Leave out names and private details.",
+      "\xD6ffne deinen gewohnten Chat. \xDCber die Dashboard-Adresse allein kann er sich nicht mit dem Rosenkranz verbinden. F\xFCr einen Entwurf bleibt WebMCP aus. Kopiere das Beispiel und passe Text, Geheimnis und Zeitraum an. Lass Namen und private Details weg.",
+      "Otw\xF3rz zwyk\u0142y czat. Sam adres panelu nie po\u0142\u0105czy go z r\xF3\u017Ca\u0144cem. Do przygotowania tekstu nie w\u0142\u0105czaj WebMCP. Skopiuj przyk\u0142ad i zmie\u0144 tre\u015B\u0107, tajemnic\u0119 i daty. Pomi\u0144 imiona i prywatne szczeg\xF3\u0142y.",
+      "Ouvrez votre discussion habituelle. Le lien du tableau de bord ne suffit pas pour connecter le chat au chapelet. Laissez WebMCP d\xE9sactiv\xE9 pour ce brouillon. Copiez le mod\xE8le et adaptez le texte, le myst\xE8re et les dates. \xC9vitez les noms et les d\xE9tails priv\xE9s.",
+      "Abre tu chat habitual. La direcci\xF3n del panel por s\xED sola no conecta el chat al rosario. Deja WebMCP desactivado para el borrador. Copia el ejemplo y cambia el texto, el misterio y las fechas. Omite nombres y datos privados.",
+      "Abra a sua conversa habitual. O endere\xE7o do painel por si s\xF3 n\xE3o liga a conversa ao ter\xE7o. Deixe o WebMCP desativado para o rascunho. Copie o exemplo e altere o texto, o mist\xE9rio e as datas. Omita nomes e dados privados.",
+      "Apri la solita chat. Il solo indirizzo del pannello non collega la chat al rosario. Per la bozza lascia WebMCP disattivato. Copia l\u2019esempio e cambia testo, mistero e date. Ometti nomi e dettagli privati.",
+      "Aperi colloquium solitum. Sola inscriptio tabulae colloquium cum rosario non coniungit. WebMCP inactivum relinque. Exemplum exscribe et verba, mysterium et dies muta. Omitte nomina et res privatas."
+    ],
+    webmcpExample: [
+      "Write a short title and one sentence for the intention \u201CMay people who are alone find companionship.\u201D Use the second Joyful Mystery, the Visitation, from 1 through 31 May 2027. List the mystery, part and dates separately.",
+      "Formuliere f\xFCr das Anliegen \u201ESchenke einsamen Menschen jemanden, der ihnen zuh\xF6rt\u201C einen kurzen Titel und einen Satz. Ordne es dem zweiten freudenreichen Geheimnis zu, dem Besuch Marias bei Elisabet. Der Zeitraum ist vom 1. bis einschlie\xDFlich 31. Mai 2027. Gib Geheimnis, Teil, Start- und Enddatum separat an.",
+      "U\u0142\xF3\u017C kr\xF3tki tytu\u0142 i jedno zdanie do intencji \u201ENiech osoby samotne znajd\u0105 kogo\u015B, kto ich wys\u0142ucha\u201D. Przypisz j\u0105 do drugiej tajemnicy radosnej, Nawiedzenia \u015Bw. El\u017Cbiety, od 1 do 31 maja 2027 w\u0142\u0105cznie. Podaj osobno tajemnic\u0119, cz\u0119\u015B\u0107 oraz daty pocz\u0105tku i ko\u0144ca.",
+      "Propose un titre court et une phrase pour cette intention \xAB Que les personnes seules trouvent une oreille attentive \xBB. Associe-la au deuxi\xE8me myst\xE8re joyeux, la Visitation, du 1er au 31 mai 2027 inclus. Indique s\xE9par\xE9ment le myst\xE8re, la partie et les dates de d\xE9but et de fin.",
+      "Escribe un t\xEDtulo corto y una frase para la intenci\xF3n \xABQue las personas solas encuentren a alguien que las escuche\xBB. As\xEDgnala al segundo misterio gozoso, la Visitaci\xF3n, del 1 al 31 de mayo de 2027 inclusive. Indica por separado el misterio, la parte y las fechas de inicio y fin.",
+      "Escreve um t\xEDtulo curto e uma frase para a inten\xE7\xE3o \xABQue as pessoas s\xF3s encontrem algu\xE9m que as escute\xBB. Associa-a ao segundo mist\xE9rio gozoso, a Visita\xE7\xE3o, de 1 a 31 de maio de 2027 inclusive. Indica separadamente o mist\xE9rio, a parte e as datas de in\xEDcio e fim.",
+      "Scrivi un titolo breve e una frase per l\u2019intenzione \xABChi \xE8 solo trovi qualcuno che lo ascolti\xBB. Associala al secondo mistero gaudioso, la Visitazione, dal 1 al 31 maggio 2027 compreso. Indica separatamente mistero, parte e date di inizio e fine.",
+      "Scribe titulum brevem et unam sententiam pro hac intentione \xABUt soli inveniant qui eos audiat\xBB. Adscripta sit secundo mysterio gaudioso, Visitationi, a die 1 ad diem 31 mensis Maii anni 2027 inclusive. Mysterium, partem, diem initii et diem finis separatim indica."
+    ],
+    webmcpSave: [
+      "3. Save it on the Rosary",
+      "3. Das Anliegen auf dem Rosenkranz speichern",
+      "3. Zapisz intencj\u0119 na r\xF3\u017Ca\u0144cu",
+      "3. Enregistrer l\u2019intention sur le chapelet",
+      "3. Guarda la intenci\xF3n en el rosario",
+      "3. Guarde a inten\xE7\xE3o no ter\xE7o",
+      "3. Salva l\u2019intenzione sul rosario",
+      "3. Serva intentionem in rosario"
+    ],
+    webmcpUpload: [
+      "In Intentions, keep the current device entries. Choose Add entry and paste the title and description. Upload replaces the entire list. Check every entry before choosing Upload to device.",
+      "\xD6ffne \u201EAnliegen\u201C und behalte die vorhandenen Ger\xE4teeintr\xE4ge im Editor. W\xE4hle \u201EEintrag hinzuf\xFCgen\u201C und f\xFCge Titel und Beschreibung ein. Die \xDCbertragung ersetzt die gesamte Liste. Pr\xFCfe deshalb alle Eintr\xE4ge, bevor du \u201EAuf Ger\xE4t \xFCbertragen\u201C w\xE4hlst.",
+      "W sekcji Intencje zachowaj bie\u017C\u0105ce wpisy urz\u0105dzenia w edytorze. Wybierz \u201EDodaj wpis\u201D i wklej tytu\u0142 oraz opis. Wys\u0142anie zast\u0119puje ca\u0142\u0105 list\u0119. Sprawd\u017A wszystkie wpisy przed wybraniem \u201EWy\u015Blij na urz\u0105dzenie\u201D.",
+      "Dans Intentions, conservez les entr\xE9es de l\u2019appareil. Choisissez \xAB Ajouter une entr\xE9e \xBB et collez le titre et la description. L\u2019envoi remplace toute la liste. V\xE9rifiez-la avant de choisir \xAB Envoyer \xE0 l\u2019appareil \xBB.",
+      "En Intenciones, conserva las entradas del dispositivo en el editor. Elige \xABA\xF1adir entrada\xBB y pega el t\xEDtulo y la descripci\xF3n. El env\xEDo sustituye toda la lista. Rev\xEDsala antes de elegir \xABEnviar al dispositivo\xBB.",
+      "Em Inten\xE7\xF5es, mantenha as entradas do dispositivo no editor. Escolha \xABAdicionar entrada\xBB e cole o t\xEDtulo e a descri\xE7\xE3o. O envio substitui a lista inteira. Verifique-a antes de escolher \xABEnviar para o dispositivo\xBB.",
+      "In Intenzioni mantieni le voci del dispositivo. Scegli Aggiungi voce e incolla titolo e descrizione. L\u2019invio sostituisce tutto l\u2019elenco. Verificalo prima di inviarlo al dispositivo.",
+      "In intentionibus serva quae iam in instrumento sunt. Adde novam intentionem et insere titulum et descriptionem. Missio totum indicem substituit. Ideo ante missionem omnia recognosce."
+    ],
+    webmcpDates: [
+      "Reconnect. In the scheduler, select Edit beside the new entry. Choose Joyful, part II, from 1 to 31 May 2027 and save. An end date requires a compatible device.",
+      "Verbinde den Rosenkranz erneut. W\xE4hle im Anliegen-Planer beim neuen Eintrag \u201EBearbeiten\u201C. Stelle \u201EFreudenreiche\u201C, Teil II, und den 1. bis 31. Mai 2027 ein. W\xE4hle \u201E\xC4nderungen speichern\u201C. Das Enddatum ist verf\xFCgbar, wenn dein Ger\xE4t es unterst\xFCtzt.",
+      "Po\u0142\u0105cz r\xF3\u017Caniec ponownie. W harmonogramie edytuj nowy wpis. Wybierz \u201ERadosne\u201D, cz\u0119\u015B\u0107 II, od 1 do 31 maja 2027 i zapisz zmiany. Data ko\u0144cowa jest dost\u0119pna na zgodnych urz\u0105dzeniach.",
+      "Reconnectez le chapelet. Modifiez la nouvelle entr\xE9e dans le calendrier. Choisissez \xAB Joyeux \xBB, partie II, du 1er au 31 mai 2027 et enregistrez. La date de fin d\xE9pend de la prise en charge par l\u2019appareil.",
+      "Vuelve a conectar el rosario. Edita la nueva entrada en el calendario. Selecciona \xABGozosos\xBB, parte II, del 1 al 31 de mayo de 2027 y guarda los cambios. La fecha final requiere un dispositivo compatible.",
+      "Volte a ligar o ter\xE7o. Edite a nova entrada no plano. Selecione \xABGozosos\xBB, parte II, de 1 a 31 de maio de 2027 e guarde as altera\xE7\xF5es. A data final requer um dispositivo compat\xEDvel.",
+      "Ricollega il rosario. Modifica la nuova voce nel calendario. Seleziona i misteri gaudiosi, parte II, dal 1 al 31 maggio 2027 e salva. La data finale richiede un dispositivo compatibile.",
+      "Rursus coniunge rosarium. Novam intentionem in calendario recense. Elige mysteria gaudiosa, partem II, a die 1 ad diem 31 mensis Maii anni 2027 et serva. Dies finis tantum in instrumentis idoneis praesto est."
+    ],
     hostStatus: [
       "On the rectangular 1.8-inch model, USB next to Wi-Fi turns gold for a data connection and stays grey when unplugged or only charging. The microSD icon is white when the card is ready and grey otherwise.",
       "Beim rechteckigen 1,8-Zoll-Modell leuchtet USB neben WLAN bei einer Datenverbindung goldgelb. Beim reinen Laden oder ohne Verbindung bleibt es grau. Das microSD-Symbol ist bei einsatzbereiter Karte wei\xDF, sonst grau.",
@@ -2620,13 +2740,26 @@
     } else addCase(frame, shape);
   }
   var dashboard = "https://drlechk.github.io/smartrosary-dashboard/";
+  var aiGuide = [
+    ["h4", "webmcpHelp"],
+    ["p", "webmcpConnect"],
+    ["blockquote", "webmcpBattery"],
+    ["blockquote", "webmcpTotals"],
+    ["p", "webmcpPrivacy"],
+    ["h4", "webmcpChat"],
+    ["p", "webmcpDraft"],
+    ["blockquote", "webmcpExample"],
+    ["h4", "webmcpSave"],
+    ["p", "webmcpUpload"],
+    ["p", "webmcpDates"]
+  ];
   function webPage(lang) {
     const t = words(lang);
     return (image, title, body) => ({
       image,
       title: t(title),
-      body: [t(body), image === "intentions-editor" ? t("readerHelp") + "\n\n" + t("intentionExpiry") : image === "intentionsTitle" ? t("intentionDuration") + "\n\n" + t("schedulePicture") : image === "sd-browser-light" ? t("mysteryOpenings") + "\n\n" + t("mysteryZip") : image === "sd-browser-backups-light" ? t("sdBackupProgressHelp") : ""].filter(Boolean).join("\n\n"),
-      link: ["backupOptions", "dashboard-start", "dashboard-sync", "dashboard-browsers"].includes(image) ? dashboard + "#overviewTitle" : image === "entryOptions" || image === "history-editor" ? dashboard + "#historyEditorTitle" : image === "wallpaper-search" ? dashboard + "#wpTitle" : image.startsWith("sd-browser") ? dashboard + "#filesTitle" : image === "prayer-wallpapers" ? dashboard + "#settingsTitle" : image === "intentions-editor" ? dashboard + "#intentionsEditorTitle" : image.endsWith("Title") ? dashboard + "#" + image : "https://drlechk.github.io/smartrosary-" + (image === "listen" ? "audio" : image) + "/"
+      body: image === "webmcp-light" ? aiGuide.map(([, key]) => t(key)).join("\n\n") : [t(body), image === "intentions-editor" ? t("readerHelp") + "\n\n" + t("intentionExpiry") : image === "intentionsTitle" ? t("intentionDuration") + "\n\n" + t("schedulePicture") : image === "sd-browser-light" ? t("mysteryOpenings") + "\n\n" + t("mysteryZip") : image === "sd-browser-backups-light" ? t("sdBackupProgressHelp") : ""].filter(Boolean).join("\n\n"),
+      link: ["backupOptions", "dashboard-start", "dashboard-sync", "dashboard-browsers"].includes(image) ? dashboard + "#overviewTitle" : image === "entryOptions" || image === "history-editor" ? dashboard + "#historyEditorTitle" : image === "wallpaper-search" ? dashboard + "#wpTitle" : image.startsWith("sd-browser") ? dashboard + "#filesTitle" : image === "prayer-wallpapers" || image === "webmcp-light" ? dashboard + "#settingsTitle" : image === "intentions-editor" ? dashboard + "#intentionsEditorTitle" : image.endsWith("Title") ? dashboard + "#" + image : "https://drlechk.github.io/smartrosary-" + (image === "listen" ? "audio" : image) + "/"
     });
   }
   function usbConsent(model, lang) {
@@ -2664,7 +2797,7 @@
         page("sd-browser-backups-light", "sdBackupTitle", "sdBackupHelp")
       ] },
       { id: "rcTitle", items: [page("rcTitle", "remote", "remoteHelp")] },
-      { id: "settingsTitle", items: [{ ...page("settingsTitle", "controls", "options"), body: [t("options"), t("config"), t("idleTimer"), t("usbOff") + " " + t("usbAvailability"), t("masterMute")].join("\n\n") }, { ...page("prayer-wallpapers", "wallpaperRules", "wallpaperRulesHelp"), body: [t("wallpaperRulesHelp"), t("prayerDefaults"), ...model.shape === "round" ? [] : [t("mysteryOpenings"), t("packPreviews")]].join("\n\n") }] }
+      { id: "settingsTitle", items: [{ ...page("settingsTitle", "controls", "options"), body: [t("options"), t("config"), t("idleTimer"), t("usbOff") + " " + t("usbAvailability"), t("masterMute")].join("\n\n") }, { ...page("prayer-wallpapers", "wallpaperRules", "wallpaperRulesHelp"), body: [t("wallpaperRulesHelp"), t("prayerDefaults"), ...model.shape === "round" ? [] : [t("mysteryOpenings"), t("packPreviews")]].join("\n\n") }, page("webmcp-light", "webmcp", "webmcpHelp")] }
     ];
   }
   function deviceMenuHelp(model, lang) {
@@ -2829,6 +2962,7 @@
       { ...page("overviewTitle", "live", "liveHelp"), body: t("liveHelp") + " " + t("liveStatus") },
       { ...page("settingsTitle", "settings", "config"), body: [t("config"), t("idleTimer"), t("usbOff") + " " + t("usbAvailability"), ...model.audio ? [t("masterMute")] : []].join("\n\n") },
       { ...page("prayer-wallpapers", "wallpaperRules", "wallpaperRulesHelp"), body: [t("wallpaperRulesHelp"), t("prayerDefaults"), ...model.shape === "round" ? [] : [t("mysteryOpenings"), t("packPreviews")]].join("\n\n") },
+      page("webmcp-light", "webmcp", "webmcpHelp"),
       page("rcTitle", "remote", "remoteHelp"),
       page("wallpaper-search", "searchImages", "searchImagesHelp"),
       { ...page("wpTitle", "screen", "wall"), body: t("wall") + "\n\n" + t("wallFiles") + "\n\n" + t("fileAssignment") }
@@ -2957,8 +3091,12 @@
     const requestedChapter = location.hash;
     updateUrl(requestedChapter);
     const fold = (value) => value.toLocaleLowerCase(lang).normalize("NFD").replace(/\p{Mark}/gu, "");
+    function currentChapter() {
+      if (location.hash === "#webmcp") return content.querySelector("#webmcp")?.closest("section")?.id || first;
+      return location.hash.slice(1) || first;
+    }
     function mark() {
-      const id = location.hash.slice(1) || first;
+      const id = currentChapter();
       for (const a of menu.querySelectorAll("a")) {
         if (a.hash === "#" + id) a.setAttribute("aria-current", "location");
         else a.removeAttribute("aria-current");
@@ -3002,6 +3140,7 @@
         }
         for (const row of items) {
           const article = el("article");
+          if (row.image === "webmcp-light") article.id = "webmcp";
           const button = el("button");
           button.type = "button";
           button.setAttribute("aria-label", t("enlarge") + " \xB7 " + row.title);
@@ -3013,7 +3152,7 @@
             pic.height = 1143;
             pic.dataset.view = row.image;
             pic.src = appImage(row.image, lang, document.documentElement.dataset.srTheme);
-          } else if (row.image.startsWith("sd-browser-") || row.image === "tone-update-light") {
+          } else if (row.image.startsWith("sd-browser-") || row.image === "tone-update-light" || row.image === "webmcp-light") {
             pic.dataset.sdShot = row.image;
             pic.src = cardBrowserImage(pic.dataset.sdShot);
           } else pic.src = screenshot(row, lang, model);
@@ -3054,7 +3193,8 @@
               description.append(el("h4", paragraph));
               continue;
             }
-            description.append(el("p", paragraph));
+            const tag = row.image === "webmcp-light" ? aiGuide[position]?.[0] : void 0;
+            description.append(el(tag ?? "p", paragraph));
             if (chapter.id !== "installation" || app || !["web-installer", "install175"].includes(row.image)) continue;
             const index = position - (row.battery ? 1 : 0);
             const images = index === 0 ? ["device-start", "setup-routes"] : index === 1 && model.shape !== "round" ? ["setup-model"] : index === 3 && model.audio ? ["setup-tones", "setup-audio"] : index === 4 && model.shape === "portrait" ? ["setup-wallpapers"] : index === 5 ? [model.audio ? "setup-intentions" : "setup-intentions-c3"] : index === 6 ? model.shape === "portrait" ? ["setup-review", "usb-erase"] : ["usb-erase"] : [];
@@ -3116,7 +3256,7 @@
         content.append(section);
       }
       empty.hidden = content.childElementCount > 0;
-      if (!menu.querySelector('[href$="#' + CSS.escape(location.hash.slice(1) || first) + '"]')) {
+      if (!menu.querySelector('[href$="#' + CSS.escape(currentChapter()) + '"]')) {
         updateUrl(content.firstElementChild?.id || "");
       }
       mark();

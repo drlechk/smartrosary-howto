@@ -37,10 +37,17 @@ type Item = Step & { image:string; battery?:{label:string;href:string}; link?:st
 export type Chapter = { id:Message; items:Item[]; tutorial?:{href:string; label:string} };
 const dashboard = 'https://drlechk.github.io/smartrosary-dashboard/';
 
+const aiGuide = [
+  ['h4','webmcpHelp'], ['p','webmcpConnect'], ['blockquote','webmcpBattery'],
+  ['blockquote','webmcpTotals'], ['p','webmcpPrivacy'], ['h4','webmcpChat'],
+  ['p','webmcpDraft'], ['blockquote','webmcpExample'], ['h4','webmcpSave'],
+  ['p','webmcpUpload'], ['p','webmcpDates']
+] as const;
+
 function webPage(lang:Language) {
   const t = words(lang);
   return (image:string,title:Message,body:Message):Item => ({
-    image, title:t(title), body:[t(body), image==='intentions-editor' ? t('readerHelp')+'\n\n'+t('intentionExpiry') :
+    image, title:t(title), body:image==='webmcp-light' ? aiGuide.map(([,key])=>t(key)).join('\n\n') : [t(body), image==='intentions-editor' ? t('readerHelp')+'\n\n'+t('intentionExpiry') :
       image==='intentionsTitle' ? t('intentionDuration')+'\n\n'+t('schedulePicture') :
       image==='sd-browser-light' ? t('mysteryOpenings')+'\n\n'+t('mysteryZip') :
       image==='sd-browser-backups-light' ? t('sdBackupProgressHelp') : ''].filter(Boolean).join('\n\n'),
@@ -48,7 +55,7 @@ function webPage(lang:Language) {
       image==='entryOptions' || image==='history-editor' ? dashboard+'#historyEditorTitle' :
       image==='wallpaper-search' ? dashboard+'#wpTitle' :
       image.startsWith('sd-browser') ? dashboard+'#filesTitle' :
-      image==='prayer-wallpapers' ? dashboard+'#settingsTitle' :
+      image==='prayer-wallpapers' || image==='webmcp-light' ? dashboard+'#settingsTitle' :
       image==='intentions-editor' ? dashboard+'#intentionsEditorTitle' :
       image.endsWith('Title') ? dashboard+'#'+image :
       'https://drlechk.github.io/smartrosary-'+(image==='listen'?'audio':image)+'/'
@@ -91,7 +98,7 @@ export function dashboardChapters(lang:Language, model:Model=models[0]):Chapter[
       page('sd-browser-backups-light','sdBackupTitle','sdBackupHelp')
     ]},
     {id:'rcTitle',items:[page('rcTitle','remote','remoteHelp')]},
-    {id:'settingsTitle',items:[{...page('settingsTitle','controls','options'),body:[t('options'),t('config'),t('idleTimer'),t('usbOff')+' '+t('usbAvailability'),t('masterMute')].join('\n\n')},{...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:[t('wallpaperRulesHelp'),t('prayerDefaults'),...(model.shape==='round'?[]:[t('mysteryOpenings'),t('packPreviews')])].join('\n\n')}]}
+    {id:'settingsTitle',items:[{...page('settingsTitle','controls','options'),body:[t('options'),t('config'),t('idleTimer'),t('usbOff')+' '+t('usbAvailability'),t('masterMute')].join('\n\n')},{...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:[t('wallpaperRulesHelp'),t('prayerDefaults'),...(model.shape==='round'?[]:[t('mysteryOpenings'),t('packPreviews')])].join('\n\n')},page('webmcp-light','webmcp','webmcpHelp')]}
   ];
 }
 
@@ -204,6 +211,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     page('dashboard-sync','syncTitle','syncHelp'),
     {...page('overviewTitle','live','liveHelp'),body:t('liveHelp')+' '+t('liveStatus')},{...page('settingsTitle','settings','config'),body:[t('config'),t('idleTimer'),t('usbOff')+' '+t('usbAvailability'),...(model.audio?[t('masterMute')]:[])].join('\n\n')},
     {...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:[t('wallpaperRulesHelp'),t('prayerDefaults'),...(model.shape==='round'?[]:[t('mysteryOpenings'),t('packPreviews')])].join('\n\n')},
+    page('webmcp-light','webmcp','webmcpHelp'),
     page('rcTitle','remote','remoteHelp'),
     page('wallpaper-search','searchImages','searchImagesHelp'),
     {...page('wpTitle','screen','wall'),body:t('wall')+'\n\n'+t('wallFiles')+'\n\n'+t('fileAssignment')});
@@ -332,8 +340,12 @@ export function manual(root:HTMLElement) {
   const requestedChapter=location.hash;
   updateUrl(requestedChapter);
   const fold=(value:string)=>value.toLocaleLowerCase(lang).normalize('NFD').replace(/\p{Mark}/gu,'');
+  function currentChapter() {
+    if(location.hash==='#webmcp') return content.querySelector('#webmcp')?.closest('section')?.id || first;
+    return location.hash.slice(1) || first;
+  }
   function mark() {
-    const id=location.hash.slice(1) || first;
+    const id=currentChapter();
     for(const a of menu.querySelectorAll('a')){
       if(a.hash==='#'+id)a.setAttribute('aria-current','location');
       else a.removeAttribute('aria-current');
@@ -377,6 +389,7 @@ export function manual(root:HTMLElement) {
       }
       for(const row of items){
         const article=el('article');
+        if(row.image==='webmcp-light')article.id='webmcp';
         const button=el('button');
         button.type='button';
         button.setAttribute('aria-label',t('enlarge')+' · '+row.title);
@@ -388,7 +401,7 @@ export function manual(root:HTMLElement) {
           pic.height=1143;
           pic.dataset.view=row.image;
           pic.src=appImage(row.image,lang,document.documentElement.dataset.srTheme);
-        } else if(row.image.startsWith('sd-browser-') || row.image==='tone-update-light'){
+        } else if(row.image.startsWith('sd-browser-') || row.image==='tone-update-light' || row.image==='webmcp-light'){
           pic.dataset.sdShot=row.image;
           pic.src=cardBrowserImage(pic.dataset.sdShot);
         } else pic.src=screenshot(row,lang,model);
@@ -429,7 +442,8 @@ export function manual(root:HTMLElement) {
             description.append(el('h4',paragraph));
             continue;
           }
-          description.append(el('p',paragraph));
+          const tag = row.image==='webmcp-light' ? aiGuide[position]?.[0] : undefined;
+          description.append(el(tag ?? 'p',paragraph));
           if(chapter.id!=='installation' || app || !['web-installer','install175'].includes(row.image)) continue;
           const index=position-(row.battery?1:0);
           const images = index===0 ? ['device-start','setup-routes'] :
@@ -489,7 +503,7 @@ export function manual(root:HTMLElement) {
       content.append(section);
     }
     empty.hidden=content.childElementCount>0;
-    if(!menu.querySelector('[href$="#'+CSS.escape(location.hash.slice(1)||first)+'"]')){
+    if(!menu.querySelector('[href$="#'+CSS.escape(currentChapter())+'"]')){
       updateUrl(content.firstElementChild?.id || '');
     }
     mark();
