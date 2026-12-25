@@ -91,7 +91,7 @@ export function dashboardChapters(lang:Language, model:Model=models[0]):Chapter[
       page('sd-browser-backups-light','sdBackupTitle','sdBackupHelp')
     ]},
     {id:'rcTitle',items:[page('rcTitle','remote','remoteHelp')]},
-    {id:'settingsTitle',items:[{...page('settingsTitle','controls','options'),body:[t('options'),t('config'),t('idleTimer'),t('usbOff')+' '+t('usbAvailability'),t('masterMute')].join('\n\n')},{...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:t('wallpaperRulesHelp')+'\n\n'+t('prayerDefaults')+'\n\n'+t('mysteryOpenings')}]}
+    {id:'settingsTitle',items:[{...page('settingsTitle','controls','options'),body:[t('options'),t('config'),t('idleTimer'),t('usbOff')+' '+t('usbAvailability'),t('masterMute')].join('\n\n')},{...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:[t('wallpaperRulesHelp'),t('prayerDefaults'),...(model.shape==='round'?[]:[t('mysteryOpenings'),t('packPreviews')])].join('\n\n')}]}
   ];
 }
 
@@ -194,7 +194,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     ...usbConsent(model,lang),
     page('dashboard-sync','syncTitle','syncHelp'),
     {...page('overviewTitle','live','liveHelp'),body:t('liveHelp')+' '+t('liveStatus')},{...page('settingsTitle','settings','config'),body:[t('config'),t('idleTimer'),t('usbOff')+' '+t('usbAvailability'),...(model.audio?[t('masterMute')]:[])].join('\n\n')},
-    {...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:t('wallpaperRulesHelp')+'\n\n'+t('prayerDefaults')+'\n\n'+t('mysteryOpenings')},
+    {...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:[t('wallpaperRulesHelp'),t('prayerDefaults'),...(model.shape==='round'?[]:[t('mysteryOpenings'),t('packPreviews')])].join('\n\n')},
     page('rcTitle','remote','remoteHelp'),
     page('wallpaper-search','searchImages','searchImagesHelp'),
     {...page('wpTitle','screen','wall'),body:t('wall')+'\n\n'+t('wallFiles')+'\n\n'+t('fileAssignment')});
