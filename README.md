@@ -8,7 +8,7 @@ Interactive, multilingual instructional pages for SmartRosary device usage. The 
 
 The [voice chapter](https://drlechk.github.io/smartrosary-howto/howto/guide.html#voice) explains how to add or change a voice over Bluetooth independently of the menu language. Only models with speech output show these instructions. Keep the installation steps aligned with the web installer.
 
-The [Smart Rosary MCP repository](https://github.com/drlechk/smartrosary-mcp) owns the skill, its icons and the ZIP download. Keep its npm dependency in sync with the Dashboard. Run `npm ci`, `npm run build` and `npm test`. Serve `dist/` to test the generated `howto/skills/` routes.
+The [Smart Rosary MCP repository](https://github.com/drlechk/smartrosary-mcp) owns the skill, its icons and the ZIP download. Link both archives directly to GitHub Releases. Run `npm ci`, `npm run build` and `npm test` to verify the guide ships no skill copy.
 
 The Smart Rosary logo opens the [product home page](https://drlechk.github.io/smartrosary/).
 

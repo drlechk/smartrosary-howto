@@ -10,7 +10,7 @@ try {
 
   const files = ["package.json", "package-lock.json", "LICENSE", "README-LICENSES.md", "design", "index.html", "howto", "assets/overlay.png", "asset-data.js", "bg", "data", "dom-to-svg.js", "intentions", "lang", "mystery-title.js", "smartrosary-language-fixtures.js", "smartrosary-logo.svg", "smartrosary-mockup.js", "styles.css"];
   for (const name of files) {
-    await cp(name, join(out,name), { recursive:true, filter: path => !path.split('/').some(s => s.startsWith('.')) });
+    await cp(name, join(out,name), { recursive:true, filter: path => path !== join('howto','skills') && !path.split('/').some(s => s.startsWith('.')) });
   }
   for (const name of pages) {
     const file = join(out,name);
@@ -19,10 +19,6 @@ try {
     if (!html.includes('design/site.js')) throw new Error('Missing entry in '+file);
     await writeFile(file,html);
   }
-  // The download and the uncompressed preview come from one locked MCP release.
-  await cp('node_modules/smartrosary-mcp/skills', join(out,'howto/skills'), {
-    recursive: true, filter: path => !path.split('/').some(s => s.startsWith('.'))
-  });
   await publishManuals(out);
   await writeFile(join(out,'.nojekyll'), '');
   // Publish only after every asset has been generated successfully.

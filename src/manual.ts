@@ -462,7 +462,7 @@ export function manual(root:HTMLElement) {
           if(topic==='webmcpSkill'){
             section.id='webmcp-skill';
             const logo=document.createElement('img');
-            logo.src='skills/smartrosary-webmcp/assets/smart-rosary.png';
+            logo.src='../smartrosary-logo.svg';
             logo.alt='';
             logo.width=logo.height=28;
             logo.style.verticalAlign='middle';
@@ -471,10 +471,10 @@ export function manual(root:HTMLElement) {
           if(topic==='webmcpSkillInfo'){
             const links=el('p');
             const archive=el('a','↓ smartrosary-webmcp.zip');
-            archive.href='skills/smartrosary-webmcp.zip';
+            archive.href='https://github.com/drlechk/smartrosary-mcp/releases/latest/download/smartrosary-webmcp.zip';
             archive.download='smartrosary-webmcp.zip';
             const view=el('a','SKILL.md ↗');
-            view.href='skills/smartrosary-webmcp/SKILL.md';
+            view.href='https://github.com/drlechk/smartrosary-mcp/blob/main/skills/smartrosary-webmcp/SKILL.md';
             view.target='_blank';
             view.rel='noopener noreferrer';
             links.append(archive,' · ',view);
@@ -485,7 +485,9 @@ export function manual(root:HTMLElement) {
             bridge.href='https://github.com/drlechk/smartrosary-mcp#optional-local-bridge-for-codex';
             bridge.target='_blank';
             bridge.rel='noopener noreferrer';
-            section.append(' ',bridge);
+            const desktop=el('a','↓ smartrosary-codex.zip');
+            desktop.href='https://github.com/drlechk/smartrosary-mcp/releases/latest/download/smartrosary-codex.zip';
+            section.append(' ',desktop,' · ',bridge);
           }
           if(topic==='webmcpSkillCheck'){
             const sources=el('p');
@@ -507,6 +509,13 @@ export function manual(root:HTMLElement) {
           }
           if(chapter.id!=='installation' || app || !['web-installer','install175'].includes(row.image)) continue;
           const index=position-(row.battery?1:0);
+          if(index===0){
+            const offer=el('p',t('skillOffer'));
+            const setup=el('a',t('webmcp')+' ↗');
+            setup.href='dashboard-'+lang+'.html#webmcp-skill';
+            offer.append(' ',setup);
+            description.append(offer);
+          }
           const images = index===0 ? ['device-start','setup-routes'] :
             index===1 && model.shape!=='round' ? ['setup-model'] :
             index===3 && model.audio ? ['setup-tones','setup-audio'] :

@@ -4,10 +4,11 @@ import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
 import { Script } from 'node:vm';
 
-test('WebMCP download, instructions and icon metadata come from the same package', () => {
-  for (const file of ['.zip','/SKILL.md','/agents/openai.yaml','/assets/smart-rosary.png','/assets/smart-rosary.svg']) {
-    const path = 'skills/smartrosary-webmcp'+file;
-    assert.deepEqual(readFileSync('dist/howto/'+path),readFileSync('node_modules/smartrosary-mcp/'+path));
+test('Skill and desktop downloads point to the latest MCP release', () => {
+  assert.ok(!existsSync('dist/howto/skills'));
+  const script=readFileSync('dist/design/site.js','utf8');
+  for(const name of ['smartrosary-webmcp.zip','smartrosary-codex.zip']) {
+    assert.ok(script.includes('https://github.com/drlechk/smartrosary-mcp/releases/latest/download/'+name));
   }
 });
 
