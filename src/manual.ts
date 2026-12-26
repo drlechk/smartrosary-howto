@@ -104,7 +104,7 @@ export function dashboardChapters(lang:Language, model:Model=models[0]):Chapter[
       page('sd-browser-backups-light','sdBackupTitle','sdBackupHelp')
     ]},
     {id:'rcTitle',items:[page('rcTitle','remote','remoteHelp')]},
-    {id:'settingsTitle',items:[{...page('settingsTitle','controls','options'),body:[t('options'),t('config'),t('idleTimer'),t('usbOff')+' '+t('usbAvailability'),t('masterMute')].join('\n\n')},{...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:[t('wallpaperRulesHelp'),t('prayerDefaults'),...(model.shape==='round'?[]:[t('mysteryOpenings'),t('packPreviews')])].join('\n\n')},page('webmcp-light','webmcp','webmcpHelp')]}
+    {id:'settingsTitle',items:[{...page('settingsTitle','controls','options'),body:[t('options'),t('config'),t('idleTimer'),t('usbOff')+' '+t('usbAvailability'),t('masterMute'),...(model.audio?[t('soundPreview')]:[])].join('\n\n')},{...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:[t('wallpaperRulesHelp'),t('prayerDefaults'),...(model.shape==='round'?[]:[t('mysteryOpenings'),t('packPreviews')])].join('\n\n')},page('webmcp-light','webmcp','webmcpHelp')]}
   ];
 }
 
@@ -215,7 +215,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     {image:'consent',title:t('connect'),body:t('connectHelp')},
     ...usbConsent(model,lang),
     page('dashboard-sync','syncTitle','syncHelp'),
-    {...page('overviewTitle','live','liveHelp'),body:t('liveHelp')+' '+t('liveStatus')},{...page('settingsTitle','settings','config'),body:[t('config'),t('idleTimer'),t('usbOff')+' '+t('usbAvailability'),...(model.audio?[t('masterMute')]:[])].join('\n\n')},
+    {...page('overviewTitle','live','liveHelp'),body:t('liveHelp')+' '+t('liveStatus')},{...page('settingsTitle','settings','config'),body:[t('config'),t('idleTimer'),t('usbOff')+' '+t('usbAvailability'),...(model.audio?[t('masterMute'),t('soundPreview')]:[])].join('\n\n')},
     {...page('prayer-wallpapers','wallpaperRules','wallpaperRulesHelp'),body:[t('wallpaperRulesHelp'),t('prayerDefaults'),...(model.shape==='round'?[]:[t('mysteryOpenings'),t('packPreviews')])].join('\n\n')},
     page('webmcp-light','webmcp','webmcpHelp'),
     page('rcTitle','remote','remoteHelp'),
