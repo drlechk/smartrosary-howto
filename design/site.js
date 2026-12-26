@@ -310,14 +310,14 @@
       "4. Smart Rosary ut peritiam adde"
     ],
     webmcpSkillInfo: [
-      "The optional skill explains the five tools to your assistant. It contains only instructions. It cannot open the connection or grant permission. The Dashboard address is a web page. Leave the MCP server URL field empty. Download the ZIP, review SKILL.md and choose your client below.",
-      "Der optionale Skill erkl\xE4rt deinem Assistenten die f\xFCnf Werkzeuge. Er enth\xE4lt nur Anweisungen. Die Verbindung und die Freigabe bleiben im Browser. Trage die Dashboard-Adresse deshalb nicht als MCP-Server ein. Lade die ZIP-Datei herunter, pr\xFCfe die Datei SKILL.md und folge den Schritten f\xFCr deinen Client.",
-      "Opcjonalna umiej\u0119tno\u015B\u0107 opisuje asystentowi pi\u0119\u0107 narz\u0119dzi. Zawiera tylko instrukcje. Po\u0142\u0105czenie i zgoda pozostaj\u0105 w przegl\u0105darce. Nie wpisuj adresu panelu jako serwera MCP. Pobierz ZIP, sprawd\u017A plik SKILL.md i wybierz swoj\u0105 aplikacj\u0119.",
-      "Cette comp\xE9tence facultative explique les cinq outils \xE0 votre assistant. Elle contient uniquement des instructions. La connexion et l\u2019autorisation restent dans le navigateur. Ne saisissez pas l\u2019adresse du tableau de bord comme serveur MCP. T\xE9l\xE9chargez le ZIP, v\xE9rifiez SKILL.md et choisissez votre application.",
-      "La habilidad opcional explica las cinco herramientas al asistente. Solo contiene instrucciones. La conexi\xF3n y el permiso se gestionan en el navegador. No uses la direcci\xF3n del panel como servidor MCP. Descarga el ZIP, revisa SKILL.md y elige tu aplicaci\xF3n.",
-      "A compet\xEAncia opcional explica as cinco ferramentas ao assistente. Cont\xE9m apenas instru\xE7\xF5es. A liga\xE7\xE3o e a autoriza\xE7\xE3o ficam no navegador. N\xE3o use o endere\xE7o do painel como servidor MCP. Descarregue o ZIP, verifique o ficheiro SKILL.md e escolha a aplica\xE7\xE3o.",
-      "Questa competenza facoltativa spiega i cinque strumenti all\u2019assistente. Contiene solo istruzioni. La connessione e il consenso restano nel browser. Non inserire l\u2019indirizzo del pannello come server MCP. Scarica lo ZIP, controlla SKILL.md e scegli il tuo client.",
-      "Haec peritia quinque instrumenta adiutori explicat. Praecepta tantum continet. Coniunctio et permissio in navigatro manent. Inscriptionem tabulae ne ponas pro servo MCP. Fasciculum ZIP deprome, SKILL.md inspice et programma tuum elige."
+      "The optional skill explains the five tools to your assistant. The ZIP includes the Smart Rosary logo. Your app decides whether it appears in the skill list. It cannot open the connection or grant permission. The Dashboard address is a web page. Leave the MCP server URL field empty. Download the ZIP, review SKILL.md and choose your client below.",
+      "Der optionale Skill erkl\xE4rt deinem Assistenten die f\xFCnf Werkzeuge. Die ZIP-Datei enth\xE4lt das Smart-Rosary-Logo. Ob es in der Skill-Liste erscheint, h\xE4ngt von deiner App ab. Die Verbindung und die Freigabe bleiben im Browser. Trage die Dashboard-Adresse deshalb nicht als MCP-Server ein. Lade die ZIP-Datei herunter, pr\xFCfe die Datei SKILL.md und folge den Schritten f\xFCr deinen Client.",
+      "Opcjonalna umiej\u0119tno\u015B\u0107 opisuje asystentowi pi\u0119\u0107 narz\u0119dzi. Archiwum ZIP zawiera logo Smart Rosary. To aplikacja decyduje, czy wy\u015Bwietli je na li\u015Bcie umiej\u0119tno\u015Bci. Po\u0142\u0105czenie i zgoda pozostaj\u0105 w przegl\u0105darce. Nie wpisuj adresu panelu jako serwera MCP. Pobierz ZIP, sprawd\u017A plik SKILL.md i wybierz swoj\u0105 aplikacj\u0119.",
+      "Cette comp\xE9tence facultative explique les cinq outils \xE0 votre assistant. Le ZIP contient le logo Smart Rosary. Son affichage dans la liste des comp\xE9tences d\xE9pend de votre application. La connexion et l\u2019autorisation restent dans le navigateur. Ne saisissez pas l\u2019adresse du tableau de bord comme serveur MCP. T\xE9l\xE9chargez le ZIP, v\xE9rifiez SKILL.md et choisissez votre application.",
+      "La habilidad opcional explica las cinco herramientas al asistente. El ZIP incluye el logotipo de Smart Rosary. Tu aplicaci\xF3n decide si se muestra en la lista de habilidades. La conexi\xF3n y el permiso se gestionan en el navegador. No uses la direcci\xF3n del panel como servidor MCP. Descarga el ZIP, revisa SKILL.md y elige tu aplicaci\xF3n.",
+      "A compet\xEAncia opcional explica as cinco ferramentas ao assistente. O ZIP inclui o log\xF3tipo do Smart Rosary. A apresenta\xE7\xE3o na lista de compet\xEAncias depende da aplica\xE7\xE3o. A liga\xE7\xE3o e a autoriza\xE7\xE3o ficam no navegador. N\xE3o use o endere\xE7o do painel como servidor MCP. Descarregue o ZIP, verifique o ficheiro SKILL.md e escolha a aplica\xE7\xE3o.",
+      "Questa competenza facoltativa spiega i cinque strumenti all\u2019assistente. Lo ZIP include il logo di Smart Rosary. La visualizzazione nell\u2019elenco delle competenze dipende dall\u2019app. La connessione e il consenso restano nel browser. Non inserire l\u2019indirizzo del pannello come server MCP. Scarica lo ZIP, controlla SKILL.md e scegli il tuo client.",
+      "Haec peritia quinque instrumenta adiutori explicat. Fasciculus ZIP insigne Smart Rosary continet. Utrum insigne in indice peritiarum appareat, a programmate pendet. Coniunctio et permissio in navigatro manent. Inscriptionem tabulae ne ponas pro servo MCP. Fasciculum ZIP deprome, SKILL.md inspice et programma tuum elige."
     ],
     webmcpSkillChat: [
       "ChatGPT \xB7 If your workspace offers Skills, choose Add \u2192 Upload from your computer. Follow the file picker. If upload is unavailable, use SKILL.md as instructions in a chat.",
@@ -338,6 +338,16 @@
       "Claude \xB7 Selecione o ZIP em Plugins \u2192 Add \u2192 Upload plugin. Na vers\xE3o anterior use Customize \u2192 Skills \u2192 + \u2192 Create skill \u2192 Upload a skill. Ative a compet\xEAncia.",
       "Claude \xB7 Scegli lo ZIP in Plugins \u2192 Add \u2192 Upload plugin. Nella versione precedente usa Customize \u2192 Skills \u2192 + \u2192 Create skill \u2192 Upload a skill. Attiva la competenza.",
       "Claude \xB7 Elige ZIP in Plugins \u2192 Add \u2192 Upload plugin. In forma priore utere Customize \u2192 Skills \u2192 + \u2192 Create skill \u2192 Upload a skill. Peritiam activa."
+    ],
+    webmcpSkillGemini: [
+      "Google Gemini \xB7 If Skills is available, unzip the archive. Under Skills \u2192 Create \u2192 Upload, select the smartrosary-webmcp folder containing SKILL.md.",
+      "Google Gemini \xB7 Falls \u201ESkills\u201C verf\xFCgbar ist, entpacke die ZIP-Datei. W\xE4hle unter \u201ESkills\u201C \u2192 \u201EErstellen\u201C \u2192 \u201EHochladen\u201C den Ordner smartrosary-webmcp mit der Datei SKILL.md.",
+      "Google Gemini \xB7 Je\u015Bli masz dost\u0119p do Skills, rozpakuj ZIP. Wybierz Skills \u2192 Utw\xF3rz \u2192 Prze\u015Blij i wska\u017C folder smartrosary-webmcp z plikiem SKILL.md.",
+      "Google Gemini \xB7 Si vous avez acc\xE8s aux comp\xE9tences, d\xE9compressez le ZIP. Dans Comp\xE9tences \u2192 Cr\xE9er \u2192 Importer, s\xE9lectionnez le dossier smartrosary-webmcp contenant SKILL.md.",
+      "Google Gemini \xB7 Si tienes acceso a las habilidades, descomprime el ZIP. En Habilidades \u2192 Crear \u2192 Subir, selecciona la carpeta smartrosary-webmcp que contiene SKILL.md.",
+      "Google Gemini \xB7 Se tiver acesso \xE0s compet\xEAncias, extraia o ZIP. Em Compet\xEAncias \u2192 Criar \u2192 Carregar, selecione a pasta smartrosary-webmcp com o ficheiro SKILL.md.",
+      "Google Gemini \xB7 Se hai accesso alle competenze, estrai lo ZIP. In Competenze \u2192 Crea \u2192 Carica seleziona la cartella smartrosary-webmcp che contiene SKILL.md.",
+      "Google Gemini \xB7 Si Skills praesto est, fasciculum ZIP extrahe. In Skills \u2192 Create \u2192 Upload elige indicem smartrosary-webmcp in quo SKILL.md est."
     ],
     webmcpSkillCLI: [
       "Codex CLI and Gemini CLI \xB7 Extract the smartrosary-webmcp folder into .agents/skills/ in a trusted project. Start a session there and check /skills. In Codex, select $smartrosary-webmcp.",
@@ -2872,6 +2882,7 @@
     ["p", "webmcpSkillInfo"],
     ["p", "webmcpSkillChat"],
     ["p", "webmcpSkillClaude"],
+    ["p", "webmcpSkillGemini"],
     ["p", "webmcpSkillCLI"],
     ["p", "webmcpSkillCheck"]
   ];
@@ -3326,7 +3337,15 @@
             const section2 = el(tag ?? "p", paragraph);
             description.append(section2);
             const topic = tag && aiGuide[position]?.[1];
-            if (topic === "webmcpSkill") section2.id = "webmcp-skill";
+            if (topic === "webmcpSkill") {
+              section2.id = "webmcp-skill";
+              const logo = document.createElement("img");
+              logo.src = "skills/smartrosary-webmcp/assets/smart-rosary.png";
+              logo.alt = "";
+              logo.width = logo.height = 28;
+              logo.style.verticalAlign = "middle";
+              section2.prepend(logo, " ");
+            }
             if (topic === "webmcpSkillInfo") {
               const links = el("p");
               const archive = el("a", "\u2193 smartrosary-webmcp.zip");
@@ -3345,6 +3364,7 @@
                 ["ChatGPT", "https://help.openai.com/en/articles/20001066-skills-in-chatgpt"],
                 ["Claude", "https://support.claude.com/en/articles/12512180-use-skills-in-claude"],
                 ["Codex", "https://developers.openai.com/codex/skills/"],
+                ["Google Gemini", "https://support.google.com/gemini/answer/18977944"],
                 ["Gemini CLI", "https://geminicli.com/docs/cli/skills/"]
               ]) {
                 const link2 = el("a", name + " \u2197");

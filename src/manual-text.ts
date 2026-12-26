@@ -24,14 +24,14 @@ const messages = {
     "4. Smart Rosary ut peritiam adde"
   ],
   webmcpSkillInfo: [
-    "The optional skill explains the five tools to your assistant. It contains only instructions. It cannot open the connection or grant permission. The Dashboard address is a web page. Leave the MCP server URL field empty. Download the ZIP, review SKILL.md and choose your client below.",
-    "Der optionale Skill erklärt deinem Assistenten die fünf Werkzeuge. Er enthält nur Anweisungen. Die Verbindung und die Freigabe bleiben im Browser. Trage die Dashboard-Adresse deshalb nicht als MCP-Server ein. Lade die ZIP-Datei herunter, prüfe die Datei SKILL.md und folge den Schritten für deinen Client.",
-    "Opcjonalna umiejętność opisuje asystentowi pięć narzędzi. Zawiera tylko instrukcje. Połączenie i zgoda pozostają w przeglądarce. Nie wpisuj adresu panelu jako serwera MCP. Pobierz ZIP, sprawdź plik SKILL.md i wybierz swoją aplikację.",
-    "Cette compétence facultative explique les cinq outils à votre assistant. Elle contient uniquement des instructions. La connexion et l’autorisation restent dans le navigateur. Ne saisissez pas l’adresse du tableau de bord comme serveur MCP. Téléchargez le ZIP, vérifiez SKILL.md et choisissez votre application.",
-    "La habilidad opcional explica las cinco herramientas al asistente. Solo contiene instrucciones. La conexión y el permiso se gestionan en el navegador. No uses la dirección del panel como servidor MCP. Descarga el ZIP, revisa SKILL.md y elige tu aplicación.",
-    "A competência opcional explica as cinco ferramentas ao assistente. Contém apenas instruções. A ligação e a autorização ficam no navegador. Não use o endereço do painel como servidor MCP. Descarregue o ZIP, verifique o ficheiro SKILL.md e escolha a aplicação.",
-    "Questa competenza facoltativa spiega i cinque strumenti all’assistente. Contiene solo istruzioni. La connessione e il consenso restano nel browser. Non inserire l’indirizzo del pannello come server MCP. Scarica lo ZIP, controlla SKILL.md e scegli il tuo client.",
-    "Haec peritia quinque instrumenta adiutori explicat. Praecepta tantum continet. Coniunctio et permissio in navigatro manent. Inscriptionem tabulae ne ponas pro servo MCP. Fasciculum ZIP deprome, SKILL.md inspice et programma tuum elige."
+    "The optional skill explains the five tools to your assistant. The ZIP includes the Smart Rosary logo. Your app decides whether it appears in the skill list. It cannot open the connection or grant permission. The Dashboard address is a web page. Leave the MCP server URL field empty. Download the ZIP, review SKILL.md and choose your client below.",
+    "Der optionale Skill erklärt deinem Assistenten die fünf Werkzeuge. Die ZIP-Datei enthält das Smart-Rosary-Logo. Ob es in der Skill-Liste erscheint, hängt von deiner App ab. Die Verbindung und die Freigabe bleiben im Browser. Trage die Dashboard-Adresse deshalb nicht als MCP-Server ein. Lade die ZIP-Datei herunter, prüfe die Datei SKILL.md und folge den Schritten für deinen Client.",
+    "Opcjonalna umiejętność opisuje asystentowi pięć narzędzi. Archiwum ZIP zawiera logo Smart Rosary. To aplikacja decyduje, czy wyświetli je na liście umiejętności. Połączenie i zgoda pozostają w przeglądarce. Nie wpisuj adresu panelu jako serwera MCP. Pobierz ZIP, sprawdź plik SKILL.md i wybierz swoją aplikację.",
+    "Cette compétence facultative explique les cinq outils à votre assistant. Le ZIP contient le logo Smart Rosary. Son affichage dans la liste des compétences dépend de votre application. La connexion et l’autorisation restent dans le navigateur. Ne saisissez pas l’adresse du tableau de bord comme serveur MCP. Téléchargez le ZIP, vérifiez SKILL.md et choisissez votre application.",
+    "La habilidad opcional explica las cinco herramientas al asistente. El ZIP incluye el logotipo de Smart Rosary. Tu aplicación decide si se muestra en la lista de habilidades. La conexión y el permiso se gestionan en el navegador. No uses la dirección del panel como servidor MCP. Descarga el ZIP, revisa SKILL.md y elige tu aplicación.",
+    "A competência opcional explica as cinco ferramentas ao assistente. O ZIP inclui o logótipo do Smart Rosary. A apresentação na lista de competências depende da aplicação. A ligação e a autorização ficam no navegador. Não use o endereço do painel como servidor MCP. Descarregue o ZIP, verifique o ficheiro SKILL.md e escolha a aplicação.",
+    "Questa competenza facoltativa spiega i cinque strumenti all’assistente. Lo ZIP include il logo di Smart Rosary. La visualizzazione nell’elenco delle competenze dipende dall’app. La connessione e il consenso restano nel browser. Non inserire l’indirizzo del pannello come server MCP. Scarica lo ZIP, controlla SKILL.md e scegli il tuo client.",
+    "Haec peritia quinque instrumenta adiutori explicat. Fasciculus ZIP insigne Smart Rosary continet. Utrum insigne in indice peritiarum appareat, a programmate pendet. Coniunctio et permissio in navigatro manent. Inscriptionem tabulae ne ponas pro servo MCP. Fasciculum ZIP deprome, SKILL.md inspice et programma tuum elige."
   ],
   webmcpSkillChat: [
     "ChatGPT · If your workspace offers Skills, choose Add → Upload from your computer. Follow the file picker. If upload is unavailable, use SKILL.md as instructions in a chat.",
@@ -52,6 +52,16 @@ const messages = {
     "Claude · Selecione o ZIP em Plugins → Add → Upload plugin. Na versão anterior use Customize → Skills → + → Create skill → Upload a skill. Ative a competência.",
     "Claude · Scegli lo ZIP in Plugins → Add → Upload plugin. Nella versione precedente usa Customize → Skills → + → Create skill → Upload a skill. Attiva la competenza.",
     "Claude · Elige ZIP in Plugins → Add → Upload plugin. In forma priore utere Customize → Skills → + → Create skill → Upload a skill. Peritiam activa."
+  ],
+  webmcpSkillGemini: [
+    "Google Gemini · If Skills is available, unzip the archive. Under Skills → Create → Upload, select the smartrosary-webmcp folder containing SKILL.md.",
+    "Google Gemini · Falls „Skills“ verfügbar ist, entpacke die ZIP-Datei. Wähle unter „Skills“ → „Erstellen“ → „Hochladen“ den Ordner smartrosary-webmcp mit der Datei SKILL.md.",
+    "Google Gemini · Jeśli masz dostęp do Skills, rozpakuj ZIP. Wybierz Skills → Utwórz → Prześlij i wskaż folder smartrosary-webmcp z plikiem SKILL.md.",
+    "Google Gemini · Si vous avez accès aux compétences, décompressez le ZIP. Dans Compétences → Créer → Importer, sélectionnez le dossier smartrosary-webmcp contenant SKILL.md.",
+    "Google Gemini · Si tienes acceso a las habilidades, descomprime el ZIP. En Habilidades → Crear → Subir, selecciona la carpeta smartrosary-webmcp que contiene SKILL.md.",
+    "Google Gemini · Se tiver acesso às competências, extraia o ZIP. Em Competências → Criar → Carregar, selecione a pasta smartrosary-webmcp com o ficheiro SKILL.md.",
+    "Google Gemini · Se hai accesso alle competenze, estrai lo ZIP. In Competenze → Crea → Carica seleziona la cartella smartrosary-webmcp che contiene SKILL.md.",
+    "Google Gemini · Si Skills praesto est, fasciculum ZIP extrahe. In Skills → Create → Upload elige indicem smartrosary-webmcp in quo SKILL.md est."
   ],
   webmcpSkillCLI: [
     "Codex CLI and Gemini CLI · Extract the smartrosary-webmcp folder into .agents/skills/ in a trusted project. Start a session there and check /skills. In Codex, select $smartrosary-webmcp.",

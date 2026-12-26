@@ -4,6 +4,13 @@ import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
 import { Script } from 'node:vm';
 
+test('WebMCP download, instructions and icon metadata come from the same package', () => {
+  for (const file of ['.zip','/SKILL.md','/agents/openai.yaml','/assets/smart-rosary.png','/assets/smart-rosary.svg']) {
+    const path = 'skills/smartrosary-webmcp'+file;
+    assert.deepEqual(readFileSync('dist/howto/'+path),readFileSync('node_modules/smartrosary-mcp/'+path));
+  }
+});
+
 test('release includes the theme, license, local dependencies and all entry points', () => {
   new Script(readFileSync('dist/design/site.js','utf8'));
   for (const name of ['LICENSE','README-LICENSES.md','design/base.css']) assert.ok(existsSync('dist/'+name),name);
@@ -132,9 +139,9 @@ test('all supported models have translated steps and screenshots', async () => {
         const webmcp=book.flatMap(chapter=>chapter.items).filter(row=>row.image==='webmcp-light');
         assert.equal(webmcp.length,1);
         assert.match(webmcp[0].link,/#settingsTitle$/);
-        for(const term of ['WebMCP','ChatGPT','Claude','Gemini','SD','31','2027','II','JSON','SKILL.md','Codex CLI','Gemini CLI','/skills'])
+        for(const term of ['WebMCP','ChatGPT','Claude','Gemini','SD','31','2027','II','JSON','SKILL.md','Codex CLI','Google Gemini','Gemini CLI','/skills'])
           assert.ok(webmcp[0].body.includes(term),lang+' '+term);
-        assert.equal(webmcp[0].body.split('\n\n').length,22);
+        assert.equal(webmcp[0].body.split('\n\n').length,23);
         assert.match(webmcp[0].body.split('\n\n')[0],/Chrome.*chrome:\/\/flags\/#enable-webmcp-testing.*Enabled.*Chrome/);
         for(const theme of ['dark','light'])assert.ok(existsSync('dist/howto/screens/'+lang+'/webmcp-'+theme+'.webp'));
         const rows=book.flatMap(chapter=>chapter.items).filter(row=>row.image==='usbConsent');

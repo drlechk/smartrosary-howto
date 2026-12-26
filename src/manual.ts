@@ -47,7 +47,7 @@ const aiGuide = [
   ['p','webmcpDraft'], ['blockquote','webmcpExample'], ['h4','webmcpSave'],
   ['p','webmcpUpload'], ['p','webmcpDates'],
   ['h4','webmcpSkill'], ['p','webmcpSkillInfo'], ['p','webmcpSkillChat'],
-  ['p','webmcpSkillClaude'], ['p','webmcpSkillCLI'], ['p','webmcpSkillCheck']
+  ['p','webmcpSkillClaude'], ['p','webmcpSkillGemini'], ['p','webmcpSkillCLI'], ['p','webmcpSkillCheck']
 ] as const;
 
 function webPage(lang:Language) {
@@ -459,7 +459,15 @@ export function manual(root:HTMLElement) {
           const section=el(tag ?? 'p',paragraph);
           description.append(section);
           const topic=tag && aiGuide[position]?.[1];
-          if(topic==='webmcpSkill') section.id='webmcp-skill';
+          if(topic==='webmcpSkill'){
+            section.id='webmcp-skill';
+            const logo=document.createElement('img');
+            logo.src='skills/smartrosary-webmcp/assets/smart-rosary.png';
+            logo.alt='';
+            logo.width=logo.height=28;
+            logo.style.verticalAlign='middle';
+            section.prepend(logo,' ');
+          }
           if(topic==='webmcpSkillInfo'){
             const links=el('p');
             const archive=el('a','↓ smartrosary-webmcp.zip');
@@ -478,6 +486,7 @@ export function manual(root:HTMLElement) {
               ['ChatGPT','https://help.openai.com/en/articles/20001066-skills-in-chatgpt'],
               ['Claude','https://support.claude.com/en/articles/12512180-use-skills-in-claude'],
               ['Codex','https://developers.openai.com/codex/skills/'],
+              ['Google Gemini','https://support.google.com/gemini/answer/18977944'],
               ['Gemini CLI','https://geminicli.com/docs/cli/skills/']
             ] as const){
               const link=el('a',name+' ↗');
