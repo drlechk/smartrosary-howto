@@ -359,6 +359,16 @@
       "Codex CLI e Gemini CLI \xB7 Estrai la cartella smartrosary-webmcp in .agents/skills/ in un progetto attendibile. Apri una sessione e verifica con /skills. In Codex scegli $smartrosary-webmcp.",
       "Codex CLI et Gemini CLI \xB7 In opere fideli pone indicem smartrosary-webmcp e fasciculo extractum in .agents/skills/. Ibi sessionem aperi et per /skills examina. In Codex elige $smartrosary-webmcp."
     ],
+    webmcpSkillBridge: [
+      "Optional Codex bridge \xB7 After installing the local bridge, ask Codex for smartrosary_pair in a new session. Enter your own code under Settings \u2192 WebMCP \u2192 Local MCP bridge within two minutes and connect. Chrome may ask for local network access. You still confirm changes in the Dashboard.",
+      "Optionale Codex-Br\xFCcke \xB7 Installiere die lokale Br\xFCcke und bitte Codex in einer neuen Sitzung um smartrosary_pair. Gib deinen eigenen Code innerhalb von zwei Minuten unter Einstellungen \u2192 WebMCP \u2192 Lokale MCP-Br\xFCcke ein und klicke auf \u201EVerbinden\u201C. Chrome fragt eventuell nach Zugriff auf das lokale Netzwerk. \xC4nderungen best\xE4tigst du weiterhin im Dashboard.",
+      "Opcjonalny most Codex \xB7 Po instalacji lokalnego mostu popro\u015B Codex w nowej sesji o smartrosary_pair. W ci\u0105gu dw\xF3ch minut wpisz w\u0142asny kod w Ustawienia \u2192 WebMCP \u2192 Lokalny most MCP i po\u0142\u0105cz si\u0119. Chrome mo\u017Ce poprosi\u0107 o dost\u0119p do sieci lokalnej. Zmiany nadal zatwierdzasz w panelu.",
+      "Passerelle Codex facultative \xB7 Apr\xE8s installation, demandez smartrosary_pair \xE0 Codex dans une nouvelle session. Saisissez votre propre code sous Param\xE8tres \u2192 WebMCP \u2192 Passerelle MCP locale dans les deux minutes et connectez-vous. Chrome peut demander l\u2019acc\xE8s au r\xE9seau local. Confirmez les modifications dans le tableau de bord.",
+      "Puente opcional de Codex \xB7 Tras instalarlo, pide smartrosary_pair a Codex en una sesi\xF3n nueva. Introduce tu propio c\xF3digo en Ajustes \u2192 WebMCP \u2192 Puente MCP local antes de dos minutos y conecta. Chrome puede solicitar acceso a la red local. Confirma los cambios en el panel.",
+      "Ponte opcional do Codex \xB7 Ap\xF3s a instala\xE7\xE3o, pede smartrosary_pair ao Codex numa nova sess\xE3o. Introduz o teu c\xF3digo em Defini\xE7\xF5es \u2192 WebMCP \u2192 Ponte MCP local em dois minutos e liga a ponte. O Chrome pode pedir acesso \xE0 rede local. Continuas a confirmar as altera\xE7\xF5es no painel.",
+      "Ponte Codex facoltativo \xB7 Dopo l\u2019installazione chiedi smartrosary_pair a Codex in una nuova sessione. Inserisci il tuo codice entro due minuti in Impostazioni \u2192 WebMCP \u2192 Local MCP bridge e connettiti. Chrome potrebbe richiedere l\u2019accesso alla rete locale. Conferma le modifiche nel pannello.",
+      "Pons Codex ad libitum \xB7 Ponte locali instituto, in nova sessione a Codex pete smartrosary_pair. In Settings \u2192 WebMCP \u2192 Local MCP bridge intra duo minuta codicem tuum inscribe et coniunge. Chrome aditum ad rete locale petere potest. Mutationes in tabula confirma."
+    ],
     webmcpSkillCheck: [
       "Test it with the battery question above. A live answer requires an assistant with WebMCP access to the open tab. Otherwise ask the skill for a JSON request for one existing intention. Paste it into the WebMCP request field if available, review it and confirm. A draft alone changes nothing.",
       "Teste den Skill mit der Akkufrage oben. Eine aktuelle Antwort setzt voraus, dass der Assistent \xFCber WebMCP auf den offenen Tab zugreifen kann. Andernfalls bitte ihn um den JSON-Auftrag f\xFCr ein vorhandenes Anliegen. F\xFCge ihn, falls verf\xFCgbar, im WebMCP-Feld ein, pr\xFCfe ihn und best\xE4tige. Ein Entwurf allein \xE4ndert nichts am Ger\xE4t.",
@@ -370,34 +380,34 @@
       "Interroga de statu pilae ut supra. Ad responsum praesens adiutor per WebMCP aditum ad paginam apertam habere debet. Alioquin pete mandatum JSON pro una intentione iam inscripta. Si campus WebMCP adest, ibi insere, inspice et confirma. Primum scriptum per se nihil mutat."
     ],
     webmcpChrome: [
-      "Use a browser assistant that supports WebMCP. If the Dashboard says WebMCP is unavailable in Chrome, save your changes and paste {flag} into the address bar. If the experimental option appears, choose \u201CEnabled\u201D, restart Chrome and reopen the Dashboard. If WebMCP already works, skip this step.",
-      "Du brauchst einen Browser-Assistenten, der WebMCP unterst\xFCtzt. Zeigt das Dashboard in Chrome \u201EWebMCP ist in diesem Browser nicht verf\xFCgbar\u201C an? Speichere deine \xC4nderungen und kopiere {flag} in die Adressleiste. Falls die experimentelle Option erscheint, w\xE4hle \u201EEnabled\u201C, starte Chrome neu und \xF6ffne das Dashboard wieder. Wenn WebMCP schon funktioniert, \xFCberspringe diesen Schritt.",
-      "Potrzebujesz asystenta przegl\u0105darki obs\u0142uguj\u0105cego WebMCP. Je\u015Bli w Chrome panel zg\u0142asza brak WebMCP, zapisz zmiany i wklej {flag} w pasek adresu. Je\u015Bli pojawi si\u0119 opcja eksperymentalna, wybierz \u201EEnabled\u201D, uruchom Chrome ponownie i otw\xF3rz panel. Je\u017Celi WebMCP ju\u017C dzia\u0142a, pomi\u0144 ten krok.",
-      "Utilisez un assistant de navigateur compatible avec WebMCP. Si le tableau de bord indique que WebMCP est indisponible dans Chrome, enregistrez vos modifications et collez {flag} dans la barre d\u2019adresse. Si l\u2019option exp\xE9rimentale appara\xEEt, choisissez \xAB Enabled \xBB, relancez Chrome et rouvrez le tableau de bord. Si WebMCP fonctionne d\xE9j\xE0, passez cette \xE9tape.",
-      "Necesitas un asistente del navegador compatible con WebMCP. Si el panel indica que WebMCP no est\xE1 disponible en Chrome, guarda los cambios y pega {flag} en la barra de direcciones. Si aparece la opci\xF3n experimental, elige \xABEnabled\xBB, reinicia Chrome y vuelve a abrir el panel. Si WebMCP ya funciona, omite este paso.",
-      "Precisa de um assistente do navegador compat\xEDvel com WebMCP. Se o painel indicar que o WebMCP est\xE1 indispon\xEDvel no Chrome, guarde as altera\xE7\xF5es e cole {flag} na barra de endere\xE7os. Se a op\xE7\xE3o experimental aparecer, escolha \xABEnabled\xBB, reinicie o Chrome e volte a abrir o painel. Se o WebMCP j\xE1 funcionar, ignore este passo.",
-      "Serve un assistente del browser compatibile con WebMCP. Se la dashboard segnala che WebMCP non \xE8 disponibile in Chrome, salva le modifiche e incolla {flag} nella barra degli indirizzi. Se appare l\u2019opzione sperimentale, scegli \xABEnabled\xBB, riavvia Chrome e riapri la dashboard. Se WebMCP funziona gi\xE0, salta questo passaggio.",
-      "Utere adiutore navigatoris qui WebMCP sustinet. Si tabula in Chrome indicat WebMCP praesto non esse, mutationes serva et {flag} in campo inscriptionis insere. Si optio experimentalis apparet, elige \xABEnabled\xBB, Chrome denuo incipe et tabulam rursus aperi. Si WebMCP iam operatur, hunc gradum omitte."
+      "Smart Rosary has its own AI skill. The Dashboard provides five WebMCP tools in the browser. If the Dashboard says WebMCP is unavailable in Chrome, save your changes and paste {flag} into the address bar. If the experimental option appears, choose \u201CEnabled\u201D, restart Chrome and reopen the Dashboard. If WebMCP already works, skip this step.",
+      "Smart Rosary hat einen eigenen KI-Skill. Das Dashboard stellt im Browser f\xFCnf Werkzeuge \xFCber WebMCP bereit. Zeigt das Dashboard in Chrome \u201EWebMCP ist in diesem Browser nicht verf\xFCgbar\u201C an? Speichere deine \xC4nderungen und kopiere {flag} in die Adressleiste. Falls die experimentelle Option erscheint, w\xE4hle \u201EEnabled\u201C, starte Chrome neu und \xF6ffne das Dashboard wieder. Wenn WebMCP schon funktioniert, \xFCberspringe diesen Schritt.",
+      "Smart Rosary ma w\u0142asny skill AI. Panel udost\u0119pnia w przegl\u0105darce pi\u0119\u0107 narz\u0119dzi WebMCP. Je\u015Bli w Chrome panel zg\u0142asza brak WebMCP, zapisz zmiany i wklej {flag} w pasek adresu. Je\u015Bli pojawi si\u0119 opcja eksperymentalna, wybierz \u201EEnabled\u201D, uruchom Chrome ponownie i otw\xF3rz panel. Je\u017Celi WebMCP ju\u017C dzia\u0142a, pomi\u0144 ten krok.",
+      "Smart Rosary propose son propre skill IA. Le tableau de bord propose cinq outils WebMCP dans le navigateur. Si le tableau de bord indique que WebMCP est indisponible dans Chrome, enregistrez vos modifications et collez {flag} dans la barre d\u2019adresse. Si l\u2019option exp\xE9rimentale appara\xEEt, choisissez \xAB Enabled \xBB, relancez Chrome et rouvrez le tableau de bord. Si WebMCP fonctionne d\xE9j\xE0, passez cette \xE9tape.",
+      "Smart Rosary tiene su propio skill de IA. El panel ofrece cinco herramientas WebMCP en el navegador. Si el panel indica que WebMCP no est\xE1 disponible en Chrome, guarda los cambios y pega {flag} en la barra de direcciones. Si aparece la opci\xF3n experimental, elige \xABEnabled\xBB, reinicia Chrome y vuelve a abrir el panel. Si WebMCP ya funciona, omite este paso.",
+      "O Smart Rosary tem o seu pr\xF3prio skill de IA. O painel disponibiliza cinco ferramentas WebMCP no navegador. Se o painel indicar que o WebMCP est\xE1 indispon\xEDvel no Chrome, guarde as altera\xE7\xF5es e cole {flag} na barra de endere\xE7os. Se a op\xE7\xE3o experimental aparecer, escolha \xABEnabled\xBB, reinicie o Chrome e volte a abrir o painel. Se o WebMCP j\xE1 funcionar, ignore este passo.",
+      "Smart Rosary ha una propria skill per l\u2019IA. La dashboard offre cinque strumenti WebMCP nel browser. Se la dashboard segnala che WebMCP non \xE8 disponibile in Chrome, salva le modifiche e incolla {flag} nella barra degli indirizzi. Se appare l\u2019opzione sperimentale, scegli \xABEnabled\xBB, riavvia Chrome e riapri la dashboard. Se WebMCP funziona gi\xE0, salta questo passaggio.",
+      "Smart Rosary propriam peritiam habet. Tabula quinque instrumenta WebMCP in navigatro praebet. Si tabula in Chrome indicat WebMCP praesto non esse, mutationes serva et {flag} in campo inscriptionis insere. Si optio experimentalis apparet, elige \xABEnabled\xBB, Chrome denuo incipe et tabulam rursus aperi. Si WebMCP iam operatur, hunc gradum omitte."
     ],
     webmcpHelp: [
-      "1. Ask your browser assistant",
-      "1. Frag deinen Browser-Assistenten",
-      "1. Zapytaj asystenta przegl\u0105darki",
-      "1. Interroger l\u2019assistant du navigateur",
-      "1. Pregunta al asistente del navegador",
-      "1. Pergunte ao assistente do navegador",
-      "1. Chiedi all\u2019assistente del browser",
-      "1. Interroga adiutorem navigatoris"
+      "1. Connect Smart Rosary to your AI assistant",
+      "1. Smart Rosary mit deinem KI-Assistenten verbinden",
+      "1. Po\u0142\u0105cz Smart Rosary ze swoim asystentem AI",
+      "1. Connecter Smart Rosary \xE0 votre assistant IA",
+      "1. Conecta Smart Rosary con tu asistente de IA",
+      "1. Ligue o Smart Rosary ao seu assistente de IA",
+      "1. Collega Smart Rosary al tuo assistente IA",
+      "1. Smart Rosary cum adiutore tuo coniunge"
     ],
     webmcpConnect: [
-      "Connect your Rosary, approve the connection on the device and open Settings. Enable WebMCP only if you trust the assistant and its AI provider. Leave this tab open. Open the assistant in your browser and select the Dashboard tab if asked. No installation is needed. Try one of these questions.",
-      "Verbinde den Rosenkranz und best\xE4tige die Verbindung am Ger\xE4t. \xD6ffne im Dashboard die Einstellungen. Schalte WebMCP nur ein, wenn du dem Assistenten und seinem KI-Anbieter vertraust. Lass den Tab offen. \xD6ffne den Assistenten im Browser und w\xE4hle auf Nachfrage den Dashboard-Tab aus. Du musst nichts installieren. Probier eine dieser Fragen aus.",
-      "Po\u0142\u0105cz r\xF3\u017Caniec i zatwierd\u017A po\u0142\u0105czenie na urz\u0105dzeniu. W ustawieniach panelu w\u0142\u0105cz WebMCP tylko wtedy, gdy ufasz asystentowi i dostawcy AI. Zostaw kart\u0119 otwart\u0105. Otw\xF3rz asystenta w przegl\u0105darce i w razie potrzeby wska\u017C kart\u0119 panelu. Niczego nie trzeba instalowa\u0107. Wypr\xF3buj jedno z pyta\u0144.",
-      "Connectez le chapelet et confirmez sur l\u2019appareil. Dans les r\xE9glages du tableau de bord, activez WebMCP uniquement si vous faites confiance \xE0 l\u2019assistant et \xE0 son fournisseur d\u2019IA. Gardez cet onglet ouvert. Ouvrez l\u2019assistant dans le navigateur et s\xE9lectionnez l\u2019onglet du tableau de bord si n\xE9cessaire. Aucune installation requise. Essayez ces questions.",
-      "Conecta el rosario y confirma en el dispositivo. En los ajustes del panel, activa WebMCP solo si conf\xEDas en el asistente y su proveedor de IA. Mant\xE9n abierta la pesta\xF1a. Abre el asistente del navegador y selecciona la pesta\xF1a del panel si te lo pide. No hace falta instalar nada. Prueba estas preguntas.",
-      "Ligue o ter\xE7o e confirme no dispositivo. Nas defini\xE7\xF5es do painel, ative o WebMCP apenas se confiar no assistente e no fornecedor de IA. Mantenha o separador aberto. Abra o assistente no navegador e selecione o separador do painel se lhe for pedido. N\xE3o precisa de instalar nada. Experimente estas perguntas.",
-      "Collega il rosario e conferma sul dispositivo. Nelle impostazioni del pannello attiva WebMCP solo se ti fidi dell\u2019assistente e del suo fornitore di IA. Lascia aperta la scheda. Apri l\u2019assistente del browser e scegli la scheda del pannello se richiesto. Non occorre installare nulla. Prova queste domande.",
-      "Coniunge rosarium et confirma nexum in instrumento. In optionibus tabulae WebMCP activa tantum si adiutori et praebitori intellegentiae artificialis confidis. Hanc paginam apertam relinque. Aperi adiutorem navigatoris et, si rogatus es, elige paginam tabulae. Nihil instituendum est. Haec quaere."
+      "Connect your Rosary, approve the connection on the device and open Settings. Enable WebMCP only if you trust the assistant and its AI provider. Leave this tab open. Use a client with access to this tab or set up the local Codex bridge in step 4. Try one of these questions.",
+      "Verbinde den Rosenkranz und best\xE4tige die Verbindung am Ger\xE4t. \xD6ffne im Dashboard die Einstellungen. Schalte WebMCP nur ein, wenn du dem Assistenten und seinem KI-Anbieter vertraust. Lass den Tab offen. Nutze einen KI-Assistenten mit Zugriff auf diesen Tab oder richte die lokale Codex-Br\xFCcke aus Schritt 4 ein. Probiere dann eine dieser Fragen aus.",
+      "Po\u0142\u0105cz r\xF3\u017Caniec i zatwierd\u017A po\u0142\u0105czenie na urz\u0105dzeniu. W ustawieniach panelu w\u0142\u0105cz WebMCP tylko wtedy, gdy ufasz asystentowi i dostawcy AI. Zostaw kart\u0119 otwart\u0105. U\u017Cyj asystenta z dost\u0119pem do tej karty lub skonfiguruj lokalny most Codex w kroku 4. Wypr\xF3buj jedno z pyta\u0144.",
+      "Connectez le chapelet et confirmez sur l\u2019appareil. Dans les r\xE9glages du tableau de bord, activez WebMCP uniquement si vous faites confiance \xE0 l\u2019assistant et \xE0 son fournisseur d\u2019IA. Gardez cet onglet ouvert. Utilisez un assistant ayant acc\xE8s \xE0 cet onglet ou configurez la passerelle locale Codex \xE0 l\u2019\xE9tape 4. Essayez ces questions.",
+      "Conecta el rosario y confirma en el dispositivo. En los ajustes del panel, activa WebMCP solo si conf\xEDas en el asistente y su proveedor de IA. Mant\xE9n abierta la pesta\xF1a. Usa un asistente con acceso a esta pesta\xF1a o configura el puente local de Codex en el paso 4. Prueba estas preguntas.",
+      "Ligue o ter\xE7o e confirme no dispositivo. Nas defini\xE7\xF5es do painel, ative o WebMCP apenas se confiar no assistente e no fornecedor de IA. Mantenha o separador aberto. Use um assistente com acesso a este separador ou configure a ponte local do Codex no passo 4. Experimente estas perguntas.",
+      "Collega il rosario e conferma sul dispositivo. Nelle impostazioni del pannello attiva WebMCP solo se ti fidi dell\u2019assistente e del suo fornitore di IA. Lascia aperta la scheda. Usa un assistente che possa accedere a questa scheda o configura il ponte locale Codex al punto 4. Prova queste domande.",
+      "Coniunge rosarium et confirma nexum in instrumento. In optionibus tabulae WebMCP activa tantum si adiutori et praebitori intellegentiae artificialis confidis. Hanc paginam apertam relinque. Utere adiutore qui hanc paginam adire potest aut pontem localem Codex institue ut in gradu 4. Haec quaere."
     ],
     webmcpBattery: [
       "Check my Smart Rosary battery and tell me if the SD card is ready.",
@@ -2884,6 +2894,7 @@
     ["p", "webmcpSkillClaude"],
     ["p", "webmcpSkillGemini"],
     ["p", "webmcpSkillCLI"],
+    ["p", "webmcpSkillBridge"],
     ["p", "webmcpSkillCheck"]
   ];
   function webPage(lang) {
@@ -3357,6 +3368,13 @@
               view.rel = "noopener noreferrer";
               links.append(archive, " \xB7 ", view);
               description.append(links);
+            }
+            if (topic === "webmcpSkillBridge") {
+              const bridge = el("a", "Codex \xB7 smartrosary-mcp \u2197");
+              bridge.href = "https://github.com/drlechk/smartrosary-mcp#optional-local-bridge-for-codex";
+              bridge.target = "_blank";
+              bridge.rel = "noopener noreferrer";
+              section2.append(" ", bridge);
             }
             if (topic === "webmcpSkillCheck") {
               const sources = el("p");

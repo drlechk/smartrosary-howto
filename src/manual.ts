@@ -47,7 +47,7 @@ const aiGuide = [
   ['p','webmcpDraft'], ['blockquote','webmcpExample'], ['h4','webmcpSave'],
   ['p','webmcpUpload'], ['p','webmcpDates'],
   ['h4','webmcpSkill'], ['p','webmcpSkillInfo'], ['p','webmcpSkillChat'],
-  ['p','webmcpSkillClaude'], ['p','webmcpSkillGemini'], ['p','webmcpSkillCLI'], ['p','webmcpSkillCheck']
+  ['p','webmcpSkillClaude'], ['p','webmcpSkillGemini'], ['p','webmcpSkillCLI'], ['p','webmcpSkillBridge'], ['p','webmcpSkillCheck']
 ] as const;
 
 function webPage(lang:Language) {
@@ -479,6 +479,13 @@ export function manual(root:HTMLElement) {
             view.rel='noopener noreferrer';
             links.append(archive,' · ',view);
             description.append(links);
+          }
+          if(topic==='webmcpSkillBridge'){
+            const bridge=el('a','Codex · smartrosary-mcp ↗');
+            bridge.href='https://github.com/drlechk/smartrosary-mcp#optional-local-bridge-for-codex';
+            bridge.target='_blank';
+            bridge.rel='noopener noreferrer';
+            section.append(' ',bridge);
           }
           if(topic==='webmcpSkillCheck'){
             const sources=el('p');
