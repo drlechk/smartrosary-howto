@@ -140,8 +140,9 @@ test('all supported models have translated steps and screenshots', async () => {
         const webmcp=book.flatMap(chapter=>chapter.items).filter(row=>row.image==='webmcp-light');
         assert.equal(webmcp.length,1);
         assert.match(webmcp[0].link,/#settingsTitle$/);
-        for(const term of ['WebMCP','ChatGPT','Claude','Gemini','SD','31','2027','II','JSON','SKILL.md','Codex CLI','Google Gemini','smartrosary_pair','Gemini CLI','/skills'])
+        for(const term of ['WebMCP','ChatGPT','Claude','Gemini','SD','31','2027','II','SKILL.md','Codex CLI','Google Gemini','smartrosary_pair','Gemini CLI','/skills'])
           assert.ok(webmcp[0].body.includes(term),lang+' '+term);
+        assert.doesNotMatch(webmcp[0].body,/JSON/);
         assert.equal(webmcp[0].body.split('\n\n').length,24);
         assert.match(webmcp[0].body.split('\n\n')[0],/Chrome.*chrome:\/\/flags\/#enable-webmcp-testing.*Enabled.*Chrome/);
         for(const theme of ['dark','light'])assert.ok(existsSync('dist/howto/screens/'+lang+'/webmcp-'+theme+'.webp'));
