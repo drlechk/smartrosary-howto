@@ -20,7 +20,7 @@
         steps: [
           {
             title: "Naciśnij krótko jeden raz",
-            body: "Naciśnij krótko przycisk urządzenia. SmartRosary zostanie włączony.",
+            body: "Naciśnij krótko przycisk urządzenia. Smart Rosary zostanie włączony.",
             off: true,
             pressed: true,
           },
@@ -36,13 +36,13 @@
           },
           {
             title: "Przytrzymaj 3 sekundy, aby wyłączyć",
-            body: "Przytrzymaj przycisk urządzenia przez 3 sekundy, aby wyłączyć SmartRosary.",
+            body: "Przytrzymaj przycisk urządzenia przez 3 sekundy, aby wyłączyć Smart Rosary.",
             on: true,
             pressed: true,
           },
           {
-            title: "SmartRosary jest wyłączony",
-            body: "Ekran jest wyłączony. SmartRosary jest całkowicie wyłączony.",
+            title: "Smart Rosary jest wyłączony",
+            body: "Ekran jest wyłączony. Smart Rosary jest całkowicie wyłączony.",
             off: true,
           },
         ],
@@ -245,7 +245,7 @@
           wallpaper: {
             short: "Tapeta",
             title: "Zmiana tapety",
-            body: "Przesuń w dół z ekranu różańca. SmartRosary pozostaje na ekranie modlitwy i pokazuje następne zapisane tło.",
+            body: "Przesuń w dół z ekranu różańca. Smart Rosary pozostaje na ekranie modlitwy i pokazuje następne zapisane tło.",
           },
           mystery: {
             short: "Tajemnica",
@@ -346,7 +346,7 @@
           settings7: {
             short: "Info urządzenia",
             title: "Informacje o urządzeniu",
-            body: "Wyświetla identyfikator urządzenia, wersję firmware i języka oraz kod QR prowadzący do strony SmartRosary.",
+            body: "Wyświetla identyfikator urządzenia, wersję firmware i języka oraz kod QR prowadzący do strony Smart Rosary.",
           },
         },
         wallpaper: {
@@ -363,8 +363,8 @@
         deviceInfo: {
           short: "Info urządzenia",
           title: "Informacje o urządzeniu",
-          body: "Wyświetla identyfikator urządzenia, wersję firmware i języka oraz kod QR prowadzący do strony SmartRosary.",
-          qrLabel: "Kod QR prowadzący do strony SmartRosary: https://drlechk.github.io/smartrosary/",
+          body: "Wyświetla identyfikator urządzenia, wersję firmware i języka oraz kod QR prowadzący do strony Smart Rosary.",
+          qrLabel: "Kod QR prowadzący do strony Smart Rosary: https://drlechk.github.io/smartrosary/",
         },
         steps: [
           {

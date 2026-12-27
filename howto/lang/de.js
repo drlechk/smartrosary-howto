@@ -20,7 +20,7 @@
         steps: [
           {
             title: "Einmal kurz drücken",
-            body: "Drücke den Geräteknopf einmal kurz. SmartRosary wird eingeschaltet.",
+            body: "Drücke den Geräteknopf einmal kurz. Smart Rosary wird eingeschaltet.",
             off: true,
             pressed: true,
           },
@@ -36,13 +36,13 @@
           },
           {
             title: "3 Sekunden zum Ausschalten drücken",
-            body: "Halte den Geräteknopf 3 Sekunden gedrückt, um SmartRosary auszuschalten.",
+            body: "Halte den Geräteknopf 3 Sekunden gedrückt, um Smart Rosary auszuschalten.",
             on: true,
             pressed: true,
           },
           {
-            title: "SmartRosary ist ausgeschaltet",
-            body: "Der Bildschirm ist aus. SmartRosary ist vollständig ausgeschaltet.",
+            title: "Smart Rosary ist ausgeschaltet",
+            body: "Der Bildschirm ist aus. Smart Rosary ist vollständig ausgeschaltet.",
             off: true,
           },
         ],
@@ -245,7 +245,7 @@
           wallpaper: {
             short: "Hintergrund",
             title: "Hintergrundbild wechseln",
-            body: "Wische auf dem Rosenkranz-Bildschirm nach unten. SmartRosary bleibt im Gebetsbildschirm und blendet das nächste gespeicherte Hintergrundbild ein.",
+            body: "Wische auf dem Rosenkranz-Bildschirm nach unten. Smart Rosary bleibt im Gebetsbildschirm und blendet das nächste gespeicherte Hintergrundbild ein.",
           },
           mystery: {
             short: "Geheimnis",
@@ -346,7 +346,7 @@
           settings7: {
             short: "Geräteinfo",
             title: "Geräteinfo",
-            body: "Zeigt Gerätekennung, Firmware- und Sprachversion sowie einen QR-Code zur SmartRosary-Webseite.",
+            body: "Zeigt Gerätekennung, Firmware- und Sprachversion sowie einen QR-Code zur Smart Rosary-Webseite.",
           },
         },
         wallpaper: {
@@ -363,8 +363,8 @@
         deviceInfo: {
           short: "Geräteinfo",
           title: "Geräteinfo",
-          body: "Zeigt Gerätekennung, Firmware- und Sprachversion sowie einen QR-Code zur SmartRosary-Webseite.",
-          qrLabel: "QR-Code zur SmartRosary-Webseite: https://drlechk.github.io/smartrosary/",
+          body: "Zeigt Gerätekennung, Firmware- und Sprachversion sowie einen QR-Code zur Smart Rosary-Webseite.",
+          qrLabel: "QR-Code zur Smart Rosary-Webseite: https://drlechk.github.io/smartrosary/",
         },
         steps: [
           {

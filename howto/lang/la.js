@@ -20,7 +20,7 @@
         steps: [
           {
             title: "Semel breviter preme",
-            body: "Globulum instrumenti semel breviter preme. SmartRosary accenditur.",
+            body: "Globulum instrumenti semel breviter preme. Smart Rosary accenditur.",
             off: true,
             pressed: true,
           },
@@ -36,13 +36,13 @@
           },
           {
             title: "Per 3 secundas preme ut exstinguatur",
-            body: "Globulum instrumenti per 3 secundas tene ut SmartRosary exstinguatur.",
+            body: "Globulum instrumenti per 3 secundas tene ut Smart Rosary exstinguatur.",
             on: true,
             pressed: true,
           },
           {
-            title: "SmartRosary exstinctum est",
-            body: "Conspicuum obscurum est. SmartRosary omnino exstinctum est.",
+            title: "Smart Rosary exstinctum est",
+            body: "Conspicuum obscurum est. Smart Rosary omnino exstinctum est.",
             off: true,
           },
         ],
@@ -245,7 +245,7 @@
           wallpaper: {
             short: "Fundus",
             title: "Imaginem fundi mutare",
-            body: "Ex pagina rosarii deorsum trahe. SmartRosary in pagina orationis manet et sequentem imaginem fundi servatam ostendit.",
+            body: "Ex pagina rosarii deorsum trahe. Smart Rosary in pagina orationis manet et sequentem imaginem fundi servatam ostendit.",
           },
           mystery: {
             short: "Mysterium",
@@ -346,7 +346,7 @@
           settings7: {
             short: "Info dispositivi",
             title: "Notitiae dispositivi",
-            body: "Identitatem dispositivi, versiones firmware et linguae, atque codicem QR ad paginam SmartRosary ostendit.",
+            body: "Identitatem dispositivi, versiones firmware et linguae, atque codicem QR ad paginam Smart Rosary ostendit.",
           },
         },
         wallpaper: {
@@ -363,8 +363,8 @@
         deviceInfo: {
           short: "Info dispositivi",
           title: "Notitiae dispositivi",
-          body: "Identitatem dispositivi, versiones firmware et linguae, atque codicem QR ad paginam SmartRosary ostendit.",
-          qrLabel: "Codex QR ad paginam SmartRosary: https://drlechk.github.io/smartrosary/",
+          body: "Identitatem dispositivi, versiones firmware et linguae, atque codicem QR ad paginam Smart Rosary ostendit.",
+          qrLabel: "Codex QR ad paginam Smart Rosary: https://drlechk.github.io/smartrosary/",
         },
         steps: [
           {

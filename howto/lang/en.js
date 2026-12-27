@@ -20,7 +20,7 @@
         steps: [
           {
             title: "Press once briefly",
-            body: "Press the device button once briefly. SmartRosary powers on.",
+            body: "Press the device button once briefly. Smart Rosary powers on.",
             off: true,
             pressed: true,
           },
@@ -36,13 +36,13 @@
           },
           {
             title: "Press for 3 seconds to power off",
-            body: "Hold the device button for 3 seconds to power off SmartRosary.",
+            body: "Hold the device button for 3 seconds to power off Smart Rosary.",
             on: true,
             pressed: true,
           },
           {
-            title: "SmartRosary is powered off",
-            body: "The screen is off. SmartRosary is completely powered off.",
+            title: "Smart Rosary is powered off",
+            body: "The screen is off. Smart Rosary is completely powered off.",
             off: true,
           },
         ],
@@ -245,7 +245,7 @@
           wallpaper: {
             short: "Wallpaper",
             title: "Change wallpaper",
-            body: "Swipe down from the Rosary screen. SmartRosary stays on the prayer screen and fades in the next saved background image.",
+            body: "Swipe down from the Rosary screen. Smart Rosary stays on the prayer screen and fades in the next saved background image.",
           },
           mystery: {
             short: "Mystery",
@@ -346,7 +346,7 @@
           settings7: {
             short: "Device Info",
             title: "Device Info",
-            body: "Shows the device ID, firmware and language versions, and a QR code linking to the SmartRosary website.",
+            body: "Shows the device ID, firmware and language versions, and a QR code linking to the Smart Rosary website.",
           },
         },
         wallpaper: {
@@ -363,8 +363,8 @@
         deviceInfo: {
           short: "Device Info",
           title: "Device Info",
-          body: "Shows the device ID, firmware and language versions, and a QR code linking to the SmartRosary website.",
-          qrLabel: "QR code linking to the SmartRosary website: https://drlechk.github.io/smartrosary/",
+          body: "Shows the device ID, firmware and language versions, and a QR code linking to the Smart Rosary website.",
+          qrLabel: "QR code linking to the Smart Rosary website: https://drlechk.github.io/smartrosary/",
         },
         steps: [
           {

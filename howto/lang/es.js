@@ -20,7 +20,7 @@
         steps: [
           {
             title: "Pulsar brevemente una vez",
-            body: "Pulsa brevemente una vez el botón del dispositivo. SmartRosary se encenderá.",
+            body: "Pulsa brevemente una vez el botón del dispositivo. Smart Rosary se encenderá.",
             off: true,
             pressed: true,
           },
@@ -36,13 +36,13 @@
           },
           {
             title: "Mantener pulsado 3 segundos para apagar",
-            body: "Mantén pulsado el botón del dispositivo durante 3 segundos para apagar SmartRosary.",
+            body: "Mantén pulsado el botón del dispositivo durante 3 segundos para apagar Smart Rosary.",
             on: true,
             pressed: true,
           },
           {
-            title: "SmartRosary está apagado",
-            body: "La pantalla está apagada. SmartRosary está completamente apagado.",
+            title: "Smart Rosary está apagado",
+            body: "La pantalla está apagada. Smart Rosary está completamente apagado.",
             off: true,
           },
         ],
@@ -245,7 +245,7 @@
           wallpaper: {
             short: "Fondo",
             title: "Cambiar el fondo de pantalla",
-            body: "Desliza hacia abajo desde la pantalla del rosario. SmartRosary permanece en la pantalla de oración y muestra el siguiente fondo guardado.",
+            body: "Desliza hacia abajo desde la pantalla del rosario. Smart Rosary permanece en la pantalla de oración y muestra el siguiente fondo guardado.",
           },
           mystery: {
             short: "Misterio",
@@ -346,7 +346,7 @@
           settings7: {
             short: "Info del dispositivo",
             title: "Información del dispositivo",
-            body: "Muestra el identificador del dispositivo, las versiones de firmware e idioma y un código QR que enlaza con la web de SmartRosary.",
+            body: "Muestra el identificador del dispositivo, las versiones de firmware e idioma y un código QR que enlaza con la web de Smart Rosary.",
           },
         },
         wallpaper: {
@@ -363,8 +363,8 @@
         deviceInfo: {
           short: "Info del dispositivo",
           title: "Información del dispositivo",
-          body: "Muestra el identificador del dispositivo, las versiones de firmware e idioma y un código QR que enlaza con la web de SmartRosary.",
-          qrLabel: "Código QR que enlaza con la web de SmartRosary: https://drlechk.github.io/smartrosary/",
+          body: "Muestra el identificador del dispositivo, las versiones de firmware e idioma y un código QR que enlaza con la web de Smart Rosary.",
+          qrLabel: "Código QR que enlaza con la web de Smart Rosary: https://drlechk.github.io/smartrosary/",
         },
         steps: [
           {

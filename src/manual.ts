@@ -54,7 +54,7 @@ function webPage(lang:Language) {
   const t = words(lang);
   return (image:string,title:Message,body:Message):Item => ({
     image, title:t(title), body:image==='webmcp-light' ? aiGuide.map(([,key])=>t(key).replace('{flag}',chromeFlag)).join('\n\n') : [t(body), image==='intentions-editor' ? t('readerHelp')+'\n\n'+t('intentionExpiry') :
-      image==='intentionsTitle' ? t('intentionDuration')+'\n\n'+t('schedulePicture') :
+      image==='intentionsTitle' ? t('intentionDuration')+'\n\n'+t('schedulePicture')+'\n\n'+t('plannerSave') :
       image==='sd-browser-light' ? t('mysteryOpenings')+'\n\n'+t('mysteryZip') :
       image==='sd-browser-backups-light' ? t('sdBackupProgressHelp') : ''].filter(Boolean).join('\n\n'),
     link:['backupOptions','dashboard-start','dashboard-sync','dashboard-browsers'].includes(image) ? dashboard+'#overviewTitle' :
@@ -144,7 +144,7 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     ]
   });
   const usbLabel=model.shape==='round'
-    ? (model.audio?'ESP32-S3 Touch AMOLED 1.75':'SmartRosary ESP32-C3')
+    ? (model.audio?'ESP32-S3 Touch AMOLED 1.75':'Smart Rosary ESP32-C3')
     : 'Waveshare 1.8 V2 · '+model.shape;
   const install=installation(lang,model.id,usbLabel);
   const setup=page('web-installer','installer','installHelp');

@@ -20,7 +20,7 @@
         steps: [
           {
             title: "Appuyer brièvement une fois",
-            body: "Appuyez brièvement une fois sur le bouton de l’appareil. SmartRosary s’allume.",
+            body: "Appuyez brièvement une fois sur le bouton de l’appareil. Smart Rosary s’allume.",
             off: true,
             pressed: true,
           },
@@ -36,13 +36,13 @@
           },
           {
             title: "Maintenir pendant 3 secondes pour éteindre",
-            body: "Maintenez le bouton de l’appareil pendant 3 secondes pour éteindre SmartRosary.",
+            body: "Maintenez le bouton de l’appareil pendant 3 secondes pour éteindre Smart Rosary.",
             on: true,
             pressed: true,
           },
           {
-            title: "SmartRosary est éteint",
-            body: "L’écran est éteint. SmartRosary est complètement éteint.",
+            title: "Smart Rosary est éteint",
+            body: "L’écran est éteint. Smart Rosary est complètement éteint.",
             off: true,
           },
         ],
@@ -245,7 +245,7 @@
           wallpaper: {
             short: "Fond",
             title: "Changer le fond d’écran",
-            body: "Balayez vers le bas depuis l’écran du rosaire. SmartRosary reste sur l’écran de prière et affiche l’image de fond suivante.",
+            body: "Balayez vers le bas depuis l’écran du rosaire. Smart Rosary reste sur l’écran de prière et affiche l’image de fond suivante.",
           },
           mystery: {
             short: "Mystère",
@@ -346,7 +346,7 @@
           settings7: {
             short: "Infos appareil",
             title: "Informations appareil",
-            body: "Affiche l’identifiant de l’appareil, les versions du firmware et de la langue, ainsi qu’un code QR vers le site SmartRosary.",
+            body: "Affiche l’identifiant de l’appareil, les versions du firmware et de la langue, ainsi qu’un code QR vers le site Smart Rosary.",
           },
         },
         wallpaper: {
@@ -363,8 +363,8 @@
         deviceInfo: {
           short: "Infos appareil",
           title: "Informations sur l’appareil",
-          body: "Affiche l’identifiant de l’appareil, les versions du firmware et de la langue, ainsi qu’un code QR vers le site SmartRosary.",
-          qrLabel: "Code QR vers le site SmartRosary : https://drlechk.github.io/smartrosary/",
+          body: "Affiche l’identifiant de l’appareil, les versions du firmware et de la langue, ainsi qu’un code QR vers le site Smart Rosary.",
+          qrLabel: "Code QR vers le site Smart Rosary : https://drlechk.github.io/smartrosary/",
         },
         steps: [
           {
