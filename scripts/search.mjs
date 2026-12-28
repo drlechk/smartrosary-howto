@@ -6,6 +6,16 @@ import { join } from 'node:path';
 const base='https://drlechk.github.io/smartrosary-howto/howto/';
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const books=['guide','dashboard','companion'];
+const keywords = {
+  en: 'Digital Rosary, Electronic Rosary, Electric Rosary, Smart Rosary',
+  de: 'Digitaler Rosenkranz, Elektronischer Rosenkranz, Elektrischer Rosenkranz, Smarter Rosenkranz, Intelligenter Rosenkranz, Smart Rosary',
+  pl: 'Różaniec cyfrowy, Różaniec elektroniczny, Różaniec elektryczny, Różaniec inteligentny, Smart Rosary',
+  fr: 'Chapelet numérique, Chapelet électronique, Chapelet électrique, Chapelet intelligent, Smart Rosary',
+  es: 'Rosario digital, Rosario electrónico, Rosario eléctrico, Rosario inteligente, Smart Rosary',
+  pt: 'Terço digital, Terço eletrónico, Terço elétrico, Terço inteligente, Smart Rosary',
+  it: 'Rosario digitale, Rosario elettronico, Rosario elettrico, Rosario intelligente, Smart Rosary',
+  la: 'Rosarium digitale, Rosarium electronicum, Rosarium electricum, Rosarium intellegens, Smart Rosary'
+};
 const descriptions = {
   de: {
     guide: 'Wie funktioniert ein elektronischer Rosary? Die Anleitung für Smart Rosary zeigt dir, wie du den Rosenkranz auflädst, ein Geheimnis auswählst und betest.',
@@ -63,9 +73,10 @@ const modified = {
   praying: '2026-12-20'
 };
 const file=(book,lang)=>book+(lang?'-'+lang:'')+'.html';
-const meta=(title,desc,url)=>[
+const meta=(title,desc,url,terms)=>[
   '<title>'+escape(title)+'</title>',
   '<meta name="description" content="'+escape(desc)+'">',
+  '<meta name="keywords" content="'+escape(terms)+'">',
   '<link rel="canonical" href="'+url+'">'
 ].join('\n    ');
 
@@ -80,6 +91,8 @@ export async function publishManuals(out) {
   runInNewContext(bundle.outputFiles[0].text,ctx);
   const {models,chapters,dashboardChapters,companionChapters,languages,words}=ctx.manual;
   const dir=join(out,'howto');
+  // The interactive lessons and default manual URLs serve all eight languages.
+  const defaultKeywords = [...new Set(languages.flatMap(lang=>keywords[lang].split(', ')))].join(', ');
   for(const name of ['howto-i18n',...languages.map(lang=>'lang/'+lang)])
     runInNewContext(await readFile(join(dir,name+'.js'),'utf8'),ctx);
   const entries=[];
@@ -103,7 +116,7 @@ export async function publishManuals(out) {
       const nav=books.filter(b=>b!==book).map(b=>'<a href="'+file(b,lang)+'">'+escape(label[b])+'</a>').join(' · ');
       const name=file(book,code);
       const html=source.replace('lang="en"',code?'lang="'+code+'" data-locale="'+code+'"':'lang="en"')
-        .replace(/<title>.*?<\/title>/,()=>meta(title,descriptions[lang][book],base+name)+'\n    '+alts)
+        .replace(/<title>.*?<\/title>/,()=>meta(title,descriptions[lang][book],base+name,code ? keywords[lang] : defaultKeywords)+'\n    '+alts)
         .replace(/<main id="manual"[^>]*>/,tag=>tag+'<article class="manual-static"><h1>'+escape(title)+
           '</h1><p>'+escape(desc)+'</p><nav>'+nav+'</nav>'+content+'</article>');
       await writeFile(join(dir,name),html);
@@ -114,7 +127,7 @@ export async function publishManuals(out) {
     const name=lesson+'.html';
     const source=await readFile(join(dir,name),'utf8');
     const {tutorial}=ctx.window.SmartRosaryHowtoI18n.getTutorial(id,'pl');
-    const html=source.replace('<title></title>',meta(tutorial.documentTitle,descriptions.pl[id],base+name))
+    const html=source.replace('<title></title>',meta(tutorial.documentTitle,descriptions.pl[id],base+name,defaultKeywords))
       .replace('<body>','<body>\n    <noscript><h1>'+escape(tutorial.panelTitle)+'</h1><p>'+escape(tutorial.panelBody)+
         '</p><a href="guide-pl.html">'+escape(words('pl')('manual'))+'</a></noscript>');
     await writeFile(join(dir,name),html);
