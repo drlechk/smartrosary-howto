@@ -1436,9 +1436,6 @@
           selectLanguage(languageSelect.value);
         });
 
-        window.addEventListener("resize", updateConnector);
-
-
         function buildBeads() {
           const beads = document.getElementById("beads");
           if (!beads) return;
@@ -1495,11 +1492,12 @@
           document.dispatchEvent(new CustomEvent("sr-callout", { detail: currentStep === 1 ? document.querySelector(".battery") : document.querySelector(".usbc-head") }));
         }
 
-        window.addEventListener("load", () => {
+        document.addEventListener("DOMContentLoaded", () => {
           applyCopy();
           renderStep(0);
           updateConnector();
         });
+        window.addEventListener("load", updateConnector);
         window.addEventListener("resize", updateConnector);
       })();
     </script>

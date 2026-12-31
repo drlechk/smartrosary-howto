@@ -1260,12 +1260,13 @@
           document.dispatchEvent(new CustomEvent("sr-callout", { detail: knobHit }));
         }
 
-        window.addEventListener("load", () => {
+        document.addEventListener("DOMContentLoaded", () => {
           applyCopy();
           const rotation = location.hash === "#rotation" && steps.at(-1)?.rotation;
           renderStep(rotation ? steps.length - 1 : 0);
           updateConnector();
         });
+        window.addEventListener("load", updateConnector);
         window.addEventListener("resize", updateConnector);
       })();
     </script>
