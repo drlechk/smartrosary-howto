@@ -78,6 +78,14 @@ The Praying walkthrough includes the 22-bead Peace layout in five steps after th
 original rosary example, covering selection, Creed, seven groups, final invocation,
 and completion, in all tutorial languages.
 
+Use the painted Mary of Međugorje wallpaper (`medjugorje.png`) for every
+Peace Chaplet preview. The wallpaper named `peace.png` is the separate
+Prince of Peace artwork. Capture `praying11` through `praying14` and
+`peace` for all four layouts and eight languages. Keep the selection screen
+`praying10` on its ordinary menu background. Regenerate the offline mockups,
+the landing page's portrait tour and the six car displays from the same
+source artwork.
+
 `howto/peace-preview.js` shares the Peace geometry and prayer text between the two
 guides. Device labels come from `lang/*.js`; explanations belong in `howto/lang/*.js`.
 `data/stats.js` and `data/history.js` are copied from the mockups: they include three
