@@ -113,8 +113,8 @@
             mysterySet: 1,
           },
           {
-            title: "Die erste rote Perle auswählen",
-            body: "Drücke den Geräteknopf, um die erste rote Perle auszuwählen. Damit beginnt der Perlenfortschritt.",
+            title: "Erste Perle",
+            body: "Drücke die Gerätetaste. Die erste Perle unter dem mittigen Kreuz wird weiß ausgefüllt. So erkennst du immer deine Position.",
             view: "rosary",
             bead: 1,
             mysterySet: 1,
@@ -122,7 +122,7 @@
           },
           {
             title: "Die erste Geheimnisperle erreichen",
-            body: "Drücke weiter bis zur ersten roten Perle des ersten freudenreichen Geheimnisses. Der Rosenkranz-Bildschirm zeigt die freudenreichen Geheimnisse, den Teil-Titel I und den scrollenden Text des ersten Geheimnisses.",
+            body: "Gehe über die Einführungsperlen zum ersten freudenvollen Geheimnis. Die großen Zwischenperlen tragen eine Kontrastfarbe. Der Text läuft über dem Kreuz durch.",
             view: "rosary",
             bead: 5,
             mysterySet: 1,
@@ -130,7 +130,7 @@
           },
           {
             title: "Durch das erste Geheimnis gehen",
-            body: "Gehe mit den blauen Perlen des ersten Geheimnisses weiter. Kleine Perlen bestätigen jeden Schritt mit einer kurzen Vibration.",
+            body: "Drücke für jede kleine Perle einmal. Erreichte Perlen leuchten in der Farbe des Geheimnisses. Die übrigen Perlen sind dunkler.",
             view: "rosary",
             bead: 10,
             mysterySet: 1,
@@ -138,15 +138,15 @@
           },
           {
             title: "Das zweite Geheimnis beginnen",
-            body: "Gehe bis zur ersten roten Perle des zweiten freudenreichen Geheimnisses. Der Rosenkranz-Bildschirm wechselt zu Teil II und zum Text des zweiten Geheimnisses.",
+            body: "Mit der nächsten großen Perle beginnt das zweite Geheimnis. Titel und Lauftext wechseln.",
             view: "rosary",
             bead: 16,
             mysterySet: 1,
             pressed: true,
           },
           {
-            title: "Die letzte blaue Perle erreichen",
-            body: "Gehe durch die ganzen freudenreichen Geheimnisse bis zur letzten blauen Perle des fünften Geheimnisses. Der Rosenkranz-Bildschirm zeigt Teil V und den scrollenden Text des fünften Geheimnisses.",
+            title: "Letzte kleine Perle",
+            body: "Gehe im fünften Geheimnis bis zur letzten weiß markierten Perle.",
             view: "rosary",
             bead: 59,
             mysterySet: 1,
@@ -154,7 +154,7 @@
           },
           {
             title: "Geheimnis abgeschlossen",
-            body: "Drücke noch einmal. Der Rosenkranz setzt nach der letzten großen Perle zurück, die längere Vibration bestätigt das Ende, und die freudenreichen Geheimnisse sind abgeschlossen.",
+            body: "Drücke zum Abschließen noch einmal. Kreuz und Einführungsperlen bleiben sichtbar.",
             view: "rosary",
             bead: 0,
             mysterySet: 1,
@@ -170,7 +170,7 @@
           },
           {
             "title": "Glaubensbekenntnis",
-            "body": "Kehre zum Gebetsbildschirm zurück und drücke die Taste. Bete an der ersten roten Perle das Glaubensbekenntnis.",
+            "body": "Kehre zum Rosenkranz zurück und drücke die Taste. Bete an der weißen Perle unter dem Kreuz das Glaubensbekenntnis.",
             "view": "rosary",
             "bead": 1,
             "mysterySet": 6,

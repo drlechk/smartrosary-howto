@@ -113,8 +113,8 @@
             mysterySet: 1,
           },
           {
-            title: "Wybierz pierwszą czerwoną perłę",
-            body: "Naciśnij przycisk urządzenia, aby wybrać pierwszą czerwoną perłę. To rozpoczyna przechodzenie przez perły.",
+            title: "Pierwszy paciorek",
+            body: "Naciśnij przycisk. Pierwszy paciorek pod krzyżem na środku stanie się biały. Biel zawsze wskazuje bieżące miejsce.",
             view: "rosary",
             bead: 1,
             mysterySet: 1,
@@ -122,7 +122,7 @@
           },
           {
             title: "Dojdź do pierwszej perły tajemnicy",
-            body: "Naciskaj dalej do pierwszej czerwonej perły pierwszej tajemnicy radosnej. Ekran Różańca pokazuje tajemnice radosne, tytuł części I i przewijany tekst pierwszej tajemnicy.",
+            body: "Przejdź przez paciorki wstępne do pierwszej tajemnicy radosnej. Duże paciorki mają kontrastowy kolor. Tekst przewija się nad krzyżem.",
             view: "rosary",
             bead: 5,
             mysterySet: 1,
@@ -130,7 +130,7 @@
           },
           {
             title: "Przejdź przez pierwszą tajemnicę",
-            body: "Kontynuuj przez niebieskie perły pierwszej tajemnicy. Małe perły potwierdzają każdy krok krótką wibracją.",
+            body: "Naciskaj raz na każdy mały paciorek. Przebyte paciorki mają kolor tajemnicy, a pozostałe są ciemniejsze.",
             view: "rosary",
             bead: 10,
             mysterySet: 1,
@@ -138,15 +138,15 @@
           },
           {
             title: "Zacznij drugą tajemnicę",
-            body: "Przejdź do pierwszej czerwonej perły drugiej tajemnicy radosnej. Ekran Różańca zmienia się na część II i tekst drugiej tajemnicy.",
+            body: "Kolejny duży paciorek rozpoczyna drugą tajemnicę. Zmieniają się tytuł i tekst.",
             view: "rosary",
             bead: 16,
             mysterySet: 1,
             pressed: true,
           },
           {
-            title: "Dojdź do ostatniej niebieskiej perły",
-            body: "Przejdź przez całe tajemnice radosne do ostatniej niebieskiej perły piątej tajemnicy. Ekran Różańca pokazuje część V i przewijany tekst piątej tajemnicy.",
+            title: "Ostatni mały paciorek",
+            body: "W piątej tajemnicy przejdź do ostatniego paciorka wyróżnionego bielą.",
             view: "rosary",
             bead: 59,
             mysterySet: 1,
@@ -154,7 +154,7 @@
           },
           {
             title: "Tajemnica zakończona",
-            body: "Naciśnij jeszcze raz. Różaniec resetuje się po ostatniej dużej perle, dłuższa wibracja potwierdza koniec i tajemnice radosne są zakończone.",
+            body: "Naciśnij jeszcze raz, aby zakończyć. Krzyż i początkowe paciorki pozostają widoczne.",
             view: "rosary",
             bead: 0,
             mysterySet: 1,
@@ -170,7 +170,7 @@
           },
           {
             "title": "Wierzę w Boga",
-            "body": "Wróć do ekranu modlitwy i naciśnij przycisk. Na pierwszym czerwonym paciorku odmów Wierzę w Boga.",
+            "body": "Wróć do różańca i naciśnij przycisk. Na białym paciorku pod krzyżem odmów Credo.",
             "view": "rosary",
             "bead": 1,
             "mysterySet": 6,

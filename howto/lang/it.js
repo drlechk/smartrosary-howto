@@ -113,8 +113,8 @@
             mysterySet: 1,
           },
           {
-            title: "Premi per il primo grano rosso",
-            body: "Premi il pulsante del dispositivo per selezionare il primo grano rosso. Questo avvia l'avanzamento dei grani.",
+            title: "Primo grano",
+            body: "Premi il pulsante. Il primo grano sotto la croce centrale diventa bianco. Il bianco indica sempre la tua posizione.",
             view: "rosary",
             bead: 1,
             mysterySet: 1,
@@ -122,7 +122,7 @@
           },
           {
             title: "Raggiungi il primo grano del mistero",
-            body: "Continua a premere fino al primo grano rosso del primo mistero gaudioso. La schermata Rosario mostra i Misteri gaudiosi, il titolo della parte I e il testo scorrevole del primo mistero.",
+            body: "Supera i grani iniziali fino al primo mistero gaudioso. I grani grandi hanno un colore contrastante. Il testo scorre sopra la croce.",
             view: "rosary",
             bead: 5,
             mysterySet: 1,
@@ -130,7 +130,7 @@
           },
           {
             title: "Prosegui nel primo mistero",
-            body: "Continua con i grani blu del primo mistero. I grani piccoli confermano ogni avanzamento con una breve vibrazione.",
+            body: "Premi una volta per ogni grano piccolo. I grani percorsi mostrano il colore del mistero. Gli altri sono più scuri.",
             view: "rosary",
             bead: 10,
             mysterySet: 1,
@@ -138,15 +138,15 @@
           },
           {
             title: "Inizia il secondo mistero",
-            body: "Avanza al primo grano rosso del secondo mistero gaudioso. La schermata Rosario passa alla parte II e al testo del secondo mistero.",
+            body: "Il grano grande successivo inizia il secondo mistero. Cambiano il titolo e il testo.",
             view: "rosary",
             bead: 16,
             mysterySet: 1,
             pressed: true,
           },
           {
-            title: "Raggiungi l'ultimo grano blu",
-            body: "Continua per tutto il mistero gaudioso fino all'ultimo grano blu del quinto mistero. La schermata Rosario mostra la parte V e il testo scorrevole del quinto mistero.",
+            title: "Ultimo grano piccolo",
+            body: "Raggiungi l’ultimo grano evidenziato in bianco del quinto mistero.",
             view: "rosary",
             bead: 59,
             mysterySet: 1,
@@ -154,7 +154,7 @@
           },
           {
             title: "Mistero completato",
-            body: "Premi ancora una volta. Il rosario si azzera dopo l'ultimo grano grande, la vibrazione più lunga conferma la fine e il mistero gaudioso è completato.",
+            body: "Premi di nuovo per terminare. La croce e i grani iniziali restano visibili.",
             view: "rosary",
             bead: 0,
             mysterySet: 1,
@@ -170,7 +170,7 @@
           },
           {
             "title": "Credo",
-            "body": "Torna alla schermata di preghiera e premi il pulsante. Recita il Credo sul primo grano rosso.",
+            "body": "Torna al rosario e premi il pulsante. Recita il Credo sul grano bianco sotto la croce.",
             "view": "rosary",
             "bead": 1,
             "mysterySet": 6,

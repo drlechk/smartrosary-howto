@@ -191,7 +191,7 @@ test('all supported models have translated steps and screenshots', async () => {
       const muted=chapters.flatMap(c=>c.items).find(row=>row.image==='muted');
       assert.equal(Boolean(muted),model.shape!=='round');
       if(muted) assert.notEqual(ctx.manual.screenshot(muted,lang,model),ctx.manual.screenshot({image:'rosary'},lang,model));
-      for(const image of ['rosary','mercy','charging1','wallpaper','praying0','praying14','audio','auto','bell']){
+      for(const image of ['quick','quickBrightness','gallery','rosary','mercy','charging1','wallpaper','praying0','praying14','audio','auto','bell']){
         const path=ctx.manual.screenshot({image},lang,model);
         assert.equal(path.includes('/amoled175/'),model.audio && model.shape==='round');
       }

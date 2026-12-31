@@ -113,8 +113,8 @@
             mysterySet: 1,
           },
           {
-            title: "Press for the first red bead",
-            body: "Press the device button to select the first red bead. This starts the bead progression.",
+            title: "First bead",
+            body: "Press the device button. The first bead below the central cross turns solid white. This always marks your place.",
             view: "rosary",
             bead: 1,
             mysterySet: 1,
@@ -122,7 +122,7 @@
           },
           {
             title: "Reach the first mystery bead",
-            body: "Continue pressing to the first red bead of the first Joyful mystery. The Rosary screen shows Joyful Mysteries, the part title I, and the scrolling first mystery text.",
+            body: "Continue past the introductory beads. The larger beads use a contrasting color. The text of the first Joyful Mystery scrolls above the cross.",
             view: "rosary",
             bead: 5,
             mysterySet: 1,
@@ -130,7 +130,7 @@
           },
           {
             title: "Move through the first mystery",
-            body: "Continue with the blue beads of the first mystery. Small beads confirm each advance with a short vibration.",
+            body: "Press once per small bead. Completed beads show the color of the mystery. The remaining beads are dimmer.",
             view: "rosary",
             bead: 10,
             mysterySet: 1,
@@ -138,15 +138,15 @@
           },
           {
             title: "Start the second mystery",
-            body: "Advance to the first red bead of the second Joyful mystery. The Rosary screen changes to part II and the second mystery text.",
+            body: "The next large bead begins the second mystery. The title and scrolling text change.",
             view: "rosary",
             bead: 16,
             mysterySet: 1,
             pressed: true,
           },
           {
-            title: "Reach the last blue bead",
-            body: "Continue through the whole Joyful mystery to the last blue bead of the fifth mystery. The Rosary screen shows part V and the scrolling fifth mystery text.",
+            title: "Last small bead",
+            body: "Continue to the last white bead of the fifth mystery.",
             view: "rosary",
             bead: 59,
             mysterySet: 1,
@@ -154,7 +154,7 @@
           },
           {
             title: "Mystery complete",
-            body: "Press once more. The rosary resets after the final big bead, the longer vibration confirms the end, and the Joyful mystery is complete.",
+            body: "Press once more to finish. The cross and introductory beads stay visible.",
             view: "rosary",
             bead: 0,
             mysterySet: 1,
@@ -170,7 +170,7 @@
           },
           {
             "title": "Creed",
-            "body": "Return to the prayer screen and press the button. Pray the Creed on the first red bead.",
+            "body": "Return to the rosary and press the button. Pray the Creed on the white bead below the cross.",
             "view": "rosary",
             "bead": 1,
             "mysterySet": 6,

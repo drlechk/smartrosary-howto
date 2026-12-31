@@ -1455,7 +1455,7 @@
           const cx = 120;
           const cy = 120;
           const angleStep = 360 / (totalBeads - loopStart);
-          const tailPositions = [[cx, 182], [cx, 194], [cx, 206], [cx, 218]];
+          const tailPositions = [[cx, 158], [cx, 176], [cx, 194], [cx, 212]];
           const toPercent = (value) => `${(value / screenBase) * 100}%`;
 
           beads.replaceChildren();
@@ -1464,7 +1464,7 @@
             const bead = document.createElement("span");
             const isTail = index < loopStart;
             const isRed = index === 0 || (!isTail && (index - loopStart) % (beadsPerDecade + 1) === 0);
-            const size = isRed ? 10 : 8;
+            const size = isRed ? 13 : 9;
             let x;
             let y;
 

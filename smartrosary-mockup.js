@@ -393,12 +393,7 @@
       const qrRows = "1fdd3d7f,105ccb41,17565a5d,175aa45d,17407c5d,10531641,1fd5557f,00097d00,19c2ca2f,0f2d7c7f,11c3e4c1,1a869c0b,0d559d82,1508fc7f,06dc24ad,0ead4dd3,1e4eea82,1025307b,03ebf1b5,013a9c23,1a5d99f9,0018ff11,1fc43f5d,10556f12,175adbfa,17493421,1743fa8f,105a9d2b,1fd5997a"
         .split(",")
         .map((row) => Number.parseInt(row, 16));
-      const tailPositions = [
-        [cx, 2 * radius - 38],
-        [cx, 2 * radius - 26],
-        [cx, 2 * radius - 14],
-        [cx, 2 * radius - 2],
-      ];
+      const tailPositions = [[cx, 158], [cx, 176], [cx, 194], [cx, 212]];
       let browserTimeTimer = null;
       let currentView = viewControl.value;
       let transitionTimer = null;
@@ -596,7 +591,7 @@
         const dot = document.createElement("span");
         const isTail = i < 4;
         const isRed = i === 0 || (!isTail && (i - loopStart) % (beadsPerDecade + 1) === 0);
-        const size = isRed ? 10 : 8;
+        const size = isRed ? 13 : 9;
         let x;
         let y;
 

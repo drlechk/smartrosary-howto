@@ -113,8 +113,8 @@
             mysterySet: 1,
           },
           {
-            title: "Selecionar a primeira conta vermelha",
-            body: "Prima o botão do dispositivo para selecionar a primeira conta vermelha. Isto inicia o avanço das contas.",
+            title: "Primeira conta",
+            body: "Prima o botão. A primeira conta sob a cruz central fica branca. O branco indica sempre a sua posição.",
             view: "rosary",
             bead: 1,
             mysterySet: 1,
@@ -122,7 +122,7 @@
           },
           {
             title: "Chegar à primeira conta do mistério",
-            body: "Continue a premir até à primeira conta vermelha do primeiro mistério gozoso. O ecrã do Rosário mostra os mistérios gozosos, o título da parte I e o texto deslocado do primeiro mistério.",
+            body: "Avance pelas contas iniciais até ao primeiro mistério gozoso. As contas grandes têm uma cor contrastante. O texto passa acima da cruz.",
             view: "rosary",
             bead: 5,
             mysterySet: 1,
@@ -130,7 +130,7 @@
           },
           {
             title: "Avançar pelo primeiro mistério",
-            body: "Continue pelas contas azuis do primeiro mistério. As contas pequenas confirmam cada avanço com uma vibração curta.",
+            body: "Prima uma vez por conta pequena. As contas percorridas têm a cor do mistério. As restantes são mais escuras.",
             view: "rosary",
             bead: 10,
             mysterySet: 1,
@@ -138,15 +138,15 @@
           },
           {
             title: "Começar o segundo mistério",
-            body: "Avance até à primeira conta vermelha do segundo mistério gozoso. O ecrã do Rosário muda para a parte II e para o texto do segundo mistério.",
+            body: "A conta grande seguinte inicia o segundo mistério. O título e o texto mudam.",
             view: "rosary",
             bead: 16,
             mysterySet: 1,
             pressed: true,
           },
           {
-            title: "Chegar à última conta azul",
-            body: "Avance por todos os mistérios gozosos até à última conta azul do quinto mistério. O ecrã do Rosário mostra a parte V e o texto deslocado do quinto mistério.",
+            title: "Última conta pequena",
+            body: "Avance até à última conta marcada a branco no quinto mistério.",
             view: "rosary",
             bead: 59,
             mysterySet: 1,
@@ -154,7 +154,7 @@
           },
           {
             title: "Mistério concluído",
-            body: "Prima mais uma vez. O rosário reinicia após a última conta grande, a vibração mais longa confirma o fim e o mistério gozoso fica concluído.",
+            body: "Prima novamente para terminar. A cruz e as contas iniciais ficam visíveis.",
             view: "rosary",
             bead: 0,
             mysterySet: 1,
@@ -170,7 +170,7 @@
           },
           {
             "title": "Credo",
-            "body": "Volte ao ecrã de oração e prima o botão. Reze o Credo na primeira conta vermelha.",
+            "body": "Volte ao terço e prima o botão. Reze o Credo na conta branca sob a cruz.",
             "view": "rosary",
             "bead": 1,
             "mysterySet": 6,

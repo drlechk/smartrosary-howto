@@ -113,8 +113,8 @@
             mysterySet: 1,
           },
           {
-            title: "Sélectionner le premier grain rouge",
-            body: "Appuyez sur le bouton de l'appareil pour sélectionner le premier grain rouge. Cela lance l'avance des grains.",
+            title: "Premier grain",
+            body: "Appuyez sur le bouton. Le premier grain sous la croix centrale devient blanc. Le blanc indique toujours votre position.",
             view: "rosary",
             bead: 1,
             mysterySet: 1,
@@ -122,7 +122,7 @@
           },
           {
             title: "Atteindre le premier grain du mystère",
-            body: "Continuez à appuyer jusqu'au premier grain rouge du premier mystère joyeux. L'écran du Rosaire affiche les mystères joyeux, le titre de partie I et le texte défilant du premier mystère.",
+            body: "Passez les grains d’introduction jusqu’au premier mystère joyeux. Les gros grains ont une couleur contrastée. Le texte défile au-dessus de la croix.",
             view: "rosary",
             bead: 5,
             mysterySet: 1,
@@ -130,7 +130,7 @@
           },
           {
             title: "Avancer dans le premier mystère",
-            body: "Continuez avec les grains bleus du premier mystère. Les petits grains confirment chaque avance par une courte vibration.",
+            body: "Appuyez une fois par petit grain. Les grains parcourus prennent la couleur du mystère. Les autres sont plus sombres.",
             view: "rosary",
             bead: 10,
             mysterySet: 1,
@@ -138,15 +138,15 @@
           },
           {
             title: "Commencer le deuxième mystère",
-            body: "Avancez jusqu'au premier grain rouge du deuxième mystère joyeux. L'écran du Rosaire passe à la partie II et au texte du deuxième mystère.",
+            body: "Le gros grain suivant commence le deuxième mystère. Le titre et le texte changent.",
             view: "rosary",
             bead: 16,
             mysterySet: 1,
             pressed: true,
           },
           {
-            title: "Atteindre le dernier grain bleu",
-            body: "Continuez tous les mystères joyeux jusqu'au dernier grain bleu du cinquième mystère. L'écran du Rosaire affiche la partie V et le texte défilant du cinquième mystère.",
+            title: "Dernier petit grain",
+            body: "Allez jusqu’au dernier grain marqué en blanc du cinquième mystère.",
             view: "rosary",
             bead: 59,
             mysterySet: 1,
@@ -154,7 +154,7 @@
           },
           {
             title: "Mystère terminé",
-            body: "Appuyez encore une fois. Le rosaire se remet à zéro après le dernier gros grain, la vibration plus longue confirme la fin et le mystère joyeux est terminé.",
+            body: "Appuyez encore une fois pour terminer. La croix et les grains du début restent visibles.",
             view: "rosary",
             bead: 0,
             mysterySet: 1,
@@ -170,7 +170,7 @@
           },
           {
             "title": "Credo",
-            "body": "Revenez à l’écran de prière et appuyez sur le bouton. Récitez le Credo sur le premier grain rouge.",
+            "body": "Revenez au chapelet et appuyez sur le bouton. Récitez le Credo sur le grain blanc sous la croix.",
             "view": "rosary",
             "bead": 1,
             "mysterySet": 6,

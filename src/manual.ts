@@ -175,7 +175,9 @@ export function chapters(model:Model, lang:Language):Chapter[] {
   add('clock',{image:'warning',title:t('warning'),body:t('clockSync')},
     point('datetime',t('clockSet')),point('clockFormat'),
     {...page('history-editor','editor','editHelp'),body:t('clockHistory')});
-  add('nav',point('rosary',t('directions')+(model.shape==='round'?'':' '+t('hostStatus'))),point('menu',deviceMenuHelp(model,lang)),
+  add('nav',point('rosary',t('directions')+' '+t('arrowHelp')+(model.shape==='round'?'':' '+t('hostStatus'))),point('menu',deviceMenuHelp(model,lang)),
+    page('quick','quickPanel','quickHelp'),page('quickBrightness','quickLight','quickLightHelp'),
+    page('gallery','quickGallery','quickGalleryHelp'),
     ...(model.shape==='round' ? [] : [point('wifiOff'),point('sd')]),
     point('mysteries',t('tiles')+' '+t('scheduledIntention')),
     point('mystery',t(model.shape==='round'?'startAtRound':'startAt')),
@@ -241,7 +243,7 @@ export function screenshot(row:Item,lang:Language,model:Model) {
   const amoled=model.shape==='round' && model.audio &&
     (['overviewTitle','settingsTitle','wpTitle','avgTitle','historyTitle','intentionsTitle','rcTitle','prayer-wallpapers','wallpaper-search','history-editor','intentions-editor','consent','usbConsent'].includes(row.image)
       || row.image.startsWith('menu') || row.image.startsWith('clockFormat') || row.image.startsWith('stats') || row.image.startsWith('touch') || ['theme','restored','updated','failed','reboot','diag','intentionsList','intentions','settings1','settings5','settings6','settingsUsb','datetime','settings7'].includes(row.image)
-      || ['charging1','rosary','wallpaper','mercy','audio','auto','bell','mysteries','mystery','praying2','praying10','scheduledIntention'].includes(row.image)
+      || ['quick','quickBrightness','gallery','decade','peace','charging1','rosary','wallpaper','mercy','audio','auto','bell','mysteries','mystery','praying2','praying10','scheduledIntention'].includes(row.image)
       || /^praying(0|[3-9]|1[1-4])$/.test(row.image));
   const folder=amoled?'amoled175/':model.shape!=='round' && hardwareDependent ? model.shape+'/' : '';
   return 'screens/'+lang+'/'+folder+row.image+'.webp';

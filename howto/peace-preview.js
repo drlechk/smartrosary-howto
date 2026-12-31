@@ -17,12 +17,12 @@
   function renderBeads(container, activeBead = 0) {
     container.replaceChildren();
     for (let index = 0; index < totalBeads; index++) {
-      const size = index === 0 ? 10 : 8;
+      const size = index === 0 ? 13 : 11;
       const group = Math.floor((index - 1) / 3);
       const within = (index - 1) % 3;
       const angle = (90 + 360 / 14 - 13 + group * 360 / 7 + within * 13) * Math.PI / 180;
       const x = index === 0 ? 120 : 120 + 103 * Math.cos(angle);
-      const y = index === 0 ? 120 + (103 + 54) / 2 : 120 + 103 * Math.sin(angle);
+      const y = index === 0 ? 120 + 38 : 120 + 103 * Math.sin(angle);
       const bead = document.createElement("span");
       bead.className = `bead bead--${index === 0 ? "red" : "blue"}`;
       bead.dataset.bead = String(index + 1);

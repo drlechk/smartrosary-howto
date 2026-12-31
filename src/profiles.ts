@@ -184,15 +184,15 @@ function layout(beads:HTMLElement,portrait:boolean){
   const arc=' A'+r+' '+r+' 0 0 1 ';
   path.setAttribute('d','M'+w/2+' '+(h-m)+' H'+a+arc+m+' '+c+' V'+a+
     arc+a+' '+m+' H'+b+arc+(w-m)+' '+a+' V'+c+arc+b+' '+(h-m)+' Z');
-  const total=path.getTotalLength(), start=h/2+scale(62);
+  const total=path.getTotalLength(), start=h/2+scale(38);
   Array.from(beads.children).forEach((el,i)=>{
     const j=i-1;
     const point=n===22
-      ? i===0 ? {x:w/2,y:(h-m+h/2+scale(54))/2}
+      ? i===0 ? {x:w/2,y:start}
         : path.getPointAtLength(total*((Math.floor(j/3)+.5)/7+(j%3-1)*13/360))
-      : i<4 ? {x:w/2,y:start+i*(h-m-(portrait?scale(18):0)-start)/(portrait?3:4)}
+      : i<4 ? {x:w/2,y:start+i*(h-m-start)/4}
         : path.getPointAtLength(total*(i-4)/55);
-    const d=scale(i===0 || (n===59 && (i-4)%11===0)?10:8);
+    const d=scale(i===0 || (n===59 && (i-4)%11===0)?15:n===22?11:10);
     Object.assign((el as HTMLElement).style,{left:100*(point.x-d/2)/w+'%',top:100*(point.y-d/2)/h+'%',
       width:100*d/w+'%',height:100*d/h+'%'});
   });

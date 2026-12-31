@@ -113,8 +113,8 @@
             mysterySet: 1,
           },
           {
-            title: "Primum granum rubrum elige",
-            body: "Globulum instrumenti preme ut primum granum rubrum eligatur. Sic progressus granorum incipit.",
+            title: "Primum granum",
+            body: "Preme globulum. Primum granum sub cruce media album fit. Color albus semper locum tuum indicat.",
             view: "rosary",
             bead: 1,
             mysterySet: 1,
@@ -122,7 +122,7 @@
           },
           {
             title: "Ad primum granum mysterii perveni",
-            body: "Perge premere ad primum granum rubrum primi mysterii gaudiosi. Pagina Rosarii Mysteria gaudiosa, titulum partis I, et textum primi mysterii motum ostendit.",
+            body: "Transi grana initialia ad primum mysterium gaudiosum. Grana maiora colore diverso eminent. Verba super crucem moventur.",
             view: "rosary",
             bead: 5,
             mysterySet: 1,
@@ -130,7 +130,7 @@
           },
           {
             title: "Per primum mysterium procede",
-            body: "Per grana caerulea primi mysterii procede. Grana parva singulos progressus brevi vibratione confirmant.",
+            body: "Semel pro unoquoque grano parvo preme. Grana praeterita colorem mysterii habent. Reliqua obscuriora sunt.",
             view: "rosary",
             bead: 10,
             mysterySet: 1,
@@ -138,15 +138,15 @@
           },
           {
             title: "Secundum mysterium incipe",
-            body: "Procede ad primum granum rubrum secundi mysterii gaudiosi. Pagina Rosarii ad partem II et textum secundi mysterii transit.",
+            body: "Granum maius sequens secundum mysterium incipit. Titulus et verba mutantur.",
             view: "rosary",
             bead: 16,
             mysterySet: 1,
             pressed: true,
           },
           {
-            title: "Ad ultimum granum caeruleum perveni",
-            body: "Per omnia mysteria gaudiosa procede usque ad ultimum granum caeruleum quinti mysterii. Pagina Rosarii partem V et textum quinti mysterii motum ostendit.",
+            title: "Ultimum granum parvum",
+            body: "In quinto mysterio ad ultimum granum albo colore signatum procede.",
             view: "rosary",
             bead: 59,
             mysterySet: 1,
@@ -154,7 +154,7 @@
           },
           {
             title: "Mysterium completum",
-            body: "Semel iterum preme. Rosarium post ultimum granum magnum restituitur, longior vibratio finem confirmat, et mysterium gaudiosum completum est.",
+            body: "Iterum preme ut finias. Crux et grana initialia visibilia manent.",
             view: "rosary",
             bead: 0,
             mysterySet: 1,
@@ -170,7 +170,7 @@
           },
           {
             "title": "Symbolum Apostolorum",
-            "body": "Redi ad precationis velum et preme globulum. Ad primum granum rubrum recita Symbolum fidei.",
+            "body": "Redi ad rosarium et preme globulum. Ad granum album sub cruce Symbolum recita.",
             "view": "rosary",
             "bead": 1,
             "mysterySet": 6,

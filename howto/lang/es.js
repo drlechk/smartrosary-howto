@@ -113,8 +113,8 @@
             mysterySet: 1,
           },
           {
-            title: "Seleccionar la primera cuenta roja",
-            body: "Pulsa el botón del dispositivo para seleccionar la primera cuenta roja. Así empieza el avance por las cuentas.",
+            title: "Primera cuenta",
+            body: "Pulsa el botón. La primera cuenta bajo la cruz central se vuelve blanca. El blanco siempre marca tu posición.",
             view: "rosary",
             bead: 1,
             mysterySet: 1,
@@ -122,7 +122,7 @@
           },
           {
             title: "Llegar a la primera cuenta del misterio",
-            body: "Sigue pulsando hasta la primera cuenta roja del primer misterio gozoso. La pantalla del Rosario muestra los misterios gozosos, el título de parte I y el texto desplazado del primer misterio.",
+            body: "Pasa las cuentas iniciales hasta el primer misterio gozoso. Las cuentas grandes tienen un color de contraste. El texto se desplaza sobre la cruz.",
             view: "rosary",
             bead: 5,
             mysterySet: 1,
@@ -130,7 +130,7 @@
           },
           {
             title: "Avanzar por el primer misterio",
-            body: "Continúa con las cuentas azules del primer misterio. Las cuentas pequeñas confirman cada avance con una vibración breve.",
+            body: "Pulsa una vez por cada cuenta pequeña. Las recorridas muestran el color del misterio. Las demás son más oscuras.",
             view: "rosary",
             bead: 10,
             mysterySet: 1,
@@ -138,15 +138,15 @@
           },
           {
             title: "Comenzar el segundo misterio",
-            body: "Avanza hasta la primera cuenta roja del segundo misterio gozoso. La pantalla del Rosario cambia a la parte II y al texto del segundo misterio.",
+            body: "La siguiente cuenta grande inicia el segundo misterio. Cambian el título y el texto.",
             view: "rosary",
             bead: 16,
             mysterySet: 1,
             pressed: true,
           },
           {
-            title: "Llegar a la última cuenta azul",
-            body: "Avanza por todos los misterios gozosos hasta la última cuenta azul del quinto misterio. La pantalla del Rosario muestra la parte V y el texto desplazado del quinto misterio.",
+            title: "Última cuenta pequeña",
+            body: "Avanza hasta la última cuenta marcada en blanco del quinto misterio.",
             view: "rosary",
             bead: 59,
             mysterySet: 1,
@@ -154,7 +154,7 @@
           },
           {
             title: "Misterio completo",
-            body: "Pulsa una vez más. El rosario se reinicia después de la última cuenta grande, la vibración más larga confirma el final y el misterio gozoso queda completo.",
+            body: "Pulsa otra vez para terminar. La cruz y las cuentas iniciales siguen visibles.",
             view: "rosary",
             bead: 0,
             mysterySet: 1,
@@ -170,7 +170,7 @@
           },
           {
             "title": "Credo",
-            "body": "Vuelve a la pantalla de oración y pulsa el botón. Reza el Credo en la primera cuenta roja.",
+            "body": "Vuelve al rosario y pulsa el botón. Reza el Credo en la cuenta blanca bajo la cruz.",
             "view": "rosary",
             "bead": 1,
             "mysterySet": 6,

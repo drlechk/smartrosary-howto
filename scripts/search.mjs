@@ -64,13 +64,13 @@ const descriptions = {
 };
 // Keep the date of each manual or interactive lesson's last content release.
 const modified = {
-  guide: '2026-12-26',
-  dashboard: '2026-12-26',
-  companion: '2026-12-25',
-  onoff: '2026-12-20',
-  charging: '2026-12-20',
-  nav: '2026-12-24',
-  praying: '2026-12-20'
+  guide: '2026-12-31',
+  dashboard: '2026-12-31',
+  companion: '2026-12-31',
+  onoff: '2026-12-31',
+  charging: '2026-12-31',
+  nav: '2026-12-31',
+  praying: '2026-12-31'
 };
 const file=(book,lang)=>book+(lang?'-'+lang:'')+'.html';
 const meta=(title,desc,url,terms)=>[
