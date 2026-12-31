@@ -22,7 +22,7 @@
       setTimeout(() => delete document.documentElement.dataset.starting, 5000);
     </script>
     <title></title>
-    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../styles.css?v=rosary-231" />
     <style>
       body {
         align-items: stretch;
@@ -246,11 +246,6 @@
         height: var(--device-size);
         max-width: 100%;
         aspect-ratio: 1;
-      }
-
-      .nav-stage .cross {
-        transform: translate(-50%, -50%) scale(var(--howto-cross-scale));
-        transform-origin: center;
       }
 
       .nav-stage .screen-panel {
@@ -654,7 +649,7 @@
 
       }
     </style>
-    <link rel="stylesheet" href="../design/base.css?v=power-sound-3">
+    <link rel="stylesheet" href="../design/base.css?v=rosary-231">
 
 </head>
   <body>
@@ -955,7 +950,7 @@
                 <svg class="settings__qr" id="nav-settings7-qr" viewBox="3 3 31 31" role="img" aria-label="">
                   <rect width="40" height="40" fill="#fff"></rect>
                 </svg>
-                <div class="settings__qr-more" id="nav-settings7-more">v2.30 · de v1.57</div>
+                <div class="settings__qr-more" id="nav-settings7-more">v2.31 · de v1.57</div>
               </div>
 
                 <div class="gesture-intro" id="gesture-intro" aria-hidden="true">
@@ -993,7 +988,7 @@
       </aside>
     </main>
 
-    <script src="../design/site.js?v=grouped-menu-1"></script>
+    <script src="../design/site.js?v=rosary-231"></script>
     <script src="../mystery-title.js"></script>
     <script src="../smartrosary-language-fixtures.js"></script>
     <script src="../lang/pl.js"></script>
@@ -1929,7 +1924,7 @@
           document.getElementById("nav-settings6-title").textContent = getLangText("l005", "Settings");
           document.getElementById("nav-settings6-option-shutdown").textContent = getLangText("l021", "Auto shutdown\nafter inactivity");
           document.getElementById("nav-settings6-never").textContent = getLangText("l022", "Never");
-          document.getElementById("nav-settings7-more").textContent = `v2.30 · ${language} v1.57`;
+          document.getElementById("nav-settings7-more").textContent = `v2.31 · ${language} v1.57`;
           document.getElementById("nav-settings7-qr").setAttribute("aria-label", tutorial.deviceInfo.qrLabel);
           renderPrayerPreview();
           renderStatsPanels();

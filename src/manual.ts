@@ -176,8 +176,9 @@ export function chapters(model:Model, lang:Language):Chapter[] {
     point('datetime',t('clockSet')),point('clockFormat'),
     {...page('history-editor','editor','editHelp'),body:t('clockHistory')});
   add('nav',point('rosary',t('directions')+' '+t('arrowHelp')+(model.shape==='round'?'':' '+t('hostStatus'))),point('menu',deviceMenuHelp(model,lang)),
-    page('quick','quickPanel','quickHelp'),page('quickBrightness','quickLight','quickLightHelp'),
-    page('gallery','quickGallery','quickGalleryHelp'),
+    {image:'quick',title:t('quickPanel'),body:t('quickHelp')},
+    {image:'quickBrightness',title:t('quickLight'),body:t('quickLightHelp')},
+    {image:'gallery',title:t('quickGallery'),body:t('quickGalleryHelp')},
     ...(model.shape==='round' ? [] : [point('wifiOff'),point('sd')]),
     point('mysteries',t('tiles')+' '+t('scheduledIntention')),
     point('mystery',t(model.shape==='round'?'startAtRound':'startAt')),

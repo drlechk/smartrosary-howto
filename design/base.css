@@ -140,7 +140,6 @@ html[data-site] :is(.howto-stage,.nav-stage) {
   --case-padding:clamp(6px, var(--device-size)*.033, 20px);
   --bezel-padding:clamp(11px, var(--device-size)*.077, 48px);
   --screen-size:calc(var(--device-size) - 2*var(--case-padding) - 2*var(--bezel-padding));
-  --howto-cross-scale:clamp(.52, var(--device-size)/920, .68);
 }
 @media (max-width:920px) {
   html[data-site] :is(.howto-stage,.nav-stage) {

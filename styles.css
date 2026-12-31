@@ -548,7 +548,6 @@ body {
   transform: translate(-50%, -50%);
   z-index: 2;
   pointer-events: none;
-  filter: drop-shadow(0 0 var(--u) black);
 }
 .cross::before {
   content: "";
@@ -1651,13 +1650,13 @@ body {
 }
 .bead--active {
   background: var(--lit);
-  box-shadow: 0 0 0 var(--unit) black;
+  box-shadow: none;
 }
 .bead--current {
   z-index: 3;
   background: white;
-  box-shadow: 0 0 0 calc(1.5 * var(--unit)) black,
-    0 0 0 calc(3.5 * var(--unit)) white, 0 0 0 calc(4.5 * var(--unit)) black;
+  box-shadow: 0 0 0 calc(1.5 * var(--unit)) color-mix(in srgb, var(--tone) 44%, black),
+    0 0 0 calc(3.5 * var(--unit)) white;
 }
 
 

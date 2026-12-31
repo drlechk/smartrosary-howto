@@ -199,7 +199,16 @@ test('all supported models have translated steps and screenshots', async () => {
       const images=Array.from(settings,row=>row.image);
       assert.deepEqual(images.slice(0,2),['menuSettings','menuDisplay']);
       assert.equal(images.includes('diag'),model.audio);
-      const navImages=chapters.find(c=>c.id==='nav').items.map(row=>row.image);
+      const nav=chapters.find(c=>c.id==='nav').items;
+      const navImages=nav.map(row=>row.image);
+      for(const image of ['quick','quickBrightness','gallery']){
+        const row=nav.find(item=>item.image===image);
+        assert.ok(row && !row.link, image+' should use the device frame');
+        const folder=round ? model.audio?'amoled175/':'' : model.shape+'/';
+        const src=ctx.manual.screenshot(row,lang,model);
+        assert.equal(src,'screens/'+lang+'/'+folder+image+'.webp');
+        assert.ok(existsSync('dist/howto/'+src));
+      }
       for(const image of ['wifiOff','sd'])assert.equal(navImages.includes(image),!round);
       for(const image of ['diag','wifiOff','sd']){
         if(images.includes(image)||navImages.includes(image))assert.ok(existsSync('dist/howto/'+ctx.manual.screenshot({image},lang,model)));
