@@ -65,8 +65,8 @@ const descriptions = {
 // Keep the date of each manual or interactive lesson's last content release.
 const modified = {
   guide: '2026-12-31',
-  dashboard: '2026-12-31',
-  companion: '2026-12-31',
+  dashboard: '2027-01-01',
+  companion: '2027-01-01',
   onoff: '2026-12-31',
   charging: '2026-12-31',
   nav: '2026-12-31',
