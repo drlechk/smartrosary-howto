@@ -2197,11 +2197,11 @@
       document.querySelectorAll(".settings__orientation-roller span").forEach((row, i) => {
         row.textContent = rotations[i] ?? "";
       });
-      for (const beads of document.querySelectorAll(".beads")) {
-        const draw2 = () => layout(beads, model.shape === "portrait");
-        new MutationObserver(draw2).observe(beads, { childList: true });
-        draw2();
-      }
+    }
+    for (const beads of document.querySelectorAll(".beads")) {
+      const draw2 = () => layout(beads, model);
+      new MutationObserver(draw2).observe(beads, { childList: true });
+      draw2();
     }
     const audioLesson = model.shape !== "round" && document.querySelector("[data-prayer-lesson]");
     if (!model.audio || !audioLesson && !views && !document.querySelector(".nav-stage")) return;
@@ -2276,19 +2276,35 @@
       slider?.setAttribute("aria-label", text(key === "settings2" ? tile.label : tile.title).replace(/\s+/g, " ") + " (%)");
     }
   }
-  function layout(beads, portrait) {
+  function layout(beads, model) {
     const n = beads.childElementCount;
     if (n !== 59 && n !== 22) return;
-    const w = portrait ? 368 : 448, h = portrait ? 448 : 368;
-    const scale = (x) => Math.floor(x * 368 / 240);
+    const [w, h] = model.size.split(" \xD7 ").map(Number);
+    const scale = (x) => Math.floor(x * Math.min(w, h) / 240);
     const m = scale(14), r = scale(36), a = m + r, b = w - a, c = h - a;
+    const round = w === h, join = round ? h / 2 + scale(110) : h - m;
+    const pitch = (round ? 2 * Math.PI * scale(110) : 2 * (w + h - 4 * a) + 2 * Math.PI * r) / 55;
+    const intro = (i) => n === 22 ? h / 2 + scale(38) : join - Math.round((4 - i) * pitch);
+    beads.parentElement?.style.setProperty("--cross-y", 100 * (intro(0) - scale(32)) / h + "%");
+    if (round) {
+      Array.from(beads.children).slice(0, n === 22 ? 1 : 4).forEach((el2, i) => {
+        const d = scale(i === 0 ? 13 : 9);
+        Object.assign(el2.style, {
+          left: 100 * (w / 2 - d / 2) / w + "%",
+          top: 100 * (intro(i) - d / 2) / h + "%",
+          width: 100 * d / w + "%",
+          height: 100 * d / h + "%"
+        });
+      });
+      return;
+    }
     const path2 = document.createElementNS("http://www.w3.org/2000/svg", "path");
     const arc = " A" + r + " " + r + " 0 0 1 ";
     path2.setAttribute("d", "M" + w / 2 + " " + (h - m) + " H" + a + arc + m + " " + c + " V" + a + arc + a + " " + m + " H" + b + arc + (w - m) + " " + a + " V" + c + arc + b + " " + (h - m) + " Z");
-    const total = path2.getTotalLength(), start = h / 2 + scale(38);
+    const total = path2.getTotalLength();
     Array.from(beads.children).forEach((el2, i) => {
       const j = i - 1;
-      const point = n === 22 ? i === 0 ? { x: w / 2, y: start } : path2.getPointAtLength(total * ((Math.floor(j / 3) + 0.5) / 7 + (j % 3 - 1) * 13 / 360)) : i < 4 ? { x: w / 2, y: start + i * (h - m - start) / 4 } : path2.getPointAtLength(total * (i - 4) / 55);
+      const point = n === 22 ? i === 0 ? { x: w / 2, y: intro(0) } : path2.getPointAtLength(total * ((Math.floor(j / 3) + 0.5) / 7 + (j % 3 - 1) * 13 / 360)) : i < 4 ? { x: w / 2, y: intro(i) } : path2.getPointAtLength(total * (i - 4) / 55);
       const d = scale(i === 0 || n === 59 && (i - 4) % 11 === 0 ? 15 : n === 22 ? 11 : 10);
       Object.assign(el2.style, {
         left: 100 * (point.x - d / 2) / w + "%",
