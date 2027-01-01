@@ -463,7 +463,8 @@ test('the app guide includes localized instructions and both themes for every sc
     const chapters=ctx.guide.companionChapters(lang);
     assert.equal(new Set(chapters.map(c=>c.id)).size,10);
     const rows=chapters.flatMap(c=>c.items);
-    assert.equal(rows.length,28);
+    assert.equal(rows.length,29);
+    assert.match(rows.find(row=>row.image==='firmware').title,/USB/);
     for(const name of ['usb-connect','usb-switch','usb-board','usb-confirm']){
       assert.match(rows.find(row=>row.image===name).title,/Android/);
     }
